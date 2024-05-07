@@ -1,6 +1,6 @@
 import React from 'react';
 import "./storeViews.css";
-import Layout from '../../Components/Layouts/Layout';
+import Layout from '../../components/Layouts/Layout';
 
 function StoreViews() {
   return (

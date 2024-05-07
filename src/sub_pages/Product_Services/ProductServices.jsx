@@ -1,6 +1,6 @@
 import React from 'react';
 import "./productServices.css";
-import Layout from '../../Components/Layouts/Layout';
+import Layout from '../../components/Layouts/Layout';
 
 function ProductServices() {
   return (
