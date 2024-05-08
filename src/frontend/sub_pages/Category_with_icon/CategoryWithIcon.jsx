@@ -1,6 +1,6 @@
 import React from 'react';
 import "./categoryWithIcon.css";
-import Layout from '../../../components/Layouts/Layout';
+import Layout from '../../components/Layouts/Layout';
 
 function CategoryWithIcon() {
   return (
