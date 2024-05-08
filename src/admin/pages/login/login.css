@@ -1,0 +1,148 @@
+.login_container {
+  height: 100vh;
+  padding: 9.375rem 0;
+  width: 100%;
+  background-color: rgb(227, 135, 135);
+}
+
+.wrapper {
+  width: 20rem;
+  height: 18.75rem;
+  margin: 0 auto;
+  border-radius: 10px;
+  background-color: #ffff;
+  overflow: hidden;
+  box-shadow: 0 8px 8px rgb(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.col {
+  width: 20rem;
+  height: auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5625rem;
+  margin: 1.875rem 0;
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+  color: rgb(252, 108, 108);
+}
+
+/* Form area */
+.login_Form {
+  text-align: center;
+}
+
+.login_Form input {
+  text-align: start;
+  margin: 0.625rem 0;
+  width: 12rem;
+  border-bottom: 1px solid lightcoral;
+  padding: 5px 25px 5px 3px;
+  font-size: .9375rem;
+  color: rgb(102, 102, 102);
+  transition: all 300ms ease-in-out;
+}
+
+.login_Form input::placeholder {
+  color: rgb(159, 159, 159);
+  font-size: 0.6875rem;
+}
+
+.login_Form input:focus {
+  border-bottom: 1px solid rgb(134, 134, 232);
+}
+
+.password_Wrapper {
+  position: relative;
+}
+
+.toggle_Icon {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  color: rgb(167, 165, 165);
+  cursor: pointer;
+}
+
+.toggle_Icon:hover {
+  color: rgb(85, 84, 84)
+}
+
+.error_Msg{
+  text-align: start;
+  font-size: .6rem;
+  margin-left: 3.125rem;
+  margin-top: -6px;
+  color: red;
+}
+
+/* .wrong_credentials{      // If admin filled wrong information
+  text-align: center;
+  width: 100%;
+  height: 20px;
+  color:red;
+  font-size: 10px;
+  padding: 4px 0;
+  margin-bottom: 8px;
+} */
+
+/* Form area end */
+
+
+.login_Btn {
+  background-color: rgb(70, 70, 239);
+  border-radius: 8px;
+  padding: 5px 10px;
+  color: #ffff;
+  margin-top: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 300ms ease-in-out;
+  margin-top: 2rem;
+}
+
+.login_Btn:hover {
+  background-color: #ffff;
+  color: rgb(119, 119, 241);
+  border: 1px solid rgb(70, 70, 239);
+}
+
+
+
+
+/* Responsiveness css */
+/* mobile screen */
+@media all and (max-width: 376px) {
+  .container {
+    height: 90vh;
+    padding: 9.375rem 0;
+  }
+  .wrapper {
+    width: 16.5625rem;
+    margin: 0 auto;
+  }
+  .title {
+    margin-bottom: 10px;
+    padding-top: 6px;
+  }
+  .col {
+    width: 100%;
+    height: 5rem;
+  }
+
+  .login_Form {
+    text-align: center;
+  }
+
+  .login_Form input {
+    width: 12.1875rem;
+  }
+  .error_Msg{
+    text-align: start;
+    margin-left: 1.5625rem;
+  }
+}
