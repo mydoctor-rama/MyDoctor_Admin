@@ -10,4 +10,13 @@ html,
 body {
   height: 100%;
   width: 100%;
+  background-color: #edf2f7 !important;
+}
+
+a, button, input {
+  all: unset;
+}
+
+li{
+  list-style: none;
 }
