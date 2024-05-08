@@ -13,6 +13,7 @@ const StoreDetails = lazy(()=> import("./frontend/sub_pages/Store_Details/StoreD
 const StoreViews = lazy(()=> import("./frontend/sub_pages/Store_views/StoreViews"));
 const ProductServices = lazy(()=> import("./frontend/sub_pages/Product_Services/ProductServices"));
 // admin-
+const AdLogin = lazy(() => import("./admin/pages/login/Login"));
 const AdHome = lazy(() => import("./admin/pages/Home/Home"));
 const AdCategoryList = lazy(() => import("./admin/pages/Category_List/CategoryList"));
 const AdAddCategory = lazy(() => import("./admin/pages/Add_Category/AddCategory"));
@@ -46,6 +47,7 @@ function App() {
             <Route path="/product/services" element={<ProductServices />} />
             
             {/* admin */}
+              <Route path="/admin/login" element={<AdLogin/>} />
             <Route element={<AdminRoutesControl/>}>
               <Route path="/admin/home" element={<AdHome/>} />
               <Route path="/admin/category/list" element={<AdCategoryList/>} />
