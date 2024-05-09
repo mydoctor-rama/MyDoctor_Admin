@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 // import AdminRoutesControl from './admin/components/Routes_control/AdminRoutesControl';
 // frontend-
+const Login = lazy(()=> import("./frontend/pages/login/Login"));
 const Home = lazy(()=> import("./frontend/pages/Home/Home"));
 const MyOrders = lazy(()=> import("./frontend/pages/My_Orders/MyOrders"));
 const Notification = lazy(()=> import("./frontend/pages/Notification/Notification"));
@@ -36,6 +37,7 @@ function App() {
         <Router>
           <Routes>
             {/* frontend */}
+            <Route path="/login" element={<Login/>} />
             <Route path="/" element={<Home/>} />
             <Route path="/orders" element={<MyOrders/>} />
             <Route path="/notification" element={<Notification/>} />
