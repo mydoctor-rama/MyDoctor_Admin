@@ -1,7 +1,7 @@
 import './App.css';
 import { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import AdminRoutesControl from './admin/components/Routes_control/AdminRoutesControl';
+// import AdminRoutesControl from './admin/components/Routes_control/AdminRoutesControl';
 // frontend-
 const Home = lazy(()=> import("./frontend/pages/Home/Home"));
 const MyOrders = lazy(()=> import("./frontend/pages/My_Orders/MyOrders"));
@@ -48,7 +48,7 @@ function App() {
             
             {/* admin */}
               <Route path="/admin/login" element={<AdLogin/>} />
-            <Route element={<AdminRoutesControl/>}>
+            {/* <Route element={<AdminRoutesControl/>}> */}
               <Route path="/admin/home" element={<AdHome/>} />
               <Route path="/admin/category/list" element={<AdCategoryList/>} />
               <Route path="/admin/add/category" element={<AdAddCategory/>} />
@@ -61,7 +61,7 @@ function App() {
               <Route path="/admin/help" element={<AdHelpCenter/>} />
               <Route path="/admin/faqs" element={<AdFaqs/>} /> 
               <Route path="/admin/privacy/policy" element={<AdPolicy />} /> 
-            </Route>
+            {/* </Route> */}
           </Routes>
         </Router>
       </Suspense>
