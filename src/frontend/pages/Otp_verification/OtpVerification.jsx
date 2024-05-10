@@ -18,7 +18,7 @@ function OtpVerification() {
         if (isNaN(value)) return;
 
         const newOtp = [...otp];
-        // only one last input allow
+        // only one last input allow in one field
         newOtp[index] = value.substring(value.length - 1);   
         setOtp(newOtp);
         
@@ -28,22 +28,23 @@ function OtpVerification() {
             // API (combineOtp)
 
         };
-        // Move to next input if current field is filled
+        // Move to next input box if current field is filled
         if (value && index < length - 1 && inputRefs.current[index + 1]) {
             inputRefs.current[index + 1].focus();    
-        }
+        };
         
     };
 
     const handleClick = (index) => {
         inputRefs.current[index].setSelectionRange(1, 1);
     };
-    // Move to back input on Backspace
+    // Move to back input box on Backspace
     const handleKeyDown = (index, e) => {
         if (e.key === "Backspace" && !otp[index] && index > 0 && inputRefs.current[index - 1]) {
             inputRefs.current[index - 1].focus(); 
         };
     };
+
     return (
         <>
             <div className="otp_container">
