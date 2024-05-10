@@ -2,7 +2,7 @@
   height: 100vh;
   padding: 9.375rem 0;
   width: 100%;
-  background-color: rgb(227, 135, 135);
+  background-color: var(--morelighter-red-color);
 }
 
 .wrapper {
@@ -10,9 +10,9 @@
   height: 18.75rem;
   margin: 0 auto;
   border-radius: 10px;
-  background-color: #ffff;
+  background-color: var(--white-color);
   overflow: hidden;
-  box-shadow: 0 8px 8px rgb(0, 0, 0, 0.3);
+  box-shadow: 0 8px 8px var(--shadow);
   display: flex;
   flex-direction: column;
 }
@@ -28,7 +28,7 @@
   margin: 1.875rem 0;
   margin-bottom: 1.2rem;
   font-weight: 700;
-  color: rgb(252, 108, 108);
+  color: var(--red-color);
 }
 
 /* Form area */
@@ -40,20 +40,20 @@
   text-align: start;
   margin: 0.625rem 0;
   width: 12rem;
-  border-bottom: 1px solid lightcoral;
-  padding: 5px 25px 5px 3px;
+  border-bottom: 1.2px solid var(--morelighter-red-color);
+  padding: 5px 1.5625rem 5px 3px;
   font-size: .9375rem;
-  color: rgb(102, 102, 102);
+  color: var(--moredark-gray-color);
   transition: all 300ms ease-in-out;
 }
 
 .login_Form input::placeholder {
-  color: rgb(159, 159, 159);
+  color: var(--medium-gray-color);
   font-size: 0.6875rem;
 }
 
 .login_Form input:focus {
-  border-bottom: 1px solid rgb(134, 134, 232);
+  border-bottom: 1.2px solid var(--gold-color);
 }
 
 .password_Wrapper {
@@ -64,12 +64,12 @@
   position: absolute;
   right: 2px;
   bottom: 2px;
-  color: rgb(167, 165, 165);
+  color: var(--medium-gray-color);
   cursor: pointer;
 }
 
 .toggle_Icon:hover {
-  color: rgb(85, 84, 84)
+  color: var(--dark-gray-color);
 }
 
 .error_Msg{
@@ -77,14 +77,14 @@
   font-size: .6rem;
   margin-left: 3.125rem;
   margin-top: -6px;
-  color: red;
+  color: var(--red-color);
 }
 
 /* .wrong_credentials{      // If admin filled wrong information
   text-align: center;
   width: 100%;
   height: 20px;
-  color:red;
+  color:var(--red-color);
   font-size: 10px;
   padding: 4px 0;
   margin-bottom: 8px;
@@ -94,10 +94,10 @@
 
 
 .login_Btn {
-  background-color: rgb(70, 70, 239);
+  background-color: var(--gold-color);
   border-radius: 8px;
   padding: 5px 10px;
-  color: #ffff;
+  color: var(--white-color);
   margin-top: 5px;
   cursor: pointer;
   font-size: 12px;
@@ -106,9 +106,9 @@
 }
 
 .login_Btn:hover {
-  background-color: #ffff;
-  color: rgb(119, 119, 241);
-  border: 1px solid rgb(70, 70, 239);
+  background-color: var(--white-color);
+  color: var(--red-color);
+  border: 1px solid var(--gold-color);
 }
 
 

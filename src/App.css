@@ -10,7 +10,32 @@ html,
 body {
   height: 100%;
   width: 100%;
-  background-color: #edf2f7 !important;
+}
+
+:root {
+  /* figma-color */
+  --white-color: #fff;
+  --red-color: #EE2E31;
+  --gold-color: #ffc501;
+  --gray-color: #2e3137;
+  /* custom-color */
+  --bg-color: #edf2f7;
+  --light-red-color: #e54141;
+  --morelighter-red-color: #e95757;
+  --transperant-red-color: #e9575720;
+  --morelight-yellow-color: #ffffdf;
+  --light-yellow-color:#e8d873;
+  --dark-yellow-color:#dfcd02;
+  --yellow-color:#e4cb2e;
+  --orange-color:#ffae00;
+  --green-color:#00ff6a;
+  --transperant-white:#ffffff4a;
+  --morelight-gray-color: #e5dfdf;
+  --light-gray-color: #d3c5c5;
+  --medium-gray-color: #888;
+  --dark-gray-color: #444;
+  --moredark-gray-color: #313030;
+  --shadow: #0000004d;
 }
 
 a, button, input {
@@ -20,3 +45,4 @@ a, button, input {
 li{
   list-style: none;
 }
+
