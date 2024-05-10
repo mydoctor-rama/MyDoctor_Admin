@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 // frontend-
 const Login = lazy(()=> import("./frontend/pages/login/Login"));
 const Signup = lazy(()=> import("./frontend/pages/Signup/Signup"));
+const OtpVerification = lazy(()=> import("./frontend/pages/Otp_verification/OtpVerification"));
 const Home = lazy(()=> import("./frontend/pages/Home/Home"));
 const MyOrders = lazy(()=> import("./frontend/pages/My_Orders/MyOrders"));
 const Notification = lazy(()=> import("./frontend/pages/Notification/Notification"));
@@ -40,6 +41,7 @@ function App() {
             {/* frontend */}
             <Route path="/login" element={<Login/>} />
             <Route path="/signup" element={<Signup/>} />
+            <Route path="/user/verification" element={<OtpVerification/>} />
             <Route path="/" element={<Home/>} />
             <Route path="/orders" element={<MyOrders/>} />
             <Route path="/notification" element={<Notification/>} />

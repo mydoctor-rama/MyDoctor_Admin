@@ -1,0 +1,49 @@
+.otp_container {
+  height: 100vh;
+  padding: 9.375rem 0;
+  width: 100%;
+}
+
+.wrapper {
+  width: 20rem;
+  height: 12rem;
+  margin: 0 auto;
+  border-radius: 10px;
+  background-color: #ffff;
+  overflow: hidden;
+  box-shadow: 0 8px 8px rgb(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 1.5rem 0;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.otp_area {
+  margin: 0 auto;
+}
+
+.wrapper input {
+  width: 40px;
+  height: 40px;
+  margin: 5px;
+  text-align: center;
+  font-size: 1.2rem;
+  border: 2px solid rgb(128, 201, 240);
+  color: rgb(102, 102, 102);
+  border-radius: 10px;
+}
+
+
+/* Responsiveness css */
+/* mobile screen */
+@media all and (max-width: 376px) {
+    .wrapper {
+        width: 16rem;
+        height: 10rem;
+    }
+}

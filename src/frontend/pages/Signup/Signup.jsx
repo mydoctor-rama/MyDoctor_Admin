@@ -10,7 +10,7 @@ function Signup() {
     const [password, setPassword] = useState("");
     const [passwordShowIcon, setPasswordShowIcon] = useState(false);
     const [errors, setErrors] = useState([]);
-    // const [wrongCredentials, setWrongCredentials] = useState(true);
+    const [wrongCredentials, setWrongCredentials] = useState(false);
 
     const navigate = useNavigate();
 
@@ -55,7 +55,14 @@ function Signup() {
         e.preventDefault();
         const errorMsgs = validate(); // Form Validation handle
         setErrors(errorMsgs);
+        
+        if (!errorMsgs.username && !errorMsgs.email && !errorMsgs.password && !wrongCredentials) {
+            navigate("/user/verification");
+        };
 
+
+        // API call 
+        // setWrongCredentials(true)   // in error
     };
     return (
         <div className="signup_container">
