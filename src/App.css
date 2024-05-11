@@ -6,11 +6,12 @@
   scroll-behavior: smooth;
 }
 
+
 html,
 body {
   height: 100%;
   width: 100%;
-}
+} 
 
 :root {
   /* figma-color */
@@ -38,11 +39,14 @@ body {
   --shadow: #0000004d;
 }
 
-a, button, input {
+a, button {
   all: unset;
+  text-decoration: none !important;
 }
-
+input{
+  border: none;
+}
+ 
 li{
   list-style: none;
-}
-
+} 
