@@ -1098,6 +1098,7 @@ a:hover, a:focus {
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
+  cursor: pointer;
 }
 
 .icon-more {
@@ -1850,6 +1851,7 @@ a:hover, a:focus {
   -ms-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 .breadcrumbs a:hover .text-tiny {
   color: var(--Main);
@@ -2466,6 +2468,7 @@ a:hover, a:focus {
   display: -webkit-flex;
   display: flex;
   gap: 8px;
+  cursor: pointer;
 }
 .wg-social li a {
   display: -webkit-box;
@@ -2947,6 +2950,7 @@ a:hover, a:focus {
   -ms-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 .tf-button:hover {
   color: var(--Main);
@@ -3743,6 +3747,7 @@ select.h40 {
   -ms-transition: all 0.6s ease;
   -o-transition: all 0.6s ease;
   transition: all 0.6s ease;
+  cursor: pointer;
 }
 .layout-wrap .section-menu-left > .center .center-item .menu-list .menu-item a {
   padding: 14px;
