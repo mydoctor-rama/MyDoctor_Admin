@@ -21,8 +21,8 @@ function AdminIndex() {
               {/* section-menu-left */}
               <div className="section-menu-left">
                 <div className="box-logo">
-                  <Link to="index.html" id="site-logo-inner">
-                    <img className="" id="logo_header" alt="" src="http://localhost:3000/assets/images/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" />
+                  <Link to="/admin/home" id="site-logo-inner">
+                    <img className="" id="logo_header" alt="logo" src="http://localhost:3000/assets/images/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" />
                   </Link>
                   <div className="button-show-hide">
                     <i className="icon-menu-left"></i>
@@ -33,7 +33,7 @@ function AdminIndex() {
                     <div className="center-heading">Main Home</div>
                     <ul className="menu-list">
                       <li className="menu-item active">
-                        <Link to="index.html" className="menu-item-button">
+                        <Link to="/admin/home" className="menu-item-button">
                           <div className="icon"><i className="icon-menu"></i></div>
                           <div className="text">Dashboard</div>
                         </Link>
@@ -174,7 +174,7 @@ function AdminIndex() {
                 <div className="bot text-center">
                   <div className="wrap">
                     <div className="mb-20">
-                      <img src="http://localhost:3000/assets/images/menu-left/img-bot.png" alt="" />
+                      <img src="http://localhost:3000/assets/images/menu-left/img-bot.png" alt="img-bot" />
                     </div>
                     <div className="mb-20">
                       <h6>Hi, how can we help?</h6>
@@ -192,8 +192,8 @@ function AdminIndex() {
                 <div className="header-dashboard">
                   <div className="wrap">
                     <div className="header-left">
-                      <Link to="index.html">
-                        <img className="" id="logo_header_mobile" alt="" src="http://localhost:3000/assets/images/logo/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" data-width="154px" data-height="52px" data-retina="images/logo/logo@2x.png" />
+                      <Link to="/admin/home">
+                        <img className="" id="logo_header_mobile" alt="logo_header" src="http://localhost:3000/assets/images/logo/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" data-width="154px" data-height="52px" data-retina="images/logo/logo@2x.png" />
                       </Link>
                       <div className="button-show-hide">
                         <i className="icon-menu-left"></i>
@@ -217,7 +217,7 @@ function AdminIndex() {
                               <ul>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/17.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/17.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -230,7 +230,7 @@ function AdminIndex() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/18.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/18.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -243,7 +243,7 @@ function AdminIndex() {
                                 </li>
                                 <li className="product-item gap14">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/19.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/19.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -265,7 +265,7 @@ function AdminIndex() {
                               <ul>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/20.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/20.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -278,7 +278,7 @@ function AdminIndex() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/21.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/21.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -291,7 +291,7 @@ function AdminIndex() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/22.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/22.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -304,7 +304,7 @@ function AdminIndex() {
                                 </li>
                                 <li className="product-item gap14">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/23.png" alt="" />
+                                    <img src="http://localhost:3000/assets/images/products/23.png" alt="products_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -343,7 +343,7 @@ function AdminIndex() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -357,7 +357,7 @@ function AdminIndex() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-12.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/avatar/user-12.png" alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -371,7 +371,7 @@ function AdminIndex() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-13.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/avatar/user-13.png" alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -385,7 +385,7 @@ function AdminIndex() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -411,7 +411,7 @@ function AdminIndex() {
                           <button className="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
                             <span className="header-user wg-user">
                               <span className="image">
-                                <img src="http://localhost:3000/assets/images/avatar/user-1.png" alt="" />
+                                <img src="http://localhost:3000/assets/images/avatar/user-1.png" alt="avatar_img" />
                               </span>
                               <span className="flex flex-column">
                                 <span className="body-title mb-2">Quantum Brize</span>
@@ -643,7 +643,7 @@ function AdminIndex() {
                               <li className="divider"></li>
                               <li className="product-item gap14">
                                 <div className="image no-bg">
-                                  <img src="http://localhost:3000/assets/images/products/27.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/products/27.png" alt="products_img" />
                                 </div>
                                 <div className="flex items-center justify-between flex-grow gap20">
                                   <div className="name">
@@ -662,7 +662,7 @@ function AdminIndex() {
                               <li className="divider"></li>
                               <li className="product-item gap14">
                                 <div className="image no-bg">
-                                  <img src="http://localhost:3000/assets/images/products/28.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/products/28.png" alt="products_img" />
                                 </div>
                                 <div className="flex items-center justify-between flex-grow gap20">
                                   <div className="name">
@@ -681,7 +681,7 @@ function AdminIndex() {
                               <li className="divider"></li>
                               <li className="product-item gap14">
                                 <div className="image no-bg">
-                                  <img src="http://localhost:3000/assets/images/products/29.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/products/29.png" alt="products_img" />
                                 </div>
                                 <div className="flex items-center justify-between flex-grow gap20">
                                   <div className="name">
@@ -700,7 +700,7 @@ function AdminIndex() {
                               <li className="divider"></li>
                               <li className="product-item gap14">
                                 <div className="image no-bg">
-                                  <img src="http://localhost:3000/assets/images/products/30.png" alt="" />
+                                  <img src="http://localhost:3000/assets/images/products/30.png" alt="products_img" />
                                 </div>
                                 <div className="flex items-center justify-between flex-grow gap20">
                                   <div className="name">
