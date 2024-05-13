@@ -469,20 +469,20 @@ function CategoryList() {
                       <div className="flex items-center flex-wrap justify-between gap20 mb-27">
                         <h3>All category</h3>
                         <ul className="breadcrumbs flex items-center flex-wrap justify-start gap10">
-                          <li>
+                        <li>
                             <Link to="/admin/home"><div className="text-tiny">Dashboard</div></Link>
                           </li>
                           <li>
                             <i className="icon-chevron-right"></i>
                           </li>
                           <li>
-                            <Link to="#"><div className="text-tiny">Category</div></Link>
+                            <Link to="/admin/sub/category"><div className="text-tiny">Sub Category</div></Link>
                           </li>
                           <li>
                             <i className="icon-chevron-right"></i>
                           </li>
                           <li>
-                            <div className="text-tiny">Category List</div>
+                            <Link to="/admin/sub/category/list"><div className="text-tiny">Sub Category List</div></Link>
                           </li>
                         </ul>
                       </div>

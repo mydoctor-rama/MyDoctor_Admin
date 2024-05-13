@@ -469,19 +469,19 @@ function SubCategory() {
                         <h3>Sub-Category infomation</h3>
                         <ul class="breadcrumbs flex items-center flex-wrap justify-start gap10">
                           <li>
-                            <Link to="index.html"><div class="text-tiny">Dashboard</div></Link>
+                            <Link to="/admin/home"><div className="text-tiny">Dashboard</div></Link>
                           </li>
                           <li>
-                            <i class="icon-chevron-right"></i>
+                            <i className="icon-chevron-right"></i>
                           </li>
                           <li>
-                            <Link to="#"><div class="text-tiny">Sub Category</div></Link>
+                            <Link to="/admin/sub/category"><div className="text-tiny">Sub Category</div></Link>
                           </li>
                           <li>
-                            <i class="icon-chevron-right"></i>
+                            <i className="icon-chevron-right"></i>
                           </li>
                           <li>
-                            <div class="text-tiny">Add Sub Category</div>
+                            <Link to="/admin/sub/category/list"><div className="text-tiny">Sub Category List</div></Link>
                           </li>
                         </ul>
                       </div>
