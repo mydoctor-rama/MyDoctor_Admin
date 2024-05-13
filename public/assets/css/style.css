@@ -1659,6 +1659,7 @@ a:hover, a:focus {
   justify-content: start;
   flex-wrap: wrap;
   gap: 9px;
+  cursor: pointer;
 }
 .wg-pagination li {
   min-width: 40px;
