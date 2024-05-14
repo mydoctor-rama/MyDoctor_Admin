@@ -1,8 +1,12 @@
 import './App.css';
 import { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import AdminRoutesControl from './admin/components/Routes_control/AdminRoutesControl';
+
+// import AdminRoutesControl from './admin/components/Routes_control/AdminRoutesControl';
 // frontend-
+const Login = lazy(()=> import("./frontend/pages/login/Login"));
+const Signup = lazy(()=> import("./frontend/pages/Signup/Signup"));
+const OtpVerification = lazy(()=> import("./frontend/pages/Otp_verification/OtpVerification"));
 const Home = lazy(()=> import("./frontend/pages/Home/Home"));
 const MyOrders = lazy(()=> import("./frontend/pages/My_Orders/MyOrders"));
 const Notification = lazy(()=> import("./frontend/pages/Notification/Notification"));
@@ -12,20 +16,15 @@ const CategoryWithIcon = lazy(()=> import("./frontend/sub_pages/Category_with_ic
 const StoreDetails = lazy(()=> import("./frontend/sub_pages/Store_Details/StoreDetails"));
 const StoreViews = lazy(()=> import("./frontend/sub_pages/Store_views/StoreViews"));
 const ProductServices = lazy(()=> import("./frontend/sub_pages/Product_Services/ProductServices"));
-// admin-
-const AdLogin = lazy(() => import("./admin/pages/login/Login"));
-const AdHome = lazy(() => import("./admin/pages/Home/Home"));
-const AdCategoryList = lazy(() => import("./admin/pages/Category_List/CategoryList"));
-const AdAddCategory = lazy(() => import("./admin/pages/Add_Category/AddCategory"));
-const AdSubCategoryList = lazy(() => import("./admin/pages/Sub_Category_List/SubCategoryList"));
-const AdAddSubCategory = lazy(() => import("./admin/pages/Add_Sub_Category/AddSubCategory"));
-const AdStoreList = lazy(() => import("./admin/pages/Store_List/StoreList"));
-const AdAddStore = lazy(() => import("./admin/pages/Add_Store/AddStore"));
-const AdPromotion = lazy(() => import("./admin/pages/Promotion/Promotion"));
-const AdNotifications = lazy(() => import("./admin/pages/Notifications/Notifications"));
-const AdHelpCenter = lazy(() => import("./admin/pages/Help_Center/HelpCenter"));
-const AdFaqs = lazy(() => import("./admin/pages/FAQs/Faqs"));
-const AdPolicy = lazy(() => import("./admin/pages/Policy/PrivacyPolicy"));
+//       admin-
+const AdminLogin = lazy(() => import("./admin/AdminLogin"));
+const AdminIndex = lazy(() => import("./admin/AdminIndex"));
+const AdminComponents = lazy(() => import("./admin/AdminComponents"));
+const AddProducts = lazy(() => import("./admin/AddProducts"));
+const CategoryList = lazy(() => import("./admin/CategoryList"));
+const NewCategory = lazy(() => import("./admin/NewCategory"));
+const SubCategory = lazy(() => import("./admin/SubCategory"));
+const SubCategoryList = lazy(() => import("./admin/SubCategoryList"));
 
 
 
@@ -36,6 +35,9 @@ function App() {
         <Router>
           <Routes>
             {/* frontend */}
+            <Route path="/login" element={<Login/>} />
+            <Route path="/signup" element={<Signup/>} />
+            <Route path="/user/verification" element={<OtpVerification/>} />
             <Route path="/" element={<Home/>} />
             <Route path="/orders" element={<MyOrders/>} />
             <Route path="/notification" element={<Notification/>} />
@@ -47,21 +49,18 @@ function App() {
             <Route path="/product/services" element={<ProductServices />} />
             
             {/* admin */}
-              <Route path="/admin/login" element={<AdLogin/>} />
-            <Route element={<AdminRoutesControl/>}>
-              <Route path="/admin/home" element={<AdHome/>} />
-              <Route path="/admin/category/list" element={<AdCategoryList/>} />
-              <Route path="/admin/add/category" element={<AdAddCategory/>} />
-              <Route path="/admin/sub/category/list" element={<AdSubCategoryList/>} />
-              <Route path="/admin/add/sub/category" element={<AdAddSubCategory/>} />
-              <Route path="/admin/store/list" element={<AdStoreList/>} />
-              <Route path="/admin/add/store" element={<AdAddStore/>} />
-              <Route path="/admin/promotion" element={<AdPromotion/>} />
-              <Route path="/admin/notifications" element={<AdNotifications/>} />
-              <Route path="/admin/help" element={<AdHelpCenter/>} />
-              <Route path="/admin/faqs" element={<AdFaqs/>} /> 
-              <Route path="/admin/privacy/policy" element={<AdPolicy />} /> 
-            </Route>
+            <Route path="/admin/login" element={<AdminLogin />} />
+            
+            {/* <Route element={<AdminRoutesControl/>}> */}
+              <Route path="/admin/home" element={<AdminIndex/>} />
+              <Route path="/admin/components" element={<AdminComponents/>} />
+              <Route path="/admin/add/products" element={<AddProducts/>} />
+              <Route path="/admin/category/list" element={<CategoryList/>} />
+              <Route path="/admin/new/category" element={<NewCategory/>} />
+              <Route path="/admin/sub/category" element={<SubCategory/>} />
+              <Route path="/admin/sub/category/list" element={<SubCategoryList/>} />
+            {/* </Route> */}
+
           </Routes>
         </Router>
       </Suspense>
