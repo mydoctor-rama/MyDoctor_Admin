@@ -1,0 +1,271 @@
+/*---------- mobile screen top bar -----------*/
+.navTop_container {
+  height: 4.0625rem;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+}
+
+.navTop_wrapper {
+  width: 96%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Poppins";
+}
+
+.col_left,
+.col_right {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 140px;
+  height: 60px;
+  cursor: pointer;
+}
+
+.brand_logo {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+
+.brand_name {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  padding-top: 8px;
+  color: var(--black-color);
+}
+
+.col_right {
+  width: 80px;
+}
+
+/*  mobile screen top bar responsive */
+@media all and (min-width: 769px) {
+  .mobile_only {
+    display: none;
+  }
+}
+
+@media all and (max-width: 376px) {
+  .navTop_container {
+    height: 58px;
+    padding: 6px 0;
+  }
+
+  .navTop_wrapper {
+    width: 90%;
+    height: 40px;
+    margin: 0 auto;
+  }
+
+  .col_left {
+    width: 113px;
+  }
+
+  .col_right {
+    width: 45px;
+  }
+
+  .brand_logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand_name {
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+  .icon {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .call_icon {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+}
+
+/*------------ Desktop Header -----------*/
+.header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  z-index: 9999;
+  transition: 0.4s;
+}
+
+.onScroll {
+  box-shadow: -5px 5px 19px rgba(0, 0, 0, 0.1);
+}
+
+.nav {
+  height: 70px;
+  margin: 0 auto;
+  width: 96%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  width: 300px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.brand > span {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-left: 15px;
+  color: var(--black-color);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10px;
+}
+
+.nav__list .nav__item span {
+  margin-left: 4.5rem;
+  color: var(--black-color);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.Notification {
+  position: relative;
+}
+
+.Notification .notify_num {
+  position: absolute;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  top: -2px;
+  right: -13px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background-color: var(--morelighter-red-color);
+  font-size: 13px;
+  color: var(--white-color);
+  opacity: 0.8;
+}
+
+.contact_btn button {
+  padding: 8px 12px;
+  color: var(--red-color);
+  border: 1px solid var(--red-color);
+  border-radius: 9px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.profile_img {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.nav_logo {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav_icon {
+  height: 20px;
+  width: 20px;
+}
+
+/* Desktop header responsiveness  */
+@media (max-width: 768px) {
+  .contact_btn,
+  .profile_img,
+  .header_brand_logo,
+  .desktop_only {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .nav_logo,
+  .mob_only {
+    display: none;
+  }
+}
+@media (max-width: 425px) {
+  .nav__link span {
+    font-size: 10px !important;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 1024px) {
+  .brand {
+    width: 200px;
+  }
+  .brand > span {
+    font-size: 2rem;
+    margin-left: 6px;
+  }
+  .nav__list .nav__item span {
+    margin-left: 3rem;
+  }
+}
+
+/* mobile bottom nav css with responsive */
+@media screen and (max-width: 768px) {
+  .nav__menu {
+    position: fixed;
+    bottom: 0;
+    background-color: var(--white-color);
+    width: 100%;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    padding: 8px 0;
+  }
+  .nav__list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav__link {
+    color: var(--black-color);
+    display: grid;
+    justify-items: center;
+    row-gap: 0.4rem;
+  }
+
+  .nav__list .nav__item span {
+    margin-left: 0.1rem;
+    color: var(--black-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .Notification .notify_num {
+    top: -28px;
+    right: 10px;
+    width: 17px;
+    height: 17px;
+    font-size: 11px;
+  }
+}

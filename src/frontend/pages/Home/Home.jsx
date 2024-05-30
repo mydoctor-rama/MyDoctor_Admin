@@ -6,7 +6,7 @@ function Home() {
     return (
         <>
             <Layout>
-                <div className="container">home</div>
+                <div className="container"></div>
             </Layout>
         </>
     )
