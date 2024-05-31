@@ -5,8 +5,8 @@ import Navbar from './Navbar/Navbar';
 function Layout({children}) {
     return (
         <>
+            <Navbar/>
             <div>{children}</div>
-            <Navbar />
             <Footer />
         </>
     );

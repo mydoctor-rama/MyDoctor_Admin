@@ -1,0 +1,162 @@
+.footer_container {
+  padding: 20px 0;
+  padding-bottom:30px ;
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-color: var(--gray-color);
+}
+
+.footer_wrapper {
+  width: 75%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins";
+}
+
+.content_area {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-align: start;
+}
+
+.brand_info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand_img {
+  width: 65px;
+  height: 65px;
+  margin-right: 10px;
+}
+
+.brand_img img {
+  width: 65px;
+  height: auto;
+}
+
+.brand_details .brand_name {
+  color: var(--white-color) !important;
+  font-size: 2.3rem;
+}
+
+.brand_details .brand_Location {
+  color: var(--white-color) !important;
+  font-size: 1rem;
+  font-weight: 300 !important;
+}
+
+.footer_links ul {
+  list-style: circle !important;
+}
+
+.footer_links li {
+  color: white;
+  line-height: 16px;
+  margin-bottom: 2px;
+}
+
+.footer_links li a {
+  font-weight: 300 !important;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  word-spacing: 2px;
+}
+
+.footer_links li:hover {
+  text-decoration: underline;
+}
+
+.footer_social_links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.social img {
+  width: 25px;
+  height: 25px;
+  margin: 0 10px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.footer_social_links p {
+  color: var(--white-color);
+  font-size: 0.9rem;
+  font-weight: 200;
+  word-spacing: 2px;
+}
+
+
+
+
+
+/* Responsiveness */
+@media screen and (max-width: 768px) {
+  .footer_container {
+    bottom: 50px;
+  }
+}
+
+@media all and (max-width: 425px) {
+  .content_area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .footer_wrapper {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand_info{
+    margin-bottom: 10px;
+  }
+  .brand_img {
+    width: 45px;
+    height: 45px;
+  }
+  .brand_img img {
+    width: 45px;
+  }
+  .brand_details .brand_name {
+    font-size: 1.5rem;
+    margin-bottom: -3px;
+  }
+  .brand_details .brand_Location {
+    font-size: .8rem;
+    font-weight: 300 !important;
+  }
+
+  .footer_links li {
+    line-height: 12px;
+  }
+
+  .footer_links li a {
+    font-weight: 300 !important;
+    word-spacing: 2px;
+  }
+
+  .social img {
+    width: 20px;
+    height: 20px;
+    margin: 0 7px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+  .footer_social_links{
+    margin-top: 10px;
+    margin-bottom: -16px;
+  }
+
+}
