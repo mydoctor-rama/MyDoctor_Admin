@@ -1,99 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import  "./login.css";
-import { Link, useNavigate } from "react-router-dom";
-import { LiaEyeSolid, LiaEyeSlashSolid } from "react-icons/lia";
+import React, { useEffect, useState } from "react";
+import { Link , useNavigate} from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+import Image from "../../assets/image.png";
+import Logo from "../../assets/brand_logo.png";
+import { FaEye } from "react-icons/fa6";
+import { FaEyeSlash } from "react-icons/fa6";
+import './login.css'
 
 
-function Login() {
+const Login = () => {
+	const navigate = useNavigate();
+	const [showPassword, setShowPassword] = useState(false);
+	const [userData, setUserData] = useState({
+		"email": "",
+		"password": ""
+	})
+	const onChange = (event) => {
+		setUserData({ ...userData, [event.target.name]: event.target.value });
+	};
+	const handleSubmit = async (e) => {
+		e.preventDefault()
+		try {
+			// const response = await fetch(`${url.dev.backEnd}api/user/log-in`, {
+			// 	method: "POST",
+			// 	headers: {
+			// 		"Content-Type": "application/json",
+			// 	},
+			// 	body: JSON.stringify({
+			// 		"email": userData.email,
+			// 		"password": userData.password
+			// 	})
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [passwordShowIcon, setPasswordShowIcon] = useState(false);
-  const [errors, setErrors] = useState([]);
-  // const [wrongCredentials, setWrongCredentials] = useState(false);
-
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const auth = localStorage.getItem(" ");
-    if (auth) {
-      navigate("/");
-    };
-  });
-
-  
-  const validate = () => {     // Form Validation
-    const error = {};
-
-    if (!email) {
-      error.email = "Enter your registered email!";
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      error.email = "Email is not valid format!";
-    } else {
-      error.email = "";
-    };
-
-    if (!password) {
-      error.password = "Enter password!";
-    } else if (password.length <= 5) {
-      error.password = "Password must be more than 5 characters!";
-    } else {
-      error.password = "";
-    };
-
-    return error;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const errorMsgs = validate(); // Form Validation handle
-    setErrors(errorMsgs);
-
-  };
+			// })
+			// const json = await response.json()
 
 
-  return (
-    <>
-      <div className="login_container">
-        <div className="wrapper">
+			let json = {success : true,userId: 1}
+			if (json.success) {
+				//localStorage.setItem("authToken", json.authToken)
+				localStorage.setItem("userId", json.userId)
+				console.log(json)
+				navigate('/')
+			} else {
+				toast.error('Wrong Email or Password', {
+					position: "top-center",
+				})
+			}
+		} catch (err) {
+			console.log(err)
+		}
 
-          <div className="col">
-            <div className="login_design">
-              <div className="login_design_inner"></div>
-              <div className="login_design_inner2"></div>
-            </div>
-          </div>
 
-          <div className="col">
-            <div className="title">Login</div>
+	}
 
-            <form onSubmit={handleSubmit} action="" className="login_form">
-              <input type='text' placeholder='Enter your email*' value={email} onChange={(e) => setEmail(e.target.value)} />
-              {errors && <div className="error_msg">{errors.email}</div>}
-              
-              <span className="password_wrapper">
-                <input type={(!passwordShowIcon && "password") || (passwordShowIcon && "text")} placeholder='Enter password*' value={password} onChange={(e) => setPassword(e.target.value)} />
-                <span onClick={()=>setPasswordShowIcon((pre)=>(!pre))}>
-                  {!passwordShowIcon && <LiaEyeSolid className="toggle_Icon"  />}
-                  {passwordShowIcon && <LiaEyeSlashSolid className="toggle_Icon"/>}
-                </span>
-              </span>
-              {errors && <div className="error_msg">{errors.password}</div> }
 
-              <p>Don't have an account? <span><Link to="/signup">Sign Up</Link></span></p>
-              <button type='Submit' className="login_btn">Submit</button>
-            </form>
+	return (
+		<>
+			<div className="login-main">
+				<div className="login-left">
+					<img src={Image} alt="" />
+				</div>
+				<div className="login-right">
+					<div className="login-right-container">
+						<div className="login-logo">
+							<img src={Logo} alt="" />
+						</div>
+						<div className="login-center">
+							<h2>Welcome back!</h2>
+							<p>Please enter your details</p>
+							<form onSubmit={handleSubmit}>
+								<input type="text" placeholder="Email" required name="email" value={userData.email} onChange={onChange} />
+								<div className="pass-input-div">
+									<input type={showPassword ? "text" : "password"} placeholder="Password" required name="password" value={userData.password} onChange={onChange} />
+									{showPassword ? <FaEyeSlash onClick={() => { setShowPassword(!showPassword) }} /> : <FaEye onClick={() => { setShowPassword(!showPassword) }} />}
 
-            {/* If user filled wrong information */}
+								</div>
 
-            {/* <div className="wrong_credentials">
-              {wrongCredentials && <span>Wrong Credentials!!</span>}
-            </div> */}
-          </div>
-        </div>
-      </div>
-    </>
-  )
-}
+								<div className="login-center-options">
+									<div className="remember-div">
+										<input type="checkbox" id="remember-checkbox" />
+										<label htmlFor="remember-checkbox">
+											Remember Me
+										</label>
+									</div>
+									<a href="#" className="forgot-pass-link">
+										Forgot password?
+									</a>
+								</div>
+								<div className="login-center-buttons">
+									<button type="submit">Log In</button>
+								</div>
+							</form>
+						</div>
 
-export default Login
+						<p className="login-bottom-p">
+							Don't have an account? <Link className="login-bottom-btn" to="/signup">Signup</Link>
+						</p>
+					</div>
+				</div>
+			</div>
+		</>
+	);
+};
+
+export default Login;
