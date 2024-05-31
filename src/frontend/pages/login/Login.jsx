@@ -30,12 +30,15 @@ const Login = () => {
 			// 		"email": userData.email,
 			// 		"password": userData.password
 			// 	})
-
 			// })
 			// const json = await response.json()
 
 
-			let json = {success : true,userId: 1}
+
+			let json = {success : false}
+			if(userData.email == 'user@gmail.com'){
+				json = {success : true,userId: 1}
+			}
 			if (json.success) {
 				//localStorage.setItem("authToken", json.authToken)
 				localStorage.setItem("userId", json.userId)
