@@ -37,10 +37,10 @@ const Login = () => {
 
 			let json = {success : false}
 			if(userData.email == 'user@gmail.com'){
-				json = {success : true,userId: 1}
+				json = {success : true,userId: 1,authToken: 'qwerty'}
 			}
 			if (json.success) {
-				//localStorage.setItem("authToken", json.authToken)
+				localStorage.setItem("authToken", json.authToken)
 				localStorage.setItem("userId", json.userId)
 				console.log(json)
 				navigate('/')
