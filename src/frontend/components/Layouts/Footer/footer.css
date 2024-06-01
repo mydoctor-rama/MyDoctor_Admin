@@ -106,6 +106,9 @@
   .footer_container {
     bottom: 50px;
   }
+  .footer_links{
+    display: none;
+  }
 }
 
 @media all and (max-width: 425px) {

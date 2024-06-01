@@ -33,7 +33,7 @@ function Navbar() {
           <div className="navTop_wrapper">
             <div className="col_left">
               <Link to="/"><img src={logo} className='brand_logo' alt="brand_logo" /></Link>
-              <h1 className='brand_name'>Adilabad</h1>
+              <h1 className='brand_name'>Adilabad App</h1>
             </div>
             <div className="col_right">
               <Link to="/"><img src={share} className='icon' alt="share_icon" /></Link>
