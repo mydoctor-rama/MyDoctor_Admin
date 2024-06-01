@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Link , useNavigate} from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import Image from "../../assets/image.png";
 import Logo from "../../assets/brand_logo.png";
 import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
 import './login.css'
-
+import { config } from '../../../config'
 
 const Login = () => {
 	const navigate = useNavigate();
@@ -32,22 +33,25 @@ const Login = () => {
 			// 	})
 			// })
 			// const json = await response.json()
+			// console.log(userData)
 
 
 
-			let json = {success : false}
-			if(userData.email == 'user@gmail.com'){
-				json = {success : true,userId: 1,authToken: 'qwerty'}
+			let json = { success: false }
+			if (userData.email == 'user@gmail.com' && userData.password == '123456') {
+				json = { success: true, userId: '1', authToken: 'qwerty' }
 			}
 			if (json.success) {
-				localStorage.setItem("authToken", json.authToken)
-				localStorage.setItem("userId", json.userId)
-				console.log(json)
-				navigate('/')
+				localStorage.setItem('authToken', json.authToken);
+				localStorage.setItem('userId', json.userId);
+				console.log('Login successful:', config); // Debug log
+				//navigate('/')
+				window.location.href = '/';
 			} else {
+				console.log('Login failed:', json.message); // Debug log
 				toast.error('Wrong Email or Password', {
-					position: "top-center",
-				})
+					position: 'top-center',
+				});
 			}
 		} catch (err) {
 			console.log(err)
@@ -59,6 +63,7 @@ const Login = () => {
 
 	return (
 		<>
+			<ToastContainer />
 			<div className="login-main">
 				<div className="login-left">
 					<img src={Image} alt="" />
