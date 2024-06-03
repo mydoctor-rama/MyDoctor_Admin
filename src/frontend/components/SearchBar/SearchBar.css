@@ -1,0 +1,31 @@
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 25px;
+    padding: 10px 15px;
+    box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.25);
+    max-width: 600px;
+    margin: 20px 10px 20px 10px;
+    height: 30px;
+}
+
+.search-icon {
+    color: rgba(238, 46, 49, 1);
+    margin-right: 10px;
+    font-size: 18px;
+    font-weight: 100;
+
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 16px;
+}
+
+.search-input::placeholder {
+    color: #aaa;
+
+}
