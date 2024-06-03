@@ -1,14 +1,11 @@
 import React from 'react';
-import Layout from '../../components/Layouts/Layout';
 import "./home.css";
-
+import HomeBanner from '../../components/HomeBanner/HomeBanner';
 function Home() {
     return (
-        <>
-            <Layout>
-                <div className="container"></div>
-            </Layout>
-        </>
+        <div className='homeCon'>
+            <HomeBanner />
+        </div>
     )
 }
 
