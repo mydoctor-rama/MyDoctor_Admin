@@ -198,8 +198,9 @@
 }
 
 .nav_logo {
-  width: 20px;
-  height: 20px;
+  height: 30px;
+  width: 30px;
+  object-fit: cover;
   display: flex;
   align-items: center;
   justify-content: center;
