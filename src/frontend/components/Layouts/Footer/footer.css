@@ -9,7 +9,7 @@
 }
 
 .footer_wrapper {
-  width: 75%;
+  width: 96%;
   height: 100%;
   margin: 0 auto;
   display: flex;
@@ -118,7 +118,6 @@
     flex-direction: column;
   }
   .footer_wrapper {
-    width: 80%;
     display: flex;
     flex-direction: column;
   }
@@ -151,15 +150,20 @@
   }
 
   .social img {
-    width: 20px;
-    height: 20px;
-    margin: 0 7px;
-    margin-bottom: 20px;
+    width: 27px;
+    height: 27px;
     cursor: pointer;
   }
+
   .footer_social_links{
     margin-top: 10px;
     margin-bottom: -16px;
   }
 
+}
+
+@media all and (min-width: 425px) { 
+  .mobile_only_pos{
+    display: none;
+  }
 }

@@ -1,11 +1,6 @@
 import './App.css';
 import React, { Suspense, lazy } from 'react';
-import {
-	createBrowserRouter,
-	Navigate,
-	Outlet,
-	RouterProvider,
-} from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 
 // Lazy loaded components for frontend
 const Login = lazy(() => import('./frontend/pages/login/Login'));
