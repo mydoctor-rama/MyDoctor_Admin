@@ -1,0 +1,28 @@
+.mainCon{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 0px 10px 0px 10px;
+    justify-content: center;
+    align-items: center;
+}
+.cardCon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+}
+.cardCon img{
+    object-fit: cover;
+    height: 55px;
+    width: 55px;
+    background-color: rgba(244, 192, 149, 1);
+    border-radius: 100%;
+}
+.cardCon p{
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    margin-top: 4px;
+    font-weight: 400;
+}

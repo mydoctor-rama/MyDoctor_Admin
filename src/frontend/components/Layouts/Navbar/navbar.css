@@ -1,4 +1,8 @@
 /*---------- mobile screen top bar -----------*/
+.header{
+  background-color: #fff;
+}
+
 .navTop_container {
   height: 4.0625rem;
   width: 100%;
@@ -15,6 +19,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background-color: #fff;
+
 }
 
 .col_left,
@@ -50,6 +56,7 @@
 @media all and (min-width: 769px) {
   .mobile_only {
     display: none;
+    background-color: #fff;
   }
 }
 
@@ -57,12 +64,16 @@
   .navTop_container {
     height: 58px;
     padding: 6px 0;
+    background-color: #fff;
+
   }
 
   .navTop_wrapper {
     width: 90%;
     height: 40px;
     margin: 0 auto;
+    background-color: #fff;
+
   }
 
   .col_left {

@@ -1,10 +1,8 @@
 .footer_container {
   padding: 20px 0;
-  padding-bottom:30px ;
+  padding-bottom: 30px;
   width: 100%;
-  position: fixed;
-  bottom: 0;
-  left: 0;
+  position: relative;
   background-color: var(--gray-color);
 }
 
@@ -103,10 +101,7 @@
 
 /* Responsiveness */
 @media screen and (max-width: 768px) {
-  .footer_container {
-    bottom: 50px;
-  }
-  .footer_links{
+  .footer_links {
     display: none;
   }
 }
@@ -117,24 +112,30 @@
     display: flex;
     flex-direction: column;
   }
+
   .footer_wrapper {
     display: flex;
     flex-direction: column;
   }
-  .brand_info{
+
+  .brand_info {
     margin-bottom: 10px;
   }
+
   .brand_img {
     width: 45px;
     height: 45px;
   }
+
   .brand_img img {
     width: 45px;
   }
+
   .brand_details .brand_name {
     font-size: 1.5rem;
     margin-bottom: -3px;
   }
+
   .brand_details .brand_Location {
     font-size: .8rem;
     font-weight: 300 !important;
@@ -155,15 +156,15 @@
     cursor: pointer;
   }
 
-  .footer_social_links{
+  .footer_social_links {
     margin-top: 10px;
     margin-bottom: -16px;
   }
 
 }
 
-@media all and (min-width: 425px) { 
-  .mobile_only_pos{
+@media all and (min-width: 425px) {
+  .mobile_only_pos {
     display: none;
   }
 }
