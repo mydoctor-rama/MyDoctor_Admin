@@ -91,9 +91,9 @@ const Login = () => {
 											Remember Me
 										</label>
 									</div>
-									<a href="#" className="forgot-pass-link">
+									<Link href="/" className="forgot-pass-link">
 										Forgot password?
-									</a>
+									</Link>
 								</div>
 								<div className="login-center-buttons">
 									<button type="submit">Log In</button>

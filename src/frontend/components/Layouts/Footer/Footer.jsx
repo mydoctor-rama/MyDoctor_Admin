@@ -27,6 +27,10 @@ function Footer() {
                 <br/>
                 <span className='brand_Location'>India, Asia</span>
               </div>
+              <div className="social mobile_only_pos">
+                <Link to='/'><img src={call} className='call_icon' alt="call_icon" /></Link>
+                <Link to='/'><img src={whatsapp} alt="whatsapp_icon" /></Link>
+              </div>
             </div>
 
             <div className="footer_links">
@@ -51,8 +55,8 @@ function Footer() {
                 <Link to='/'><img src={facebook} alt="facebook_icon" /></Link>
                 <Link to='/'><img src={insta} alt="insta_icon" /></Link>
                 <Link to='/'><img src={twitter} alt="twitter_icon" /></Link>
-                <Link to='/'><img src={whatsapp} alt="whatsapp_icon" /></Link>
-                <Link to='/'><img src={call} className='call_icon' alt="call_icon" /></Link>
+                <Link to='/'><img src={whatsapp} className='desktop_only' alt="whatsapp_icon" /></Link>
+                <Link to='/'><img src={call} className='desktop_only' alt="call_icon" /></Link>
               </div>
               <div><p>2024 @Copyright Adilabad</p></div>
             </div>
