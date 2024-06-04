@@ -2,14 +2,14 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
-import Image from "../../assets/image.png";
-import Logo from "../../assets/brand_logo.png";
 import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
 import './login.css'
 import { config } from '../../../config'
 
 const Login = () => {
+	const { frontEndBaseUrl } = config;
+
 	const navigate = useNavigate();
 	const [showPassword, setShowPassword] = useState(false);
 	const [userData, setUserData] = useState({
@@ -66,12 +66,12 @@ const Login = () => {
 			<ToastContainer />
 			<div className="login-main">
 				<div className="login-left">
-					<img src={Image} alt="" />
+					<img src={`${frontEndBaseUrl}frontendAssets/image.png`} alt="img" />
 				</div>
 				<div className="login-right">
 					<div className="login-right-container">
 						<div className="login-logo">
-							<img src={Logo} alt="" />
+							<img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} alt="logo" />
 						</div>
 						<div className="login-center">
 							<h2>Welcome back!</h2>
