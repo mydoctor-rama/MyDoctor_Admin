@@ -1,12 +1,12 @@
 import React from 'react';
 import "./footer.css";
-import logo from "../../../assets/brand_logo.png";
+import logo from "../../assets/brand_logo.png";
 import { Link } from 'react-router-dom';
-import call from "../../../assets/contact_call_png.png";
-import facebook from "../../../assets/facebook_png.png";
-import insta from "../../../assets/insta_png.png";
-import twitter from "../../../assets/twitter_png.png";
-import whatsapp from "../../../assets/whatsapp_pnp.png";
+import call from "../../assets/contact_call_png.png";
+import facebook from "../../assets/facebook_png.png";
+import insta from "../../assets/insta_png.png";
+import twitter from "../../assets/twitter_png.png";
+import whatsapp from "../../assets/whatsapp_pnp.png";
 
 
 function Footer() {

@@ -6,8 +6,8 @@ import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-rou
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
-const FrontendNavbar = lazy(() => import('./frontend/components/Layouts/Navbar/Navbar'));
-const FrontendFooter = lazy(() => import('./frontend/components/Layouts/Footer/Footer'));
+const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
+const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'));
 const MyOrders = lazy(() => import('./frontend/pages/My_Orders/MyOrders'));
 const Notification = lazy(() => import('./frontend/pages/Notification/Notification'));

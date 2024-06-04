@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import "./navbar.css";
 import { Link, NavLink } from 'react-router-dom';
-import logo from "../../../assets/brand_logo.png";
-import profile_img from "../../../assets/profile_img.png";
-import share from "../../../assets/share_icon.png";
-import call from "../../../assets/call_icon.png";
+import logo from "../../assets/brand_logo.png";
+import profile_img from "../../assets/profile_img.png";
+import share from "../../assets/share_icon.png";
+import call from "../../assets/call_icon.png";
 import { GiShoppingCart } from "react-icons/gi";
 import { CgProfile } from "react-icons/cg";
 import { IoHomeOutline } from "react-icons/io5";

@@ -1,111 +1,99 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react'
 import './HomeCategoryRoundCard.css';
+import { AiOutlineDown } from "react-icons/ai";
 
 
 
 
+const HomeCategoryRoundCard = ({ categories }) => {
+    const [isCollapsed, setCollapsed] = useState(true);
 
-const HomeCategoryRoundCard = () => {
+    let handleViewMore = () => {
+        setCollapsed(!isCollapsed)
+    }
 
-    const categories = [
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 1",
-            uid: 1,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 2",
-            uid: 2,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-        {
-            img: "https://s3-alpha-sig.figma.com/img/80c7/4f10/3603780c310eaf02983f84fd65136abe?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=dVRajahXkVItYGAunR0hY8vSagVUYbv3Z8vql9o6T9Agh772fBvsoxmbtORNK1JOPOEJCFKGqewsePSZpTKDaR8Etkxy6UA6EJIOlW27Fh6rqYf1SpNI9kcmGA982hhK4nNHDd3kbmu21KqUc7lJQ648bLEVyoaNfdH6SAQG16VpgFBti44BSHtguShVPB0UcwdYPmWHPGkyqjUuSl3~AI2DuKe1s9ycN-zRtsm0z10CCYUo1eKs7kY1QI5Hzq8nGDNmlN9qyx0Ox~dS1ee9sL11gMN~s~pjNMxlgu178mTvETnUEfjxmW3mMCt~pXWsXXv4T5kKq~BseBuzBzCsKA__",
-            name: "category 3",
-            uid: 3,
-        },
-    ];
+    const [viewportSize, setViewportSize] = useState({
+        width: window.innerWidth,
+        height: window.innerHeight
+    });
+    const getListLength = (width) => {
+        switch (true) {
+            case width < 235:
+                return 3;
+            case width < 310:
+                return 5;
+            case width < 385:
+                return 7;
+            case width < 465:
+                return 10;
+            case width < 535:
+                return 11;
+            case width < 545:
+                return 12;
+            case width < 610:
+                return 13;
+            case width <= 624:
+                return 14;
+            case width < 625:
+                return 15;
+            case width < 685:
+                return 15;
+            case width < 705:
+                return 16;
+            case width < 762:
+                return 17;
+            case width < 782:
+                return 18;
+            default:
+                return 18;
+        }
+    };
+
+    const [listLength, setListLength] = useState(getListLength(window.innerWidth));
+
+    useEffect(() => {
+        const handleResize = () => {
+            const newSize = {
+                width: window.innerWidth,
+                height: window.innerHeight
+            };
+            setViewportSize(newSize);
+            setListLength(() => getListLength(newSize.width));
+        };
+
+        window.addEventListener('resize', handleResize);
+
+        // Cleaning up event listener on component unmount
+        return () => {
+            window.removeEventListener('resize', handleResize);
+        };
+    }, []); // Empty dependency array ensures this effect runs only once on mount
 
     return (
         <>
-            <div className='mainCon'>
+            <div className={'mainCon' + (isCollapsed ? ' collapseView' : '')}>
                 {categories.map((category, index) => (
-                    <div className='cardCon'>
-                        <img src={category.img} alt="" />
-                        <p>{category.name}</p>
-                    </div>
+                    <React.Fragment key={index}>
+                        {index === listLength ? (
+                            <div className={'ViewMoreBtn' + (!isCollapsed ? ' ViewMoreBtnShowHide' : '')} onClick={handleViewMore}>
+                                <AiOutlineDown className='viewMoreIcon' />
+                                <p>View More</p>
+                            </div>
+                        ) : null}
+                        <div className='cardCon'>
+                            <img src={category.img} alt="" />
+                            <p>{category.name}</p>
+                        </div>
+
+                    </React.Fragment>
                 ))}
+                <div className={'ViewMoreBtn rotate' + (isCollapsed ? ' ViewMoreBtnShowHide' : '')} onClick={handleViewMore}>
+                    <AiOutlineDown className='viewMoreIcon rotate' />
+                    <p>View More</p>
+                </div>
             </div>
         </>
+
     );
 };
 

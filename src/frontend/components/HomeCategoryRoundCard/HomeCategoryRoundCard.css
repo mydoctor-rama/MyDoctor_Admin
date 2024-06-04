@@ -5,6 +5,34 @@
     margin: 0px 10px 0px 10px;
     justify-content: center;
     align-items: center;
+    height: auto;
+    overflow: hidden;
+}
+.ViewMoreBtn{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+}
+.viewMoreIcon{
+    font-size: 30px;
+    padding: 15px;
+    height: 55px;
+    width: 55px;
+    background-color: rgba(244, 192, 149, 1);
+    border-radius: 100%;
+    color: rgba(238, 46, 49, 1);
+}
+.ViewMoreBtn p{
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    margin-top: 4px;
+    color: rgba(238, 46, 49, 1);
+    font-weight: 400;
+}
+.mainCon.collapseView{
+    height: 200px;
 }
 .cardCon{
     display: flex;
@@ -25,4 +53,12 @@
     text-align: center;
     margin-top: 4px;
     font-weight: 400;
+}
+.ViewMoreBtn.ViewMoreBtnShowHide{
+    display: none;
+}
+.viewMoreIcon.rotate{
+
+    transform: rotate(180deg);
+
 }

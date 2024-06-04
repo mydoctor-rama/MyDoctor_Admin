@@ -1,6 +1,7 @@
 .footer_container {
   padding: 20px 0;
   padding-bottom: 30px;
+  margin-bottom: 60px;
   width: 100%;
   position: relative;
   background-color: var(--gray-color);
