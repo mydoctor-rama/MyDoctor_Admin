@@ -1,7 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { config } from '../config';
+
 
 function SubCategoryList() {
+  const { frontEndBaseUrl } = config;
+
   return (
     <>
       <div className="body">
@@ -23,7 +27,7 @@ function SubCategoryList() {
               <div className="section-menu-left">
                 <div className="box-logo">
                   <Link to="/admin/home" id="site-logo-inner">
-                    <img className="" id="logo_header" alt="logo_header" src="http://localhost:3000/assets/images/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" />
+                    <img className="" id="logo_header" alt="logo_header" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} />
                   </Link>
                   <div className="button-show-hide">
                     <i className="icon-menu-left"></i>
@@ -175,7 +179,7 @@ function SubCategoryList() {
                 <div className="bot text-center">
                   <div className="wrap">
                     <div className="mb-20">
-                      <img src="http://localhost:3000/assets/images/menu-left/img-bot.png" alt="img-bot" />
+                      <img src={`${frontEndBaseUrl}adminAssets/images/menu-left/img-bot.png`} alt="img-bot" />
                     </div>
                     <div className="mb-20">
                       <h6>Hi, how can we help?</h6>
@@ -194,7 +198,7 @@ function SubCategoryList() {
                   <div className="wrap">
                     <div className="header-left">
                       <Link to="/admin/home">
-                        <img className="" id="logo_header_mobile" alt="logo_header_mobile" src="http://localhost:3000/assets/images/logo/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" data-width="154px" data-height="52px" data-retina="images/logo/logo@2x.png" />
+                        <img className="" id="logo_header_mobile" alt="logo_header_mobile" src={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} data-width="154px" data-height="52px" data-retina={`${frontEndBaseUrl}adminAssets/images/logo/logo@2x.png`} />
                       </Link>
                       <div className="button-show-hide">
                         <i className="icon-menu-left"></i>
@@ -218,7 +222,7 @@ function SubCategoryList() {
                               <ul>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/17.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/17.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -231,7 +235,7 @@ function SubCategoryList() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/18.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/18.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -244,7 +248,7 @@ function SubCategoryList() {
                                 </li>
                                 <li className="product-item gap14">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/19.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/19.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -266,7 +270,7 @@ function SubCategoryList() {
                               <ul>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/20.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/20.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -279,7 +283,7 @@ function SubCategoryList() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/21.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/21.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -292,7 +296,7 @@ function SubCategoryList() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/22.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/22.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -305,7 +309,7 @@ function SubCategoryList() {
                                 </li>
                                 <li className="product-item gap14">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/23.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/23.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -322,8 +326,8 @@ function SubCategoryList() {
                     <div className="header-grid">
                       <div className="header-item country">
                         <select className="image-select no-text">
-                          <option data-thumbnail="images/country/3.png">IND</option>
-                          <option data-thumbnail="images/country/1.png">ENG</option>
+                          <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/3.png`}>IND</option>
+                          <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/1.png`}>ENG</option>
                         </select>
                       </div>
                       <div className="header-item button-dark-light">
@@ -344,7 +348,7 @@ function SubCategoryList() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -358,7 +362,7 @@ function SubCategoryList() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-12.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-12.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -372,7 +376,7 @@ function SubCategoryList() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-13.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-13.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -386,7 +390,7 @@ function SubCategoryList() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -412,7 +416,7 @@ function SubCategoryList() {
                           <button className="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
                             <span className="header-user wg-user">
                               <span className="image">
-                                <img src="http://localhost:3000/assets/images/avatar/user-1.png" alt="avatar_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-1.png`} alt="avatar_img" />
                               </span>
                               <span className="flex flex-column">
                                 <span className="body-title mb-2">Quantum Brize</span>
@@ -546,7 +550,7 @@ function SubCategoryList() {
                           <ul className="flex flex-column">
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/51.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/51.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -577,7 +581,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/52.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/52.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -608,7 +612,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/53.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/53.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -656,7 +660,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/54.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/54.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -716,7 +720,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/55.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/55.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -765,7 +769,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/56.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/56.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -795,7 +799,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/57.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/57.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -832,7 +836,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/58.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/58.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -875,7 +879,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/59.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/59.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
@@ -908,7 +912,7 @@ function SubCategoryList() {
                             </li>
                             <li className="product-item gap14">
                               <div className="image no-bg">
-                                <img src="http://localhost:3000/assets/images/products/60.png" alt="product_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/products/60.png`} alt="product_img" />
                               </div>
                               <div className="flex items-center justify-between gap20 flex-grow">
                                 <div className="name">
