@@ -206,10 +206,10 @@
   justify-content: center;
 }
 
-.nav_icon {
+/* .nav_icon {
   height: 20px;
   width: 20px;
-}
+} */
 
 /* Desktop header responsiveness  */
 @media (max-width: 768px) {

@@ -1,7 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
+import { config } from '../config';
+
 
 function AdminComponents() {
+  const { frontEndBaseUrl } = config;
+
   return (
     <>
       <div className="body">
@@ -23,7 +27,7 @@ function AdminComponents() {
               <div className="section-menu-left">
                 <div className="box-logo">
                   <Link to="/admin/home" id="site-logo-inner">
-                    <img className="" id="logo_header" alt="logo_header" src="http://localhost:3000/assets/images/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" />
+                    <img className="" id="logo_header" alt="logo_header" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} />
                   </Link>
                   <div className="button-show-hide">
                     <i className="icon-menu-left"></i>
@@ -175,7 +179,7 @@ function AdminComponents() {
                 <div className="bot text-center">
                   <div className="wrap">
                     <div className="mb-20">
-                      <img src="http://localhost:3000/assets/images/menu-left/img-bot.png" alt="img-bot" />
+                      <img src={`${frontEndBaseUrl}adminAssets/images/menu-left/img-bot.png`} alt="img-bot" />
                     </div>
                     <div className="mb-20">
                       <h6>Hi, how can we help?</h6>
@@ -194,7 +198,7 @@ function AdminComponents() {
                   <div className="wrap">
                     <div className="header-left">
                       <Link to="/admin/home">
-                        <img className="" id="logo_header_mobile" alt="logo_header_mobile" src="http://localhost:3000/assets/images/logo/logo.png" data-light="images/logo/logo.png" data-dark="images/logo/logo-dark.png" data-width="154px" data-height="52px" data-retina="images/logo/logo@2x.png" />
+                        <img className="" id="logo_header_mobile" alt="logo_header_mobile" src={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} data-width="154px" data-height="52px" data-retina={`${frontEndBaseUrl}adminAssets/images/logo/logo@2x.png`} />
                       </Link>
                       <div className="button-show-hide">
                         <i className="icon-menu-left"></i>
@@ -218,7 +222,7 @@ function AdminComponents() {
                               <ul>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/17.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/17.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -231,7 +235,7 @@ function AdminComponents() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/18.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/18.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -244,7 +248,7 @@ function AdminComponents() {
                                 </li>
                                 <li className="product-item gap14">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/19.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/19.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -266,7 +270,7 @@ function AdminComponents() {
                               <ul>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/20.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/20.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -279,7 +283,7 @@ function AdminComponents() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/21.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/21.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -292,7 +296,7 @@ function AdminComponents() {
                                 </li>
                                 <li className="product-item gap14 mb-10">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/22.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/22.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -305,7 +309,7 @@ function AdminComponents() {
                                 </li>
                                 <li className="product-item gap14">
                                   <div className="image no-bg">
-                                    <img src="http://localhost:3000/assets/images/products/23.png" alt="product_img" />
+                                    <img src={`${frontEndBaseUrl}adminAssets/images/products/23.png`} alt="product_img" />
                                   </div>
                                   <div className="flex items-center justify-between gap20 flex-grow">
                                     <div className="name">
@@ -322,8 +326,8 @@ function AdminComponents() {
                     <div className="header-grid">
                       <div className="header-item country">
                         <select className="image-select no-text">
-                          <option data-thumbnail="http://localhost:3000/assets/images/country/3.png">IND</option>
-                          <option data-thumbnail="http://localhost:3000/assets/images/country/1.png">ENG</option>
+                          <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/3.png`}>IND</option>
+                          <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/1.png`}>ENG</option>
                         </select>
                       </div>
                       <div className="header-item button-dark-light">
@@ -344,7 +348,7 @@ function AdminComponents() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -358,7 +362,7 @@ function AdminComponents() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-12.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-12.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -372,7 +376,7 @@ function AdminComponents() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-13.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-13.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -386,7 +390,7 @@ function AdminComponents() {
                             <li>
                               <div className="noti-item w-full wg-user active">
                                 <div className="image">
-                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                 </div>
                                 <div className="flex-grow">
                                   <div className="flex items-center justify-between">
@@ -412,7 +416,7 @@ function AdminComponents() {
                           <button className="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
                             <span className="header-user wg-user">
                               <span className="image">
-                                <img src="http://localhost:3000/assets/images/avatar/user-1.png" alt="avatar_img" />
+                                <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-1.png`} alt="avatar_img" />
                               </span>
                               <span className="flex flex-column">
                                 <span className="body-title mb-2">Quantum Brize</span>
@@ -636,8 +640,8 @@ function AdminComponents() {
                                     <div className="flex items-center gap10 flex-wrap">
                                       <p>Use &lt;select&gt; and class .image-select.no-text</p>
                                       <select className="image-select no-text">
-                                        <option data-thumbnail="images/country/1.png">ENG</option>
-                                        <option data-thumbnail="images/country/9.png">VIE</option>
+                                        <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/1.png`}>ENG</option>
+                                        <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/9.png`}>VIE</option>
                                       </select>
                                     </div>
                                   </div>
@@ -662,7 +666,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -676,7 +680,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-12.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-12.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -690,7 +694,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-13.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-13.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -704,7 +708,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -737,7 +741,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -751,7 +755,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-12.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-12.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -765,7 +769,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-13.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-13.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -779,7 +783,7 @@ function AdminComponents() {
                                             <li>
                                               <div className="noti-item w-full wg-user active">
                                                 <div className="image">
-                                                  <img src="http://localhost:3000/assets/images/avatar/user-11.png" alt="avatar_img" />
+                                                  <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-11.png`} alt="avatar_img" />
                                                 </div>
                                                 <div className="flex-grow">
                                                   <div className="flex items-center justify-between">
@@ -1022,16 +1026,16 @@ function AdminComponents() {
                                 <div className="col-12 mb-20">
                                   <div className="upload-image mb-16">
                                     <div className="item">
-                                      <img src="http://localhost:3000/assets/images/images-section/gallery-1.png" alt="gallery_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/images-section/gallery-1.png`} alt="gallery_img" />
                                     </div>
                                     <div className="item">
-                                      <img src="http://localhost:3000/assets/images/images-section/gallery-2.png" alt="gallery_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/images-section/gallery-2.png`} alt="gallery_img" />
                                     </div>
                                     <div className="item">
-                                      <img src="http://localhost:3000/assets/images/images-section/gallery-3.png" alt="gallery_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/images-section/gallery-3.png`} alt="gallery_img" />
                                     </div>
                                     <div className="item">
-                                      <img src="http://localhost:3000/assets/images/images-section/gallery-4.png" alt="gallery_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/images-section/gallery-4.png`} alt="gallery_img" />
                                     </div>
                                     <div className="item up-load">
                                       <label className="uploadfile" for="myFile">
@@ -1390,7 +1394,7 @@ function AdminComponents() {
                                   <div className="flex">
                                     <Link to="#" className="gallery-item">
                                       <div className="image">
-                                        <img src="http://localhost:3000/assets/images/images-section/all-gallery-4.png" alt="gallery_img" />
+                                        <img src={`${frontEndBaseUrl}adminAssets/images/images-section/all-gallery-4.png`} alt="gallery_img" />
                                       </div>
                                       <div className="text-tiny">Feed for dogs and cats – Brit</div>
                                     </Link>
@@ -1406,7 +1410,7 @@ function AdminComponents() {
                                 <div className="col-12 mb-20">
                                   <div className="product-item">
                                     <div className="image">
-                                      <img src="http://localhost:3000/assets/images/products/1.png" alt="product_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/products/1.png`} alt="product_img" />
                                     </div>
                                     <div className="flex items-center justify-between flex-grow">
                                       <div className="name">
@@ -1418,7 +1422,7 @@ function AdminComponents() {
                                         <div className="body-text">Sflat</div>
                                       </div>
                                       <div className="country">
-                                        <img src="http://localhost:3000/assets/images/country/2.png" alt="country_img" />
+                                        <img src={`${frontEndBaseUrl}adminAssets/images/country/2.png`} alt="country_img" />
                                       </div>
                                       <div>
                                         <div className="body-title-2 mb-3">-15%</div>
@@ -1437,7 +1441,7 @@ function AdminComponents() {
                                 <div className="col-12 mb-20">
                                   <div className="country-item">
                                     <div className="image">
-                                      <img src="http://localhost:3000/assets/images/country/6.png" alt="country_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/country/6.png`} alt="country_img" />
                                     </div>
                                     <div className="flex-grow flex items-center justify-between">
                                       <Link to="countries.html" className="body-text name">Turkish Flag</Link>
@@ -1458,7 +1462,7 @@ function AdminComponents() {
                                 <div className="col-12 mb-20">
                                   <div className="shop-item">
                                     <div className="image">
-                                      <img src="http://localhost:3000/assets/images/shop/1.png" alt="shop_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/shop/1.png`} alt="shop_img" />
                                     </div>
                                     <div className="flex-grow flex items-center justify-between gap20">
                                       <div>
@@ -1486,7 +1490,7 @@ function AdminComponents() {
                                 <div className="col-12 mb-20">
                                   <div className="comment-item">
                                     <div className="image">
-                                      <img src="http://localhost:3000/assets/images/avatar/user-4.png" alt="avatar_img" />
+                                      <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-4.png`} alt="avatar_img" />
                                     </div>
                                     <div className="">
                                       <div className="mb-4 name">
