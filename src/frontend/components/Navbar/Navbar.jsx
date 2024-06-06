@@ -7,7 +7,6 @@ import { config } from '../../../config';
 
 function Navbar() {
 	const { frontEndBaseUrl } = config;
-
 	const [isScrolled, setIsScrolled] = useState(false);
 
 	useEffect(() => {
