@@ -1,13 +1,13 @@
 import React from 'react';
-import SectionMenuLeft from '../components/SectionMenuLeft';
-import Preload from '../components/Preload';
-import Header from '../components/Navbar';
-import Footer from '../components/Footer';
-import TopDefaultCharts from './TopDefaultCharts';
-import ProductOverview from './ProductOverview';
-import Vendor from './Vendor';
-import CustomerGrowth from './CustomerGrowth';
-import Revenue from './Revenue';
+import SectionMenuLeft from '../../components/SectionMenuLeft';
+import Preload from '../../components/Preload';
+import Header from '../../components/Navbar';
+import Footer from '../../components/Footer';
+import TopDefaultCharts from '../AdminHome/TopDefaultCharts';
+import ProductOverview from '../AdminHome/ProductOverview';
+import Vendor from '../AdminHome/Vendor';
+import CustomerGrowth from '../AdminHome/CustomerGrowth';
+import Revenue from '../AdminHome/Revenue';
 
 
 function AdminHome() {

@@ -20,10 +20,10 @@ const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/AdminLogin'));
-const AdminHome = lazy(() => import('./admin/AdminHome/AdminHome'));
+const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
 const AdminComponents = lazy(() => import('./admin/AdminComponents'));
-const AddProducts = lazy(() => import('./admin/AddProducts/AddProducts'));
-const CategoryList = lazy(() => import('./admin/CategoryList/CategoryList'));
+const AddProducts = lazy(() => import('./admin/Pages/AddProducts/AddProducts'));
+const CategoryList = lazy(() => import('./admin/Pages/CategoryList/CategoryList'));
 const NewCategory = lazy(() => import('./admin/NewCategory'));
 const SubCategory = lazy(() => import('./admin/SubCategory'));
 const SubCategoryList = lazy(() => import('./admin/SubCategoryList'));

@@ -1,12 +1,12 @@
 import React from 'react'
-import Preload from '../components/Preload';
-import SectionMenuLeft from '../components/SectionMenuLeft';
-import Header from '../components/Navbar';
-import Footer from '../components/Footer';
+import Preload from '../../components/Preload';
+import SectionMenuLeft from '../../components/SectionMenuLeft';
+import Header from '../../components/Navbar';
+import Footer from '../../components/Footer';
 import DataTable from './DataTable';
 import TableTopSection from './TableTopSection';
 import TableBottomSection from './TableBottomSection';
-import BreadCrumbs from '../components/BreadCrumbs';
+import BreadCrumbs from '../../components/BreadCrumbs';
 
 
 function CategoryList() {
