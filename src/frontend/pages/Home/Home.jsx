@@ -2,6 +2,7 @@ import "./home.css";
 import HomeBanner from '../../components/HomeBanner/HomeBanner';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import HomeCategoryRoundCard from '../../components/HomeCategoryRoundCard/HomeCategoryRoundCard';
+import SectionHeader from '../../components/SectionHeader/SectionHeader';
 function Home() {
     const categories = [
         {
@@ -149,6 +150,8 @@ function Home() {
             <HomeBanner />
             <SearchBar />
             <HomeCategoryRoundCard categories={categories}/>
+            <SectionHeader/>
+
         </div>
     )
 }
