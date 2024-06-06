@@ -25,7 +25,7 @@ const HomeCategoryRoundCard = ({ categories }) => {
             case width < 385:
                 return 7;
             case width < 465:
-                return 10;
+                return 9;
             case width < 535:
                 return 11;
             case width < 545:

@@ -1,17 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import "./navbar.css";
 import { Link, NavLink } from 'react-router-dom';
-import logo from "../../assets/brand_logo.png";
-import profile_img from "../../assets/profile_img.png";
-import share from "../../assets/share_icon.png";
-import call from "../../assets/call_icon.png";
-import { GiShoppingCart } from "react-icons/gi";
-import { CgProfile } from "react-icons/cg";
-import { IoHomeOutline } from "react-icons/io5";
-import { IoMdNotificationsOutline } from "react-icons/io";
+import { config } from '../../../config'
 
 
 function Navbar() {
+	const { frontEndBaseUrl } = config;
 	const [isScrolled, setIsScrolled] = useState(false);
 
 	useEffect(() => {
@@ -32,12 +26,12 @@ function Navbar() {
 				<div className="mobile_only">
 					<div className="navTop_wrapper">
 						<div className="col_left">
-							<Link to="/"><img src={logo} className='brand_logo' alt="brand_logo" /></Link>
+							<Link to="/"><img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} className='brand_logo' alt="brand_logo" /></Link>
 							<h1 className='brand_name'>Adilabad App</h1>
 						</div>
 						<div className="col_right">
-							<Link to="/"><img src={share} className='icon' alt="share_icon" /></Link>
-							<Link to="/"><img src={call} className='icon call_icon' alt="call_icon" /></Link>
+							<Link to="/"><img src={`${frontEndBaseUrl}frontendAssets/profile_img.png`} className='icon' alt="share_icon" /></Link>
+							<Link to="/"><img src={`${frontEndBaseUrl}frontendAssets/call_icon.png`} className='icon call_icon' alt="call_icon" /></Link>
 						</div>
 					</div>
 				</div>
@@ -49,7 +43,7 @@ function Navbar() {
 					<div>
 						<Link to="/" className="brand_logo header_brand_logo">
 							<div className="brand">
-								<img src={logo} className="brand_logo" alt="brand_logo" />
+								<img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} className="brand_logo" alt="brand_logo" />
 								<span>Adilabad App</span>
 							</div>
 						</Link>
@@ -101,7 +95,7 @@ function Navbar() {
 
 					<div>
 						<Link to="/">
-							<img src={profile_img} className="profile_img" alt="brand_logo" />
+							<img src={`${frontEndBaseUrl}frontendAssets/profile_img.png`} className="profile_img" alt="brand_logo" />
 						</Link>
 					</div>
 				</nav>
