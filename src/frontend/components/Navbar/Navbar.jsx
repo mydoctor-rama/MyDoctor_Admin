@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import "./navbar.css";
 import { Link, NavLink } from 'react-router-dom';
-import { config } from '../../../config'
+import { config } from '../../../config';
+
 
 
 function Navbar() {
@@ -30,7 +31,7 @@ function Navbar() {
 							<h1 className='brand_name'>Adilabad App</h1>
 						</div>
 						<div className="col_right">
-							<Link to="/"><img src={`${frontEndBaseUrl}frontendAssets/profile_img.png`} className='icon' alt="share_icon" /></Link>
+							<Link to="/"><img src={`${frontEndBaseUrl}frontendAssets/share_icon.png`} className='icon' alt="share_icon" /></Link>
 							<Link to="/"><img src={`${frontEndBaseUrl}frontendAssets/call_icon.png`} className='icon call_icon' alt="call_icon" /></Link>
 						</div>
 					</div>
@@ -95,7 +96,7 @@ function Navbar() {
 
 					<div>
 						<Link to="/">
-							<img src={`${frontEndBaseUrl}frontendAssets/profile_img.png`} className="profile_img" alt="brand_logo" />
+							<img src={`${frontEndBaseUrl}frontendAssets/profile_img.png`} className="profile_img" alt="profile_img" />
 						</Link>
 					</div>
 				</nav>
