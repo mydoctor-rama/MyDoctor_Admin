@@ -20,10 +20,10 @@ const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/AdminLogin'));
-const AdminIndex = lazy(() => import('./admin/AdminIndex'));
+const AdminHome = lazy(() => import('./admin/AdminHome/AdminHome'));
 const AdminComponents = lazy(() => import('./admin/AdminComponents'));
-const AddProducts = lazy(() => import('./admin/AddProducts'));
-const CategoryList = lazy(() => import('./admin/CategoryList'));
+const AddProducts = lazy(() => import('./admin/AddProducts/AddProducts'));
+const CategoryList = lazy(() => import('./admin/CategoryList/CategoryList'));
 const NewCategory = lazy(() => import('./admin/NewCategory'));
 const SubCategory = lazy(() => import('./admin/SubCategory'));
 const SubCategoryList = lazy(() => import('./admin/SubCategoryList'));
@@ -78,6 +78,32 @@ function App() {
 			element: (
 				<Suspense fallback={<div>Loading...</div>}>
 					<Signup />
+				</Suspense>
+			),
+		},
+
+		
+		{
+			path: '/admin/home',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<AdminHome />
+				</Suspense>
+			),
+		},
+		{
+			path: '/admin/add/products',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<AddProducts />
+				</Suspense>
+			),
+		},
+		{
+			path: '/admin/category/list',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<CategoryList />
 				</Suspense>
 			),
 		},
