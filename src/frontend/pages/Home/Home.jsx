@@ -3,6 +3,8 @@ import HomeBanner from '../../components/HomeBanner/HomeBanner';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import HomeCategoryRoundCard from '../../components/HomeCategoryRoundCard/HomeCategoryRoundCard';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
+import StoreCard from '../../components/StoreCard/StoreCard';
+
 function Home() {
     const categories = [
         {
@@ -151,6 +153,13 @@ function Home() {
             <SearchBar />
             <HomeCategoryRoundCard categories={categories}/>
             <SectionHeader/>
+
+            <div className="flexBx">
+                <StoreCard />
+                <StoreCard />
+                <StoreCard />
+                <StoreCard />
+            </div>
 
         </div>
     )
