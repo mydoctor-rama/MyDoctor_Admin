@@ -19,14 +19,14 @@ const StoreViews = lazy(() => import('./frontend/sub_pages/Store_views/StoreView
 const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services/ProductServices'));
 
 // Lazy loaded components for admin
-const AdminLogin = lazy(() => import('./admin/AdminLogin'));
+const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin'));
 const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
-const AdminComponents = lazy(() => import('./admin/AdminComponents'));
+const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
 const AddProducts = lazy(() => import('./admin/Pages/AddProducts/AddProducts'));
 const CategoryList = lazy(() => import('./admin/Pages/CategoryList/CategoryList'));
-const NewCategory = lazy(() => import('./admin/NewCategory'));
-const SubCategory = lazy(() => import('./admin/SubCategory'));
-const SubCategoryList = lazy(() => import('./admin/SubCategoryList'));
+const NewCategory = lazy(() => import('./admin/Pages/NewCategory/NewCategory'));
+const SubCategory = lazy(() => import('./admin/Pages/SubCategory/SubCategory'));
+const SubCategoryList = lazy(() => import('./admin/Pages/SubCategorylist/SubCategoryList'));
 
 function App() {
 	let currentUser = localStorage.getItem('authToken')
@@ -83,6 +83,7 @@ function App() {
 		},
 
 		
+		// admin section
 		{
 			path: '/admin/home',
 			element: (
@@ -104,6 +105,38 @@ function App() {
 			element: (
 				<Suspense fallback={<div>Loading...</div>}>
 					<CategoryList />
+				</Suspense>
+			),
+		},
+		{
+			path: '/admin/components',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<AdminComponents />
+				</Suspense>
+			),
+		},
+		{
+			path: '/admin/new/category',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<NewCategory />
+				</Suspense>
+			),
+		},
+		{
+			path: '/admin/sub/category',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<SubCategory />
+				</Suspense>
+			),
+		},
+		{
+			path: '/admin/sub/category/list',
+			element: (
+				<Suspense fallback={<div>Loading...</div>}>
+					<SubCategoryList />
 				</Suspense>
 			),
 		},
