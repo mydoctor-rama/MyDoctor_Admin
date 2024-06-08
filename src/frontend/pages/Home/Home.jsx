@@ -4,8 +4,7 @@ import SearchBar from '../../components/SearchBar/SearchBar';
 import HomeCategoryRoundCard from '../../components/HomeCategoryRoundCard/HomeCategoryRoundCard';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import StoreCard from '../../components/StoreCard/StoreCard';
-import { ScrollMenu, VisibilityContext } from "react-horizontal-scrolling-menu";
-import "react-horizontal-scrolling-menu/dist/styles.css";
+
 
 function Home() {
     const categories = [
