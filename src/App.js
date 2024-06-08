@@ -82,7 +82,7 @@ function App() {
 			),
 		},
 
-		
+
 		// admin section
 		{
 			path: '/admin/home',
