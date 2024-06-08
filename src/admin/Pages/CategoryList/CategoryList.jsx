@@ -1,8 +1,6 @@
 import React from 'react'
 import Preload from '../../components/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft';
-import Header from '../../components/Navbar';
-import Footer from '../../components/Footer';
 import DataTable from './DataTable';
 import TableTopSection from './TableTopSection';
 import TableBottomSection from './TableBottomSection';
@@ -25,7 +23,6 @@ function CategoryList() {
               <SectionMenuLeft />
 
               <div className="section-content-right">
-                <Header />
                 {/* main-content */}
                 <div className="main-content">
                   {/* main-content-wrap */}
@@ -54,7 +51,6 @@ function CategoryList() {
                   </div>
                   {/* /main-content-wrap */}
 
-                  <Footer />
                 </div>
                 {/* /main-content */}
               </div>

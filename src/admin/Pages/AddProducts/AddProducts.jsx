@@ -1,8 +1,6 @@
 import React from 'react';
 import Preload from '../../components/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft';
-import Header from '../../components/Navbar';
-import Footer from '../../components/Footer';
 import BreadCrumbs from '../../components/BreadCrumbs';
 import StoreForm from './StoreForm';
 
@@ -25,7 +23,6 @@ function AddProducts() {
               <SectionMenuLeft />
 
               <div class="section-content-right">
-                <Header />
                 
                 {/*main-content */}
                 <div class="main-content">
@@ -44,7 +41,6 @@ function AddProducts() {
                   </div>
                   {/*/main-content-wrap */}
                   
-                  <Footer/>
                 </div>
               </div>
               {/*/section-content-right */}
