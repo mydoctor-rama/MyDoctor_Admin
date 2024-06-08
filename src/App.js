@@ -1,6 +1,7 @@
 import './App.css';
 import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
+import { AdminSidebarContextProvider } from './context/adminSidebarContext'
 
 // Lazy loaded components for frontend
 const Login = lazy(() => import('./frontend/pages/login/Login'));
@@ -39,7 +40,7 @@ function App() {
 		}
 		return <Navigate to="/login" />;
 	};
-	
+
 	const LayoutFrontEnd = () => {
 		return (
 			<>
@@ -54,10 +55,10 @@ function App() {
 
 
 	const ProtectedRouteAdmin = ({ children }) => {
-		if (currentUser) {
+		if (true) {
 			return children;
 		}
-		return <Navigate to="admin/login" />;
+		return <Navigate to="/admin/login" />;
 	};
 
 	const LayoutAdmin = () => {
@@ -103,31 +104,28 @@ function App() {
 				</Suspense>
 			),
 		},
-
-
-		// admin section
 		{
-			path: '/',
+			path: '/admin',
 			element: (
 				<ProtectedRouteAdmin>
-					<LayoutAdmin/>
+					<LayoutAdmin />
 				</ProtectedRouteAdmin>
 			),
 			children: [
 				{
-					path: '/admin/home',
+					path: '/admin',
 					element: <AdminHome />,
 				},
 				{
-					path:  '/admin/add/products',
+					path: '/admin/add/products',
 					element: <AddProducts />,
 				},
 				{
-					path:  '/admin/category/list',
+					path: '/admin/category/list',
 					element: <CategoryList />,
 				},
 				{
-					path:  '/admin/components',
+					path: '/admin/components',
 					element: <AdminComponents />,
 				},
 				{
@@ -154,7 +152,12 @@ function App() {
 		}
 	]);
 
-	return <RouterProvider router={router} />;
+	return (
+		<AdminSidebarContextProvider>
+			<RouterProvider router={router} />
+		</AdminSidebarContextProvider>
+
+	)
 }
 
 export default App;

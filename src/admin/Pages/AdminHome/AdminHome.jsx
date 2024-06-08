@@ -19,7 +19,6 @@ function AdminHome() {
           <div id="page" className="">
             {/* layout-wrap */}
             <div className="layout-wrap">
-              <Preload />
 
               <SectionMenuLeft />
 
