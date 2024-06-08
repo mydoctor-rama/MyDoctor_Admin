@@ -1,8 +1,6 @@
 import React from 'react';
 import Preload from '../../components/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft';
-import Header from '../../components/Navbar';
-import Footer from '../../components/Footer';
 import BreadCrumbs from '../../components/BreadCrumbs';
 import CategoryForm from './CategoryForm';
 
@@ -23,7 +21,6 @@ function SubCategory() {
               <Preload />
               <SectionMenuLeft />
               <div class="section-content-right">
-                <Header />
                 {/*  main-content  */}
                 <div class="main-content">
                   {/*  main-content-wrap  */}
@@ -41,9 +38,6 @@ function SubCategory() {
                     {/*  /main-content-wrap  */}
                   </div>
                   {/*  /main-content-wrap  */}
-                  {/*  bottom-page  */}
-                  <Footer />
-                  {/*  /bottom-page  */}
                 </div>
                 {/*  /main-content  */}
               </div>

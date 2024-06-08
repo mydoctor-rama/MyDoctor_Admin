@@ -1,8 +1,6 @@
 import React from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft';
 import Preload from '../../components/Preload';
-import Header from '../../components/Navbar';
-import Footer from '../../components/Footer';
 import TopDefaultCharts from '../AdminHome/TopDefaultCharts';
 import ProductOverview from '../AdminHome/ProductOverview';
 import Vendor from '../AdminHome/Vendor';
@@ -26,7 +24,6 @@ function AdminHome() {
               <SectionMenuLeft />
 
               <div className="section-content-right">
-                <Header />
 
                 {/* main-content */}
                 <div className="main-content">
@@ -43,7 +40,6 @@ function AdminHome() {
                   </div>
                 </div>
 
-                <Footer />
               </div>
               {/* /main-content */}
             </div>

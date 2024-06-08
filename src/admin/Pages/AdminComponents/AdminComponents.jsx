@@ -1,8 +1,6 @@
 import React from 'react'
 import Preload from '../../components/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft';
-import Header from '../../components/Navbar';
-import Footer from '../../components/Footer';
 import AlertButtonBadges from './AlertButtonBadges';
 import ChartDropdowns from './ChartDropdowns';
 import FormFormtext from './FormFormtext';
@@ -30,7 +28,6 @@ function AdminComponents() {
               <Preload />
               <SectionMenuLeft />
               <div className="section-content-right">
-                <Header />
                 {/* main-content */}
                 <div className="main-content">
                   {/* main-content-wrap */}
@@ -55,7 +52,6 @@ function AdminComponents() {
                     {/* /main-content-wrap */}
                   </div>
                   {/* /main-content-wrap */}
-                  <Footer />
                 </div>
                 {/* /main-content */}
               </div>

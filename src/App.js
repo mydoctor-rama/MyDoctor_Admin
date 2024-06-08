@@ -20,6 +20,8 @@ const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin'));
+const AdminNavbar = lazy(() => import('./admin/components/Navbar'));
+const AdminFooter = lazy(() => import('./admin/components/Footer'));
 const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
 const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
 const AddProducts = lazy(() => import('./admin/Pages/AddProducts/AddProducts'));
@@ -37,7 +39,7 @@ function App() {
 		}
 		return <Navigate to="/login" />;
 	};
-
+	
 	const LayoutFrontEnd = () => {
 		return (
 			<>
@@ -45,6 +47,26 @@ function App() {
 					<FrontendNavbar />
 					<Outlet />
 					<FrontendFooter />
+				</Suspense>
+			</>
+		);
+	};
+
+
+	const ProtectedRouteAdmin = ({ children }) => {
+		if (currentUser) {
+			return children;
+		}
+		return <Navigate to="admin/login" />;
+	};
+
+	const LayoutAdmin = () => {
+		return (
+			<>
+				<Suspense fallback={<div>Loading...</div>}>
+					<AdminNavbar />
+					<Outlet />
+					<AdminFooter />
 				</Suspense>
 			</>
 		);
@@ -82,64 +104,54 @@ function App() {
 			),
 		},
 
-		
+
 		// admin section
 		{
-			path: '/admin/home',
+			path: '/',
 			element: (
-				<Suspense fallback={<div>Loading...</div>}>
-					<AdminHome />
-				</Suspense>
+				<ProtectedRouteAdmin>
+					<LayoutAdmin/>
+				</ProtectedRouteAdmin>
 			),
+			children: [
+				{
+					path: '/admin/home',
+					element: <AdminHome />,
+				},
+				{
+					path:  '/admin/add/products',
+					element: <AddProducts />,
+				},
+				{
+					path:  '/admin/category/list',
+					element: <CategoryList />,
+				},
+				{
+					path:  '/admin/components',
+					element: <AdminComponents />,
+				},
+				{
+					path: '/admin/new/category',
+					element: <NewCategory />,
+				},
+				{
+					path: '/admin/sub/category',
+					element: <SubCategory />,
+				},
+				{
+					path: '/admin/sub/category/list',
+					element: <SubCategoryList />,
+				},
+			],
 		},
 		{
-			path: '/admin/add/products',
+			path: '/admin/login',
 			element: (
 				<Suspense fallback={<div>Loading...</div>}>
-					<AddProducts />
+					<AdminLogin />
 				</Suspense>
 			),
-		},
-		{
-			path: '/admin/category/list',
-			element: (
-				<Suspense fallback={<div>Loading...</div>}>
-					<CategoryList />
-				</Suspense>
-			),
-		},
-		{
-			path: '/admin/components',
-			element: (
-				<Suspense fallback={<div>Loading...</div>}>
-					<AdminComponents />
-				</Suspense>
-			),
-		},
-		{
-			path: '/admin/new/category',
-			element: (
-				<Suspense fallback={<div>Loading...</div>}>
-					<NewCategory />
-				</Suspense>
-			),
-		},
-		{
-			path: '/admin/sub/category',
-			element: (
-				<Suspense fallback={<div>Loading...</div>}>
-					<SubCategory />
-				</Suspense>
-			),
-		},
-		{
-			path: '/admin/sub/category/list',
-			element: (
-				<Suspense fallback={<div>Loading...</div>}>
-					<SubCategoryList />
-				</Suspense>
-			),
-		},
+		}
 	]);
 
 	return <RouterProvider router={router} />;
