@@ -1,21 +1,24 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { config } from '../../config';
-
+import { AdminSidebarContext } from '../../context/adminSidebarContext';
+import { useContext } from 'react';
+import './Navbar.css'
 
 function Header() {
     const { frontEndBaseUrl } = config;
+    const { toggle, isSidebar } = useContext(AdminSidebarContext);
 
     return (
         <>
             {/* header-dashboard */}
-            <div className="header-dashboard">
+            <div className="header-dashboard" style={{width: isSidebar ? 'calc(100% - 280px)' : '100%'}}>
                 <div className="wrap">
                     <div className="header-left">
-                        <Link to="/admin/home">
-                            <img className="" id="logo_header_mobile" alt="logo_header" src={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} data-width="154px" data-height="52px" data-retina={`${frontEndBaseUrl}adminAssets/images/logo/logo@2x.png`} />
+                        <Link to="/admin/home" style={{display: isSidebar ? 'none' : 'block'}}>
+                            <img className="" id="logo_header_mobile" alt="logo_header" src={`${frontEndBaseUrl}adminAssets/images/logo.png`}  />
                         </Link>
-                        <div className="button-show-hide" >
+                        <div className="button-show-hide" style={{display: isSidebar ? 'none' : 'block'}} onClick={toggle}>
                             <i className="icon-menu-left"></i>
                         </div>
                         <form className="form-search flex-grow">

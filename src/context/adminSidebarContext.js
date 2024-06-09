@@ -3,7 +3,7 @@ export const AdminSidebarContext = createContext()
 
 export const AdminSidebarContextProvider = ({children}) => {
 
-    const [isSidebar, toggleSidebar] = useState(false)
+    const [isSidebar, toggleSidebar] = useState(true)
 
     const toggle = () => {
         toggleSidebar(!isSidebar)
@@ -11,6 +11,7 @@ export const AdminSidebarContextProvider = ({children}) => {
 
     useEffect(()=>{
         localStorage.setItem('isSidebar', isSidebar)
+        console.log(isSidebar)
     },[isSidebar])
 
     return (

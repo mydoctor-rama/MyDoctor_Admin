@@ -1,21 +1,26 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { config } from '../../config';
+import { AdminSidebarContext } from '../../context/adminSidebarContext';
+import { useContext } from 'react';
 
 
 function SectionMenuLeft() {
     const { frontEndBaseUrl } = config;
+    const { toggle, isSidebar } = useContext(AdminSidebarContext);
+    
+
 
     return (
         <>
 
             {/* section-menu-left */}
-            <div className="section-menu-left">
-                <div className="box-logo">
+            <div className="section-menu-left" style={{left: isSidebar ? '0px' : '-100%'}}>
+                <div className="box-logo" style={{left: isSidebar ? '0px' : '-100%'}}>
                     <Link to="/admin/home" id="site-logo-inner">
                         <img className="" id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} />
                     </Link>
-                    <div className="button-show-hide">
+                    <div className="button-show-hide" onClick={toggle}>
                         <i className="icon-menu-left"></i>
                     </div>
                 </div>

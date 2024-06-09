@@ -6,9 +6,11 @@ import ProductOverview from '../AdminHome/ProductOverview';
 import Vendor from '../AdminHome/Vendor';
 import CustomerGrowth from '../AdminHome/CustomerGrowth';
 import Revenue from '../AdminHome/Revenue';
-
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
+import { useContext } from 'react';
 
 function AdminHome() {
+  const { toggle, isSidebar } = useContext(AdminSidebarContext);
 
   return (
     <>
@@ -23,9 +25,8 @@ function AdminHome() {
               <SectionMenuLeft />
 
               <div className="section-content-right">
-
                 {/* main-content */}
-                <div className="main-content">
+                <div className="main-content" style={{paddingLeft: isSidebar ? '280px' : '0px'}}>
                   <div className="main-content-inner">
                     <TopDefaultCharts />
                     <ProductOverview />
