@@ -3,9 +3,11 @@ import Preload from '../../components/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs';
 import CategoryForm from './CategoryForm';
-
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
+import { useContext } from 'react';
 
 function SubCategory() {
+	const { toggle, isSidebar } = useContext(AdminSidebarContext);
 
 
   return (
@@ -18,11 +20,11 @@ function SubCategory() {
           <div id="page" class="">
             {/*  layout-wrap  */}
             <div class="layout-wrap">
-              <Preload />
+            
               <SectionMenuLeft />
               <div class="section-content-right">
                 {/*  main-content  */}
-                <div class="main-content">
+                <div class="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                   {/*  main-content-wrap  */}
                   <div class="main-content-inner">
                     {/*  main-content-wrap  */}

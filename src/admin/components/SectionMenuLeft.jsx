@@ -53,12 +53,12 @@ function SectionMenuLeft() {
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
-                                        <Link to="category-list.html" className="">
+                                        <Link to="/admin/category/list" className="">
                                             <div className="text">Category list</div>
                                         </Link>
                                     </li>
                                     <li className="sub-menu-item">
-                                        <Link to="new-category.html" className="">
+                                        <Link to="/admin/category/add" className="">
                                             <div className="text">Add category</div>
                                         </Link>
                                     </li>
@@ -71,12 +71,12 @@ function SectionMenuLeft() {
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
-                                        <Link to="sub-category-list.html" className="">
+                                        <Link to="/admin/sub-category/list" className="">
                                             <div className="text">Sub Category List</div>
                                         </Link>
                                     </li>
                                     <li className="sub-menu-item">
-                                        <Link to="sub-category.html" className="">
+                                        <Link to="/admin/sub-category/add" className="">
                                             <div className="text">Add Sub Category</div>
                                         </Link>
                                     </li>
@@ -94,7 +94,7 @@ function SectionMenuLeft() {
                                         </Link>
                                     </li>
                                     <li className="sub-menu-item">
-                                        <Link to="add-product.html" className="">
+                                        <Link to="/admin/store/add" className="">
                                             <div className="text">Add Store</div>
                                         </Link>
                                     </li>

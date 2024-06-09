@@ -25,7 +25,7 @@ function AdminComponents() {
           <div id="page" className="">
             {/* layout-wrap */}
             <div className="layout-wrap">
-              <Preload />
+           
               <SectionMenuLeft />
               <div className="section-content-right">
                 {/* main-content */}

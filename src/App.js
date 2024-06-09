@@ -2,6 +2,8 @@ import './App.css';
 import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
+import Preload from './admin/components/Preload'
+
 
 // Lazy loaded components for frontend
 const Login = lazy(() => import('./frontend/pages/login/Login'));
@@ -25,11 +27,12 @@ const AdminNavbar = lazy(() => import('./admin/components/Navbar'));
 const AdminFooter = lazy(() => import('./admin/components/Footer'));
 const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
 const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
-const AddProducts = lazy(() => import('./admin/Pages/AddProducts/AddProducts'));
+const AddStore = lazy(() => import('./admin/Pages/AddStore/AddStore'));
 const CategoryList = lazy(() => import('./admin/Pages/CategoryList/CategoryList'));
 const NewCategory = lazy(() => import('./admin/Pages/NewCategory/NewCategory'));
 const SubCategory = lazy(() => import('./admin/Pages/SubCategory/SubCategory'));
 const SubCategoryList = lazy(() => import('./admin/Pages/SubCategorylist/SubCategoryList'));
+
 
 function App() {
 	let currentUser = localStorage.getItem('authToken')
@@ -64,7 +67,7 @@ function App() {
 	const LayoutAdmin = () => {
 		return (
 			<>
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Preload/>}>
 					<AdminNavbar />
 					<Outlet />
 					<AdminFooter />
@@ -119,8 +122,8 @@ function App() {
 					element: <AdminHome />,
 				},
 				{
-					path: '/admin/add/products',
-					element: <AddProducts />,
+					path: '/admin/store/add',
+					element: <AddStore />,
 				},
 				{
 					path: '/admin/category/list',
@@ -131,15 +134,15 @@ function App() {
 					element: <AdminComponents />,
 				},
 				{
-					path: '/admin/new/category',
+					path: '/admin/category/add',
 					element: <NewCategory />,
 				},
 				{
-					path: '/admin/sub/category',
+					path: '/admin/sub-category/add',
 					element: <SubCategory />,
 				},
 				{
-					path: '/admin/sub/category/list',
+					path: '/admin/sub-category/list',
 					element: <SubCategoryList />,
 				},
 			],

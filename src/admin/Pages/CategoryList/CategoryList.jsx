@@ -5,67 +5,69 @@ import DataTable from './DataTable';
 import TableTopSection from './TableTopSection';
 import TableBottomSection from './TableBottomSection';
 import BreadCrumbs from '../../components/BreadCrumbs';
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
+import { useContext } from 'react';
 
 
 function CategoryList() {
+	const { toggle, isSidebar } = useContext(AdminSidebarContext);
 
-  return (
-    <>
-      <div className="body">
+	return (
+		<>
+			<div className="body">
 
-        {/* #wrapper */}
-        <div id="wrapper">
-          {/* #page */}
-          <div id="page" className="">
-            {/* layout-wrap */}
-            <div className="layout-wrap">
-              <Preload />
-              <SectionMenuLeft />
+				{/* #wrapper */}
+				<div id="wrapper">
+					{/* #page */}
+					<div id="page" className="">
+						{/* layout-wrap */}
+						<div className="layout-wrap">
+							<SectionMenuLeft />
 
-              <div className="section-content-right">
-                {/* main-content */}
-                <div className="main-content">
-                  {/* main-content-wrap */}
-                  <div className="main-content-inner">
-                    {/* main-content-wrap */}
-                    <div className="main-content-wrap">
-                      <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                        <h3>All category</h3>
+							<div className="section-content-right">
+								{/* main-content */}
+								<div className="main-content" style={{paddingLeft: isSidebar ? '280px' : '0px'}}>
+									{/* main-content-wrap */}
+									<div className="main-content-inner">
+										{/* main-content-wrap */}
+										<div className="main-content-wrap">
+											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
+												<h3>All category</h3>
 
-                        <BreadCrumbs />
-                        
-                      </div>
-                      {/* all-category */}
-                      <div className="wg-box">
+												<BreadCrumbs />
 
-                        <TableTopSection/>
-                        <DataTable />
+											</div>
+											{/* all-category */}
+											<div className="wg-box">
 
-                        <div className="divider"></div>
-                        
-                        <TableBottomSection/>
-                      </div>
-                      {/* /all-category */}
-                    </div>
-                    {/* /main-content-wrap */}
-                  </div>
-                  {/* /main-content-wrap */}
+												<TableTopSection />
+												<DataTable />
 
-                </div>
-                {/* /main-content */}
-              </div>
-              {/* /section-content-right */}
-            </div>
-            {/* /layout-wrap */}
-          </div>
-          {/* /#page */}
-        </div>
-        {/* /#wrapper */}
+												<div className="divider"></div>
+
+												<TableBottomSection />
+											</div>
+											{/* /all-category */}
+										</div>
+										{/* /main-content-wrap */}
+									</div>
+									{/* /main-content-wrap */}
+
+								</div>
+								{/* /main-content */}
+							</div>
+							{/* /section-content-right */}
+						</div>
+						{/* /layout-wrap */}
+					</div>
+					{/* /#page */}
+				</div>
+				{/* /#wrapper */}
 
 
-      </div>
-    </>
-  )
+			</div>
+		</>
+	)
 }
 
 export default CategoryList;
