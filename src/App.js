@@ -104,6 +104,8 @@ function App() {
 				</Suspense>
 			),
 		},
+
+		//admin routes
 		{
 			path: '/admin',
 			element: (

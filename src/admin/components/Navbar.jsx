@@ -23,7 +23,7 @@ function Header() {
                         </div>
                         <form className="form-search flex-grow">
                             <fieldset className="name">
-                                <input type="text" placeholder="Search here..." className="show-search" name="name" tabindex="2" value="" aria-required="true" required="" />
+                                <input type="text" placeholder="Search here..." className="show-search" name="name" tabIndex="2" value="" aria-required="true" required="" />
                             </fieldset>
                             <div className="button-submit">
                                 <button className="" type="submit"><i className="icon-search"></i></button>

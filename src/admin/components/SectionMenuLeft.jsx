@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { config } from '../../config';
 import { AdminSidebarContext } from '../../context/adminSidebarContext';
@@ -8,16 +8,22 @@ import { useContext } from 'react';
 function SectionMenuLeft() {
     const { frontEndBaseUrl } = config;
     const { toggle, isSidebar } = useContext(AdminSidebarContext);
-    
+    let [isActiveCat, setIsActiveCat] = useState(false);
+    let [isActiveSubCat, setIsActiveSubCat] = useState(false);
+    let [isActiveStore, setIsActiveStore] = useState(false);
 
+    const toggleSubMenu = (state, func) => {
+        func(!state);
+        console.log(state)
+    };
 
     return (
         <>
 
             {/* section-menu-left */}
-            <div className="section-menu-left" style={{left: isSidebar ? '0px' : '-100%'}}>
-                <div className="box-logo" style={{left: isSidebar ? '0px' : '-100%'}}>
-                    <Link to="/admin/home" id="site-logo-inner">
+            <div className="section-menu-left" style={{ left: isSidebar ? '0px' : '-100%' }}>
+                <div className="box-logo" style={{ left: isSidebar ? '0px' : '-100%' }}>
+                    <Link to="/admin" id="site-logo-inner">
                         <img className="" id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} data-light={`${frontEndBaseUrl}adminAssets/images/logo/logo.png`} data-dark={`${frontEndBaseUrl}adminAssets/images/logo/logo-dark.png`} />
                     </Link>
                     <div className="button-show-hide" onClick={toggle}>
@@ -28,8 +34,8 @@ function SectionMenuLeft() {
                     <div className="center-item">
                         <div className="center-heading">Main Home</div>
                         <ul className="menu-list">
-                            <li className="menu-item active">
-                                <Link to="/admin/home" className="menu-item-button">
+                            <li className="menu-item">
+                                <Link to="/admin" className="menu-item-button">
                                     <div className="icon"><i className="icon-menu"></i></div>
                                     <div className="text">Dashboard</div>
                                 </Link>
@@ -40,7 +46,7 @@ function SectionMenuLeft() {
                         <div className="center-heading">All page</div>
                         <ul className="menu-list">
 
-                            <li className="menu-item has-children">
+                            <li className={`menu-item has-children ${isActiveCat ? 'active' : ''}`} onClick={()=>toggleSubMenu(isActiveCat, setIsActiveCat)}>
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-layers"></i></div>
                                     <div className="text">Category</div>
@@ -58,7 +64,7 @@ function SectionMenuLeft() {
                                     </li>
                                 </ul>
                             </li>
-                            <li className="menu-item has-children">
+                            <li className={`menu-item has-children ${isActiveSubCat ? 'active' : ''}`} onClick={()=>toggleSubMenu(isActiveSubCat, setIsActiveSubCat)}>
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-file"></i></div>
                                     <div className="text">Sub Category</div>
@@ -76,7 +82,7 @@ function SectionMenuLeft() {
                                     </li>
                                 </ul>
                             </li>
-                            <li className="menu-item has-children">
+                            <li className={`menu-item has-children ${isActiveStore ? 'active' : ''}`} onClick={()=>toggleSubMenu(isActiveStore, setIsActiveStore)}>
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-shopping-cart"></i></div>
                                     <div className="text">Store</div>

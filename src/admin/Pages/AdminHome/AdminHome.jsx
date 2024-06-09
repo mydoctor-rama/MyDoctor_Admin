@@ -15,7 +15,7 @@ function AdminHome() {
   return (
     <>
       {/* #wrapper */}
-      <div classNameName="body">
+      <div className="body">
         <div id="wrapper">
           {/*  #page  */}
           <div id="page" className="">
