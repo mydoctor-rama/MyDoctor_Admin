@@ -1,13 +1,20 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { config } from '../../config';
 import { AdminSidebarContext } from '../../context/adminSidebarContext';
 import { useContext } from 'react';
 import './Navbar.css'
 
 function Header() {
+	const navigate = useNavigate();
     const { frontEndBaseUrl } = config;
     const { toggle, isSidebar } = useContext(AdminSidebarContext);
+    const handleLogout = () => {
+        localStorage.removeItem('adminUserId')
+        localStorage.removeItem('adminAuthToken')
+        window.location.href = '/admin';
+    }
+
 
     return (
         <>
@@ -268,7 +275,7 @@ function Header() {
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link to="login.html" className="user-item">
+                                        <Link to="" className="user-item" onClick={()=>handleLogout()}>
                                             <div className="icon">
                                                 <i className="icon-log-out"></i>
                                             </div>

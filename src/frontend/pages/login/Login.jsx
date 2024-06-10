@@ -42,7 +42,7 @@ const Login = () => {
 				json = { success: true, userId: '1', authToken: 'qwerty' }
 			}
 			if (json.success) {
-				localStorage.setItem('authToken', json.authToken);
+				localStorage.setItem('userAuthToken', json.authToken);
 				localStorage.setItem('userId', json.userId);
 				console.log('Login successful:', config); // Debug log
 				//navigate('/')

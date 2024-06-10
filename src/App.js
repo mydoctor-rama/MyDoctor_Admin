@@ -22,7 +22,7 @@ const StoreViews = lazy(() => import('./frontend/sub_pages/Store_views/StoreView
 const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services/ProductServices'));
 
 // Lazy loaded components for admin
-const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin'));
+const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
 const AdminNavbar = lazy(() => import('./admin/components/Navbar'));
 const AdminFooter = lazy(() => import('./admin/components/Footer'));
 const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
@@ -35,7 +35,8 @@ const SubCategoryList = lazy(() => import('./admin/Pages/SubCategorylist/SubCate
 
 
 function App() {
-	let currentUser = localStorage.getItem('authToken')
+	let currentUser = localStorage.getItem('userAuthToken')
+	let currentAdmin = localStorage.getItem('adminAuthToken')
 
 	const ProtectedRouteFrontend = ({ children }) => {
 		if (currentUser) {
@@ -58,7 +59,7 @@ function App() {
 
 
 	const ProtectedRouteAdmin = ({ children }) => {
-		if (true) {
+		if (currentAdmin) {
 			return children;
 		}
 		return <Navigate to="/admin/login" />;

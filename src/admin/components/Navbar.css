@@ -1,3 +1,6 @@
 #logo_header_mobile{
     height: 50px !important;
 }
+.dropdown-menu li{
+    cursor: pointer;
+}
