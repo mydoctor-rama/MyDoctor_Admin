@@ -2,7 +2,7 @@ import './App.css';
 import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
-import Preload from './admin/components/Preload'
+import Preload from './admin/components/Preload/Preload'
 
 
 // Lazy loaded components for frontend
@@ -23,8 +23,8 @@ const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
-const AdminNavbar = lazy(() => import('./admin/components/Navbar'));
-const AdminFooter = lazy(() => import('./admin/components/Footer'));
+const AdminNavbar = lazy(() => import('./admin/components/Navbar/Navbar'));
+const AdminFooter = lazy(() => import('./admin/components/Footer/Footer'));
 const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
 const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
 const AddStore = lazy(() => import('./admin/Pages/AddStore/AddStore'));

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { config } from '../../config';
-import { AdminSidebarContext } from '../../context/adminSidebarContext';
+import { config } from '../../../config';
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
 

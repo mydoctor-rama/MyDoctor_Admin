@@ -1,10 +1,10 @@
 import React from 'react'
-import Preload from '../../components/Preload';
-import SectionMenuLeft from '../../components/SectionMenuLeft';
+import Preload from '../../components/Preload/Preload';
+import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import DataTable from './DataTable';
 import TableTopSection from './TableTopSection';
 import TableBottomSection from './TableBottomSection';
-import BreadCrumbs from '../../components/BreadCrumbs';
+import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 

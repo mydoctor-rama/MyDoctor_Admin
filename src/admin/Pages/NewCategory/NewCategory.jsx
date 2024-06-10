@@ -1,7 +1,7 @@
 import React from 'react';
-import Preload from '../../components/Preload';
-import SectionMenuLeft from '../../components/SectionMenuLeft';
-import BreadCrumbs from '../../components/BreadCrumbs';
+import Preload from '../../components/Preload/Preload';
+import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
+import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import CategoryForm from './CategoryForm';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
