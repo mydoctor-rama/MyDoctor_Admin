@@ -1,22 +1,83 @@
-import React, { useState,useEffect } from 'react'
+import React, { useState, useEffect } from 'react';
 import * as Icons from "react-icons/fa";
 import './NewCategory.css';
 
 const DynamicFaIcon = ({ name }) => {
     const IconComponent = Icons[name];
-
-    if (!IconComponent) { // Return a default one
+    if (!IconComponent) {
         return <Icons.FaBeer />;
     }
-
     return <IconComponent />;
 };
+
 function CategoryForm() {
     const [selectedIcon, setSelectedIcon] = useState('FaList');
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const [iconsList, setIconsList] = useState([]);
+    const [isActive, setIsActive] = useState(true);
+    const [isNewTag, setIsNewTag] = useState(true);
+    const [file, setFile] = useState(null);
+    const [preview, setPreview] = useState(null);
+    const [categoryName, setCategoryName] = useState('');
 
+    const addCategory = async (event) => {
+        event.preventDefault(); // Prevent default form submission
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('selectedIcon', selectedIcon);
+            formData.append('categoryName', categoryName);
+            formData.append('isNewTag', isNewTag);
+            formData.append('isActive', isActive);
+
+            // const response = await fetch('http://localhost:3001/upload', {
+            //     method: 'POST',
+            //     body: formData,
+            // });
+
+            // if (!response.ok) {
+            //     throw new Error(`Error: ${response.statusText}`);
+            // }
+
+            // const result = await response.json();
+            // console.log(result);
+
+            for (let [key, value] of formData.entries()) {
+                console.log(`${key}:`, value);
+            }
+
+        } catch (error) {
+            console.error('Error uploading file:', error);
+        }
+    };
+
+    const onCategoryNameChange = (event) => {
+        setCategoryName(event.target.value);
+    };
+
+    const handleFileChange = (e) => {
+        const selectedFile = e.target.files[0];
+        setFile(selectedFile);
+
+        if (selectedFile) {
+            const fileReader = new FileReader();
+            fileReader.onloadend = () => {
+                setPreview(fileReader.result);
+            };
+            fileReader.readAsDataURL(selectedFile);
+        } else {
+            setPreview(null);
+        }
+    };
+
+    const handleIsActiveCheckboxChange = () => {
+        setIsActive(!isActive);
+    };
+
+    const handleIsNewTagCheckboxChange = () => {
+        setIsNewTag(!isNewTag);
+    };
 
     useEffect(() => {
         // Extract icon names from the imported icons
@@ -39,22 +100,29 @@ function CategoryForm() {
 
     return (
         <>
-            <div class="wg-box">
-                <form class="form-new-product form-style-1" >
-                    <fieldset class="name">
-                        <div class="body-title">Category name <span class="tf-color-1">*</span></div>
-                        <input class="flex-grow" type="text" placeholder="Category name" name="text" tabindex="0" value="" aria-required="true" required="" />
+            <div className="wg-box">
+                <form className="form-new-product form-style-1" onSubmit={addCategory}>
+                    <fieldset className="name">
+                        <div className="body-title">Category name <span className="tf-color-1">*</span></div>
+                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />
                     </fieldset>
                     <fieldset>
-                        <div class="body-title">Upload icon <span class="tf-color-1">*</span></div>
-                        <div class="upload-image flex-grow">
-                            <div class="item up-load">
-                                <label class="uploadfile" for="myFile">
-                                    <span class="icon">
-                                        <i class="icon-upload-cloud"></i>
+                        <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
+                        <div className="upload-image flex-grow">
+                            <div className="item up-load">
+                                <label className="uploadfile" htmlFor="myFile">
+                                    <span className="icon">
+                                        <i className="icon-upload-cloud"></i>
                                     </span>
-                                    <span class="body-text">Drop your images here or select <span class="tf-color">click to browse</span></span>
-                                    <input type="file" id="myFile" name="filename" />
+                                    <span className="body-text">
+                                        <span className="tf-color">click to browse</span>
+                                    </span>
+                                    <input type="file" id="myFile" onChange={handleFileChange} />
+                                    {preview && (
+                                        <div className="image-preview">
+                                            <img src={preview} alt="Image Preview" className='prvImg' />
+                                        </div>
+                                    )}
                                 </label>
                             </div>
                         </div>
@@ -79,7 +147,7 @@ function CategoryForm() {
                                     <ul className="custom-dropdown-list">
                                         {filteredIconsList.map((iconName) => (
                                             <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
-                                                <DynamicFaIcon name={iconName} className="custom-dropdown-item-item" />
+                                                <DynamicFaIcon name={iconName} className="custom-dropdown-item-icon" />
                                                 <span>{iconName}</span>
                                             </li>
                                         ))}
@@ -89,35 +157,27 @@ function CategoryForm() {
                         </div>
                     </fieldset>
                     <fieldset>
-                        <div class="body-title">Category Disble/Enble<span class="tf-color-1">*</span></div>
-                        {/*  Rectangular switch  */}
-                        <h2></h2>
-                        <p>OFF</p>
-                        <label class="switch">
-                            <input type="checkbox" checked />
-                            <span class="slider round"></span>
+                        <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
+                        <label className="switch">
+                            <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
+                            <span className="slider round"></span>
                         </label>
-                        <p>ON</p>
                     </fieldset>
                     <fieldset>
-                        <div class="body-title">Category New Tag<span class="tf-color-1">*</span></div>
-                        {/*  Rectangular switch  */}
-                        <h2></h2>
-                        <p>OFF</p>
-                        <label class="switch">
-                            <input type="checkbox" checked />
-                            <span class="slider round"></span>
+                        <div className="body-title">Category New Tag<span className="tf-color-1">*</span></div>
+                        <label className="switch">
+                            <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
+                            <span className="slider round"></span>
                         </label>
-                        <p>ON</p>
                     </fieldset>
-                    <div class="bot">
+                    <div className="bot">
                         <div></div>
-                        <button class="tf-button w208" type="submit">Save</button>
+                        <button type="submit" className="tf-button w208 h10">Save</button>
                     </div>
                 </form>
             </div>
         </>
-    )
+    );
 }
 
-export default CategoryForm
+export default CategoryForm;
