@@ -1,6 +1,42 @@
-import React from 'react'
+import React, { useState,useEffect } from 'react'
+import * as Icons from "react-icons/fa";
+import './NewCategory.css';
 
+const DynamicFaIcon = ({ name }) => {
+    const IconComponent = Icons[name];
+
+    if (!IconComponent) { // Return a default one
+        return <Icons.FaBeer />;
+    }
+
+    return <IconComponent />;
+};
 function CategoryForm() {
+    const [selectedIcon, setSelectedIcon] = useState('FaList');
+    const [isOpen, setIsOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [iconsList, setIconsList] = useState([]);
+
+
+    useEffect(() => {
+        // Extract icon names from the imported icons
+        const iconNames = Object.keys(Icons);
+        setIconsList(iconNames);
+    }, []);
+
+    const handleSelectChange = (iconName) => {
+        setSelectedIcon(iconName);
+        setIsOpen(false);
+    };
+
+    const handleSearchChange = (event) => {
+        setSearchTerm(event.target.value);
+    };
+
+    const filteredIconsList = iconsList.filter(iconName =>
+        iconName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
     return (
         <>
             <div class="wg-box">
@@ -23,16 +59,34 @@ function CategoryForm() {
                             </div>
                         </div>
                     </fieldset>
-                    <fieldset class="category">
-                        <div class="body-title">Select category icon</div>
-                        <div class="select flex-grow">
-                            <select class="">
-                                <option>Select icon</option>
-                                <option>icon 1</option>
-                                <option>icon 2</option>
-                            </select>
+                    <fieldset className="custom-category">
+                        <div className="body-title">Select category icon</div>
+                        <div className="custom-select-container">
+                            <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
+                                <DynamicFaIcon name={selectedIcon} />
+                                <span>{selectedIcon}</span>
+                            </div>
+                            {isOpen && (
+                                <div className="custom-dropdown-menu">
+                                    <input
+                                        type="text"
+                                        placeholder="Search..."
+                                        value={searchTerm}
+                                        onChange={handleSearchChange}
+                                        className="custom-search-input"
+                                        id="custom-search-input"
+                                    />
+                                    <ul className="custom-dropdown-list">
+                                        {filteredIconsList.map((iconName) => (
+                                            <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
+                                                <DynamicFaIcon name={iconName} className="custom-dropdown-item-item" />
+                                                <span>{iconName}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
-
                     </fieldset>
                     <fieldset>
                         <div class="body-title">Category Disble/Enble<span class="tf-color-1">*</span></div>
