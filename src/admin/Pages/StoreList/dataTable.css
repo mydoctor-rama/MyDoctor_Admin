@@ -1,0 +1,15 @@
+.wg-table.table-all-category ul.table_heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+    margin-left: 20px;
+}
+
+.wg-table.store_table > * {
+    min-width: 1000px;
+}
+
+.gap80{
+    gap: 80px !important;
+}

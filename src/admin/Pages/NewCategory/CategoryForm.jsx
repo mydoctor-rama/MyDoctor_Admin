@@ -120,7 +120,7 @@ function CategoryForm() {
                                     <input type="file" id="myFile" onChange={handleFileChange} />
                                     {preview && (
                                         <div className="image-preview">
-                                            <img src={preview} alt="Image Preview" className='prvImg' />
+                                            <img src={preview} alt="Image_Preview" className='prvImg' />
                                         </div>
                                     )}
                                 </label>

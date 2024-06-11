@@ -8,7 +8,7 @@ function BreadCrumbs() {
         <>
             <ul className="breadcrumbs flex items-center flex-wrap justify-start gap10">
                 <li>
-                    <Link to="/admin/home"><div className="text-tiny">Dashboard</div></Link>
+                    <Link to="/admin"><div className="text-tiny">Dashboard</div></Link>
                 </li>
                 <li>
                     <i className="icon-chevron-right"></i>

@@ -1,5 +1,4 @@
 import React from 'react'
-import Preload from '../../components/Preload/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import AlertButtonBadges from './AlertButtonBadges';
 import ChartDropdowns from './ChartDropdowns';

@@ -1,5 +1,4 @@
 import React from 'react';
-import Preload from '../../components/Preload/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import TableTopSection from './TableTopSection';
@@ -9,7 +8,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
 function SubCategoryList() {
-	const { toggle, isSidebar } = useContext(AdminSidebarContext);
+	const { isSidebar } = useContext(AdminSidebarContext);
 
 	return (
 		<>

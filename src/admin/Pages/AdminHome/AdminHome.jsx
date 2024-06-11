@@ -1,6 +1,5 @@
 import React from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import Preload from '../../components/Preload/Preload';
 import TopDefaultCharts from '../AdminHome/TopDefaultCharts';
 import ProductOverview from '../AdminHome/ProductOverview';
 import Vendor from '../AdminHome/Vendor';
@@ -10,7 +9,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
 function AdminHome() {
-  const { toggle, isSidebar } = useContext(AdminSidebarContext);
+  const { isSidebar } = useContext(AdminSidebarContext);
 
   return (
     <>

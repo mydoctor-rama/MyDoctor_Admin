@@ -1,5 +1,4 @@
 import React from 'react';
-import Preload from '../../components/Preload/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import CategoryForm from './CategoryForm';
@@ -7,7 +6,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
 function NewCategory() {
-	const { toggle, isSidebar } = useContext(AdminSidebarContext);
+	const { isSidebar } = useContext(AdminSidebarContext);
 
 	return (
 		<>
@@ -31,7 +30,7 @@ function NewCategory() {
 										{/*  main-content-wrap  */}
 										<div class="main-content-wrap">
 											<div class="flex items-center flex-wrap justify-between gap20 mb-27">
-												<h3>Category infomation</h3>
+												<h3>Category information</h3>
 												<BreadCrumbs />
 											</div>
 											{/*  new-category  */}
