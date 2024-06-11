@@ -1,5 +1,4 @@
 import React from 'react'
-import Preload from '../../components/Preload/Preload';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import DataTable from './DataTable';
 import TableTopSection from './TableTopSection';
@@ -10,7 +9,7 @@ import { useContext } from 'react';
 
 
 function CategoryList() {
-	const { toggle, isSidebar } = useContext(AdminSidebarContext);
+	const { isSidebar } = useContext(AdminSidebarContext);
 
 	return (
 		<>

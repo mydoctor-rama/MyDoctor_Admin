@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import { Link } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import { FaEye } from "react-icons/fa6";
@@ -10,7 +10,6 @@ import { config } from '../../../config'
 const Login = () => {
 	const { frontEndBaseUrl } = config;
 
-	const navigate = useNavigate();
 	const [showPassword, setShowPassword] = useState(false);
 	const [userData, setUserData] = useState({
 		"email": "",

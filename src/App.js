@@ -28,6 +28,7 @@ const AdminFooter = lazy(() => import('./admin/components/Footer/Footer'));
 const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
 const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
 const AddStore = lazy(() => import('./admin/Pages/AddStore/AddStore'));
+const StoreList = lazy(() => import('./admin/Pages/StoreList/StoreList'));
 const CategoryList = lazy(() => import('./admin/Pages/CategoryList/CategoryList'));
 const NewCategory = lazy(() => import('./admin/Pages/NewCategory/NewCategory'));
 const SubCategory = lazy(() => import('./admin/Pages/SubCategory/SubCategory'));
@@ -125,6 +126,10 @@ function App() {
 				{
 					path: '/admin/store/add',
 					element: <AddStore />,
+				},
+				{
+					path: '/admin/store/list',
+					element: <StoreList />,
 				},
 				{
 					path: '/admin/category/list',
