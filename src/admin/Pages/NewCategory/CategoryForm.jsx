@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import * as Icons from "react-icons/fa";
-import './NewCategory.css';
+import './CategoryForm.css';
 import { config } from '../../../config'
+
 
 const DynamicFaIcon = ({ name }) => {
     const IconComponent = Icons[name];
@@ -135,12 +136,11 @@ function CategoryForm() {
                         <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
-                                <label className="uploadfile" htmlFor="myFile">
+                                <label className="uploadfile" for="myFile">
                                     <span className="icon">
                                         <i className="icon-upload-cloud"></i>
                                     </span>
-                                    <span className="body-text">
-                                        <span className="tf-color">click to browse</span>
+                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
                                     </span>
                                     <input type="file" id="myFile" onChange={handleFileChange} />
                                     {preview && (
@@ -161,14 +161,10 @@ function CategoryForm() {
                             </div>
                             {isOpen && (
                                 <div className="custom-dropdown-menu">
-                                    <input
-                                        type="text"
-                                        placeholder="Search..."
-                                        value={searchTerm}
-                                        onChange={handleSearchChange}
-                                        className="custom-search-input"
-                                        id="custom-search-input"
-                                    />
+                                    <div className="custom-search-input-wrapper">
+                                    <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearchChange} className="custom-search-input" id="custom-search-input" />
+                                </div>
+                                        
                                     <ul className="custom-dropdown-list">
                                         {filteredIconsList.map((iconName) => (
                                             <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
