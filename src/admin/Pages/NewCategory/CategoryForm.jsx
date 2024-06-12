@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import * as Icons from "react-icons/fa";
 import './NewCategory.css';
+import { config } from '../../../config'
 
 const DynamicFaIcon = ({ name }) => {
     const IconComponent = Icons[name];
@@ -24,31 +25,55 @@ function CategoryForm() {
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
         try {
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append('selectedIcon', selectedIcon);
-            formData.append('categoryName', categoryName);
-            formData.append('isNewTag', isNewTag);
-            formData.append('isActive', isActive);
+            // Convert file to Base64 string
+            console.log(file);
+            let jsonData;
+            if (file) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = async () => {
+                    const fileData = reader.result.split(',')[1]; // Extract base64 string
 
-            // const response = await fetch('http://localhost:3001/upload', {
-            //     method: 'POST',
-            //     body: formData,
-            // });
+                    // Create JSON object with file as base64 string
+                    jsonData = {
+                        file: fileData,
+                        icon: selectedIcon,
+                        name: categoryName,
+                        new_tag: isNewTag,
+                        status: isActive
+                    };
+                };
+            } else {
+                jsonData = {
+                    icon: selectedIcon,
+                    name: categoryName,
+                    new_tag: isNewTag,
+                    status: isActive
+                };
+            }
+            try {
+                // Send the request
+                const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData),
+                });
 
-            // if (!response.ok) {
-            //     throw new Error(`Error: ${response.statusText}`);
-            // }
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
 
-            // const result = await response.json();
-            // console.log(result);
+                const result = await response.json();
+                console.log(result);
 
-            for (let [key, value] of formData.entries()) {
-                console.log(`${key}:`, value);
+            } catch (error) {
+                console.error('Error uploading file:', error);
             }
 
         } catch (error) {
-            console.error('Error uploading file:', error);
+            console.error('Error reading file:', error);
         }
     };
 
