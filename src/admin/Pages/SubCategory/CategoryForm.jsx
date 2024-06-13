@@ -1,82 +1,148 @@
-import React, { useEffect, useState } from 'react';
-import * as Icons from "react-icons/fa";
+import React, { useState, useEffect, useRef } from 'react';
+import * as Icons from 'react-icons/fa';
 import './CategoryForm.css';
+import { config } from '../../../config';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
-
-// Dynamic react-icons component
 const DynamicFaIcon = ({ name }) => {
-    const allFaIcons = Icons[name];
-    if (!allFaIcons) {
+    const IconComponent = Icons[name];
+    if (!IconComponent) {
         return <Icons.FaBeer />;
     }
-    return <allFaIcons/>
+    return <IconComponent />;
 };
 
 function CategoryForm() {
-    const [SubCategoryName, setSubCategoryName] = useState('');
     const [searchCategories, setSearchCategories] = useState('');
     const [selectedCategories, setSelectedCategories] = useState('Categories');
-    const [CategoriesList, setCategoriesList] = useState([]);
+    const [selectedCategoriesUid, setSelectedCategoriesUid] = useState('');
+    const [categoriesList, setCategoriesList] = useState([]);
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
-    const [file, setFile] = useState(null);
-    const [preview, setPreview] = useState(null);
     const [selectedIcon, setSelectedIcon] = useState('FaList');
     const [isOpen, setIsOpen] = useState(false);
-    const [searchIcons, setSearchIcons] = useState('');
+    const [searchTerm, setSearchTerm] = useState('');
     const [iconsList, setIconsList] = useState([]);
-    const [previewIcon, setPreviewIcon] = useState(null);
-    const [IconFile, setIconFile] = useState(null);
     const [isActive, setIsActive] = useState(true);
     const [isNewTag, setIsNewTag] = useState(true);
+    const [file, setFile] = useState(null);
+    const [coverFile, setCoverFile] = useState(null);
+    const [preview, setPreview] = useState(null);
+    const [coverImagePreview, setCoverImagePreview] = useState(null);
+    const [categoryName, setCategoryName] = useState('');
+    const fileInputRef = useRef(null);
+    const coverImageInputRef = useRef(null);
 
-
-
-
-
-    const addSubCategory = async (event) => {
+    const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
+
+        let jsonData;
+
         try {
-            const formData = new FormData();
-            formData.append('file', file);
-            formData.append('IconFile', IconFile);
-            formData.append('selectedIcon', selectedIcon);
-            formData.append('SubCategoryName', SubCategoryName);
-            formData.append('isNewTag', isNewTag);
-            formData.append('isActive', isActive);
-
-            // const response = await fetch('http://localhost:3001/upload', {
-            //     method: 'POST',
-            //     body: formData,
-            // });
-
-            // if (!response.ok) {
-            //     throw new Error(`Error: ${response.statusText}`);
-            // }
-
-            // const result = await response.json();
-            // console.log(result);
-
-            for (let [key, value] of formData.entries()) {
-                console.log(`${key}:`, value);
+            if(selectedCategoriesUid == ''){
+                toast.error('please select a category', {
+                    position: 'top-center',
+                });
+            }else{
+                let fileData = '';
+                if (file) {
+                    // Convert file to Base64 string and wait for the result
+                    fileData = await readFileAsBase64(file);
+                }
+    
+                let coverFileData = '';
+                if (coverFile) {
+                    // Convert cover file to Base64 string and wait for the result
+                    coverFileData = await readFileAsBase64(coverFile);
+                }
+    
+                // Create JSON object with files as base64 strings
+                jsonData = {
+                    file: fileData,
+                    coverFile: coverFileData,
+                    parent_id:selectedCategoriesUid,
+                    icon: selectedIcon,
+                    name: categoryName,
+                    new_tag: isNewTag,
+                    status: isActive
+                };
+    
+                // Send the request
+                const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData),
+                });
+    
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+    
+                const result = await response.json();
+                if (!result.status) {
+                    toast.error(result.errors[0].msg, {
+                        position: 'top-center',
+                    });
+                } else {
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    resetForm();
+                }
             }
 
         } catch (error) {
-            console.error('Error uploading file:', error);
+            console.error('Error adding data:', error);
         }
     };
 
-    // Sub category name
-    const HandleSubCategoryName = (event) => {
-        setSubCategoryName(event.target.value)
+    // Helper function to read file as Base64
+    const readFileAsBase64 = (file) => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => {
+                resolve(reader.result.split(',')[1]); // Extract base64 string
+            };
+            reader.onerror = (error) => {
+                reject(error);
+            };
+        });
     };
 
-    // upload cover img
-    const handleFileUpload = (event) => {
-        const selectedFile = event.target.files[0];
+    const resetForm = () => {
+        setSelectedCategories('Categories')
+        setSelectedCategoriesUid('')
+        setSelectedIcon('FaList');
+        setIsOpen(false);
+        setSearchTerm('');
+        setIsActive(true);
+        setIsNewTag(true);
+        setFile(null);
+        setPreview(null);
+        setCoverFile(null);
+        setCoverImagePreview(null);
+        setCategoryName('');
+        if (fileInputRef.current) {
+            fileInputRef.current.value = ''; // Reset file input
+        }
+        if (coverImageInputRef.current) {
+            coverImageInputRef.current.value = ''; // Reset cover image input
+        }
+    };
+
+    const onCategoryNameChange = (event) => {
+        setCategoryName(event.target.value);
+    };
+
+    const handleFileChange = (e) => {
+        const selectedFile = e.target.files[0];
         setFile(selectedFile);
 
         if (selectedFile) {
-            const fileReader = new FileReader();
+            let fileReader = new FileReader();
             fileReader.onloadend = () => {
                 setPreview(fileReader.result);
             };
@@ -86,54 +152,21 @@ function CategoryForm() {
         }
     };
 
-    // upload icon
-    const handleIconUpload = (event) => {
-        const selectedIcon = event.target.files[0];
-        setIconFile(selectedIcon);
+    const handleCoverImageChange = (e) => {
+        const selectedFile = e.target.files[0];
+        setCoverFile(selectedFile);
 
-        if (selectedIcon) {
-            const fileReader = new FileReader();
+        if (selectedFile) {
+            let fileReader = new FileReader();
             fileReader.onloadend = () => {
-                setPreviewIcon(fileReader.result);
+                setCoverImagePreview(fileReader.result);
             };
-            fileReader.readAsDataURL(selectedIcon);
+            fileReader.readAsDataURL(selectedFile);
         } else {
-            setPreviewIcon(null);
+            setCoverImagePreview(null);
         }
     };
-   
-    useEffect(() => {
-        // Extract icon names from the imported icons
-        const iconNames = Object.keys(Icons);
-        setIconsList(iconNames);
 
-        setCategoriesList(['Category one', 'Category two', 'Category three', 'Category', 'Category']);
-    }, []);
-
-    // choose category name
-    const handleSearchCategories = (event) => {
-        setSearchCategories(event.target.value)
-    };
-
-    const filteredCategoriesList = CategoriesList.filter(itemName => itemName.toLowerCase().includes(searchCategories.toLowerCase()));
-
-    const handlefilteredCategoriesList = (itemName) => {
-        setSelectedCategories(itemName);
-        setIsOpenCategoriesList(false);
-    };
-
-    // Select category icon
-    const handleSearchIcons = (event) => {
-        setSearchIcons(event.target.value)
-    }
-    const filteredIconsList = iconsList.filter(itemName => itemName.toLowerCase().includes(searchIcons.toLowerCase()));
-
-    const handleSelectChange = (itemName) => {
-        setSelectedIcon(itemName);
-        setIsOpen(false);
-    };
-
-    // toggle buttons
     const handleIsActiveCheckboxChange = () => {
         setIsActive(!isActive);
     };
@@ -141,132 +174,178 @@ function CategoryForm() {
     const handleIsNewTagCheckboxChange = () => {
         setIsNewTag(!isNewTag);
     };
-    
+    const fetchCategories = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/parents`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setCategoriesList(result.data); // Assuming response.data is the correct structure
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    };
+
+    useEffect(() => {
+        // Extract icon names from the imported icons
+        const iconNames = Object.keys(Icons);
+        setIconsList(iconNames);
+        fetchCategories(); // Invoke the async function inside useEffect
+
+    }, []);
+
+    const handleSearchCategories = (event) => {
+        setSearchCategories(event.target.value);
+    };
+
+    const filteredCategoriesList = categoriesList.filter(item =>
+        item.name.toLowerCase().includes(searchCategories.toLowerCase())
+    );
+
+    const handlefilteredCategoriesList = (itemName,itemUid) => {
+        setSelectedCategories(itemName);
+        setSelectedCategoriesUid(itemUid)
+        setIsOpenCategoriesList(false);
+    };
+
+    const handleSelectChange = (iconName) => {
+        setSelectedIcon(iconName);
+        setIsOpen(false);
+    };
+
+    const handleSearchChange = (event) => {
+        setSearchTerm(event.target.value);
+    };
+
+    const filteredIconsList = iconsList.filter(iconName =>
+        iconName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
     return (
         <>
+            <ToastContainer />
             <div className="wg-box">
-                <form className="form-new-product form-style-1" onSubmit={addSubCategory}>
+                <form className="form-new-product form-style-1" onSubmit={addCategory}>
                     <fieldset className="name">
                         <div className="body-title">Sub Category name <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Category name" value={SubCategoryName} onChange={HandleSubCategoryName}/>
+                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Choose Category name <span className="tf-color-1">*</span></div>
-                        {/* modify with dynamic data start*/}
+                        <div className="body-title">Choose Category<span className="tf-color-1">*</span></div>
                         <div className="custom-select-container">
-                            <div className="custom-selected-item" onClick={()=>setIsOpenCategoriesList(!isOpenCategoriesList)}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
                                 <span>{selectedCategories}</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchCategories} onChange={handleSearchCategories} className="custom-search-input" id="custom-search-input" />
+                                        <input type="text" placeholder='search...' value={searchCategories} onChange={handleSearchCategories} className="custom-search-input" />
                                     </div>
                                     <ul className="custom-dropdown-list">
-                                        {filteredCategoriesList.map((itemName) => (
-                                            <li key={itemName} onClick={() => handlefilteredCategoriesList(itemName)} className="custom-dropdown-item">
-                                                <span>{itemName}</span>
+                                        {filteredCategoriesList.map((item) => (
+                                            <li key={item.uid} onClick={() => handlefilteredCategoriesList(item.name,item.uid)} className="custom-dropdown-item">
+                                                <span>{item.name}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
                             )}
                         </div>
-                        {/*modify with dynamic data end*/}
-
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Upload Cover Image <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Upload cover image <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
-                                <label className="uploadfile" for="myFile">
+                                <label className="uploadfile" htmlFor="coverFile">
                                     <span className="icon">
                                         <i className="icon-upload-cloud"></i>
                                     </span>
-                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
-                                    </span>
-                                    <input type="file" id="myFile" onChange={handleFileUpload} />
-                                    {preview && (
+                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span></span>
+                                    <input type="file" id="coverFile" onChange={handleCoverImageChange} ref={coverImageInputRef} />
+                                    {coverImagePreview && (
                                         <div className="image-preview">
-                                            <img src={preview} alt="Image_Preview" className='prvImg' />
+                                            <img src={coverImagePreview} alt="Cover Image Preview" className='prvImg' />
                                         </div>
                                     )}
                                 </label>
                             </div>
                         </div>
                     </fieldset>
-                    <fieldset className="category">
+                    <fieldset>
+                        <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
+                        <div className="upload-image flex-grow">
+                            <div className="item up-load">
+                                <label className="uploadfile" htmlFor="iconFile">
+                                    <span className="icon">
+                                        <i className="icon-upload-cloud"></i>
+                                    </span>
+                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span></span>
+                                    <input type="file" id="iconFile" onChange={handleFileChange} ref={fileInputRef} />
+                                    {preview && (
+                                        <div className="image-preview">
+                                            <img src={preview} alt="Icon Image Preview" className='prvImg' />
+                                        </div>
+                                    )}
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
                         <div className="custom-select-container">
-                            <div className="custom-selected-item" onClick={()=>setIsOpen(!isOpen)}>
+                            <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
                                 <DynamicFaIcon name={selectedIcon} />
                                 <span>{selectedIcon}</span>
                             </div>
                             {isOpen && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchIcons} onChange={handleSearchIcons} className="custom-search-input" id="custom-search-input" />
+                                        <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearchChange} className="custom-search-input" />
                                     </div>
                                     <ul className="custom-dropdown-list">
-                                        {filteredIconsList.map((itemName) => (
-                                            <li key={itemName} onClick={() => handleSelectChange(itemName)} className="custom-dropdown-item">
-                                                <DynamicFaIcon name={itemName} className="custom-dropdown-item-icon" />
-                                                <span>{itemName}</span>
+                                        {filteredIconsList.map((iconName) => (
+                                            <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
+                                                <DynamicFaIcon name={iconName} className="custom-dropdown-item-icon" />
+                                                <span>{iconName}</span>
                                             </li>
                                         ))}
                                     </ul>
-
                                 </div>
                             )}
                         </div>
-
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Upload Icon<span className="tf-color-1">*</span></div>
-                        <div className="upload-image flex-grow">
-                            <div className="item up-load">
-                                <label className="uploadfile" for="myFile">
-                                    <span className="icon">
-                                        <i className="icon-upload-cloud"></i>
-                                    </span>
-                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span></span>
-                                    <input type="file" id="myFile" name="iconfilename" onChange={handleIconUpload} />
-                                    {previewIcon && (
-                                        <div className="icon-preview">
-                                            <img src={previewIcon} alt="icon_Preview" className='prvIcon' />
-                                        </div>
-                                    )}
-                                </label>
-                            </div>
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <div className="body-title">Sub Category Disble/Enble<span className="tf-color-1">*</span></div>
-                        <p>OFF</p>
+                        <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
-                        <p>ON</p>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Sub Category New Tag<span className="tf-color-1">*</span></div>
-                        <p>OFF</p>
+                        <div className="body-title">Category New Tag<span className="tf-color-1">*</span></div>
                         <label className="switch">
-                            <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange}  />
+                            <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
-                        <p>ON</p>
                     </fieldset>
-
                     <div className="bot">
                         <div></div>
-                        <button className="tf-button w208" type="submit">Save</button>
+                        <button type="submit" className="tf-button w208 h10">Save</button>
                     </div>
                 </form>
             </div>
         </>
-    )
+    );
 }
 
-export default CategoryForm
+export default CategoryForm;

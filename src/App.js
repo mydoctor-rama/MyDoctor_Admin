@@ -156,7 +156,7 @@ function App() {
 		{
 			path: '/admin/login',
 			element: (
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Preload/>}>
 					<AdminLogin />
 				</Suspense>
 			),
