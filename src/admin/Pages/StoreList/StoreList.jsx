@@ -1,8 +1,6 @@
 import React from 'react'
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import DataTable from './DataTable';
-import TableTopSection from './TableTopSection';
-import TableBottomSection from './TableBottomSection';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
@@ -39,12 +37,8 @@ function StoreList() {
 											{/* store-list */}
 											<div className="wg-box">
 
-												<TableTopSection />
 												<DataTable />
 
-												<div className="divider"></div>
-
-												<TableBottomSection />
 											</div>
 											{/* /store-list */}
 										</div>

@@ -1,8 +1,6 @@
 import React from 'react'
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import DataTable from './DataTable';
-import TableTopSection from './TableTopSection';
-import TableBottomSection from './TableBottomSection';
+import AllDataTable from './AllDataTable';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
@@ -38,13 +36,7 @@ function CategoryList() {
 											</div>
 											{/* all-category */}
 											<div className="wg-box">
-
-												<TableTopSection />
-												<DataTable />
-
-												<div className="divider"></div>
-
-												<TableBottomSection />
+												<AllDataTable />
 											</div>
 											{/* /all-category */}
 										</div>

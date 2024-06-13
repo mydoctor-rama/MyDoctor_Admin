@@ -1,9 +1,7 @@
 import React from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
-import TableTopSection from './TableTopSection';
 import DataTable from './DataTable';
-import TableBottomSection from './TableBottomSection';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
@@ -35,10 +33,7 @@ function SubCategoryList() {
 											</div>
 											{/*  all-category */}
 											<div className="wg-box">
-												<TableTopSection />
 												<DataTable />
-												<div className="divider"></div>
-												<TableBottomSection />
 											</div>
 											{/*  /all-category */}
 										</div>
