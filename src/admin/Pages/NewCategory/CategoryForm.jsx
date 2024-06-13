@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import * as Icons from "react-icons/fa";
+import React, { useState, useEffect, useRef } from 'react';
+import * as Icons from 'react-icons/fa';
 import './CategoryForm.css';
-import { config } from '../../../config'
-
+import { config } from '../../../config';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const DynamicFaIcon = ({ name }) => {
     const IconComponent = Icons[name];
@@ -22,27 +23,25 @@ function CategoryForm() {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
+    const fileInputRef = useRef(null);
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
-        try {
-            // Convert file to Base64 string
-            console.log(file);
-            let jsonData;
-            if (file) {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = async () => {
-                    const fileData = reader.result.split(',')[1]; // Extract base64 string
 
-                    // Create JSON object with file as base64 string
-                    jsonData = {
-                        file: fileData,
-                        icon: selectedIcon,
-                        name: categoryName,
-                        new_tag: isNewTag,
-                        status: isActive
-                    };
+        let jsonData;
+
+        try {
+            if (file) {
+                // Convert file to Base64 string and wait for the result
+                const fileData = await readFileAsBase64(file);
+
+                // Create JSON object with file as base64 string
+                jsonData = {
+                    file: fileData,
+                    icon: selectedIcon,
+                    name: categoryName,
+                    new_tag: isNewTag,
+                    status: isActive
                 };
             } else {
                 jsonData = {
@@ -52,29 +51,62 @@ function CategoryForm() {
                     status: isActive
                 };
             }
-            try {
-                // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(jsonData),
+
+            // Send the request
+            const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(jsonData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.status) {
+                toast.error(result.errors[0].msg, {
+                    position: 'top-center',
                 });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                console.log(result);
-
-            } catch (error) {
-                console.error('Error uploading file:', error);
+            } else {
+                toast.success(result.message, {
+                    position: 'top-center',
+                });
+                resetForm();
             }
 
         } catch (error) {
-            console.error('Error reading file:', error);
+            console.error('Error adding data:', error);
+        }
+    };
+
+    // Helper function to read file as Base64
+    const readFileAsBase64 = (file) => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => {
+                resolve(reader.result.split(',')[1]); // Extract base64 string
+            };
+            reader.onerror = (error) => {
+                reject(error);
+            };
+        });
+    };
+
+    const resetForm = () => {
+        setSelectedIcon('FaList');
+        setIsOpen(false);
+        setSearchTerm('');
+        setIsActive(true);
+        setIsNewTag(true);
+        setFile(null);
+        setPreview(null);
+        setCategoryName('');
+        if (fileInputRef.current) {
+            fileInputRef.current.value = ''; // Reset file input
         }
     };
 
@@ -126,6 +158,7 @@ function CategoryForm() {
 
     return (
         <>
+            <ToastContainer />
             <div className="wg-box">
                 <form className="form-new-product form-style-1" onSubmit={addCategory}>
                     <fieldset className="name">
@@ -136,13 +169,13 @@ function CategoryForm() {
                         <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
-                                <label className="uploadfile" for="myFile">
+                                <label className="uploadfile" htmlFor="myFile">
                                     <span className="icon">
                                         <i className="icon-upload-cloud"></i>
                                     </span>
                                     <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
                                     </span>
-                                    <input type="file" id="myFile" onChange={handleFileChange} />
+                                    <input type="file" id="myFile" onChange={handleFileChange} ref={fileInputRef} />
                                     {preview && (
                                         <div className="image-preview">
                                             <img src={preview} alt="Image_Preview" className='prvImg' />
@@ -162,9 +195,9 @@ function CategoryForm() {
                             {isOpen && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
-                                    <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearchChange} className="custom-search-input" id="custom-search-input" />
-                                </div>
-                                        
+                                        <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearchChange} className="custom-search-input" id="custom-search-input" />
+                                    </div>
+
                                     <ul className="custom-dropdown-list">
                                         {filteredIconsList.map((iconName) => (
                                             <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
