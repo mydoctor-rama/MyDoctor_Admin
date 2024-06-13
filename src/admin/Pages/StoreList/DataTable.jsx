@@ -7,6 +7,30 @@ function DataTable() {
     
     return (
         <>
+            <div className="flex items-center justify-between gap10 flex-wrap">
+                <div className="wg-filter flex-grow">
+                    <div className="show">
+                        <div className="text-tiny">Showing</div>
+                        <div className="select">
+                            <select className="">
+                                <option>10</option>
+                                <option>20</option>
+                                <option>30</option>
+                            </select>
+                        </div>
+                        <div className="text-tiny">entries</div>
+                    </div>
+                    <form className="form-search">
+                        <fieldset className="name">
+                            <input type="text" placeholder="Search here..." className="" name="name" tabindex="2" value="" aria-required="true" required="" />
+                        </fieldset>
+                        <div className="button-submit">
+                            <button className="" type="submit"><i className="icon-search"></i></button>
+                        </div>
+                    </form>
+                </div>
+                <Link className="tf-button style-1 w208" to="new-category.html"><i className="icon-plus"></i>Add new</Link>
+            </div>
             <div className="wg-table table-all-category store_table">
                 <ul className="table-title flex gap20 mb-14 table_heading">
                     <li>
@@ -209,6 +233,29 @@ function DataTable() {
                                 </div>
                             </div>
                         </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div className="divider"></div>
+
+            <div className="flex items-center justify-between flex-wrap gap10">
+                <div className="text-tiny">Showing 10 entries</div>
+                <ul className="wg-pagination">
+                    <li>
+                        <Link to="#"><i className="icon-chevron-left"></i></Link>
+                    </li>
+                    <li>
+                        <Link to="#">1</Link>
+                    </li>
+                    <li className="active">
+                        <Link to="#">2</Link>
+                    </li>
+                    <li>
+                        <Link to="#">3</Link>
+                    </li>
+                    <li>
+                        <Link to="#"><i className="icon-chevron-right"></i></Link>
                     </li>
                 </ul>
             </div>
