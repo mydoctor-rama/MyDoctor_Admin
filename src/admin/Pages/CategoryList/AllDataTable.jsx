@@ -1,157 +1,85 @@
-import React, { useEffect, useState } from 'react'
-import DataTable from 'react-data-table-component';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
+import { MaterialReactTable, useMaterialReactTable } from 'material-react-table';
 import './allDataTable.css';
+import { config } from '../../../config';
+import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 
 
-function AllDataTable() {
-    const [isActive, setIsActive] = useState(true);
-
-    const handleIsActiveCheckboxChange = (id) => {
-        setIsActive(!isActive);
-    };
-
-    const handleEdit = () => {
-
-    }
 
 
-    const columns = [
-        {
-            name: "Category ID",
-            selector: (row) => row.ID,
-            sortable: true, 
-        },
-        {
-            name: "Category Image",
-            selector: (row) => <img height={24} width={24} src={row.Image} alt='category_img' />,
-        },
-        {
-            name: "Category Name",
-            selector: (row) => row.Name,
-            sortable: true, 
-        },
-        {
-            name: "Sub-category",
-            selector: (row) => (
-                (
-                    <label className="switch">
-                        <input type="checkbox" checked={isActive} onChange={()=>handleIsActiveCheckboxChange(row.ID)} />
-                        <span className="slider round"></span>
-                    </label>
-                )
-            )
-        },
-        {
-            name: "Stores",
-            selector: (row) => row.Stores,
-        },
-        {
-            name: "Status",
-            selector: (row) => (
-                <>
-                    <div className="body-title">Enable</div>
 
-                    <label className="switch">
-                        <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
-                        <span className="slider round"></span>
-                    </label>
-                </>
-            )
-        },
-        {
-            name: "Created by",
-            selector: (row) => row.Created,
-            sortable: true, 
-        },
-        {
-            name: "Created on",
-            selector: (row) => row.CreatedOn,
-            sortable: true, 
-        },
-        {
-            name: "Edit",
-            selector: (row) => (
-                <div className="list-icon-function" onClick={() => handleEdit(row.ID)}>
-                    <div className="item edit">
-                        <i className="icon-edit-3"></i>
-                    </div>
-                </div>
+const AllDataTable = () => {
+	const [categoryList, setCategoryList] = useState([]);
 
-            )
-        },
-    ];
+	const getCategories = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/category/parents`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
 
-    const [data, setData] = useState([]);
-    const [search, SetSearch] = useState('');
-    const [filter, setFilter] = useState([]);
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
 
-    useEffect(() => {
-    const getProduct = async () => {
-        try {
-            const req = await fetch("https://fakestoreapi.com/products");
-            const res = await req.json();
-            setData(res);
-            setFilter(res);
-            console.log(data);
-        } catch (error) {
-            console.log(error);
-        }
-    };
-        getProduct();
-    }, []);
+			const result = await response.json();
+			if (!result.status) {
+				throw new Error(`Error: ${result.message}`);
+			} else {
+				setCategoryList(result.data);
+			}
+		} catch (error) {
+			console.error('Fetching categories failed', error);
+		}
+	};
 
-    useEffect(() => {
-        const result = data.filter((item) => {
-            return item.Name.toLowerCase().match(search.toLocaleLowerCase());
-        });
-        setFilter(result);
-    }, [search]);
+	useEffect(() => {
+		getCategories();
+	}, []);
 
+	const columns = useMemo(
+		() => [
+			{
+				accessorKey: 'uid',
+				header: 'Id',
+			},
+			{
+				accessorKey: 'icon', // Assuming 'icon' is a property in your data
+				header: 'Icon / Imaage',
+				Cell: ({ cell, row }) => {
+					console.log(cell.row.original)
+					return (
+						cell.row.original.icon_type == 'icon' ?
+							<DynamicFaIcon iconName={cell.getValue()} />
+							:
+							<CategoryRoundIcon imgPath={config.backEndBaseUrl + cell.row.original.icon_img_path} />
+					)
+				}
+			},
+			{
+				accessorKey: 'name', // Assuming 'icon' is a property in your data
+				header: 'name',
+			},
+			{
+				accessorKey: 'created_by',
+				header: 'Created By',
+			},
+		],
+		[]
+	);
 
-    const tableHeaderstyle = {
-        headCells: {
-            style: {
-                fontWeight: "bold",
-                fontSize: "14px",
-                backgroundColor: "#f7f7f7"
-            },
-        },
-    }
+	const table = useMaterialReactTable({
+		columns,
+		data: categoryList,
+	});
 
+	return (
+		<div className='data_table'>
+			<MaterialReactTable table={table} />
+		</div>
+	);
+};
 
-    return (
-        <>
-            <div className="flex items-center justify-between gap10 flex-wrap">
-                <div className="wg-filter flex-grow">
-                    <form className="form-search">
-                        <fieldset className="name">
-                            <input type="text" placeholder="Search here..." value={search} onChange={(e) => SetSearch(e.target.value)} />
-                        </fieldset>
-                        <div className="button-submit">
-                            <button type="submit"><i className="icon-search"></i></button>
-                        </div>
-                    </form>
-                </div>
-                <Link className="tf-button style-1 w208" to="/admin/category/add">
-                    <i className="icon-plus"></i>Add new
-                </Link>
-            </div>
-            <div className="wg-table table-all-category">
-                <DataTable
-                    customStyles={tableHeaderstyle}
-                    columns={columns}
-                    data={filter}
-                    pagination
-                    fixedHeader
-                    selectableRowsHighlight
-                    highlightOnHover
-                    subHeader
-                    subHeaderAlign='left'
-                />
-            </div>
-        </>
-    )
-}
-
-export default AllDataTable
+export default AllDataTable;

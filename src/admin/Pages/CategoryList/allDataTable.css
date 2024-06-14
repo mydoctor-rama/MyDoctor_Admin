@@ -1,12 +1,10 @@
-.iJAooq {
-    min-height: 2px !important;
+.data_table table{
+    border: none;
+    padding: 20px;
 }
-
-.list-icon-function .item.edit {
-    color: #22C55E;
+.data_table table th{
+    font-size: 18px;
 }
-
-.list-icon-function .item {
-    font-size: 20px;
-    cursor: pointer;
+.data_table table td{
+    font-size: 15px;
 }
