@@ -4,6 +4,7 @@ import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 
 const DynamicFaIcon = ({ name }) => {
     const IconComponent = Icons[name];
@@ -32,6 +33,8 @@ function CategoryForm() {
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
     const coverImageInputRef = useRef(null);
+    const IconMenuRef = useRef(null);
+    const CategoryMenuRef = useRef(null);
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
@@ -231,6 +234,16 @@ function CategoryForm() {
         iconName.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
+    // Dropdown menu close on outside click
+    useOutsideClickListener(IconMenuRef, () => {
+        setIsOpen(false);
+    })
+    useOutsideClickListener(CategoryMenuRef, () => {
+        setIsOpenCategoriesList(false);
+    })
+
+    
+
     return (
         <>
             <ToastContainer />
@@ -242,7 +255,7 @@ function CategoryForm() {
                     </fieldset>
                     <fieldset className="name">
                         <div className="body-title">Choose Category<span className="tf-color-1">*</span></div>
-                        <div className="custom-select-container">
+                        <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
                                 <span>{selectedCategories}</span>
                             </div>
@@ -274,7 +287,7 @@ function CategoryForm() {
                                     <input type="file" id="coverFile" onChange={handleCoverImageChange} ref={coverImageInputRef} />
                                     {coverImagePreview && (
                                         <div className="image-preview">
-                                            <img src={coverImagePreview} alt="Cover Image Preview" className='prvImg' />
+                                            <img src={coverImagePreview} alt="Cover_Image_Preview" className='prvImg' />
                                         </div>
                                     )}
                                 </label>
@@ -293,7 +306,7 @@ function CategoryForm() {
                                     <input type="file" id="iconFile" onChange={handleFileChange} ref={fileInputRef} />
                                     {preview && (
                                         <div className="image-preview">
-                                            <img src={preview} alt="Icon Image Preview" className='prvImg' />
+                                            <img src={preview} alt="Icon_Image_Preview" className='prvImg' />
                                         </div>
                                     )}
                                 </label>
@@ -302,7 +315,7 @@ function CategoryForm() {
                     </fieldset>
                     <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
-                        <div className="custom-select-container">
+                        <div className="custom-select-container" ref={IconMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
                                 <DynamicFaIcon name={selectedIcon} />
                                 <span>{selectedIcon}</span>

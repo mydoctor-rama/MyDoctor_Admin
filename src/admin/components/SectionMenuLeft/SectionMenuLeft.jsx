@@ -11,10 +11,10 @@ function SectionMenuLeft() {
     let [isActiveCat, setIsActiveCat] = useState(false);
     let [isActiveSubCat, setIsActiveSubCat] = useState(false);
     let [isActiveStore, setIsActiveStore] = useState(false);
+    let [isActiveBanner, setIsActiveBanner] = useState(false);
 
     const toggleSubMenu = (state, func) => {
         func(!state);
-        console.log(state)
     };
 
     return (
@@ -96,6 +96,24 @@ function SectionMenuLeft() {
                                     <li className="sub-menu-item">
                                         <Link to="/admin/store/add" className="">
                                             <div className="text">Add Store</div>
+                                        </Link>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li className={`menu-item has-children ${isActiveBanner ? 'active' : ''}`} onClick={()=>toggleSubMenu(isActiveBanner, setIsActiveBanner)}>
+                                <Link to="javascript:void(0);" className="menu-item-button">
+                                    <div className="icon"><i className="icon-flag"></i></div>
+                                    <div className="text">Banners</div>
+                                </Link>
+                                <ul className="sub-menu">
+                                    <li className="sub-menu-item">
+                                        <Link to="/admin/add/banners" className="">
+                                            <div className="text">Add Banners</div>
+                                        </Link>
+                                    </li>
+                                    <li className="sub-menu-item">
+                                        <Link to="/admin/all/banners" className="">
+                                            <div className="text">All Banners</div>
                                         </Link>
                                     </li>
                                 </ul>

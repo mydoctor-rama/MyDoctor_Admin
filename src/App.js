@@ -33,6 +33,8 @@ const CategoryList = lazy(() => import('./admin/Pages/CategoryList/CategoryList'
 const NewCategory = lazy(() => import('./admin/Pages/NewCategory/NewCategory'));
 const SubCategory = lazy(() => import('./admin/Pages/SubCategory/SubCategory'));
 const SubCategoryList = lazy(() => import('./admin/Pages/SubCategorylist/SubCategoryList'));
+const AddBanners = lazy(() => import('./admin/Pages/AddBanners/AddBanners'));
+const AllBanners = lazy(() => import('./admin/Pages/AllBanners/AllBanners'));
 
 
 function App() {
@@ -130,6 +132,14 @@ function App() {
 				{
 					path: '/admin/store/list',
 					element: <StoreList />,
+				},
+				{
+					path: '/admin/add/banners',
+					element: <AddBanners />,
+				},
+				{
+					path: '/admin/all/banners',
+					element: <AllBanners />,
 				},
 				{
 					path: '/admin/category/list',
