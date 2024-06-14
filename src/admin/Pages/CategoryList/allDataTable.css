@@ -1,10 +1,58 @@
-.data_table table{
+.data_table table {
     border: none;
     padding: 20px;
 }
-.data_table table th{
+
+.data_table table th {
     font-size: 18px;
 }
-.data_table table td{
+
+.data_table table td {
     font-size: 15px;
+}
+
+/* ToggleButton.css */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle-switch {
+    width: 50px;
+    height: 25px;
+    border-radius: 15px;
+    background-color: #7c0a00;
+    position: relative;
+    transition: background-color 0.3s;
+    margin-right: 10px;
+    /* Add margin to separate the text */
+}
+
+.toggle-switch.active {
+    background-color: #4caf50;
+}
+
+.toggle-knob {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background-color: #fff;
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    transition: left 0.3s;
+}
+
+.toggle-switch.active .toggle-knob {
+    left: 26px;
+}
+
+.toggle-text {
+    font-size: 14px;
+    color: #7c0a00;
+    
+}
+.toggle-text.active {
+    color: #4caf50;
 }

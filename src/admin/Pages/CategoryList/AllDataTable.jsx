@@ -11,6 +11,45 @@ import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/
 const AllDataTable = () => {
 	const [categoryList, setCategoryList] = useState([]);
 
+	const ToggleButton = ({ uid, initialStatus }) => {
+		const [status, setStatus] = useState(initialStatus);
+
+		const handleToggleChange = async () => {
+			console.log(status);
+			setStatus(!status)
+			console.log(status);
+			// const newStatus = status === 'active' ? 'inactive' : 'active';
+			// try {
+			// 	const response = await fetch('/your-api-endpoint', {
+			// 		method: 'POST',
+			// 		headers: {
+			// 			'Content-Type': 'application/json',
+			// 		},
+			// 		body: JSON.stringify({
+			// 			uid,
+			// 			status: newStatus,
+			// 		}),
+			// 	});
+			// 	if (!response.ok) {
+			// 		throw new Error('Network response was not ok');
+			// 	}
+			// 	setStatus(newStatus);
+			// } catch (error) {
+			// 	console.error('Error updating status:', error);
+			// }
+		};
+
+		return (
+			<div className="toggle-container" onClick={handleToggleChange}>
+				<div className={`toggle-switch ${status ? 'active' : ''}`}>
+					<div className="toggle-knob"></div>
+				</div>
+				<span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+			</div>
+		);
+	};
+
+
 	const getCategories = async () => {
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/category/parents`, {
@@ -48,8 +87,8 @@ const AllDataTable = () => {
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
 				header: 'Icon / Imaage',
-				Cell: ({ cell, row }) => {
-					console.log(cell.row.original)
+				Cell: ({ cell }) => {
+					//console.log(cell.row.original)
 					return (
 						cell.row.original.icon_type == 'icon' ?
 							<DynamicFaIcon iconName={cell.getValue()} />
@@ -63,8 +102,23 @@ const AllDataTable = () => {
 				header: 'name',
 			},
 			{
+				accessorKey: 'sub_categories',
+				header: 'Sub-Categories',
+			},
+			{
+				accessorKey: 'status',
+				header: 'Status',
+				Cell: ({ cell }) => {
+					return <ToggleButton uid={cell.row.original.uid} initialStatus={cell.getValue()} />;
+				},
+			},
+			{
 				accessorKey: 'created_by',
 				header: 'Created By',
+			},
+			{
+				accessorKey: 'created_at',
+				header: 'Created On',
 			},
 		],
 		[]

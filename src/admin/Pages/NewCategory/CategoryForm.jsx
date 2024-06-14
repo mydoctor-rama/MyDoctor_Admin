@@ -18,8 +18,8 @@ function CategoryForm() {
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const [iconsList, setIconsList] = useState([]);
-    const [isActive, setIsActive] = useState(true);
-    const [isNewTag, setIsNewTag] = useState(true);
+    const [isActive, setIsActive] = useState(1);
+    const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
@@ -100,8 +100,8 @@ function CategoryForm() {
         setSelectedIcon('FaList');
         setIsOpen(false);
         setSearchTerm('');
-        setIsActive(true);
-        setIsNewTag(true);
+        setIsActive(1);
+        setIsNewTag(1);
         setFile(null);
         setPreview(null);
         setCategoryName('');
