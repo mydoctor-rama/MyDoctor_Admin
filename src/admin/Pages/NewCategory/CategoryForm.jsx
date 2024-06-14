@@ -4,6 +4,8 @@ import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+
 
 const DynamicFaIcon = ({ name }) => {
     const IconComponent = Icons[name];
@@ -24,6 +26,8 @@ function CategoryForm() {
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
+    const IconMenuRef = useRef(null);
+
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
@@ -156,6 +160,11 @@ function CategoryForm() {
         iconName.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
+    // Dropdown menu close on outside click
+    useOutsideClickListener(IconMenuRef, () => {
+        setIsOpen(false);
+    })
+
     return (
         <>
             <ToastContainer />
@@ -187,7 +196,7 @@ function CategoryForm() {
                     </fieldset>
                     <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
-                        <div className="custom-select-container">
+                        <div className="custom-select-container" ref={IconMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
                                 <DynamicFaIcon name={selectedIcon} />
                                 <span>{selectedIcon}</span>
