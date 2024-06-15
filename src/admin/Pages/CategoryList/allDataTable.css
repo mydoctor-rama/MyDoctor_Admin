@@ -22,7 +22,7 @@
     width: 50px;
     height: 25px;
     border-radius: 15px;
-    background-color: #7c0a00;
+    background-color: #dc3545;
     position: relative;
     transition: background-color 0.3s;
     margin-right: 10px;
@@ -30,7 +30,7 @@
 }
 
 .toggle-switch.active {
-    background-color: #4caf50;
+    background-color: #198754;
 }
 
 .toggle-knob {
@@ -50,9 +50,9 @@
 
 .toggle-text {
     font-size: 14px;
-    color: #7c0a00;
+    color: #dc3545;
     
 }
 .toggle-text.active {
-    color: #4caf50;
+    color: #198754;
 }

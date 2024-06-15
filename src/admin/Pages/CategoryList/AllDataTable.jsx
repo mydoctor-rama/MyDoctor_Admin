@@ -4,51 +4,42 @@ import './allDataTable.css';
 import { config } from '../../../config';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 
+const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
+	const [status, setStatus] = useState(initialStatus);
 
+	const handleToggleChange = async () => {
+		const newStatus = !status;
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+				method: 'PUT',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+			setStatus(newStatus);
+			if (onUpdate) onUpdate(); // Notify parent component to refresh data
+		} catch (error) {
+			console.error('Error updating status:', error);
+		}
+	};
 
-
+	return (
+		<div className="toggle-container" onClick={handleToggleChange}>
+			<div className={`toggle-switch ${status ? 'active' : ''}`}>
+				<div className="toggle-knob"></div>
+			</div>
+			<span className={`toggle-text ${status ? 'active' : 'deactive'}`}>
+				{status ? 'active' : 'deactive'}
+			</span>
+		</div>
+	);
+};
 
 const AllDataTable = () => {
 	const [categoryList, setCategoryList] = useState([]);
-
-	const ToggleButton = ({ uid, initialStatus }) => {
-		const [status, setStatus] = useState(initialStatus);
-
-		const handleToggleChange = async () => {
-			console.log(status);
-			setStatus(!status)
-			console.log(status);
-			// const newStatus = status === 'active' ? 'inactive' : 'active';
-			// try {
-			// 	const response = await fetch('/your-api-endpoint', {
-			// 		method: 'POST',
-			// 		headers: {
-			// 			'Content-Type': 'application/json',
-			// 		},
-			// 		body: JSON.stringify({
-			// 			uid,
-			// 			status: newStatus,
-			// 		}),
-			// 	});
-			// 	if (!response.ok) {
-			// 		throw new Error('Network response was not ok');
-			// 	}
-			// 	setStatus(newStatus);
-			// } catch (error) {
-			// 	console.error('Error updating status:', error);
-			// }
-		};
-
-		return (
-			<div className="toggle-container" onClick={handleToggleChange}>
-				<div className={`toggle-switch ${status ? 'active' : ''}`}>
-					<div className="toggle-knob"></div>
-				</div>
-				<span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
-			</div>
-		);
-	};
-
 
 	const getCategories = async () => {
 		try {
@@ -85,31 +76,43 @@ const AllDataTable = () => {
 				header: 'Id',
 			},
 			{
-				accessorKey: 'icon', // Assuming 'icon' is a property in your data
-				header: 'Icon / Imaage',
+				accessorKey: 'icon',
+				header: 'Icon / Image',
 				Cell: ({ cell }) => {
-					//console.log(cell.row.original)
-					return (
-						cell.row.original.icon_type == 'icon' ?
-							<DynamicFaIcon iconName={cell.getValue()} />
-							:
-							<CategoryRoundIcon imgPath={config.backEndBaseUrl + cell.row.original.icon_img_path} />
-					)
-				}
+					const { icon_type, icon_img_path } = cell.row.original;
+					return icon_type === 'icon' ? (
+						<DynamicFaIcon iconName={cell.getValue()} />
+					) : (
+						<CategoryRoundIcon imgPath={config.backEndBaseUrl + icon_img_path} />
+					);
+				},
 			},
 			{
-				accessorKey: 'name', // Assuming 'icon' is a property in your data
-				header: 'name',
+				accessorKey: 'name',
+				header: 'Name',
 			},
 			{
 				accessorKey: 'sub_categories',
 				header: 'Sub-Categories',
+				Cell: ({ cell }) => {
+					return (
+						<button className='btn btn-lg btn-success'>
+							View {cell.getValue()}
+						</button>
+					);
+				},
 			},
 			{
 				accessorKey: 'status',
 				header: 'Status',
 				Cell: ({ cell }) => {
-					return <ToggleButton uid={cell.row.original.uid} initialStatus={cell.getValue()} />;
+					return (
+						<ToggleButton
+							uid={cell.row.original.uid}
+							initialStatus={cell.getValue()}
+							onUpdate={getCategories} // Refresh data after status update
+						/>
+					);
 				},
 			},
 			{
