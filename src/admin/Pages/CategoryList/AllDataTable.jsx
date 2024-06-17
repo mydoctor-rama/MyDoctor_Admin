@@ -15,9 +15,7 @@ const AllDataTable = () => {
 		const [status, setStatus] = useState(initialStatus);
 
 		const handleToggleChange = async () => {
-			console.log(status);
-			setStatus(!status)
-			console.log(status);
+			setStatus(!status);
 			// const newStatus = status === 'active' ? 'inactive' : 'active';
 			// try {
 			// 	const response = await fetch('/your-api-endpoint', {
@@ -86,7 +84,7 @@ const AllDataTable = () => {
 			},
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
-				header: 'Icon / Imaage',
+				header: 'Icon / Image',
 				Cell: ({ cell }) => {
 					//console.log(cell.row.original)
 					return (
@@ -99,7 +97,7 @@ const AllDataTable = () => {
 			},
 			{
 				accessorKey: 'name', // Assuming 'icon' is a property in your data
-				header: 'name',
+				header: 'Name',
 			},
 			{
 				accessorKey: 'sub_categories',
