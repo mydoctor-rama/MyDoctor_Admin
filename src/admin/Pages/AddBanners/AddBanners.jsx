@@ -3,6 +3,7 @@ import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
+import BannerForm from './BannerForm';
 
 
 function AddBanners() {
@@ -30,16 +31,11 @@ function AddBanners() {
                                     <div class="main-content-inner">
                                         <div class="flex items-center flex-wrap justify-between gap20 mb-27">
                                             <h3>Add Banners</h3>
-
                                             <BreadCrumbs />
-
                                         </div>
-                                        {/*main-content-wrap */}
-
-
+                                        <BannerForm/>
                                     </div>
                                     {/*/main-content-wrap */}
-
                                 </div>
                             </div>
                             {/*/section-content-right */}
