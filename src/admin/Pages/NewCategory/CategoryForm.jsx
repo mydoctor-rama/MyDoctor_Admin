@@ -1,19 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as Icons from 'react-icons/fa';
+import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
 import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 
-
-const DynamicFaIcon = ({ name }) => {
-    const IconComponent = Icons[name];
-    if (!IconComponent) {
-        return <Icons.FaBeer />;
-    }
-    return <IconComponent />;
-};
 
 function CategoryForm() {
     const [selectedIcon, setSelectedIcon] = useState('FaList');
@@ -198,7 +191,7 @@ function CategoryForm() {
                         <div className="body-title">Select category icon</div>
                         <div className="custom-select-container" ref={IconMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
-                                <DynamicFaIcon name={selectedIcon} />
+                                <DynamicIcon name={selectedIcon} />
                                 <span>{selectedIcon}</span>
                             </div>
                             {isOpen && (
@@ -210,7 +203,7 @@ function CategoryForm() {
                                     <ul className="custom-dropdown-list">
                                         {filteredIconsList.map((iconName) => (
                                             <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
-                                                <DynamicFaIcon name={iconName} className="custom-dropdown-item-icon" />
+                                                <DynamicIcon name={iconName} className="custom-dropdown-item-icon" />
                                                 <span>{iconName}</span>
                                             </li>
                                         ))}
