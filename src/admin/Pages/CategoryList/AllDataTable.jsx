@@ -3,35 +3,35 @@ import { MaterialReactTable, useMaterialReactTable } from 'material-react-table'
 import './allDataTable.css';
 import { config } from '../../../config';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
-
+import { Link } from 'react-router-dom';
+import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import { confirmAlert } from 'react-confirm-alert'; // Import
+import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 
 const AllDataTable = () => {
 	const [categoryList, setCategoryList] = useState([]);
 
-	const ToggleButton = ({ uid, initialStatus }) => {
+	const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
 		const [status, setStatus] = useState(initialStatus);
 
 		const handleToggleChange = async () => {
 			setStatus(!status);
-			// const newStatus = status === 'active' ? 'inactive' : 'active';
-			// try {
-			// 	const response = await fetch('/your-api-endpoint', {
-			// 		method: 'POST',
-			// 		headers: {
-			// 			'Content-Type': 'application/json',
-			// 		},
-			// 		body: JSON.stringify({
-			// 			uid,
-			// 			status: newStatus,
-			// 		}),
-			// 	});
-			// 	if (!response.ok) {
-			// 		throw new Error('Network response was not ok');
-			// 	}
-			// 	setStatus(newStatus);
-			// } catch (error) {
-			// 	console.error('Error updating status:', error);
-			// }
+			const newStatus = !status;
+			try {
+				const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				});
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+				}
+				setStatus(newStatus);
+				if (onUpdate) onUpdate(); // Notify parent component to refresh data
+			} catch (error) {
+				console.error('Error updating status:', error);
+			}
 		};
 
 		return (
@@ -44,7 +44,37 @@ const AllDataTable = () => {
 		);
 	};
 
-
+	const handleDelete = (uid) => {
+		confirmAlert({
+			title: 'Confirm to delete',
+			message: 'Are you sure you want to delete this category?',
+			buttons: [
+				{
+					label: 'Yes',
+					onClick: async () => {
+						try {
+							const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+								method: 'DELETE',
+								headers: {
+									'Content-Type': 'application/json',
+								},
+							});
+							if (!response.ok) {
+								throw new Error('Network response was not ok');
+							}
+							getCategories(); // Refresh data after delete
+						} catch (error) {
+							console.error('Error deleting category:', error);
+						}
+					}
+				},
+				{
+					label: 'No',
+					onClick: () => { }
+				}
+			]
+		});
+	};
 	const getCategories = async () => {
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/category/parents`, {
@@ -127,6 +157,24 @@ const AllDataTable = () => {
 				accessorKey: 'created_at',
 				header: 'Created On',
 			},
+			{
+				accessorKey: 'uid',
+				header: 'action',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<div
+								className='actionBtn btn btn-lg btn-danger m-2'
+								onClick={() => handleDelete(cell.row.original.uid)}>
+								<FaRegTrashAlt />
+							</div>
+							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
+								<FaEdit />
+							</Link>
+						</>
+					);
+				},
+			}
 		],
 		[]
 	);
