@@ -168,7 +168,7 @@ const AllDataTable = () => {
 								onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
 							</div>
-							<Link className='actionBtn btn btn-lg btn-dark text-light' to="/category/update">
+							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/sub-category/update/${cell.row.original.uid}`}>
 								<FaEdit />
 							</Link>
 						</>

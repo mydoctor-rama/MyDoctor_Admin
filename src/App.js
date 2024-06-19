@@ -36,6 +36,7 @@ const SubCategoryList = lazy(() => import('./admin/Pages/SubCategorylist/SubCate
 const AddBanners = lazy(() => import('./admin/Pages/AddBanners/AddBanners'));
 const AllBanners = lazy(() => import('./admin/Pages/AllBanners/AllBanners'));
 const CategoryUpdate = lazy(() => import('./admin/Pages/CategoryUpdate/CategoryUpdate'));
+const SubCategoryUpdateForm = lazy(() => import('./admin/Pages/SubCategoryUpdate/SubCategoryUpdate'))
 
 function App() {
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -156,6 +157,10 @@ function App() {
 				{
 					path: '/admin/category/update/:uid',
 					element: <CategoryUpdate />,
+				},
+				{
+					path: '/admin/sub-category/update/:uid',
+					element: <SubCategoryUpdateForm />,
 				},
 				{
 					path: '/admin/sub-category/add',
