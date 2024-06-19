@@ -10,31 +10,7 @@ import { useParams } from 'react-router-dom';
 
 function CategoryUpdateForm() {
     const { uid } = useParams();
-    const fetchCategoryData = async (uid) => {
-        try{
-            const response = await fetch(`${config.backEndBaseUrl}api/category/${uid}`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-    
-            const result = await response.json();
-            if (!result.status) {
-                console.log(result)
-            } else {
-               
-                console.log(result)
-            }
-        }catch (error) {
-            console.error('Error adding data:', error);
-        }
-    }
-   
-
+  
 
 
     const [selectedIcon, setSelectedIcon] = useState('FaList');
@@ -48,6 +24,35 @@ function CategoryUpdateForm() {
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
     const IconMenuRef = useRef(null);
+
+    const fetchCategoryData = async (uid) => {
+        try{
+            const response = await fetch(`${config.backEndBaseUrl}api/category/${uid}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+    
+            const result = await response.json();
+            if (result.status) {
+                let category = result.data
+                setSelectedIcon(category.icon)
+                setIsActive(category.status)
+                setIsNewTag(category.new_tag)
+                setPreview(category.icon_img_path ? `${config.backEndBaseUrl}${category.icon_img_path}`: null)
+                setCategoryName(category.name)
+                console.log(result)
+            } else {
+                console.log(result)
+            }
+        }catch (error) {
+            console.error('Error adding data:', error);
+        }
+    }
 
     useEffect(() => {
         // Extract icon names from the imported icons
