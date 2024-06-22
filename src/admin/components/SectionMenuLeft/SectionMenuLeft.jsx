@@ -125,7 +125,7 @@ function SectionMenuLeft() {
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to="javascript:void(0);" className="menu-item-button">
+                                <Link to="/admin/notifications" className="menu-item-button">
                                     <div className="icon"><i className="icon-alert-octagon"></i></div>
                                     <div className="text">Notifications</div>
                                 </Link>
