@@ -130,9 +130,9 @@ const AllDataTable = () => {
 				header: 'Sub-Categories',
 				Cell: ({ cell }) => {
 					return (
-						<button className='btn btn-lg btn-success'>
+						<Link className='btn btn-lg btn-success' to={`/admin/sub-category/list/${cell.row.original.uid}`}>
 							View {cell.getValue()}
-						</button>
+						</Link>
 					);
 				},
 			},

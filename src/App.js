@@ -170,6 +170,10 @@ function App() {
 					path: '/admin/sub-category/list',
 					element: <SubCategoryList />,
 				},
+				{
+					path: '/admin/sub-category/list/:uid',
+					element: <SubCategoryList />,
+				},
 			],
 		},
 		{
