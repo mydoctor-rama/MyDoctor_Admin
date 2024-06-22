@@ -140,7 +140,7 @@ function BannerForm() {
                     <fieldset className="custom-category">
                         <div className="body-title">Banner Size Type</div>
                         <div className="custom-select-container" ref={SizeTypeMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenForSizeType(!isOpen)}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenForSizeType(!isOpenForSizeType)}>
                                 <span>{selectedSizeType}</span>
                             </div>
                             {isOpenForSizeType && (
@@ -159,7 +159,7 @@ function BannerForm() {
                     <fieldset className="custom-category">
                         <div className="body-title">Banner Position</div>
                         <div className="custom-select-container" ref={positionMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpen)}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpenForBannerPos)}>
                                 <span>{selectedBannerPos}</span>
                             </div>
                             {isOpenForBannerPos && (
