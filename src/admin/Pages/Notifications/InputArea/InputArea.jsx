@@ -121,7 +121,7 @@ const InputArea = ({ tab }) => {
 
 		try {
 
-			const response = await fetch(`${config.backEndBaseUrl}api/promotions`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/promotions/notification`, {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
