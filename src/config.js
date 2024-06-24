@@ -1,4 +1,4 @@
 export const config = {
-   frontEndBaseUrl : 'http://localhost:3000/',
-   backEndBaseUrl : 'http://localhost:5000/'
+   frontEndBaseUrl : 'http://185.199.53.116:3000/',
+   backEndBaseUrl : 'http://185.199.53.116:5000/'
 }
