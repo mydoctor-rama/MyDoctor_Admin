@@ -5,7 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
-import {readFileAsBase64} from '../../../utils/fileHandle'
+import { readFileAsBase64 } from '../../../utils/fileHandle'
 
 
 function BannerForm() {
@@ -39,23 +39,23 @@ function BannerForm() {
 
     const addBanner = async (event) => {
         event.preventDefault(); // Prevent default form submission
-        if(bannerName == ''){
+        if (bannerName == '') {
             toast.error('please add a banner title', {
                 position: 'top-center',
             });
-        }else if(selectedType == 'Select Banner Types'){
+        } else if (selectedType == 'Select Banner Types') {
             toast.error('please Select a banner Type', {
                 position: 'top-center',
             });
-        }else if(selectedBannerPos == 'Select Banner Position'){
+        } else if (selectedBannerPos == 'Select Banner Position') {
             toast.error('please Select a banner Position', {
                 position: 'top-center',
             });
-        }else if(images.length == 0){
+        } else if (images.length == 0) {
             toast.error('please Select banner image', {
                 position: 'top-center',
             });
-        }else{
+        } else {
             let img_arr = []
             await Promise.all(images.map(async (img, index) => {
                 const base64String = await readFileAsBase64(img.file);
@@ -65,8 +65,8 @@ function BannerForm() {
                 title: bannerName,
                 type: selectedType,
                 position: selectedBannerPos,
-                isActive: isActive,
-                img_arr: img_arr 
+                isActive: isActive ? 1 : 0,
+                img_arr: img_arr
             };
             try {
                 const response = await fetch(`${config.backEndBaseUrl}api/banner/add`, {
@@ -76,18 +76,18 @@ function BannerForm() {
                     },
                     body: JSON.stringify(bannerData)
                 });
-        
+
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
-        
+
                 const result = await response.json();
-                if(result.status){
+                if (result.status) {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
                     resetForm();
-                }else{
+                } else {
                     toast.error('Error uploading banner:', {
                         position: 'top-center',
                     });
@@ -114,7 +114,7 @@ function BannerForm() {
 
     useEffect(() => {
         setTypesList(["cover", "card", "carousel", "slider",]);
-        setBannerPosList(["Home"]);
+        setBannerPosList(["home"]);
     }, []);
 
     const handleSelectChange = (typeName) => {
@@ -168,15 +168,17 @@ function BannerForm() {
                                         // write your building UI
                                         <div className="upload__image-wrapper">
                                             <button
+                                                type='button'
                                                 style={isDragging ? { color: "red" } : null}
                                                 onClick={onImageUpload}
                                                 {...dragProps}
                                                 className='btn btn-lg btn-success p-4 m-4'
                                             >
-                                               Select banners
+                                                Select banners
                                             </button>
                                             &nbsp;
                                             <button
+                                                type='button'
                                                 style={imageList.length == 0 ? { display: 'none' } : {}}
                                                 className='btn btn-lg btn-danger p-4 m-2'
                                                 onClick={onImageRemoveAll}>
@@ -188,9 +190,11 @@ function BannerForm() {
                                                         <img src={image.data_url} alt="" width="100" />
                                                         <div className="image-item__btn-wrapper">
                                                             <button
+                                                                type='button'
                                                                 className='btn btn-lg btn-warning p-2 m-1'
                                                                 onClick={() => onImageUpdate(index)}>Update</button>
                                                             <button
+                                                                type='button'
                                                                 className='btn btn-lg btn-danger p-2 m-1'
                                                                 onClick={() => onImageRemove(index)}>Remove</button>
                                                         </div>

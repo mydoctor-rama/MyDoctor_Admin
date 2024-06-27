@@ -3,6 +3,7 @@ import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
+import AllDataTable from './AllDataTable';
 
 
 function AllBanners() {
@@ -32,8 +33,8 @@ function AllBanners() {
                                             <h3>All Banners</h3>
 
                                             <BreadCrumbs />
-
                                         </div>
+                                        <AllDataTable />
                                         {/*main-content-wrap */}
 
 
