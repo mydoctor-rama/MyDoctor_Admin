@@ -91,16 +91,25 @@
 
 .image-item__btn-wrapper {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     border: 1px solid lightgray;
-    padding: 2px;
+    padding: 10px;
     border-radius: 10px;
+    width: 200px;
+}
+.banner-img-input{
+    border: 1px solid lightgrey !important;
+    margin: 5px 0px 5px 0px;
 }
 
 .image-item img{
     width: 200px;
+}
+
+.btn_con{
+    margin-top: 10px;
 }
 
 .image-item{

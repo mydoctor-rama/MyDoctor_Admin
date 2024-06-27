@@ -6,6 +6,8 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import { config } from '../../../config';
 import { useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
 
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
@@ -14,7 +16,7 @@ function SubCategoryList() {
 
 	const getCategories = async () => {
 		try {
-			const response = await fetch(uid ?`${config.backEndBaseUrl}api/category/sub-category/${uid}` :`${config.backEndBaseUrl}api/category/childrens`, {
+			const response = await fetch(uid ? `${config.backEndBaseUrl}api/category/sub-category/${uid}` : `${config.backEndBaseUrl}api/category/childrens`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -60,7 +62,15 @@ function SubCategoryList() {
 										{/*  main-content-wrap */}
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
-												<h3>Sub category Count: <b>{subCategoryCount}</b></h3>
+												<h3>
+													<Link to="/admin/sub-category/add">
+														<button className='btn btn-lg btn-success' style={{ marginRight: 40, padding: 15 }}>
+															Add Sub Category
+														</button>
+													</Link>
+													Sub Category Count : <b>{subCategoryCount}</b>
+												</h3>
+
 												<BreadCrumbs />
 											</div>
 											{/*  all-category */}

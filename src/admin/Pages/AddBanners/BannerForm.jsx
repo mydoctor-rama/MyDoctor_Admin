@@ -7,67 +7,70 @@ import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
 
-
 function BannerForm() {
     const [selectedType, setSelectedType] = useState('Select Banner Types');
-    const [selectedBannerPos, setselectedBannerPos] = useState('Select Banner Position');
+    const [selectedBannerPos, setSelectedBannerPos] = useState('Select Banner Position');
     const [isOpen, setIsOpen] = useState(false);
     const [isOpenForBannerPos, setIsOpenForBannerPos] = useState(false);
     const [typeList, setTypesList] = useState([]);
-    const [BannerPosList, setBannerPosList] = useState([]);
+    const [bannerPosList, setBannerPosList] = useState([]);
     const [isActive, setIsActive] = useState(0);
     const [bannerName, setBannerTitle] = useState('');
-    const TypeMenuRef = useRef(null);
-    const positionMenuRef = useRef(null);
-    const [images, setImages] = React.useState([]);
+    const [images, setImages] = useState([]);
+    const [imageDetails, setImageDetails] = useState([]);
 
     const maxNumber = 69;
+    const TypeMenuRef = useRef(null);
+    const positionMenuRef = useRef(null);
+
     const onChange = (imageList, addUpdateIndex) => {
-        // data for submit
-        // console.log(imageList, addUpdateIndex);
         setImages(imageList);
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
     };
 
     const resetForm = () => {
-        setSelectedType('Select Banner Types')
-        setselectedBannerPos('Select Banner Position')
-        setIsActive(0)
-        setBannerTitle('')
-        setImages([])
-    }
+        setSelectedType('Select Banner Types');
+        setSelectedBannerPos('Select Banner Position');
+        setIsActive(0);
+        setBannerTitle('');
+        setImages([]);
+        setImageDetails([]);
+    };
 
+    const handleDetailChange = (index, field, value) => {
+        const newImageDetails = [...imageDetails];
+        newImageDetails[index][field] = value;
+        setImageDetails(newImageDetails);
+    };
 
     const addBanner = async (event) => {
-        event.preventDefault(); // Prevent default form submission
-        if (bannerName == '') {
-            toast.error('please add a banner title', {
-                position: 'top-center',
-            });
-        } else if (selectedType == 'Select Banner Types') {
-            toast.error('please Select a banner Type', {
-                position: 'top-center',
-            });
-        } else if (selectedBannerPos == 'Select Banner Position') {
-            toast.error('please Select a banner Position', {
-                position: 'top-center',
-            });
-        } else if (images.length == 0) {
-            toast.error('please Select banner image', {
-                position: 'top-center',
-            });
+        event.preventDefault();
+        if (bannerName === '') {
+            toast.error('Please add a banner title', { position: 'top-center' });
+        } else if (selectedType === 'Select Banner Types') {
+            toast.error('Please select a banner type', { position: 'top-center' });
+        } else if (selectedBannerPos === 'Select Banner Position') {
+            toast.error('Please select a banner position', { position: 'top-center' });
+        } else if (images.length === 0) {
+            toast.error('Please select banner images', { position: 'top-center' });
         } else {
-            let img_arr = []
-            await Promise.all(images.map(async (img, index) => {
+            const imgArr = await Promise.all(images.map(async (img) => {
                 const base64String = await readFileAsBase64(img.file);
-                img_arr[index] = base64String;
+                return base64String;
             }));
+
             const bannerData = {
                 title: bannerName,
                 type: selectedType,
                 position: selectedBannerPos,
                 isActive: isActive ? 1 : 0,
-                img_arr: img_arr
+                images: imgArr.map((img, index) => ({
+                    base64: img,
+                    title: imageDetails[index].title,
+                    linkText: imageDetails[index].linkText
+                }))
             };
+
             try {
                 const response = await fetch(`${config.backEndBaseUrl}api/banner/add`, {
                     method: 'POST',
@@ -83,37 +86,28 @@ function BannerForm() {
 
                 const result = await response.json();
                 if (result.status) {
-                    toast.success(result.message, {
-                        position: 'top-center',
-                    });
+                    toast.success(result.message, { position: 'top-center' });
                     resetForm();
                 } else {
-                    toast.error('Error uploading banner:', {
-                        position: 'top-center',
-                    });
+                    toast.error('Error uploading banner', { position: 'top-center' });
                 }
             } catch (error) {
                 console.error('Error uploading banner:', error);
-                toast.error('Internal server error', {
-                    position: 'top-center',
-                });
+                toast.error('Internal server error', { position: 'top-center' });
             }
         }
-
     };
 
     const onBannerNameChange = (event) => {
         setBannerTitle(event.target.value);
     };
 
-
     const handleIsActiveCheckboxChange = () => {
         setIsActive(!isActive);
     };
 
-
     useEffect(() => {
-        setTypesList(["cover", "card", "carousel", "slider",]);
+        setTypesList(["cover", "card", "carousel", "slider"]);
         setBannerPosList(["home"]);
     }, []);
 
@@ -122,11 +116,10 @@ function BannerForm() {
         setIsOpen(false);
     };
     const handleSelectBannerPosChange = (bannerTypes) => {
-        setselectedBannerPos(bannerTypes);
+        setSelectedBannerPos(bannerTypes);
         setIsOpenForBannerPos(false);
     };
 
-    // Dropdown menu close on outside click
     useOutsideClickListener(TypeMenuRef, () => {
         setIsOpen(false);
     });
@@ -165,7 +158,6 @@ function BannerForm() {
                                         isDragging,
                                         dragProps
                                     }) => (
-                                        // write your building UI
                                         <div className="upload__image-wrapper">
                                             <button
                                                 type='button'
@@ -179,25 +171,52 @@ function BannerForm() {
                                             &nbsp;
                                             <button
                                                 type='button'
-                                                style={imageList.length == 0 ? { display: 'none' } : {}}
+                                                style={imageList.length === 0 ? { display: 'none' } : {}}
                                                 className='btn btn-lg btn-danger p-4 m-2'
-                                                onClick={onImageRemoveAll}>
+                                                onClick={onImageRemoveAll}
+                                            >
                                                 Remove all images
                                             </button>
-                                            <div className='prv_img  m-2'>
+                                            <div className='prv_img m-2 '>
                                                 {imageList.map((image, index) => (
                                                     <div key={index} className="image-item">
                                                         <img src={image.data_url} alt="" width="100" />
                                                         <div className="image-item__btn-wrapper">
-                                                            <button
-                                                                type='button'
-                                                                className='btn btn-lg btn-warning p-2 m-1'
-                                                                onClick={() => onImageUpdate(index)}>Update</button>
-                                                            <button
-                                                                type='button'
-                                                                className='btn btn-lg btn-danger p-2 m-1'
-                                                                onClick={() => onImageRemove(index)}>Remove</button>
+                                                            <h4 align="left">Position : {index + 1}</h4>
+                                                            <div>
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} Title`}
+                                                                    value={imageDetails[index]?.title || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
+                                                                />
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} Link`}
+                                                                    value={imageDetails[index]?.linkText || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                />
+                                                            </div>
+                                                            <div className='btn_con'>
+                                                                <button
+                                                                    type='button'
+                                                                    className='btn btn-lg btn-secondary p-2 m-1'
+                                                                    onClick={() => onImageUpdate(index)}
+                                                                >
+                                                                    Update
+                                                                </button>
+                                                                <button
+                                                                    type='button'
+                                                                    className='btn btn-lg btn-danger p-2 m-1'
+                                                                    onClick={() => onImageRemove(index)}
+                                                                >
+                                                                    Remove
+                                                                </button>
+                                                            </div>
                                                         </div>
+
                                                     </div>
                                                 ))}
                                             </div>
@@ -229,15 +248,15 @@ function BannerForm() {
                     <fieldset className="custom-category">
                         <div className="body-title">Banner Position</div>
                         <div className="custom-select-container" ref={positionMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpen)}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpenForBannerPos)}>
                                 <span>{selectedBannerPos}</span>
                             </div>
                             {isOpenForBannerPos && (
                                 <div className="custom-dropdown-menu">
                                     <ul className="custom-dropdown-list">
-                                        {BannerPosList.map((PosType) => (
-                                            <li key={PosType} onClick={() => handleSelectBannerPosChange(PosType)} className="custom-dropdown-item">
-                                                <span>{PosType}</span>
+                                        {bannerPosList.map((posType) => (
+                                            <li key={posType} onClick={() => handleSelectBannerPosChange(posType)} className="custom-dropdown-item">
+                                                <span>{posType}</span>
                                             </li>
                                         ))}
                                     </ul>

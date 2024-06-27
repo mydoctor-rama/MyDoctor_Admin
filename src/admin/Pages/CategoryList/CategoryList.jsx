@@ -5,6 +5,7 @@ import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import { config } from '../../../config';
+import { Link } from 'react-router-dom';
 
 
 
@@ -62,7 +63,14 @@ function CategoryList() {
 										{/* main-content-wrap */}
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
-												<h3>All category Count : <b>{categoryCount}</b></h3>
+												<h3>
+													<Link to="/admin/category/add">
+														<button className='btn btn-lg btn-success' style={{ marginRight: 40, padding: 15 }}>
+															Add Category
+														</button>
+													</Link>
+													All Category Count : <b>{categoryCount}</b>
+												</h3>
 												<BreadCrumbs />
 											</div>
 											<AllDataTable />

@@ -107,12 +107,12 @@ function SectionMenuLeft() {
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
-                                        <Link to="/admin/add/banners" className="">
+                                        <Link to="/admin/banner/add" className="">
                                             <div className="text">Add Banners</div>
                                         </Link>
                                     </li>
                                     <li className="sub-menu-item">
-                                        <Link to="/admin/all/banners" className="">
+                                        <Link to="/admin/banner/list" className="">
                                             <div className="text">All Banners</div>
                                         </Link>
                                     </li>

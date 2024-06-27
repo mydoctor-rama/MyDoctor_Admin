@@ -136,11 +136,11 @@ function App() {
 					element: <StoreList />,
 				},
 				{
-					path: '/admin/add/banners',
+					path: '/admin/banner/add',
 					element: <AddBanners />,
 				},
 				{
-					path: '/admin/all/banners',
+					path: '/admin/banner/list',
 					element: <AllBanners />,
 				},
 				{
