@@ -6,6 +6,7 @@ import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+import {readFileAsBase64} from '../../../utils/fileHandle'
 
 
 function CategoryForm() {
@@ -95,19 +96,8 @@ function CategoryForm() {
         }
     };
 
-    // Helper function to read file as Base64
-    const readFileAsBase64 = (file) => {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = () => {
-                resolve(reader.result.split(',')[1]); // Extract base64 string
-            };
-            reader.onerror = (error) => {
-                reject(error);
-            };
-        });
-    };
+
+   
 
     const resetForm = () => {
         setSelectedCategories('Categories')
