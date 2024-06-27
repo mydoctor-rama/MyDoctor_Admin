@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './bannerForm.css';
-// import { config } from '../../../config';
-// import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
+import {readFileAsBase64} from '../../../utils/fileHandle'
+
 
 function BannerForm() {
     const [selectedType, setSelectedType] = useState('Select Banner Types');
@@ -14,7 +15,7 @@ function BannerForm() {
     const [isOpenForBannerPos, setIsOpenForBannerPos] = useState(false);
     const [typeList, setTypesList] = useState([]);
     const [BannerPosList, setBannerPosList] = useState([]);
-    const [isActive, setIsActive] = useState(1);
+    const [isActive, setIsActive] = useState(0);
     const [bannerName, setBannerTitle] = useState('');
     const TypeMenuRef = useRef(null);
     const positionMenuRef = useRef(null);
@@ -23,41 +24,82 @@ function BannerForm() {
     const maxNumber = 69;
     const onChange = (imageList, addUpdateIndex) => {
         // data for submit
-        console.log(imageList, addUpdateIndex);
+        // console.log(imageList, addUpdateIndex);
         setImages(imageList);
     };
+
+    const resetForm = () => {
+        setSelectedType('Select Banner Types')
+        setselectedBannerPos('Select Banner Position')
+        setIsActive(0)
+        setBannerTitle('')
+        setImages([])
+    }
 
 
     const addBanner = async (event) => {
         event.preventDefault(); // Prevent default form submission
-    
-        const formData = new FormData();
-        formData.append('title', bannerName);
-        formData.append('type', selectedType);
-        formData.append('position', selectedBannerPos);
-        formData.append('isActive', isActive);
-    
-        images.forEach((image, index) => {
-            formData.append(`image${index}`, image.file);
-        });
-    
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/banner/add`, {
-                method: 'POST',
-                body: formData
+        if(bannerName == ''){
+            toast.error('please add a banner title', {
+                position: 'top-center',
             });
-    
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+        }else if(selectedType == 'Select Banner Types'){
+            toast.error('please Select a banner Type', {
+                position: 'top-center',
+            });
+        }else if(selectedBannerPos == 'Select Banner Position'){
+            toast.error('please Select a banner Position', {
+                position: 'top-center',
+            });
+        }else if(images.length == 0){
+            toast.error('please Select banner image', {
+                position: 'top-center',
+            });
+        }else{
+            let img_arr = []
+            await Promise.all(images.map(async (img, index) => {
+                const base64String = await readFileAsBase64(img.file);
+                img_arr[index] = base64String;
+            }));
+            const bannerData = {
+                title: bannerName,
+                type: selectedType,
+                position: selectedBannerPos,
+                isActive: isActive,
+                img_arr: img_arr 
+            };
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bannerData)
+                });
+        
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+        
+                const result = await response.json();
+                if(result.status){
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    resetForm();
+                }else{
+                    toast.error('Error uploading banner:', {
+                        position: 'top-center',
+                    });
+                }
+            } catch (error) {
+                console.error('Error uploading banner:', error);
+                toast.error('Internal server error', {
+                    position: 'top-center',
+                });
             }
-    
-            const result = await response.json();
-            console.log(result);
-            // Optionally, show a success message or handle the result as needed
-        } catch (error) {
-            console.error('Error uploading banner:', error);
-            // Optionally, show an error message or handle the error as needed
         }
+
     };
 
     const onBannerNameChange = (event) => {
@@ -95,7 +137,7 @@ function BannerForm() {
 
     return (
         <>
-            {/* <ToastContainer /> */}
+            <ToastContainer />
             <div className="wg-box">
                 <form className="form-new-product form-style-1" onSubmit={addBanner}>
                     <fieldset className="name">
