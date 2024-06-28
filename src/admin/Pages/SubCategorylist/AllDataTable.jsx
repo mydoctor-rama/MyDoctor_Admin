@@ -108,9 +108,13 @@ const AllDataTable = () => {
 
 	const columns = useMemo(
 		() => [
+			// {
+			// 	accessorKey: 'uid',
+			// 	header: 'Id',
+			// },
 			{
-				accessorKey: 'uid',
-				header: 'Id',
+				accessorKey: 'Sub_Categories_No',
+				header: 'Sub Categories No.',
 			},
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
@@ -125,12 +129,22 @@ const AllDataTable = () => {
 				},
 			},
 			{
-				accessorKey: 'name', // Assuming 'icon' is a property in your data
-				header: 'Name',
+				accessorKey: 'cover_image', 
+				header: 'Cover Image',
 			},
 			{
-				accessorKey: 'sub_categories',
-				header: 'Sub-Categories',
+				accessorKey: 'name', // Assuming 'icon' is a property in your data
+				header: 'Sub Categories Name',
+			},
+			{
+				accessorKey: 'categories',
+				header: 'Categories',
+			},
+			{
+				// accessorKey: 'sub_categories',
+				// header: 'Sub-Categories',
+				accessorKey: 'store_view',
+				header: 'Store View',
 				Cell: ({ cell }) => {
 					return (
 						<button className='btn btn-lg btn-success'>
@@ -185,6 +199,12 @@ const AllDataTable = () => {
 	const table = useMaterialReactTable({
 		columns,
 		data: categoryList,
+		enableFullScreenToggle: false,
+		// enableDensityToggle: false,
+		enableColumnFilters: false,
+		enableColumnActions: false,
+		enableHiding: false,
+		enableSorting: false,
 	});
 
 	return (

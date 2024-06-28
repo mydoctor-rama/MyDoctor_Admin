@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import AllDataTable from './AllDataTable';
-import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
+// import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import { config } from '../../../config';
@@ -71,7 +71,7 @@ function CategoryList() {
 														</button>
 													</Link>
 												</h3>
-												<BreadCrumbs />
+												{/* <BreadCrumbs /> */}
 											</div>
 											<AllDataTable />
 										</div>

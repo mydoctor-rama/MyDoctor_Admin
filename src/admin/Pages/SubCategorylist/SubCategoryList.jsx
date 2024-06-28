@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
+// import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import AllDataTable from './AllDataTable';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
@@ -71,7 +71,7 @@ function SubCategoryList() {
 													</Link>
 												</h3>
 
-												<BreadCrumbs />
+												{/* <BreadCrumbs /> */}
 											</div>
 											{/*  all-category */}
 											<div className="wg-box">
