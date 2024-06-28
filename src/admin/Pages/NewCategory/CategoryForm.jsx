@@ -1,25 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
-import * as Icons from 'react-icons/fa';
-import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
+import React, { useState, useRef } from 'react';
+// import * as Icons from 'react-icons/fa';
+// import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
 import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import useOutsideClickListener from '../../customhook/useOutsideClickListener';
-import {readFileAsBase64} from '../../../utils/fileHandle'
+// import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+import { readFileAsBase64 } from '../../../utils/fileHandle'
+import { useNavigate } from 'react-router-dom';
 
 function CategoryForm() {
-    const [selectedIcon, setSelectedIcon] = useState('FaList');
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [iconsList, setIconsList] = useState([]);
+    // const [selectedIcon, setSelectedIcon] = useState('FaList');
+    // const [isOpen, setIsOpen] = useState(false);
+    // const [searchTerm, setSearchTerm] = useState('');
+    // const [iconsList, setIconsList] = useState([]);
     const [isActive, setIsActive] = useState(1);
     const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
-    const IconMenuRef = useRef(null);
+    // const IconMenuRef = useRef(null);
+    const navigate = useNavigate();
 
 
     const addCategory = async (event) => {
@@ -35,14 +37,14 @@ function CategoryForm() {
                 // Create JSON object with file as base64 string
                 jsonData = {
                     file: fileData,
-                    icon: selectedIcon,
+                    // icon: selectedIcon,
                     name: categoryName,
                     new_tag: isNewTag,
                     status: isActive
                 };
             } else {
                 jsonData = {
-                    icon: selectedIcon,
+                    // icon: selectedIcon,
                     name: categoryName,
                     new_tag: isNewTag,
                     status: isActive
@@ -72,6 +74,7 @@ function CategoryForm() {
                     position: 'top-center',
                 });
                 resetForm();
+                navigate('/admin/category/list');
             }
 
         } catch (error) {
@@ -82,9 +85,9 @@ function CategoryForm() {
    
 
     const resetForm = () => {
-        setSelectedIcon('FaList');
-        setIsOpen(false);
-        setSearchTerm('');
+        // setSelectedIcon('FaList');
+        // setIsOpen(false);
+        // setSearchTerm('');
         setIsActive(1);
         setIsNewTag(1);
         setFile(null);
@@ -122,29 +125,29 @@ function CategoryForm() {
         setIsNewTag(!isNewTag);
     };
 
-    useEffect(() => {
+    // useEffect(() => {
         // Extract icon names from the imported icons
-        const iconNames = Object.keys(Icons);
-        setIconsList(iconNames);
-    }, []);
+        // const iconNames = Object.keys(Icons);
+        // setIconsList(iconNames);
+    // }, []);
 
-    const handleSelectChange = (iconName) => {
-        setSelectedIcon(iconName);
-        setIsOpen(false);
-    };
+    // const handleSelectChange = (iconName) => {
+    //     setSelectedIcon(iconName);
+    //     setIsOpen(false);
+    // };
 
-    const handleSearchChange = (event) => {
-        setSearchTerm(event.target.value);
-    };
+    // const handleSearchChange = (event) => {
+    //     setSearchTerm(event.target.value);
+    // };
 
-    const filteredIconsList = iconsList.filter(iconName =>
-        iconName.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // const filteredIconsList = iconsList.filter(iconName =>
+    //     iconName.toLowerCase().includes(searchTerm.toLowerCase())
+    // );
 
     // Dropdown menu close on outside click
-    useOutsideClickListener(IconMenuRef, () => {
-        setIsOpen(false);
-    })
+    // useOutsideClickListener(IconMenuRef, () => {
+    //     setIsOpen(false);
+    // })
 
     return (
         <>
@@ -175,7 +178,7 @@ function CategoryForm() {
                             </div>
                         </div>
                     </fieldset>
-                    <fieldset className="custom-category">
+                    {/* <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
                         <div className="custom-select-container" ref={IconMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
@@ -199,7 +202,7 @@ function CategoryForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
                     <fieldset>
                         <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
                         <label className="switch">

@@ -1,24 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react';
-import * as Icons from 'react-icons/fa';
-import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
+// import * as Icons from 'react-icons/fa';
+// import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
 import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import {readFileAsBase64} from '../../../utils/fileHandle'
+import { useNavigate } from 'react-router-dom';
 
 
 function CategoryForm() {
     const [searchCategories, setSearchCategories] = useState('');
-    const [selectedCategories, setSelectedCategories] = useState('Categories');
+    const [selectedCategories, setSelectedCategories] = useState('Select category');
     const [selectedCategoriesUid, setSelectedCategoriesUid] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
-    const [selectedIcon, setSelectedIcon] = useState('FaList');
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [iconsList, setIconsList] = useState([]);
+    // const [selectedIcon, setSelectedIcon] = useState('FaList');
+    // const [isOpen, setIsOpen] = useState(false);
+    // const [searchTerm, setSearchTerm] = useState('');
+    // const [iconsList, setIconsList] = useState([]);
     const [isActive, setIsActive] = useState(1);
     const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
@@ -28,8 +29,10 @@ function CategoryForm() {
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
     const coverImageInputRef = useRef(null);
-    const IconMenuRef = useRef(null);
+    // const IconMenuRef = useRef(null);
     const CategoryMenuRef = useRef(null);
+
+    const navigate = useNavigate();
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
@@ -59,7 +62,7 @@ function CategoryForm() {
                     file: fileData,
                     coverFile: coverFileData,
                     parent_id:selectedCategoriesUid,
-                    icon: selectedIcon,
+                    // icon: selectedIcon,
                     name: categoryName,
                     new_tag: isNewTag,
                     status: isActive
@@ -88,6 +91,8 @@ function CategoryForm() {
                         position: 'top-center',
                     });
                     resetForm();
+                    navigate('/admin/sub-category/list');
+
                 }
             }
 
@@ -102,9 +107,9 @@ function CategoryForm() {
     const resetForm = () => {
         setSelectedCategories('Categories')
         setSelectedCategoriesUid('')
-        setSelectedIcon('FaList');
-        setIsOpen(false);
-        setSearchTerm('');
+        // setSelectedIcon('FaList');
+        // setIsOpen(false);
+        // setSearchTerm('');
         setIsActive(1);
         setIsNewTag(1);
         setFile(null);
@@ -185,8 +190,8 @@ function CategoryForm() {
 
     useEffect(() => {
         // Extract icon names from the imported icons
-        const iconNames = Object.keys(Icons);
-        setIconsList(iconNames);
+        // const iconNames = Object.keys(Icons);
+        // setIconsList(iconNames);
         fetchCategories(); // Invoke the async function inside useEffect
 
     }, []);
@@ -205,23 +210,23 @@ function CategoryForm() {
         setIsOpenCategoriesList(false);
     };
 
-    const handleSelectChange = (iconName) => {
-        setSelectedIcon(iconName);
-        setIsOpen(false);
-    };
+    // const handleSelectChange = (iconName) => {
+    //     setSelectedIcon(iconName);
+    //     setIsOpen(false);
+    // };
 
-    const handleSearchChange = (event) => {
-        setSearchTerm(event.target.value);
-    };
+    // const handleSearchChange = (event) => {
+    //     setSearchTerm(event.target.value);
+    // };
 
-    const filteredIconsList = iconsList.filter(iconName =>
-        iconName.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // const filteredIconsList = iconsList.filter(iconName =>
+    //     iconName.toLowerCase().includes(searchTerm.toLowerCase())
+    // );
 
     // Dropdown menu close on outside click
-    useOutsideClickListener(IconMenuRef, () => {
-        setIsOpen(false);
-    })
+    // useOutsideClickListener(IconMenuRef, () => {
+    //     setIsOpen(false);
+    // })
     useOutsideClickListener(CategoryMenuRef, () => {
         setIsOpenCategoriesList(false);
     })
@@ -297,7 +302,7 @@ function CategoryForm() {
                             </div>
                         </div>
                     </fieldset>
-                    <fieldset className="custom-category">
+                    {/* <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
                         <div className="custom-select-container" ref={IconMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
@@ -320,7 +325,7 @@ function CategoryForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
                     <fieldset>
                         <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
                         <label className="switch">
