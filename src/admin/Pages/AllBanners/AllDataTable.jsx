@@ -18,7 +18,7 @@ const AllDataTable = () => {
 			setStatus(!status);
 			const newStatus = !status;
 			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+				const response = await fetch(`${config.backEndBaseUrl}api/banner/update/status/${uid}`, {
 					method: 'PUT',
 					headers: {
 						'Content-Type': 'application/json',
@@ -53,7 +53,7 @@ const AllDataTable = () => {
 					label: 'Yes',
 					onClick: async () => {
 						try {
-							const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+							const response = await fetch(`${config.backEndBaseUrl}api/banner/delete/${uid}`, {
 								method: 'DELETE',
 								headers: {
 									'Content-Type': 'application/json',
@@ -127,7 +127,7 @@ const AllDataTable = () => {
 				header: 'Banners',
 				Cell: ({ cell }) => {
 					return (
-						<Link className='btn btn-lg btn-success'>
+						<Link className='btn btn-lg btn-success' to={`/admin/banner/images/${cell.row.original.uid}`}>
 							View Images
 						</Link>
 					);

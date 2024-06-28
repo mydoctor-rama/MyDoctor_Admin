@@ -63,12 +63,12 @@ function SubCategoryList() {
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
 												<h3>
+													<span style={{ marginRight: 40}}>Sub Category Count : <b>{subCategoryCount}</b></span>
 													<Link to="/admin/sub-category/add">
-														<button className='btn btn-lg btn-success' style={{ marginRight: 40, padding: 15 }}>
+														<button className='btn btn-lg btn-success' style={{ padding: 15 }}>
 															Add Sub Category
 														</button>
 													</Link>
-													Sub Category Count : <b>{subCategoryCount}</b>
 												</h3>
 
 												<BreadCrumbs />

@@ -60,12 +60,13 @@ function AllBanners() {
                                     <div class="main-content-inner">
                                         <div class="flex items-center flex-wrap justify-between gap20 mb-27">
                                             <h3>
+                                                <span style={{marginRight : 40}}>All Banners Count : {bannersCount}</span>
                                                 <Link to="/admin/banner/add">
-                                                    <button className='btn btn-lg btn-success' style={{marginRight : 40, padding: 15}}> 
+                                                    <button className='btn btn-lg btn-success' style={{padding: 15}}> 
                                                         Add Banner
                                                     </button>
                                                 </Link> 
-                                                All Banners Count : {bannersCount}
+                                                
                                             </h3>
 
                                             <BreadCrumbs />

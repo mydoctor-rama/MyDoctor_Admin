@@ -64,12 +64,12 @@ function CategoryList() {
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
 												<h3>
+													<span style={{marginRight : 40}}>All Category Count : <b>{categoryCount}</b></span>
 													<Link to="/admin/category/add">
 														<button className='btn btn-lg btn-success' style={{ marginRight: 40, padding: 15 }}>
 															Add Category
 														</button>
 													</Link>
-													All Category Count : <b>{categoryCount}</b>
 												</h3>
 												<BreadCrumbs />
 											</div>
