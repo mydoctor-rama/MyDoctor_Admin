@@ -7,8 +7,11 @@ import { Link } from 'react-router-dom';
 import { FaEdit , FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
+import { useParams } from 'react-router-dom';
+
 const AllDataTable = () => {
 	const [categoryList, setCategoryList] = useState([]);
+	const { uid } = useParams();
 
 	const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
 		const [status, setStatus] = useState(initialStatus);
@@ -77,7 +80,7 @@ const AllDataTable = () => {
 
 	const getCategories = async () => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/category/childrens`, {
+			const response = await fetch(uid ?`${config.backEndBaseUrl}api/category/sub-category/${uid}` :`${config.backEndBaseUrl}api/category/childrens`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},

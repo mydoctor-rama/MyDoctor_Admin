@@ -1,12 +1,46 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import AllDataTable from './AllDataTable';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
+import { config } from '../../../config';
+import { useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
 
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
+	const [subCategoryCount, setSubCategoryCount] = useState(0);
+	const { uid } = useParams();
+
+	const getCategories = async () => {
+		try {
+			const response = await fetch(uid ? `${config.backEndBaseUrl}api/category/sub-category/${uid}` : `${config.backEndBaseUrl}api/category/childrens`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (!result.status) {
+				throw new Error(`Error: ${result.message}`);
+			} else {
+				setSubCategoryCount(result.data.length);
+			}
+		} catch (error) {
+			console.error('Fetching categories failed', error);
+		}
+	};
+
+	useEffect(() => {
+		getCategories();
+	}, []);
 
 	return (
 		<>
@@ -28,7 +62,15 @@ function SubCategoryList() {
 										{/*  main-content-wrap */}
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
-												<h3>All sub category</h3>
+												<h3>
+													<Link to="/admin/sub-category/add">
+														<button className='btn btn-lg btn-success' style={{ marginRight: 40, padding: 15 }}>
+															Add Sub Category
+														</button>
+													</Link>
+													Sub Category Count : <b>{subCategoryCount}</b>
+												</h3>
+
 												<BreadCrumbs />
 											</div>
 											{/*  all-category */}

@@ -28,7 +28,7 @@ function Header() {
                         <div className="button-show-hide" style={{display: isSidebar ? 'none' : 'block'}} onClick={toggle}>
                             <i className="icon-menu-left"></i>
                         </div>
-                        <form className="form-search flex-grow">
+                        {/* <form className="form-search flex-grow">
                             <fieldset className="name">
                                 <input type="text" placeholder="Search here..." className="show-search" name="name" tabIndex="2" value="" aria-required="true" required="" />
                             </fieldset>
@@ -146,10 +146,10 @@ function Header() {
                                     </li>
                                 </ul>
                             </div>
-                        </form>
+                        </form> */}
                     </div>
                     <div className="header-grid">
-                        <div className="header-item country">
+                        {/* <div className="header-item country">
                             <select className="image-select no-text">
                                 <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/3.png`}>IND</option>
                                 <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/1.png`}>ENG</option>
@@ -230,12 +230,12 @@ function Header() {
                                 </ul>
                             </div>
                         </div>
-
                         <div className="header-item button-zoom-maximize">
                             <div className="">
                                 <i className="icon-maximize"></i>
                             </div>
-                        </div>
+                        </div> */}
+
                         <div className="popup-wrap user type-header">
                             <div className="dropdown">
                                 <button className="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
@@ -258,7 +258,7 @@ function Header() {
                                             <div className="body-title-2">Account</div>
                                         </Link>
                                     </li>
-                                    <li>
+                                    {/* <li>
                                         <Link to="setting.html" className="user-item">
                                             <div className="icon">
                                                 <i className="icon-settings"></i>
@@ -273,7 +273,7 @@ function Header() {
                                             </div>
                                             <div className="body-title-2">Support</div>
                                         </Link>
-                                    </li>
+                                    </li> */}
                                     <li>
                                         <Link to="" className="user-item" onClick={()=>handleLogout()}>
                                             <div className="icon">

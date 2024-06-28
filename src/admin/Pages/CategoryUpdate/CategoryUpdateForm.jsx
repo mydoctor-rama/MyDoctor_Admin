@@ -61,7 +61,7 @@ function CategoryUpdateForm() {
         fetchCategoryData(uid)
     }, []);
 
-    const addCategory = async (event) => {
+    const updateCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
 
         let jsonData;
@@ -89,8 +89,8 @@ function CategoryUpdateForm() {
             }
 
             // Send the request
-            const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
-                method: 'POST',
+            const response = await fetch(`${config.backEndBaseUrl}api/category/update/${uid}`, {
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -110,7 +110,7 @@ function CategoryUpdateForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
-                resetForm();
+                fetchCategoryData(uid)
             }
 
         } catch (error) {
@@ -197,7 +197,7 @@ function CategoryUpdateForm() {
         <>
             <ToastContainer />
             <div className="wg-box">
-                <form className="form-new-product form-style-1" onSubmit={addCategory}>
+                <form className="form-new-product form-style-1" onSubmit={updateCategory}>
                     <fieldset className="name">
                         <div className="body-title">Category name <span className="tf-color-1">*</span></div>
                         <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />

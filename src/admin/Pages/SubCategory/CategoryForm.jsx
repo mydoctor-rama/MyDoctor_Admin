@@ -6,6 +6,7 @@ import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+import {readFileAsBase64} from '../../../utils/fileHandle'
 
 
 function CategoryForm() {
@@ -95,19 +96,8 @@ function CategoryForm() {
         }
     };
 
-    // Helper function to read file as Base64
-    const readFileAsBase64 = (file) => {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = () => {
-                resolve(reader.result.split(',')[1]); // Extract base64 string
-            };
-            reader.onerror = (error) => {
-                reject(error);
-            };
-        });
-    };
+
+   
 
     const resetForm = () => {
         setSelectedCategories('Categories')
@@ -245,7 +235,7 @@ function CategoryForm() {
                 <form className="form-new-product form-style-1" onSubmit={addCategory}>
                     <fieldset className="name">
                         <div className="body-title">Sub Category name <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />
+                        <input className="flex-grow" type="text" placeholder="Sub Category name" value={categoryName} onChange={onCategoryNameChange} />
                     </fieldset>
                     <fieldset className="name">
                         <div className="body-title">Choose Category<span className="tf-color-1">*</span></div>

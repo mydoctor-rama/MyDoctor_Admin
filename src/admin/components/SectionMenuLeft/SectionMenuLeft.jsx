@@ -103,36 +103,36 @@ function SectionMenuLeft() {
                             <li className={`menu-item has-children ${isActiveBanner ? 'active' : ''}`} onClick={()=>toggleSubMenu(isActiveBanner, setIsActiveBanner)}>
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-flag"></i></div>
-                                    <div className="text">Banners</div>
+                                    <div className="text">Promotion</div>
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
-                                        <Link to="/admin/add/banners" className="">
+                                        <Link to="/admin/banner/add" className="">
                                             <div className="text">Add Banners</div>
                                         </Link>
                                     </li>
                                     <li className="sub-menu-item">
-                                        <Link to="/admin/all/banners" className="">
+                                        <Link to="/admin/banner/list" className="">
                                             <div className="text">All Banners</div>
                                         </Link>
                                     </li>
                                 </ul>
                             </li>
-                            <li className="menu-item ">
+                            {/* <li className="menu-item ">
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-file"></i></div>
                                     <div className="text">Promotion</div>
                                 </Link>
-                            </li>
+                            </li> */}
                             <li className="menu-item">
-                                <Link to="javascript:void(0);" className="menu-item-button">
+                                <Link to="/admin/notifications" className="menu-item-button">
                                     <div className="icon"><i className="icon-alert-octagon"></i></div>
                                     <div className="text">Notifications</div>
                                 </Link>
                             </li>
                         </ul>
                     </div>
-                    <div className="center-item">
+                    {/* <div className="center-item">
                         <div className="center-heading">Support</div>
                         <ul className="menu-list">
                             <li className="menu-item">
@@ -189,7 +189,7 @@ function SectionMenuLeft() {
                                 <Link to="#"><i className="icon-instagram"></i></Link>
                             </li>
                         </ul>
-                    </div>
+                    </div> */}
                 </div>
                 <div className="bot text-center">
                     <div className="wrap">

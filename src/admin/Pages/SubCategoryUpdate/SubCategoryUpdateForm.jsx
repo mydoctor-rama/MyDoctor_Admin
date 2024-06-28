@@ -54,7 +54,7 @@ function SubCategoryUpdateForm() {
                 setCoverImagePreview(category.cover_img_path? `${config.backEndBaseUrl}${category.cover_img_path}`: null)
                 setCategoryName(category.name)
                 setSelectedCategories(category.parent_name)
-                setSelectedCategoriesUid(category.parent_uid)
+                setSelectedCategoriesUid(category.parent_id)
                 console.log(result)
             } else {
                 console.log(result)
@@ -72,7 +72,7 @@ function SubCategoryUpdateForm() {
     }, []);
 
 
-    const addCategory = async (event) => {
+    const updateCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
 
         let jsonData;
@@ -107,8 +107,8 @@ function SubCategoryUpdateForm() {
                 };
     
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
-                    method: 'POST',
+                const response = await fetch(`${config.backEndBaseUrl}api/category/update/${uid}`, {
+                    method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -128,7 +128,7 @@ function SubCategoryUpdateForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
-                    resetForm();
+                    fetchCategoryData(uid);    
                 }
             }
 
@@ -278,7 +278,7 @@ function SubCategoryUpdateForm() {
         <>
             <ToastContainer />
             <div className="wg-box">
-                <form className="form-new-product form-style-1" onSubmit={addCategory}>
+                <form className="form-new-product form-style-1" onSubmit={updateCategory}>
                     <fieldset className="name">
                         <div className="body-title">Sub Category name <span className="tf-color-1">*</span></div>
                         <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />

@@ -1,97 +1,136 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './bannerForm.css';
-// import { config } from '../../../config';
-// import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
-
+import ImageUploading from "react-images-uploading";
+import { config } from '../../../config';
+import { readFileAsBase64 } from '../../../utils/fileHandle'
 
 function BannerForm() {
     const [selectedType, setSelectedType] = useState('Select Banner Types');
-    const [selectedSizeType, setSelectedSizeType] = useState('Select Size Types');
-    const [selectedBannerPos, setselectedBannerPos] = useState('Select Banner Position');
+    const [selectedBannerPos, setSelectedBannerPos] = useState('Select Banner Position');
     const [isOpen, setIsOpen] = useState(false);
-    const [isOpenForSizeType, setIsOpenForSizeType] = useState(false);
     const [isOpenForBannerPos, setIsOpenForBannerPos] = useState(false);
     const [typeList, setTypesList] = useState([]);
-    const [SizeTypeList, setSizeTypeList] = useState([]);
-    const [BannerPosList, setBannerPosList] = useState([]);
-    const [isActive, setIsActive] = useState(1);
-    const [isNewTag, setIsNewTag] = useState(1);
-    const [file, setFile] = useState(null);
-    const [preview, setPreview] = useState(null);
+    const [bannerPosList, setBannerPosList] = useState([]);
+    const [isActive, setIsActive] = useState(0);
     const [bannerName, setBannerTitle] = useState('');
-    const fileInputRef = useRef(null);
+    const [images, setImages] = useState([]);
+    const [imageDetails, setImageDetails] = useState([]);
+
+    const maxNumber = 69;
     const TypeMenuRef = useRef(null);
-    const SizeTypeMenuRef = useRef(null);
     const positionMenuRef = useRef(null);
 
-
-    const addBanner = async (event) => {
-        event.preventDefault(); // Prevent default form submission
+    const onChange = (imageList, addUpdateIndex) => {
+        setImages(imageList);
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
     };
 
+    const resetForm = () => {
+        setSelectedType('Select Banner Types');
+        setSelectedBannerPos('Select Banner Position');
+        setIsActive(0);
+        setBannerTitle('');
+        setImages([]);
+        setImageDetails([]);
+    };
+
+    const handleDetailChange = (index, field, value) => {
+        const newImageDetails = [...imageDetails];
+        newImageDetails[index][field] = value;
+        setImageDetails(newImageDetails);
+    };
+
+    const addBanner = async (event) => {
+        event.preventDefault();
+        if (bannerName === '') {
+            toast.error('Please add a banner title', { position: 'top-center' });
+        } else if (selectedType === 'Select Banner Types') {
+            toast.error('Please select a banner type', { position: 'top-center' });
+        } else if (selectedBannerPos === 'Select Banner Position') {
+            toast.error('Please select a banner position', { position: 'top-center' });
+        } else if (images.length === 0) {
+            toast.error('Please select banner images', { position: 'top-center' });
+        } else {
+            const imgArr = await Promise.all(images.map(async (img) => {
+                const base64String = await readFileAsBase64(img.file);
+                return base64String;
+            }));
+
+            const bannerData = {
+                title: bannerName,
+                type: selectedType,
+                position: selectedBannerPos,
+                isActive: isActive ? 1 : 0,
+                images: imgArr.map((img, index) => ({
+                    base64: img,
+                    title: imageDetails[index].title,
+                    linkText: imageDetails[index].linkText
+                }))
+            };
+
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bannerData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const result = await response.json();
+                if (result.status) {
+                    toast.success(result.message, { position: 'top-center' });
+                    resetForm();
+                } else {
+                    toast.error('Error uploading banner', { position: 'top-center' });
+                }
+            } catch (error) {
+                console.error('Error uploading banner:', error);
+                toast.error('Internal server error', { position: 'top-center' });
+            }
+        }
+    };
 
     const onBannerNameChange = (event) => {
         setBannerTitle(event.target.value);
-    };
-
-    const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
-        setFile(selectedFile);
-
-        if (selectedFile) {
-            const fileReader = new FileReader();
-            fileReader.onloadend = () => {
-                setPreview(fileReader.result);
-            };
-            fileReader.readAsDataURL(selectedFile);
-        } else {
-            setPreview(null);
-        }
     };
 
     const handleIsActiveCheckboxChange = () => {
         setIsActive(!isActive);
     };
 
-    const handleIsNewTagCheckboxChange = () => {
-        setIsNewTag(!isNewTag);
-    };
-
     useEffect(() => {
-        setTypesList(["Type One","Type Two","Type Three","Type Four",]);
-        setSizeTypeList(["Size Type One","Size Type Two","Size Type Three","Size Type Four",]);
-        setBannerPosList(["Top","Bottom","Left","Right",]);
+        setTypesList(["cover", "card", "carousel", "slider"]);
+        setBannerPosList(["home"]);
     }, []);
 
     const handleSelectChange = (typeName) => {
         setSelectedType(typeName);
         setIsOpen(false);
     };
-    const handleSelectSizeTypeChange = (typeName) => {
-        setSelectedSizeType(typeName);
-        setIsOpenForSizeType(false);
-    };
     const handleSelectBannerPosChange = (bannerTypes) => {
-        setselectedBannerPos(bannerTypes);
+        setSelectedBannerPos(bannerTypes);
         setIsOpenForBannerPos(false);
     };
 
-    // Dropdown menu close on outside click
     useOutsideClickListener(TypeMenuRef, () => {
         setIsOpen(false);
     });
-    useOutsideClickListener(SizeTypeMenuRef, () => {
-        setIsOpenForSizeType(false);
-    });
+
     useOutsideClickListener(positionMenuRef, () => {
         setIsOpenForBannerPos(false);
     });
 
     return (
         <>
-            {/* <ToastContainer /> */}
+            <ToastContainer />
             <div className="wg-box">
                 <form className="form-new-product form-style-1" onSubmit={addBanner}>
                     <fieldset className="name">
@@ -101,20 +140,89 @@ function BannerForm() {
                     <fieldset>
                         <div className="body-title">Banner Image<span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
-                            <div className="item up-load">
-                                <label className="uploadfile" htmlFor="myFile">
-                                    <span className="icon">
-                                        <i className="icon-upload-cloud"></i>
-                                    </span>
-                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
-                                    </span>
-                                    <input type="file" id="myFile" onChange={handleFileChange} ref={fileInputRef} />
-                                    {preview && (
-                                        <div className="image-preview">
-                                            <img src={preview} alt="Image_Preview" className='prvImg' />
+                            <div className="App">
+                                <ImageUploading
+                                    multiple
+                                    value={images}
+                                    onChange={onChange}
+                                    maxNumber={maxNumber}
+                                    dataURLKey="data_url"
+                                    acceptType={["jpg"]}
+                                >
+                                    {({
+                                        imageList,
+                                        onImageUpload,
+                                        onImageRemoveAll,
+                                        onImageUpdate,
+                                        onImageRemove,
+                                        isDragging,
+                                        dragProps
+                                    }) => (
+                                        <div className="upload__image-wrapper">
+                                            <button
+                                                type='button'
+                                                style={isDragging ? { color: "red" } : null}
+                                                onClick={onImageUpload}
+                                                {...dragProps}
+                                                className='btn btn-lg btn-success p-4 m-4'
+                                            >
+                                                Select banners
+                                            </button>
+                                            &nbsp;
+                                            <button
+                                                type='button'
+                                                style={imageList.length === 0 ? { display: 'none' } : {}}
+                                                className='btn btn-lg btn-danger p-4 m-2'
+                                                onClick={onImageRemoveAll}
+                                            >
+                                                Remove all images
+                                            </button>
+                                            <div className='prv_img m-2 '>
+                                                {imageList.map((image, index) => (
+                                                    <div key={index} className="image-item">
+                                                        <img src={image.data_url} alt="" width="100" />
+                                                        <div className="image-item__btn-wrapper">
+                                                            <h4 align="left">Position : {index + 1}</h4>
+                                                            <div>
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} Title`}
+                                                                    value={imageDetails[index]?.title || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
+                                                                />
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} Link`}
+                                                                    value={imageDetails[index]?.linkText || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                />
+                                                            </div>
+                                                            <div className='btn_con'>
+                                                                <button
+                                                                    type='button'
+                                                                    className='btn btn-lg btn-secondary p-2 m-1'
+                                                                    onClick={() => onImageUpdate(index)}
+                                                                >
+                                                                    Update
+                                                                </button>
+                                                                <button
+                                                                    type='button'
+                                                                    className='btn btn-lg btn-danger p-2 m-1'
+                                                                    onClick={() => onImageRemove(index)}
+                                                                >
+                                                                    Remove
+                                                                </button>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                ))}
+                                            </div>
                                         </div>
                                     )}
-                                </label>
+                                </ImageUploading>
                             </div>
                         </div>
                     </fieldset>
@@ -138,25 +246,6 @@ function BannerForm() {
                         </div>
                     </fieldset>
                     <fieldset className="custom-category">
-                        <div className="body-title">Banner Size Type</div>
-                        <div className="custom-select-container" ref={SizeTypeMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenForSizeType(!isOpenForSizeType)}>
-                                <span>{selectedSizeType}</span>
-                            </div>
-                            {isOpenForSizeType && (
-                                <div className="custom-dropdown-menu">
-                                    <ul className="custom-dropdown-list">
-                                        {SizeTypeList.map((typeName) => (
-                                            <li key={typeName} onClick={() => handleSelectSizeTypeChange(typeName)} className="custom-dropdown-item">
-                                                <span>{typeName}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
-                    </fieldset>
-                    <fieldset className="custom-category">
                         <div className="body-title">Banner Position</div>
                         <div className="custom-select-container" ref={positionMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpenForBannerPos)}>
@@ -165,9 +254,9 @@ function BannerForm() {
                             {isOpenForBannerPos && (
                                 <div className="custom-dropdown-menu">
                                     <ul className="custom-dropdown-list">
-                                        {BannerPosList.map((PosType) => (
-                                            <li key={PosType} onClick={() => handleSelectBannerPosChange(PosType)} className="custom-dropdown-item">
-                                                <span>{PosType}</span>
+                                        {bannerPosList.map((posType) => (
+                                            <li key={posType} onClick={() => handleSelectBannerPosChange(posType)} className="custom-dropdown-item">
+                                                <span>{posType}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -179,13 +268,6 @@ function BannerForm() {
                         <div className="body-title">Banner Disable/Enable<span className="tf-color-1">*</span></div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
-                            <span className="slider round"></span>
-                        </label>
-                    </fieldset>
-                    <fieldset>
-                        <div className="body-title">Banner New Tag<span className="tf-color-1">*</span></div>
-                        <label className="switch">
-                            <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
