@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { MaterialReactTable, useMaterialReactTable } from 'material-react-table';
 import './allDataTable.css';
 import { config } from '../../../config';
-import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 import { Link } from 'react-router-dom';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert'; // Import
