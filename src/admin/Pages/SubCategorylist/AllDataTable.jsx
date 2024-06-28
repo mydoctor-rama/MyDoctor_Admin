@@ -108,13 +108,10 @@ const AllDataTable = () => {
 
 	const columns = useMemo(
 		() => [
-			// {
-			// 	accessorKey: 'uid',
-			// 	header: 'Id',
-			// },
 			{
-				accessorKey: 'Sub_Categories_No',
-				header: 'Sub Categories No.',
+				accessorKey: 'uid',
+				header: 'Id',
+				Cell: ({ row }) => row.index + 1,
 			},
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
@@ -131,14 +128,24 @@ const AllDataTable = () => {
 			{
 				accessorKey: 'cover_image', 
 				header: 'Cover Image',
+				Cell: ({ cell }) => {
+					return cell.row.original.cover_img_path ? (
+						<Link to={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}>
+							<img
+								style={{ height: "100px", cursor: "pointer" }}
+								src={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}
+							/>
+						</Link>
+					) : 'Unset';
+				},
 			},
 			{
 				accessorKey: 'name', // Assuming 'icon' is a property in your data
 				header: 'Sub Categories Name',
 			},
 			{
-				accessorKey: 'categories',
-				header: 'Categories',
+				accessorKey: 'parent_name',
+				header: 'Category',
 			},
 			{
 				// accessorKey: 'sub_categories',

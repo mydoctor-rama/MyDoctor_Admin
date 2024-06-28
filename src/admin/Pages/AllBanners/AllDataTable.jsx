@@ -18,7 +18,7 @@ const AllDataTable = () => {
 			setStatus(!status);
 			const newStatus = !status;
 			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/banner/update/status/${uid}`, {
+				const response = await fetch(`${config.backEndBaseUrl}api/banner/image/update/status/${uid}`, {
 					method: 'PUT',
 					headers: {
 						'Content-Type': 'application/json',
@@ -109,6 +109,7 @@ const AllDataTable = () => {
 			{
 				accessorKey: 'uid',
 				header: 'Id',
+				Cell: ({ row }) => row.index + 1,
 			},
 			{
 				accessorKey: 'title', 
@@ -157,7 +158,7 @@ const AllDataTable = () => {
 								onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
 							</div>
-							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
+							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/update/${cell.row.original.uid}`}>
 								<FaEdit />
 							</Link>
 						</>
@@ -171,6 +172,12 @@ const AllDataTable = () => {
 	const table = useMaterialReactTable({
 		columns,
 		data: bannersList,
+		enableFullScreenToggle: false,
+		// enableDensityToggle: false,
+		enableColumnFilters: false,
+		enableColumnActions: false,
+		enableHiding: false,
+		enableSorting: false,
 	});
 
 	return (

@@ -22,7 +22,7 @@ const AllDataTable = () => {
 			setStatus(!status);
 			const newStatus = !status;
 			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/banner/update/status/${uid}`, {
+				const response = await fetch(`${config.backEndBaseUrl}api/banner/image/update/status/${uid}`, {
 					method: 'PUT',
 					headers: {
 						'Content-Type': 'application/json',
@@ -96,7 +96,9 @@ const AllDataTable = () => {
 			if (!result.status) {
 				throw new Error(`Error: ${result.message}`);
 			} else {
-				setBannersImagesList(result.data);
+				let sorted_data = result.data.sort((a, b) => a.img_index - b.img_index)
+
+				setBannersImagesList(sorted_data);
 				console.log(result)
 			}
 		} catch (error) {
@@ -113,29 +115,33 @@ const AllDataTable = () => {
 			{
 				accessorKey: 'uid',
 				header: 'Id',
+				Cell: ({ row }) => row.index + 1,
 			},
 			{
-				accessorKey: 'title', 
-				header: 'Title',
-			},
-			{
-				accessorKey: 'type', 
-				header: 'Type',
-			},
-			{
-				accessorKey: 'position', 
-				header: 'Position',
-			},
-			{
-				accessorKey: 'banners',
-				header: 'Banners',
+				accessorKey: 'path',
+				header: 'Image',
 				Cell: ({ cell }) => {
 					return (
-						<Link className='btn btn-lg btn-success' to={`/admin/banner/iamges/${cell.row.original.uid}`}>
-							View Images
+						<Link to={`${config.backEndBaseUrl}${cell.row.original.path}`} >
+							<img
+								style={{ "height": "100px", "cursor": "pointer" }}
+								src={`${config.backEndBaseUrl}${cell.row.original.path}`}
+							/>
 						</Link>
 					);
 				},
+			},
+			{
+				accessorKey: 'title',
+				header: 'Title',
+			},
+			{
+				accessorKey: 'img_index',
+				header: 'Position',
+			},
+			{
+				accessorKey: 'link',
+				header: 'Link',
 			},
 			{
 				accessorKey: 'status',
@@ -175,6 +181,12 @@ const AllDataTable = () => {
 	const table = useMaterialReactTable({
 		columns,
 		data: bannersImagesList,
+		enableFullScreenToggle: false,
+		// enableDensityToggle: false,
+		enableColumnFilters: false,
+		enableColumnActions: false,
+		enableHiding: false,
+		enableSorting: false,
 	});
 
 	return (
