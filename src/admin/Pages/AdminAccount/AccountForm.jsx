@@ -119,16 +119,16 @@ function AccountForm() {
       <div className="wg-box">
         <form className="form-new-product form-style-1" onSubmit={handleForm}>
           <fieldset className="name">
-            <div className="body-title">Name :</div>
-            <input className="flex-grow" type="text" placeholder="Enter admin name" value={name} onChange={onNameChange} />
+            <div className="body-title input_label">Name :</div>
+            <input className="flex-grow input_field" type="text" placeholder="Enter admin name" value={name} onChange={onNameChange} />
           </fieldset>
           <fieldset className="name">
-            <div className="body-title">Email :</div>
-            <input className="flex-grow" type="email" placeholder="Enter admin email" value={email} onChange={onEmailChange} />
+            <div className="body-title input_label">Email :</div>
+            <input className="flex-grow input_field" type="email" placeholder="Enter admin email" value={email} onChange={onEmailChange} />
           </fieldset>
           <fieldset>
-            <div className="body-title">Profile Image :</div>
-            <div className="upload-image flex-grow">
+            <div className="body-title input_label">Profile Image :</div>
+            <div className="upload-image flex-grow input_field">
               <div className="item up-load">
                 <label className="uploadfile" htmlFor="myFile">
                   <span className="icon">
@@ -145,13 +145,13 @@ function AccountForm() {
               </div>
             </div>
           </fieldset>
-          <fieldset className="name pass-input-div">
-            <div className="body-title">Password :</div>
-            <input className="flex-grow pasInput" type={showPassword ? "text" : "password"} placeholder="Enter password" value={password} onChange={onPasswordChange}/>
+          <fieldset className="name pass_input_div">
+            <div className="body-title input_label">Password :</div>
+            <input className="flex-grow input_field pasInput" type={showPassword ? "text" : "password"} placeholder="Enter password" value={password} onChange={onPasswordChange}/>
             {showPassword ? <FaEyeSlash onClick={() => { setShowPassword(!showPassword) }} /> : <FaEye onClick={() => { setShowPassword(!showPassword) }} />}
           </fieldset>
-          <div className="bot from_btn">
-            <button type="submit" className="tf-button w208 h10">Submit</button>
+          <div className="bot from_btn_wrap">
+            <button type="submit" className="tf-button w208 h10 from_btn">Submit</button>
           </div>
         </form>
       </div>
