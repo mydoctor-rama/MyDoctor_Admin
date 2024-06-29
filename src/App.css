@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:wght@300;400;500;600;700;900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700&display=swap');
 
+input:checked+.slider {
+  width: 60px;
+}
+.slider.round {
+  width: 60px;
+
+}
 
 * {
   box-sizing: border-box;
@@ -14,7 +21,7 @@ html,
 body {
   height: 100%;
   width: 100%;
-} 
+}
 
 :root {
   /* figma-color */
@@ -29,12 +36,12 @@ body {
   --morelighter-red-color: #e95757;
   --transperant-red-color: #e9575720;
   --morelight-yellow-color: #ffffdf;
-  --light-yellow-color:#e8d873;
-  --dark-yellow-color:#dfcd02;
-  --yellow-color:#e4cb2e;
-  --orange-color:#ffae00;
-  --green-color:#00ff6a;
-  --transperant-white:#ffffff4a;
+  --light-yellow-color: #e8d873;
+  --dark-yellow-color: #dfcd02;
+  --yellow-color: #e4cb2e;
+  --orange-color: #ffae00;
+  --green-color: #00ff6a;
+  --transperant-white: #ffffff4a;
   --morelight-gray-color: #e5dfdf;
   --light-gray-color: #d3c5c5;
   --medium-gray-color: #888;
@@ -43,14 +50,16 @@ body {
   --shadow: #0000004d;
 }
 
-a, button {
+a,
+button {
   all: unset;
   text-decoration: none !important;
 }
-input{
+
+input {
   border: none;
 }
- 
-li{
+
+li {
   list-style: none;
-} 
+}

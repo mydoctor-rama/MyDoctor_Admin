@@ -11,15 +11,6 @@ const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
 const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
-const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'));
-const MyOrders = lazy(() => import('./frontend/pages/My_Orders/MyOrders'));
-const Notification = lazy(() => import('./frontend/pages/Notification/Notification'));
-const Profile = lazy(() => import('./frontend/pages/Profile/Profile'));
-const CategoryWithImg = lazy(() => import('./frontend/sub_pages/Category_with_cover_img/CategoryWithImg'));
-const CategoryWithIcon = lazy(() => import('./frontend/sub_pages/Category_with_icon/CategoryWithIcon'));
-const StoreDetails = lazy(() => import('./frontend/sub_pages/Store_Details/StoreDetails'));
-const StoreViews = lazy(() => import('./frontend/sub_pages/Store_views/StoreViews'));
-const ProductServices = lazy(() => import('./frontend/sub_pages/Product_Services/ProductServices'));
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
@@ -40,6 +31,7 @@ const SubCategoryUpdateForm = lazy(() => import('./admin/Pages/SubCategoryUpdate
 const Notifications = lazy(() => import('./admin/Pages/Notifications/Notifications'))
 const BannersImages = lazy(()=> import('./admin/Pages/BannersImages/BannersImages'))
 const AdminAccount = lazy(()=> import('./admin/Pages/AdminAccount/AdminAccount'))
+const BannerUpdate = lazy(()=> import('./admin/Pages/BannerUpdate/BannerUpdate'))
 
 function App() {
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -144,6 +136,10 @@ function App() {
 				{
 					path: '/admin/banner/list',
 					element: <AllBanners />,
+				},
+				{
+					path: '/admin/banner/update/:uid',
+					element: <BannerUpdate />,
 				},
 				{
 					path: '/admin/banner/images/:uid',

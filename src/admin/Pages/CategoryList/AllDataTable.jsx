@@ -105,13 +105,10 @@ const AllDataTable = () => {
 
 	const columns = useMemo(
 		() => [
-			// {
-			// 	accessorKey: 'uid',
-			// 	header: 'Id',
-			// },
 			{
-				accessorKey: 'Category_No',
-				header: 'Category No.',
+				accessorKey: 'uid',
+				header: 'Id',
+				Cell: ({ row }) => row.index + 1,
 			},
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
