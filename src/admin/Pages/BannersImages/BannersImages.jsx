@@ -16,7 +16,7 @@ const BannersImages = () => {
 
     const getBannerImages = async () => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/banner/images/${uid}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/banner/images/list/${uid}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },

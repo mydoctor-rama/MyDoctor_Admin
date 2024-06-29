@@ -32,6 +32,8 @@ const Notifications = lazy(() => import('./admin/Pages/Notifications/Notificatio
 const BannersImages = lazy(()=> import('./admin/Pages/BannersImages/BannersImages'))
 const AdminAccount = lazy(()=> import('./admin/Pages/AdminAccount/AdminAccount'))
 const BannerUpdate = lazy(()=> import('./admin/Pages/BannerUpdate/BannerUpdate'))
+const AddBannerIamge = lazy(()=> import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
+const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
 
 function App() {
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -138,11 +140,19 @@ function App() {
 					element: <AllBanners />,
 				},
 				{
+					path: '/admin/banner/image/add/:uid',
+					element: <AddBannerIamge />,
+				},
+				{
+					path: '/admin/banner/image/update/:uid',
+					element: <BannersImagesUpdate />,
+				},
+				{
 					path: '/admin/banner/update/:uid',
 					element: <BannerUpdate />,
 				},
 				{
-					path: '/admin/banner/images/:uid',
+					path: '/admin/banner/image/:uid',
 					element: <BannersImages />,
 				},
 				{

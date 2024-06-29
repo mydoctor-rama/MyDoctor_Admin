@@ -69,7 +69,6 @@ function AllBanners() {
                                                 
                                             </h3>
 
-                                            <BreadCrumbs />
                                         </div>
                                         <AllDataTable />
                                         {/*main-content-wrap */}

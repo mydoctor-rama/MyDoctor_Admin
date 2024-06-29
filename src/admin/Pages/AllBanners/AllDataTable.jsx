@@ -18,7 +18,7 @@ const AllDataTable = () => {
 			setStatus(!status);
 			const newStatus = !status;
 			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/banner/image/update/status/${uid}`, {
+				const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/status/${uid}`, {
 					method: 'PUT',
 					headers: {
 						'Content-Type': 'application/json',
@@ -128,7 +128,7 @@ const AllDataTable = () => {
 				header: 'Banners',
 				Cell: ({ cell }) => {
 					return (
-						<Link className='btn btn-lg btn-success' to={`/admin/banner/images/${cell.row.original.uid}`}>
+						<Link className='btn btn-lg btn-success' to={`/admin/banner/image/${cell.row.original.uid}`}>
 							View Images
 						</Link>
 					);

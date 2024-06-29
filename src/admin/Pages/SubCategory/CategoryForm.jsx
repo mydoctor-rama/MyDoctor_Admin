@@ -20,8 +20,8 @@ function CategoryForm() {
     // const [isOpen, setIsOpen] = useState(false);
     // const [searchTerm, setSearchTerm] = useState('');
     // const [iconsList, setIconsList] = useState([]);
-    const [isActive, setIsActive] = useState(1);
-    const [isNewTag, setIsNewTag] = useState(1);
+    const [isActive, setIsActive] = useState(0);
+    const [isNewTag, setIsNewTag] = useState(0);
     const [file, setFile] = useState(null);
     const [coverFile, setCoverFile] = useState(null);
     const [preview, setPreview] = useState(null);

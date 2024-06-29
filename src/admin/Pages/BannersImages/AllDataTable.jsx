@@ -21,7 +21,7 @@ const AllDataTable = () => {
 			setStatus(!status);
 			const newStatus = !status;
 			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/banner/image/update/status/${uid}`, {
+				const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/status/${uid}`, {
 					method: 'PUT',
 					headers: {
 						'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ const AllDataTable = () => {
 					label: 'Yes',
 					onClick: async () => {
 						try {
-							const response = await fetch(`${config.backEndBaseUrl}api/banner/delete/${uid}`, {
+							const response = await fetch(`${config.backEndBaseUrl}api/banner/images/delete/${uid}`, {
 								method: 'DELETE',
 								headers: {
 									'Content-Type': 'application/json',
@@ -80,7 +80,7 @@ const AllDataTable = () => {
 	};
 	const getBannerImages = async () => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/banner/images/${uid}`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/banner/images/list/${uid}`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -166,7 +166,7 @@ const AllDataTable = () => {
 								onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
 							</div>
-							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
+							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/image/update/${cell.row.original.uid}`}>
 								<FaEdit />
 							</Link>
 						</>
