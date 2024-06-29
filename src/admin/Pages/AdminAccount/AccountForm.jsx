@@ -119,15 +119,15 @@ function AccountForm() {
       <div className="wg-box">
         <form className="form-new-product form-style-1" onSubmit={handleForm}>
           <fieldset className="name">
-            <div className="body-title">Name <span className="tf-color-1">*</span></div>
+            <div className="body-title">Name :</div>
             <input className="flex-grow" type="text" placeholder="Enter admin name" value={name} onChange={onNameChange} />
           </fieldset>
           <fieldset className="name">
-            <div className="body-title">Email <span className="tf-color-1">*</span></div>
+            <div className="body-title">Email :</div>
             <input className="flex-grow" type="email" placeholder="Enter admin email" value={email} onChange={onEmailChange} />
           </fieldset>
           <fieldset>
-            <div className="body-title">Profile Image <span className="tf-color-1">*</span></div>
+            <div className="body-title">Profile Image :</div>
             <div className="upload-image flex-grow">
               <div className="item up-load">
                 <label className="uploadfile" htmlFor="myFile">
@@ -146,7 +146,7 @@ function AccountForm() {
             </div>
           </fieldset>
           <fieldset className="name pass-input-div">
-            <div className="body-title">Password <span className="tf-color-1">*</span></div>
+            <div className="body-title">Password :</div>
             <input className="flex-grow pasInput" type={showPassword ? "text" : "password"} placeholder="Enter password" value={password} onChange={onPasswordChange}/>
             {showPassword ? <FaEyeSlash onClick={() => { setShowPassword(!showPassword) }} /> : <FaEye onClick={() => { setShowPassword(!showPassword) }} />}
           </fieldset>
