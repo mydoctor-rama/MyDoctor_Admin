@@ -65,6 +65,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 #image-label h5{
     font-size: 14px;

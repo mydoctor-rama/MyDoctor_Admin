@@ -1,0 +1,50 @@
+.custom-body-title {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.body-title{
+    width: 100%;
+    max-width: 140px !important;
+}
+
+.flex-grow{
+    margin-right: 100px !important;
+}
+
+.prvImg{
+    width: 200px;
+    height: 200px;
+    margin: 10px;
+    object-fit: contain;
+    border: 1px solid gray;
+    padding: 10px;
+}
+
+.pass-input-div {
+    position: relative;
+}
+
+.pass-input-div svg {
+    font-size: 20px;
+    position: absolute;
+    right: 110px;
+    bottom: 15px;
+    cursor: pointer;
+    outline: none;
+}
+
+.pasInput{
+    padding-right: 40px !important;
+}
+
+.from_btn{
+    display: flex;
+    align-items: center;
+    justify-content: center !important;
+    margin-top: 10px;
+}
+
+.tf-button{
+    width: 20% !important;
+}
