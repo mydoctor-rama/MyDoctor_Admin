@@ -30,6 +30,7 @@ const CategoryUpdate = lazy(() => import('./admin/Pages/CategoryUpdate/CategoryU
 const SubCategoryUpdateForm = lazy(() => import('./admin/Pages/SubCategoryUpdate/SubCategoryUpdate'))
 const Notifications = lazy(() => import('./admin/Pages/Notifications/Notifications'))
 const BannersImages = lazy(()=> import('./admin/Pages/BannersImages/BannersImages'))
+const AdminAccount = lazy(()=> import('./admin/Pages/AdminAccount/AdminAccount'))
 const BannerUpdate = lazy(()=> import('./admin/Pages/BannerUpdate/BannerUpdate'))
 
 function App() {
@@ -179,6 +180,10 @@ function App() {
 				{
 					path: '/admin/notifications',
 					element: <Notifications />,
+				},
+				{
+					path: '/admin/account',
+					element: <AdminAccount />,
 				},
 			],
 		},

@@ -149,7 +149,7 @@ const InputArea = ({ tab }) => {
 			</div>
 			<form onSubmit={uploadData}>
 				<div className='single-input'>
-					<label htmlFor="imageInput">Notification Image:</label>
+					<label htmlFor="imageInput" className='tags'>Notification Image:</label>
 					<label id='image-label' htmlFor="imageInput">
 						<h5>{selectedFile ? selectedFile.name : 'Drop Files to Upload'}</h5>
 					</label>
@@ -158,7 +158,7 @@ const InputArea = ({ tab }) => {
 
 				{tab === "users" && (
 					<div className='single-input'>
-						<label htmlFor="user_name"><span>*</span>Select Users:</label>
+						<label htmlFor="user_name">Select Users:<span>*</span></label>
 						<Select
 							isMulti
 							name="user_name"
@@ -171,18 +171,18 @@ const InputArea = ({ tab }) => {
 				)}
 
 				<div className='single-input'>
-					<label htmlFor="title"><span>*</span>Notification Title:</label>
+					<label htmlFor="title" className='tags'>Notification Title:<span>*</span></label>
 					<input name="title" onChange={handleChange} type="text" id="title" placeholder="Notification Title" />
 				</div>
 				<div className='single-input'>
-					<label htmlFor="message"><span>*</span>Message:</label>
+					<label htmlFor="message" className='tags'>Message:<span>*</span></label>
 					<input name="message" onChange={handleChange} type="text" id="message" placeholder="Notification Message" required />
 				</div>
 				<div className='single-input'>
-					<label htmlFor="url">URL:</label>
+					<label htmlFor="url" className='tags'>URL:</label>
 					<input name="url" onChange={handleChange} type="text" id="url" placeholder="This Link will be Clicked when Clicked" />
 				</div>
-				<div>
+				<div className='noti_btn_wrapper'>
 					<button type="submit">Submit</button>
 				</div>
 			</form>
