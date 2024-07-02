@@ -343,7 +343,7 @@ function SubCategoryUpdateForm() {
                             </div>
                         </div>
                     </fieldset>
-                    <fieldset className="custom-category">
+                    {/* <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
                         <div className="custom-select-container" ref={IconMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
@@ -366,7 +366,7 @@ function SubCategoryUpdateForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
                     <fieldset>
                         <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
                         <label className="switch">
