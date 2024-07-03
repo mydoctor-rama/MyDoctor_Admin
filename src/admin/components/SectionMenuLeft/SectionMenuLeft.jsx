@@ -35,7 +35,9 @@ function SectionMenuLeft() {
 
     // Side bar close on side nav link clicking
     const handleSidebarClose = () => {
-        toggle();
+        if (window.innerWidth <= 768) {
+            toggle();
+        };
     };
 
     return (
