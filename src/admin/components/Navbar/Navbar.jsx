@@ -255,7 +255,7 @@ function Header() {
                                             <div className="icon">
                                                 <i className="icon-user"></i>
                                             </div>
-                                            <div className="body-title-2">Account</div>
+                                            <div className="body-title-2">Setting</div>
                                         </Link>
                                     </li>
                                     {/* <li>

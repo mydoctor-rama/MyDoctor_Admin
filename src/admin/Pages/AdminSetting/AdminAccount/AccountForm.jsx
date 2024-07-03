@@ -1,9 +1,9 @@
 import React, { useState, useRef } from 'react';
 import './accountForm.css';
-import { config } from '../../../config';
+import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { readFileAsBase64 } from '../../../utils/fileHandle'
+import { readFileAsBase64 } from '../../../../utils/fileHandle'
 import { FaEyeSlash, FaEye } from "react-icons/fa6";
 
 

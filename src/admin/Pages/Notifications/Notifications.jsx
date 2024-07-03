@@ -29,7 +29,7 @@ const Notifications = () => {
                                     {/* main-content-wrap */}
                                     <div className="main-content-inner">
                                         <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                                            <h3>Notifications</h3>
+                                            <h3>Push Notification</h3>
                                         </div>
                                         <div className='notifications'>
                                             <div className="main-box">

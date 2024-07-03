@@ -6,7 +6,8 @@ import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
-import { useParams } from 'react-router-dom';
+import { useParams,useNavigate } from 'react-router-dom';
+
 
 function CategoryUpdateForm() {
     const { uid } = useParams();
@@ -24,6 +25,8 @@ function CategoryUpdateForm() {
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
     const IconMenuRef = useRef(null);
+    const navigate = useNavigate();
+
 
     const fetchCategoryData = async (uid) => {
         try{
@@ -110,7 +113,8 @@ function CategoryUpdateForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
-                fetchCategoryData(uid)
+                fetchCategoryData(uid);
+                navigate('/admin/category/list');
             }
 
         } catch (error) {
@@ -175,18 +179,18 @@ function CategoryUpdateForm() {
 
    
 
-    const handleSelectChange = (iconName) => {
-        setSelectedIcon(iconName);
-        setIsOpen(false);
-    };
+    // const handleSelectChange = (iconName) => {
+    //     setSelectedIcon(iconName);
+    //     setIsOpen(false);
+    // };
 
-    const handleSearchChange = (event) => {
-        setSearchTerm(event.target.value);
-    };
+    // const handleSearchChange = (event) => {
+    //     setSearchTerm(event.target.value);
+    // };
 
-    const filteredIconsList = iconsList.filter(iconName =>
-        iconName.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // const filteredIconsList = iconsList.filter(iconName =>
+    //     iconName.toLowerCase().includes(searchTerm.toLowerCase())
+    // );
 
     // Dropdown menu close on outside click
     useOutsideClickListener(IconMenuRef, () => {
@@ -248,14 +252,14 @@ function CategoryUpdateForm() {
                         </div>
                     </fieldset> */}
                     <fieldset>
-                        <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Category Disable/Enable</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Category New Tag<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Category New Tag</div>
                         <label className="switch">
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>

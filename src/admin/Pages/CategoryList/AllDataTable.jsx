@@ -103,6 +103,10 @@ const AllDataTable = () => {
 		getCategories();
 	}, []);
 
+	// Calculate the totals
+	const totalCategories = categoryList.length;
+	const totalSubCategories = categoryList.reduce((acc, category) => acc + (category.sub_categories || 0), 0);
+
 	const columns = useMemo(
 		() => [
 			{
@@ -124,11 +128,11 @@ const AllDataTable = () => {
 			},
 			{
 				accessorKey: 'name', // Assuming 'icon' is a property in your data
-				header: 'Category Name',
+				header: `Category Name (${totalCategories})`,
 			},
 			{
 				accessorKey: 'sub_categories',
-				header: 'Sub-Categories',
+				header: `Sub-Categories (${totalSubCategories})`,
 				Cell: ({ cell }) => {
 					return (
 						<Link className='btn btn-lg btn-success' to={`/admin/sub-category/list/${cell.row.original.uid}`}>
@@ -136,6 +140,11 @@ const AllDataTable = () => {
 						</Link>
 					);
 				},
+			},
+			{
+				accessorKey: 'store',
+				header: 'Stores',
+				Cell: ({ cell }) => {cell.getValue()}
 			},
 			{
 				accessorKey: 'status',
@@ -187,7 +196,7 @@ const AllDataTable = () => {
 		// enableDensityToggle: false,
 		enableColumnFilters: false,
 		enableColumnActions: false,
-		enableHiding: false,
+		// enableHiding: false,
 		enableSorting: false,
 	});
 

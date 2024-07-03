@@ -265,7 +265,7 @@ function CategoryForm() {
                         </div>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Upload cover image <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Upload bg image <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
                                 <label className="uploadfile" htmlFor="coverFile">
@@ -327,14 +327,14 @@ function CategoryForm() {
                         </div>
                     </fieldset> */}
                     <fieldset>
-                        <div className="body-title">Category Disable/Enable<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Category Disable/Enable</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Category New Tag<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Category New Tag</div>
                         <label className="switch">
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
+// import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import CategoryUpdateForm from './CategoryUpdateForm';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
@@ -31,7 +31,7 @@ function CategoryUpdate() {
 										<div class="main-content-wrap">
 											<div class="flex items-center flex-wrap justify-between gap20 mb-27">
 												<h3>Category information</h3>
-												<BreadCrumbs />
+												{/* <BreadCrumbs /> */}
 											</div>
 											{/*  new-category  */}
 											<CategoryUpdateForm />
