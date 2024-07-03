@@ -187,14 +187,14 @@ function BannerForm() {
                                                                 <input
                                                                     className='banner-img-input'
                                                                     type="text"
-                                                                    placeholder={`Banner ${index + 1} Title`}
+                                                                    placeholder={`Image ${index + 1} Title`}
                                                                     value={imageDetails[index]?.title || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
                                                                 />
                                                                 <input
                                                                     className='banner-img-input'
                                                                     type="text"
-                                                                    placeholder={`Banner ${index + 1} Link`}
+                                                                    placeholder={`Image ${index + 1} Link`}
                                                                     value={imageDetails[index]?.linkText || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
                                                                 />
@@ -265,7 +265,7 @@ function BannerForm() {
                         </div>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Banner Disable/Enable<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Banner Disable/Enable</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>

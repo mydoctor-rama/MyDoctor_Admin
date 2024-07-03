@@ -126,15 +126,17 @@ const AllDataTable = () => {
 				},
 			},
 			{
-				accessorKey: 'cover_image', 
-				header: 'Cover Image',
+				// accessorKey: 'cover_image', 
+				// header: 'Cover Image',
+				accessorKey: 'bg_image', 
+				header: 'Bg Image',
 				Cell: ({ cell }) => {
 					return cell.row.original.cover_img_path ? (
 						<Link to={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}>
 							<img
 								style={{ height: "100px", cursor: "pointer" }}
 								src={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}
-							/>
+							alt=''/>
 						</Link>
 					) : 'Unset';
 				},
@@ -210,7 +212,7 @@ const AllDataTable = () => {
 		// enableDensityToggle: false,
 		enableColumnFilters: false,
 		enableColumnActions: false,
-		enableHiding: false,
+		// enableHiding: false,
 		enableSorting: false,
 	});
 

@@ -11,7 +11,7 @@ export const AdminSidebarContextProvider = ({children}) => {
 
     useEffect(()=>{
         localStorage.setItem('isSidebar', isSidebar)
-        console.log(JSON.parse(localStorage.getItem('isSidebar')) || true)
+        // console.log(JSON.parse(localStorage.getItem('isSidebar')) || true)
     },[isSidebar])
 
     return (
