@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { MaterialReactTable, useMaterialReactTable } from 'material-react-table';
 import './allDataTable.css';
 import { config } from '../../../config';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
@@ -7,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
+import ReactTable from '../../components/ReactTable/ReactTable';
 
 const AllDataTable = () => {
 	const [categoryList, setCategoryList] = useState([]);
@@ -173,9 +173,7 @@ const AllDataTable = () => {
 				Cell: ({ cell }) => {
 					return (
 						<>
-							<div
-								className='actionBtn btn btn-lg btn-danger m-2'
-								onClick={() => handleDelete(cell.row.original.uid)}>
+							<div className='actionBtn btn btn-lg btn-danger m-2' onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
 							</div>
 							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
@@ -189,21 +187,10 @@ const AllDataTable = () => {
 		[]
 	);
 
-	const table = useMaterialReactTable({
-		columns,
-		data: categoryList,
-		enableFullScreenToggle: false,
-		// enableDensityToggle: false,
-		enableColumnFilters: false,
-		enableColumnActions: false,
-		// enableHiding: false,
-		enableSorting: false,
-	});
-
 	return (
-		<div className='data_table'>
-			<MaterialReactTable table={table} />
-		</div>
+		<>
+			<ReactTable columns={columns} data={categoryList} />
+		</>
 	);
 };
 
