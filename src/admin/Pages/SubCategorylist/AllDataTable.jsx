@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { MaterialReactTable, useMaterialReactTable } from 'material-react-table';
 import './allDataTable.css';
 import { config } from '../../../config';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
@@ -8,6 +7,8 @@ import { FaEdit , FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import { useParams } from 'react-router-dom';
+import ReactTable from '../../components/ReactTable/ReactTable';
+
 
 const AllDataTable = () => {
 	const [categoryList, setCategoryList] = useState([]);
@@ -205,21 +206,10 @@ const AllDataTable = () => {
 		[]
 	);
 
-	const table = useMaterialReactTable({
-		columns,
-		data: categoryList,
-		enableFullScreenToggle: false,
-		// enableDensityToggle: false,
-		enableColumnFilters: false,
-		enableColumnActions: false,
-		// enableHiding: false,
-		enableSorting: false,
-	});
-
 	return (
-		<div className='data_table'>
-			<MaterialReactTable table={table} />
-		</div>
+		<>
+			<ReactTable columns={columns} data={categoryList} />
+		</>
 	);
 };
 
