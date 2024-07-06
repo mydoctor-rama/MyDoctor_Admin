@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [subCategoryCount, setSubCategoryCount] = useState(0);
+    const [dropdownValue, setDropdownValue] = useState('');
 	const { uid } = useParams();
 
 	const getCategories = async () => {
@@ -42,6 +43,10 @@ function SubCategoryList() {
 		getCategories();
 	}, []);
 
+	const handleDropdownChange = (event) => {
+        setDropdownValue(event.target.value);
+    };
+
 	return (
 		<>
 			<div className="body">
@@ -61,16 +66,32 @@ function SubCategoryList() {
 									<div className="main-content-inner">
 										{/*  main-content-wrap */}
 										<div className="main-content-wrap">
-											<div className="flex items-center flex-wrap justify-between gap20 mb-27">
+											<div className="flex items-center flex-wrap gap20 mb-27">
 												<h3>
 													<span style={{ marginRight: 40}}>Sub Category Count : <b>{subCategoryCount}</b></span>
+												</h3>
+												<div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
 													<Link to="/admin/sub-category/add">
-														<button className='btn btn-lg btn-success' style={{ padding: 15 }}>
+														<button className='btn btn-lg btn-success' style={{ padding: '10px 15px', fontSize: '14px' }}>
 															Add Sub Category
 														</button>
 													</Link>
-												</h3>
-
+													<select
+                                                        value={dropdownValue}
+                                                        onChange={handleDropdownChange}
+                                                        style={{
+                                                            padding: '7px',
+                                                            fontSize: '16px',
+                                                            backgroundColor: '#f0f0f0',
+                                                            border: '1px solid #ccc',
+                                                            borderRadius: '6px'
+                                                        }}>
+														<option value="">Statues ▼</option>
+                                                        <option value="all">All</option>
+                                                        <option value="active">Active</option>
+                                                        <option value="deactive">Deactive</option>
+                                                    </select>
+												</div>
 												{/* <BreadCrumbs /> */}
 											</div>
 											{/*  all-category */}
