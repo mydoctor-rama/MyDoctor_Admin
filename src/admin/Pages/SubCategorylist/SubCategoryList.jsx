@@ -1,23 +1,72 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-// import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
-import AllDataTable from './AllDataTable';
+import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import { config } from '../../../config';
 import { useParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
-
+import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
+import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
+import { FaEdit , FaRegTrashAlt } from "react-icons/fa";
+import { confirmAlert } from 'react-confirm-alert'; // Import
+import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
+import './ToggleButton.css'
 
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [subCategoryCount, setSubCategoryCount] = useState(0);
-    const [dropdownValue, setDropdownValue] = useState('');
 	const { uid } = useParams();
+    const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
+    const [categoryList, setCategoryList] = useState([]);
 
-	const getCategories = async () => {
+	const handleDelete = (uid) => {
+		confirmAlert({
+			title: 'Confirm to delete',
+			message: 'Are you sure you want to delete this category?',
+			buttons: [
+				{
+					label: 'Yes',
+					onClick: async () => {
+						try {
+							const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+								method: 'DELETE',
+								headers: {
+									'Content-Type': 'application/json',
+								},
+							});
+							if (!response.ok) {
+								throw new Error('Network response was not ok');
+							}
+							getCategories(selectedOption.value);
+						} catch (error) {
+							console.error('Error deleting category:', error);
+						}
+					}
+				},
+				{
+					label: 'No',
+					onClick: () => { }
+				}
+			]
+		});
+	};
+
+	
+
+	const options = useMemo(() => [
+        { value: 'all', label: 'All' },
+        { value: 1, label: 'Active' },
+        { value: 0, label: 'Deactive' },
+    ], []);
+
+	const getCategories = async (status) => {
+		let params = '';
+        if (status !== 'all') {
+            params = `?status=${status}`;
+        }
 		try {
-			const response = await fetch(uid ? `${config.backEndBaseUrl}api/category/sub-category/${uid}` : `${config.backEndBaseUrl}api/category/childrens`, {
+			const response = await fetch(uid ? `${config.backEndBaseUrl}api/category/sub-category/${uid}${params}` : `${config.backEndBaseUrl}api/category/childrens${params}`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -29,46 +78,172 @@ function SubCategoryList() {
 			}
 
 			const result = await response.json();
-			if (!result.status) {
-				throw new Error(`Error: ${result.message}`);
-			} else {
-				setSubCategoryCount(result.data.length);
-			}
+			setCategoryList(result.data)
+			setSubCategoryCount(result.data.length);
+			
 		} catch (error) {
 			console.error('Fetching categories failed', error);
 		}
 	};
 
-	useEffect(() => {
-		getCategories();
-	}, []);
+	const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
+        const [status, setStatus] = useState(initialStatus);
+    
+        const handleToggleChange = async () => {
+            const newStatus = !status;
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus ? 1 : 0 }),
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                setStatus(newStatus);
+                if (onUpdate) {
+                    onUpdate();
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        };
+    
+        return (
+            <div className="toggle-container" onClick={handleToggleChange}>
+                <div className={`toggle-switch ${status ? 'active' : ''}`}>
+                    <div className="toggle-knob"></div>
+                </div>
+                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+            </div>
+        );
+    };
 
-	const handleDropdownChange = (event) => {
-        setDropdownValue(event.target.value);
+	const columns = useMemo(
+		() => [
+			{
+				accessorKey: 'uid',
+				header: 'Id',
+				Cell: ({ row }) => row.index + 1,
+			},
+			{
+				accessorKey: 'icon', // Assuming 'icon' is a property in your data
+				header: 'Icon / Image',
+				Cell: ({ cell }) => {
+					const { icon_type, icon_img_path } = cell.row.original;
+					return icon_type === 'icon' ? (
+						<DynamicFaIcon iconName={cell.getValue()} />
+					) : (
+						<CategoryRoundIcon imgPath={config.backEndBaseUrl + icon_img_path} />
+					);
+				},
+			},
+			{
+				// accessorKey: 'cover_image', 
+				// header: 'Cover Image',
+				accessorKey: 'bg_image', 
+				header: 'Bg Image',
+				Cell: ({ cell }) => {
+					return cell.row.original.cover_img_path ? (
+						<Link to={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}>
+							<img
+								style={{ height: "100px", cursor: "pointer" }}
+								src={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}
+							alt=''/>
+						</Link>
+					) : 'Unset';
+				},
+			},
+			{
+				accessorKey: 'name', // Assuming 'icon' is a property in your data
+				header: 'Sub Categories Name',
+			},
+			{
+				accessorKey: 'parent_name',
+				header: 'Category',
+			},
+			{
+				// accessorKey: 'sub_categories',
+				// header: 'Sub-Categories',
+				accessorKey: 'store_view',
+				header: 'Store View',
+				Cell: ({ cell }) => {
+					return (
+						<button className='btn btn-lg btn-success'>
+							View {cell.getValue()}
+						</button>
+					);
+				},
+			},
+			{
+				accessorKey: 'status',
+				header: 'Status',
+				Cell: ({ cell }) => {
+					return (
+						<ToggleButton
+							uid={cell.row.original.uid}
+							initialStatus={cell.getValue()}
+							onUpdate={()=>{ getCategories(selectedOption.value)}} // Refresh data after status update
+						/>
+					);
+				},
+			},
+			{
+				accessorKey: 'created_by',
+				header: 'Created By',
+			},
+			{
+				accessorKey: 'created_at',
+				header: 'Created On',
+			},
+			{
+				accessorKey: 'uid',
+				header: 'action',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<div
+								className='actionBtn btn btn-lg btn-danger m-2'
+								onClick={() => handleDelete(cell.row.original.uid)}>
+								<FaRegTrashAlt />
+							</div>
+							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/sub-category/update/${cell.row.original.uid}`}>
+								<FaEdit />
+							</Link>
+						</>
+					);
+				},
+			}
+		],
+		[selectedOption.value,categoryList]
+	);
+
+	useEffect(() => {
+		getCategories(selectedOption.value);
+    }, [selectedOption.value]); 
+
+
+	const handleChange = (selectedOption) => {
+        setSelectedOption(selectedOption); 
+		getCategories(selectedOption.value);
     };
 
 	return (
 		<>
 			<div className="body">
-
-				{/*  #wrapper */}
 				<div id="wrapper">
-					{/*  #page */}
 					<div id="page" className="">
-						{/*  layout-wrap */}
 						<div className="layout-wrap">
-
 							<SectionMenuLeft />
 							<div className="section-content-right">
-								{/*  main-content */}
 								<div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
-									{/*  main-content-wrap */}
 									<div className="main-content-inner">
-										{/*  main-content-wrap */}
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap gap20 mb-27">
 												<h3>
-													<span style={{ marginRight: 40}}>Sub Category Count : <b>{subCategoryCount}</b></span>
+													<span style={{ marginRight: 40 }}>Sub Category Count : <b>{subCategoryCount}</b></span>
 												</h3>
 												<div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
 													<Link to="/admin/sub-category/add">
@@ -76,47 +251,22 @@ function SubCategoryList() {
 															Add Sub Category
 														</button>
 													</Link>
-													<select
-                                                        value={dropdownValue}
-                                                        onChange={handleDropdownChange}
-                                                        style={{
-                                                            padding: '7px',
-                                                            fontSize: '16px',
-                                                            backgroundColor: '#f0f0f0',
-                                                            border: '1px solid #ccc',
-                                                            borderRadius: '6px'
-                                                        }}>
-														<option value="">Statues ▼</option>
-                                                        <option value="all">All</option>
-                                                        <option value="active">Active</option>
-                                                        <option value="deactive">Deactive</option>
-                                                    </select>
+													<CustomSelect
+														options={options}
+														onChange={handleChange}
+														value={options.find(option => option.value === selectedOption.value)}
+													/>
 												</div>
-												{/* <BreadCrumbs /> */}
 											</div>
-											{/*  all-category */}
-											<div className="wg-box">
-												<AllDataTable />
-											</div>
-											{/*  /all-category */}
+											<ReactTable columns={columns} data={categoryList} />
 										</div>
-										{/*  /main-content-wrap */}
 									</div>
-									{/*  /main-content-wrap */}
 								</div>
-								{/*  /main-content */}
 							</div>
-							{/*  /section-content-right */}
 						</div>
-						{/*  /layout-wrap */}
 					</div>
-					{/*  /#page */}
 				</div>
-				{/*  /#wrapper */}
-
-
 			</div>
-
 		</>
 	)
 }

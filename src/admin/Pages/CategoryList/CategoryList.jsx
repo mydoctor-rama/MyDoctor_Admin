@@ -1,19 +1,64 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import AllDataTable from './AllDataTable';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { config } from '../../../config';
 import { Link } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
+import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
+import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import ReactTable from '../../components/ReactTable/ReactTable.jsx';
+import { confirmAlert } from 'react-confirm-alert'; // Import
+import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
+import './ToggleButton.css'
 
 function CategoryList() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [categoryCount, setCategoryCount] = useState(0);
-    const [selectedOption, setSelectedOption] = useState('all'); // Initialize selectedOption
+    const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
+    const [categoryList, setCategoryList] = useState([]);
 
-    const getCategories = async () => {
+
+
+    const handleDelete = (uid) => {
+        confirmAlert({
+            title: 'Confirm to delete',
+            message: 'Are you sure you want to delete this category?',
+            buttons: [
+                {
+                    label: 'Yes',
+                    onClick: async () => {
+                        try {
+                            const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            getCategories(selectedOption.value);
+                        } catch (error) {
+                            console.error('Error deleting category:', error);
+                        }
+                    }
+                },
+                {
+                    label: 'No',
+                    onClick: () => { }
+                }
+            ]
+        });
+    };
+
+    const getCategories = async (status) => {
+        let params = '';
+        if (status !== 'all') {
+            params = `?status=${status}`;
+        }
+
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/category/parents`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/parents${params}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -25,61 +70,166 @@ function CategoryList() {
             }
 
             const result = await response.json();
-            if (!result.status) {
-                throw new Error(`Error: ${result.message}`);
-            } else {
-                setCategoryCount(result.data.length);
-            }
+            setCategoryList(result.data);
+            setCategoryCount(result.data.length);
+
         } catch (error) {
             console.error('Fetching categories failed', error);
         }
     };
 
     useEffect(() => {
-        getCategories();
-    }, []);
+        getCategories(selectedOption.value);
+    }, [selectedOption.value]); // Include selectedOption.value in the dependency array
 
-    const options = [
+    const columns = useMemo(
+        () => [
+            {
+                accessorKey: 'uid',
+                header: 'Id',
+                Cell: ({ row }) => row.index + 1,
+            },
+            {
+                accessorKey: 'icon',
+                header: 'Icon / Image',
+                Cell: ({ cell }) => {
+                    const { icon_type, icon_img_path } = cell.row.original;
+                    return icon_type === 'icon' ? (
+                        <DynamicFaIcon iconName={cell.getValue()} />
+                    ) : (
+                        <CategoryRoundIcon imgPath={config.backEndBaseUrl + icon_img_path} />
+                    );
+                },
+            },
+            {
+                accessorKey: 'name',
+                header: `Category Name (${categoryList.length})`,
+            },
+            {
+                accessorKey: 'sub_categories',
+                header: `Sub-Categories (${categoryList.reduce((acc, category) => acc + (category.sub_categories || 0), 0)})`,
+                Cell: ({ cell }) => (
+                    <Link className='btn btn-lg btn-success' to={`/admin/sub-category/list/${cell.row.original.uid}`}>
+                        View {cell.getValue()}
+                    </Link>
+                ),
+            },
+            {
+                accessorKey: 'store',
+                header: 'Stores',
+                Cell: ({ cell }) => cell.getValue(),
+            },
+            {
+                accessorKey: 'status',
+                header: 'Status',
+                Cell: ({ cell }) => (
+                    <ToggleButton
+                        uid={cell.row.original.uid}
+                        initialStatus={cell.getValue() === 1}
+                        onUpdate={() => getCategories(selectedOption.value)}
+                    />
+                ),
+            },
+            {
+                accessorKey: 'created_by',
+                header: 'Created By',
+            },
+            {
+                accessorKey: 'created_at',
+                header: 'Created On',
+            },
+            {
+                accessorKey: 'uid',
+                header: 'Action',
+                Cell: ({ cell }) => (
+                    <>
+                        <div className='actionBtn btn btn-lg btn-danger m-2' onClick={() => handleDelete(cell.row.original.uid)}>
+                            <FaRegTrashAlt />
+                        </div>
+                        <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
+                            <FaEdit />
+                        </Link>
+                    </>
+                ),
+            }
+        ],
+        [selectedOption.value,categoryList] // Update the dependency array
+    );
+
+    const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
+        const [status, setStatus] = useState(initialStatus);
+    
+        const handleToggleChange = async () => {
+            const newStatus = !status;
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus ? 1 : 0 }),
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                setStatus(newStatus);
+                if (onUpdate) {
+                    onUpdate();
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        };
+    
+        return (
+            <div className="toggle-container" onClick={handleToggleChange}>
+                <div className={`toggle-switch ${status ? 'active' : ''}`}>
+                    <div className="toggle-knob"></div>
+                </div>
+                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+            </div>
+        );
+    };
+
+    const options = useMemo(() => [
         { value: 'all', label: 'All' },
         { value: 1, label: 'Active' },
         { value: 0, label: 'Deactive' },
-    ];
+    ], []);
 
     const handleChange = (selectedOption) => {
-        setSelectedOption(selectedOption.value);
-        console.log(selectedOption.value)
+        setSelectedOption(selectedOption); // set selectedOption directly, no need for selectedOption.value
+        getCategories(selectedOption.value)
     };
 
     return (
-        <>
-            <div className="body">
-                <div id="wrapper">
-                    <div id="page" className="">
-                        <div className="layout-wrap">
-                            <SectionMenuLeft />
-                            <div className="section-content-right">
-                                <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
-                                    <div className="main-content-inner">
-                                        <div className="main-content-wrap">
-                                            <div className="flex items-center flex-wrap gap20 mb-27">
-                                                <h3>
-                                                    <span style={{ marginRight: 40 }}>All Category Count : <b>{categoryCount}</b></span>
-                                                </h3>
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
-                                                    <Link to="/admin/category/add">
-                                                        <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
-                                                            Add Category
-                                                        </button>
-                                                    </Link>
-                                                    <CustomSelect
-                                                        options={options}
-                                                        onChange={handleChange} // Pass the handleChange function as a prop
-                                                        value={options.find(option => option.value === selectedOption)}
-                                                    />
-                                                </div>
+        <div className="body">
+            <div id="wrapper">
+                <div id="page" className="">
+                    <div className="layout-wrap">
+                        <SectionMenuLeft />
+                        <div className="section-content-right">
+                            <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
+                                <div className="main-content-inner">
+                                    <div className="main-content-wrap">
+                                        <div className="flex items-center flex-wrap gap20 mb-27">
+                                            <h3>
+                                                <span style={{ marginRight: 40 }}>All Category Count : <b>{categoryCount}</b></span>
+                                            </h3>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+                                                <Link to="/admin/category/add">
+                                                    <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
+                                                        Add Category
+                                                    </button>
+                                                </Link>
+                                                <CustomSelect
+                                                    options={options}
+                                                    onChange={handleChange}
+                                                    value={options.find(option => option.value === selectedOption.value)}
+                                                />
                                             </div>
-                                            <AllDataTable />
                                         </div>
+                                        <ReactTable columns={columns} data={categoryList} />
                                     </div>
                                 </div>
                             </div>
@@ -87,7 +237,7 @@ function CategoryList() {
                     </div>
                 </div>
             </div>
-        </>
+        </div>
     );
 }
 
