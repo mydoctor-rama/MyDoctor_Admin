@@ -19,6 +19,8 @@ function CategoryForm() {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
+    const [metaTitle, setMetaTitle] = useState('');
+    const [metaDescription, setMetaDescription] = useState('');
     const fileInputRef = useRef(null);
     // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
@@ -39,6 +41,7 @@ function CategoryForm() {
                     file: fileData,
                     // icon: selectedIcon,
                     name: categoryName,
+                    meta_title: metaTitle,
                     new_tag: isNewTag,
                     status: isActive
                 };
@@ -46,6 +49,7 @@ function CategoryForm() {
                 jsonData = {
                     // icon: selectedIcon,
                     name: categoryName,
+                    meta_description: metaDescription,
                     new_tag: isNewTag,
                     status: isActive
                 };
@@ -93,15 +97,13 @@ function CategoryForm() {
         setFile(null);
         setPreview(null);
         setCategoryName('');
+        setMetaTitle('');
+        setMetaDescription('');
         if (fileInputRef.current) {
             fileInputRef.current.value = ''; // Reset file input
         }
     };
-
-    const onCategoryNameChange = (event) => {
-        setCategoryName(event.target.value);
-    };
-
+    
     const handleFileChange = (e) => {
         const selectedFile = e.target.files[0];
         setFile(selectedFile);
@@ -155,11 +157,22 @@ function CategoryForm() {
             <div className="wg-box">
                 <form className="form-new-product form-style-1" onSubmit={addCategory}>
                     <fieldset className="name">
-                        <div className="body-title">Category name <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />
+                        <div className="body-title">Category name: <span className="tf-color-1">*</span></div>
+                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={(e)=>setCategoryName(e.target.value)} />
                     </fieldset>
+                    
+                    <fieldset className="name">
+                        <div className="body-title">Meta Title:</div>
+                        <input className="flex-grow" type="text" placeholder="Meta title" value={metaTitle} onChange={(e)=>setMetaTitle(e.target.value)} />
+                    </fieldset>
+
+                    <fieldset className="name">
+                        <div className="body-title">Meta Description:</div>
+                        <input className="flex-grow" type="text" placeholder="Meta descriptions" value={metaDescription} onChange={(e)=>setMetaDescription(e.target.value)} />
+                    </fieldset>
+
                     <fieldset>
-                        <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Upload icon: <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
                                 <label className="uploadfile" htmlFor="myFile">
@@ -178,6 +191,7 @@ function CategoryForm() {
                             </div>
                         </div>
                     </fieldset>
+
                     {/* <fieldset className="custom-category">
                         <div className="body-title">Select category icon</div>
                         <div className="custom-select-container" ref={IconMenuRef}>
@@ -203,20 +217,23 @@ function CategoryForm() {
                             )}
                         </div>
                     </fieldset> */}
+
                     <fieldset>
-                        <div className="body-title">Category Disable/Enable</div>
+                        <div className="body-title">Category Disable/Enable:</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
+
                     <fieldset>
-                        <div className="body-title">Category New Tag</div>
+                        <div className="body-title">Category New Tag:</div>
                         <label className="switch">
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
+
                     <div className="bot">
                         <div></div>
                         <button type="submit" className="tf-button w208 h10">Save</button>
