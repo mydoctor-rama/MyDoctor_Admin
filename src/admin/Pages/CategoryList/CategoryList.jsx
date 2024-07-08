@@ -173,9 +173,7 @@ function CategoryList() {
                     throw new Error('Network response was not ok');
                 }
                 setStatus(newStatus);
-                if (onUpdate) {
-                    onUpdate();
-                }
+                if (onUpdate) onUpdate();
             } catch (error) {
                 console.error('Error updating status:', error);
             }
