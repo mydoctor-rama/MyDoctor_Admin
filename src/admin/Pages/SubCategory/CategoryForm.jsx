@@ -6,7 +6,7 @@ import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
-import {readFileAsBase64} from '../../../utils/fileHandle'
+import { readFileAsBase64 } from '../../../utils/fileHandle'
 import { useNavigate } from 'react-router-dom';
 
 
@@ -29,6 +29,7 @@ function CategoryForm() {
     const [preview, setPreview] = useState(null);
     const [coverImagePreview, setCoverImagePreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
+    const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
     const coverImageInputRef = useRef(null);
     // const IconMenuRef = useRef(null);
@@ -45,36 +46,36 @@ function CategoryForm() {
         let jsonData;
 
         try {
-            if(selectedCategoriesUid == ''){
+            if (selectedCategoriesUid == '') {
                 toast.error('please select a category', {
                     position: 'top-center',
                 });
-            }else{
+            } else {
                 let fileData = '';
                 if (file) {
                     // Convert file to Base64 string and wait for the result
                     fileData = await readFileAsBase64(file);
                 }
-    
+
                 let coverFileData = '';
                 if (coverFile) {
                     // Convert cover file to Base64 string and wait for the result
                     coverFileData = await readFileAsBase64(coverFile);
                 }
-    
+
                 // Create JSON object with files as base64 strings
                 jsonData = {
                     file: fileData,
                     coverFile: coverFileData,
-                    parent_id:selectedCategoriesUid,
-                    // icon: selectedIcon,
+                    parent_id: selectedCategoriesUid,
+                    new_tag_text: newTagText,
                     name: categoryName,
                     meta_title: metaTitle,
                     meta_description: metaDescription,
                     new_tag: isNewTag,
                     status: isActive
                 };
-    
+
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
                     method: 'POST',
@@ -83,11 +84,11 @@ function CategoryForm() {
                     },
                     body: JSON.stringify(jsonData),
                 });
-    
+
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-    
+
                 const result = await response.json();
                 if (!result.status) {
                     toast.error(result.errors[0].msg, {
@@ -124,6 +125,7 @@ function CategoryForm() {
         setCoverFile(null);
         setCoverImagePreview(null);
         setCategoryName('');
+        setNewTagText('')
         if (fileInputRef.current) {
             fileInputRef.current.value = ''; // Reset file input
         }
@@ -164,11 +166,11 @@ function CategoryForm() {
     };
 
     const handleIsActiveCheckboxChange = () => {
-        setIsActive(!isActive);
+        setIsActive(isActive == 1 ? 0 : 1);
     };
 
     const handleIsNewTagCheckboxChange = () => {
-        setIsNewTag(!isNewTag);
+        setIsNewTag(isNewTag == 1 ? 0 : 1);
     };
     const fetchCategories = async () => {
         try {
@@ -208,7 +210,7 @@ function CategoryForm() {
         item.name.toLowerCase().includes(searchCategories.toLowerCase())
     );
 
-    const handlefilteredCategoriesList = (itemName,itemUid) => {
+    const handlefilteredCategoriesList = (itemName, itemUid) => {
         setSelectedCategories(itemName);
         setSelectedCategoriesUid(itemUid)
         setIsOpenCategoriesList(false);
@@ -235,7 +237,11 @@ function CategoryForm() {
         setIsOpenCategoriesList(false);
     })
 
-    
+    const handleIsNewTagTextChange = (event) => {
+        setNewTagText(event.target.value);
+    }
+
+
 
     return (
         <>
@@ -244,9 +250,9 @@ function CategoryForm() {
                 <form className="form-new-product form-style-1" onSubmit={addCategory}>
                     <fieldset className="name">
                         <div className="body-title">Sub Category name: <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Sub Category name" value={categoryName} onChange={(e)=>setCategoryName(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Sub Category name" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} />
                     </fieldset>
-                    
+
                     <fieldset className="name">
                         <div className="body-title">Choose Category: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
@@ -260,7 +266,7 @@ function CategoryForm() {
                                     </div>
                                     <ul className="custom-dropdown-list">
                                         {filteredCategoriesList.map((item) => (
-                                            <li key={item.uid} onClick={() => handlefilteredCategoriesList(item.name,item.uid)} className="custom-dropdown-item">
+                                            <li key={item.uid} onClick={() => handlefilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
                                                 <span>{item.name}</span>
                                             </li>
                                         ))}
@@ -272,12 +278,12 @@ function CategoryForm() {
 
                     <fieldset className="name">
                         <div className="body-title">Meta Title:</div>
-                        <input className="flex-grow" type="text" placeholder="Meta title" value={metaTitle} onChange={(e)=>setMetaTitle(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Meta title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
                     </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Meta Description:</div>
-                        <input className="flex-grow" type="text" placeholder="Meta descriptions" value={metaDescription} onChange={(e)=>setMetaDescription(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Meta descriptions" value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)} />
                     </fieldset>
 
                     <fieldset>
@@ -357,6 +363,11 @@ function CategoryForm() {
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <div className="body-title">Category New Tag Text:</div>
+                        <input className="flex-grow" type="text" placeholder="Category New Tag Text" value={newTagText} onChange={handleIsNewTagTextChange} />
                     </fieldset>
 
                     <div className="bot">

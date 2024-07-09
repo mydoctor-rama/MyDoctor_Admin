@@ -22,6 +22,8 @@ function CategoryForm() {
     const [metaTitle, setMetaTitle] = useState('');
     const [metaDescription, setMetaDescription] = useState('');
     const fileInputRef = useRef(null);
+    const [newTagText, setNewTagText] = useState('');
+
     // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
 
@@ -29,30 +31,23 @@ function CategoryForm() {
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
 
-        let jsonData;
-
+        
         try {
+            let fileData = ''
             if (file) {
                 // Convert file to Base64 string and wait for the result
-                const fileData = await readFileAsBase64(file);
+                const str = await readFileAsBase64(file);
+                fileData = str
+            } 
 
-                // Create JSON object with file as base64 string
-                jsonData = {
-                    file: fileData,
-                    // icon: selectedIcon,
-                    name: categoryName,
-                    meta_title: metaTitle,
-                    new_tag: isNewTag,
-                    status: isActive
-                };
-            } else {
-                jsonData = {
-                    // icon: selectedIcon,
-                    name: categoryName,
-                    meta_description: metaDescription,
-                    new_tag: isNewTag,
-                    status: isActive
-                };
+            let jsonData = {
+                file: fileData,
+                name: categoryName,
+                new_tag_text: newTagText,
+                meta_title: metaTitle,
+                meta_description: metaDescription,
+                new_tag: isNewTag,
+                status: isActive
             }
 
             // Send the request
@@ -120,11 +115,11 @@ function CategoryForm() {
     };
 
     const handleIsActiveCheckboxChange = () => {
-        setIsActive(!isActive);
+        setIsActive(isActive == 1 ? 0 : 1);
     };
 
     const handleIsNewTagCheckboxChange = () => {
-        setIsNewTag(!isNewTag);
+        setIsNewTag(isNewTag == 1 ? 0 : 1);
     };
 
     // useEffect(() => {
@@ -151,6 +146,9 @@ function CategoryForm() {
     //     setIsOpen(false);
     // })
 
+    const handleIsNewTagTextChange = (event) => {
+        setNewTagText(event.target.value);
+    }
     return (
         <>
             <ToastContainer />
@@ -232,6 +230,11 @@ function CategoryForm() {
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <div className="body-title">Category New Tag Text:</div>
+                        <input className="flex-grow" type="text" placeholder="Category New Tag Text" value={newTagText} onChange={handleIsNewTagTextChange} />
                     </fieldset>
 
                     <div className="bot">

@@ -1,30 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
-import * as Icons from 'react-icons/fa';
-import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
 import './CategoryUpdate.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { useParams,useNavigate } from 'react-router-dom';
 
 
 function CategoryUpdateForm() {
     const { uid } = useParams();
-  
-
-
     const [selectedIcon, setSelectedIcon] = useState('FaList');
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [iconsList, setIconsList] = useState([]);
+    // const [isOpen, setIsOpen] = useState(false);
+    // const [searchTerm, setSearchTerm] = useState('');
+    // const [iconsList, setIconsList] = useState([]);
     const [isActive, setIsActive] = useState(1);
     const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
     const fileInputRef = useRef(null);
-    const IconMenuRef = useRef(null);
+    // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
 
 
@@ -59,8 +53,8 @@ function CategoryUpdateForm() {
 
     useEffect(() => {
         // Extract icon names from the imported icons
-        const iconNames = Object.keys(Icons);
-        setIconsList(iconNames);
+        // const iconNames = Object.keys(Icons);
+        // setIconsList(iconNames);
         fetchCategoryData(uid)
     }, []);
 
@@ -136,19 +130,7 @@ function CategoryUpdateForm() {
         });
     };
 
-    const resetForm = () => {
-        setSelectedIcon('FaList');
-        setIsOpen(false);
-        setSearchTerm('');
-        setIsActive(1);
-        setIsNewTag(1);
-        setFile(null);
-        setPreview(null);
-        setCategoryName('');
-        if (fileInputRef.current) {
-            fileInputRef.current.value = ''; // Reset file input
-        }
-    };
+   
 
     const onCategoryNameChange = (event) => {
         setCategoryName(event.target.value);
@@ -170,11 +152,11 @@ function CategoryUpdateForm() {
     };
 
     const handleIsActiveCheckboxChange = () => {
-        setIsActive(!isActive);
+        setIsActive(isActive == 1 ? 0 : 1);
     };
 
     const handleIsNewTagCheckboxChange = () => {
-        setIsNewTag(!isNewTag);
+        setIsNewTag(isNewTag == 1 ? 0 : 1);
     };
 
    
@@ -193,9 +175,9 @@ function CategoryUpdateForm() {
     // );
 
     // Dropdown menu close on outside click
-    useOutsideClickListener(IconMenuRef, () => {
-        setIsOpen(false);
-    })
+    // useOutsideClickListener(IconMenuRef, () => {
+    //     setIsOpen(false);
+    // })
 
     return (
         <>
