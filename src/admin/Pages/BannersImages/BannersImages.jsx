@@ -1,22 +1,99 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
-import AllDataTable from './AllDataTable';
 import { config } from '../../../config';
 import { Link } from 'react-router-dom';
 import { useParams } from 'react-router-dom';
+import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
+import ReactTable from '../../components/ReactTable/ReactTable';
+import { confirmAlert } from 'react-confirm-alert'; // Import
+import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
+import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import './ToggleButton.css'
 
 
 const BannersImages = () => {
     const { uid } = useParams();
     const { isSidebar } = useContext(AdminSidebarContext);
     const [bannersImagesCount, setbannersImagesCount] = useState(0);
+    const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
+    const [bannersImagesList, setBannersImagesList] = useState([]);
 
-    const getBannerImages = async () => {
+    const handleDelete = (uid) => {
+        confirmAlert({
+            title: 'Confirm to delete',
+            message: 'Are you sure you want to delete this category?',
+            buttons: [
+                {
+                    label: 'Yes',
+                    onClick: async () => {
+                        try {
+                            const response = await fetch(`${config.backEndBaseUrl}api/banner/images/delete/${uid}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            getBannerImages(selectedOption.value); // Refresh data after delete
+                        } catch (error) {
+                            console.error('Error deleting category:', error);
+                        }
+                    }
+                },
+                {
+                    label: 'No',
+                    onClick: () => { }
+                }
+            ]
+        });
+    };
+
+    const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
+        const [status, setStatus] = useState(initialStatus);
+
+        const handleToggleChange = async () => {
+            setStatus(!status);
+            const newStatus = !status;
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/status/${uid}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                setStatus(newStatus);
+                if (onUpdate) onUpdate(); // Notify parent component to refresh data
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        };
+
+        return (
+            <div className="toggle-container" onClick={handleToggleChange}>
+                <div className={`toggle-switch ${status ? 'active' : ''}`}>
+                    <div className="toggle-knob"></div>
+                </div>
+                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+            </div>
+        );
+    };
+
+
+    const getBannerImages = async (status) => {
+        let params = '';
+        if (status !== 'all') {
+            params = `?status=${status}`;
+        }
+
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/banner/images/list/${uid}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/banner/images/list/${uid}${params}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -28,74 +105,136 @@ const BannersImages = () => {
             }
 
             const result = await response.json();
-            if (!result.status) {
-                throw new Error(`Error: ${result.message}`);
-            } else {
-                setbannersImagesCount(result.data.length);
-                console.log(result)
-            }
+            setBannersImagesList(result.data)
+            setbannersImagesCount(result.data.length);
         } catch (error) {
             console.error('Fetching categories failed', error);
         }
     };
 
     useEffect(() => {
-        getBannerImages();
-    }, []);
+        getBannerImages(selectedOption.value);
+    },[selectedOption.value]);
+
+    const options = useMemo(() => [
+        { value: 'all', label: 'All' },
+        { value: 1, label: 'Active' },
+        { value: 0, label: 'Deactive' },
+    ], []);
+
+    const handleChange = (selectedOption) => {
+        setSelectedOption(selectedOption); // set selectedOption directly, no need for selectedOption.value
+        getBannerImages(selectedOption.value)
+    };
+
+    const columns = useMemo(
+        () => [
+            {
+                accessorKey: 'uid',
+                header: 'Id',
+                Cell: ({ row }) => row.index + 1,
+            },
+            {
+                accessorKey: 'path',
+                header: 'Image',
+                Cell: ({ cell }) => {
+                    return (
+                        <Link to={`${config.backEndBaseUrl}${cell.row.original.path}`} >
+                            <img alt=''
+                                style={{ "height": "100px", "cursor": "pointer" }}
+                                src={`${config.backEndBaseUrl}${cell.row.original.path}`}
+                            />
+                        </Link>
+                    );
+                },
+            },
+            {
+                accessorKey: 'title',
+                header: 'Title',
+            },
+            {
+                accessorKey: 'img_index',
+                header: 'Position',
+            },
+            {
+                accessorKey: 'link',
+                header: 'Link',
+            },
+            {
+                accessorKey: 'status',
+                header: 'Status',
+                Cell: ({ cell }) => {
+                    return (
+                        <ToggleButton
+                            uid={cell.row.original.uid}
+                            initialStatus={cell.getValue()}
+                            onUpdate={() => {getBannerImages(selectedOption.value)}} 
+                        />
+                    );
+                },
+            },
+            {
+                accessorKey: 'uid',
+                header: 'action',
+                Cell: ({ cell }) => {
+                    return (
+                        <>
+                            <div
+                                className='actionBtn btn btn-lg btn-danger m-2'
+                                onClick={() => handleDelete(cell.row.original.uid)}>
+                                <FaRegTrashAlt />
+                            </div>
+                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/image/update/${cell.row.original.uid}`}>
+                                <FaEdit />
+                            </Link>
+                        </>
+                    );
+                },
+            }
+        ],
+        [selectedOption.value,bannersImagesList]
+    );
 
 
-    return (<>
+
+    return (
         <>
-            <div class="body">
-
-                {/*#wrapper */}
+            <div className="body">
                 <div id="wrapper">
-                    {/*#page */}
-                    <div id="page" class="">
-                        {/*layout-wrap */}
-                        <div class="layout-wrap">
-
-
+                    <div id="page" className="">
+                        <div className="layout-wrap">
                             <SectionMenuLeft />
-
-                            <div class="section-content-right">
-
-                                {/*main-content */}
-                                <div class="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
-                                    {/*main-content-wrap */}
-                                    <div class="main-content-inner">
-                                        <div class="flex items-center flex-wrap justify-between gap20 mb-27">
-                                            <h3>
-                                                <span style={{ marginRight: 40 }}>Banner Images Count : <b>{bannersImagesCount}</b></span>
-                                                <Link to={`/admin/banner/image/add/${uid}`}>
-                                                    <button className='btn btn-lg btn-success' style={{ marginRight: 40, padding: 15 }}>
-                                                        Add Banner Image
-                                                    </button>
-                                                </Link>
-                                            </h3>
+                            <div className="section-content-right">
+                                <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
+                                    <div className="main-content-inner">
+                                        <div className="main-content-wrap">
+                                            <div className="flex items-center flex-wrap gap20 mb-27">
+                                                <h3>
+                                                    <span style={{ marginRight: 40 }}>Banner Images Count : <b>{bannersImagesCount}</b></span>
+                                                </h3>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+                                                    <Link to={`/admin/banner/image/add/${uid}`}>
+                                                        <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
+                                                            Add Category
+                                                        </button>
+                                                    </Link>
+                                                    <CustomSelect
+                                                        options={options}
+                                                        onChange={handleChange}
+                                                        value={options.find(option => option.value === selectedOption.value)}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <ReactTable columns={columns} data={bannersImagesList} />
                                         </div>
-                                        <AllDataTable />
-                                        {/*main-content-wrap */}
-
-
                                     </div>
-                                    {/*/main-content-wrap */}
-
                                 </div>
                             </div>
-                            {/*/section-content-right */}
                         </div>
-                        {/*/layout-wrap */}
                     </div>
-                    {/*/#page */}
                 </div>
-                {/*/#wrapper */}
-
-
             </div>
-
-        </>
-    </>)
+        </>)
 
 }
 
