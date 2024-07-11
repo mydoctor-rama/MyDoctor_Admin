@@ -1,10 +1,10 @@
 import React from 'react';
 
 
-function StoreForm() {
+function StoreOffersAddForm() {
     return (
         <>
-            <div class="wg-box">
+            <div class="wg-box wg-box-container">
                 <form class="form-new-product form-style-1" >
 
                     <fieldset class="name">
@@ -285,4 +285,4 @@ function StoreForm() {
     )
 }
 
-export default StoreForm
+export default StoreOffersAddForm
