@@ -116,7 +116,7 @@ function AccountForm() {
   return (
     <>
       <ToastContainer />
-      <div className="wg-box">
+      <div className="wg-box wg-box-container">
         <form className="form-new-product form-style-1" onSubmit={handleForm}>
           <fieldset className="name">
             <div className="body-title input_label">Name :</div>

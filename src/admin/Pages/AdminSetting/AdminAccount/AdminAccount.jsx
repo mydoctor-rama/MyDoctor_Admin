@@ -13,17 +13,21 @@ function AdminAccount() {
         setActiveTab(tab);
     };
 
-    const activeTabStyle = {
+    const tabStyle = {
         cursor: 'pointer',
-        backgroundColor: 'white',
-        boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.1)',
-		padding: '10px 15px',
-        borderRadius: '5px',
+        padding: '12px 17px',
+        marginBottom: '0px',
+        borderTopLeftRadius: '11px',
+        backgroundColor: '#f1f1f1',
+    };
+
+    const activeTabStyle = {
+        ...tabStyle,
+        backgroundColor: '#cccccc',
     };
 
     const inactiveTabStyle = {
-        cursor: 'pointer',
-        padding: '10px 15px',
+        ...tabStyle,
     };
 
     return (
@@ -41,10 +45,10 @@ function AdminAccount() {
                                 {/*main-content */}
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/*main-content-wrap */}
-                                    <div className="main-content-inner">
-                                        <div className="flex items-center flex-wrap gap10 mb-27">
-                                            <h3 onClick={() => handleTabClick('account')} style={activeTab === 'account' ? activeTabStyle : inactiveTabStyle} > Account</h3>
-                                            <h3 onClick={() => handleTabClick('about')} style={activeTab === 'about' ? activeTabStyle : inactiveTabStyle} > About Us </h3>
+                                    <div className="main-content-inner" >
+                                        <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', borderTopRightRadius: '12px', borderTopLeftRadius: '12px', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)'}}>
+                                            <h3 onClick={() => handleTabClick('account')} style={activeTab === 'account' ? activeTabStyle : inactiveTabStyle}>Account</h3>
+                                            <h3 onClick={() => handleTabClick('about')} style={activeTab === 'about' ? activeTabStyle : inactiveTabStyle}>About Us</h3>
                                             {/* <BreadCrumbs /> */}
                                         </div>
                                         {/*main-content-wrap */}
