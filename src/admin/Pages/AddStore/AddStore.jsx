@@ -1,12 +1,38 @@
-import React from 'react';
+import React, { useState, useContext } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
-import StoreForm from './StoreForm';
+// import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
+import StoreDetailsForm from './StoreDetailsForm';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
-import { useContext } from 'react';
+import StorePhotosAddForm from './StorePhotosAddForm';
+import StoreProductsAddForm from './StoreProductsAddForm';
+import StoreOffersAddForm from './StoreOffersAddForm';
+import StoreSEODetailsForm from './StoreSEODetailsForm';
 
 function AddProducts() {
 	const { isSidebar } = useContext(AdminSidebarContext);
+	const [activeTab, setActiveTab] = useState('store_details');
+	
+	const handleTabClick = (tab) => {
+        setActiveTab(tab);
+    };
+
+    const tabStyle = {
+        cursor: 'pointer',
+        padding: '12px 23px',
+        marginBottom: '0px',
+        borderTopLeftRadius: '11px',
+        backgroundColor: '#f1f1f1',
+    };
+
+    const activeTabStyle = {
+        ...tabStyle,
+        backgroundColor: '#cccccc',
+    };
+
+    const inactiveTabStyle = {
+        ...tabStyle,
+    };
+
 
 
 	return (
@@ -28,18 +54,23 @@ function AddProducts() {
 								{/*main-content */}
 								<div class="main-content"style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
 									{/*main-content-wrap */}
-									<div class="main-content-inner">
-										<div class="flex items-center flex-wrap justify-between gap20 mb-27">
-											<h3>Add Store</h3>
+									<div className="main-content-inner" >
+                                        <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', borderTopRightRadius: '12px', borderTopLeftRadius: '12px', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)'}}>
+                                            <h3 onClick={() => handleTabClick('store_details')} style={activeTab === 'store_details' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-layers"></i></span> Store Details </h3>
+                                            <h3 onClick={() => handleTabClick('Store_photos_add_Form')} style={activeTab === 'Store_photos_add_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-camera"></i></span> Add Photos</h3>
+                                            <h3 onClick={() => handleTabClick('Store_products_add_Form')} style={activeTab === 'Store_products_add_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-box"></i></span> Add Products / Services</h3>
+                                            <h3 onClick={() => handleTabClick('Store_offers_add_Form')} style={activeTab === 'Store_offers_add_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-tag"></i></span> Add Offers</h3>
+                                            <h3 onClick={() => handleTabClick('Store_seo_details_Form')} style={activeTab === 'Store_seo_details_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-search"></i></span> SEO Details</h3>
+                                            {/* <BreadCrumbs /> */}
+                                        </div>
+                                        {/*main-content-wrap */}
 
-											<BreadCrumbs />
-
-										</div>
-										{/*main-content-wrap */}
-
-										<StoreForm />
-
-									</div>
+                                        {activeTab === 'store_details' && <StoreDetailsForm />}
+                                        {activeTab === 'Store_photos_add_Form' && <StorePhotosAddForm />}
+                                        {activeTab === 'Store_products_add_Form' && <StoreProductsAddForm />}
+                                        {activeTab === 'Store_offers_add_Form' && <StoreOffersAddForm />}
+                                        {activeTab === 'Store_seo_details_Form' && <StoreSEODetailsForm />}
+                                    </div>
 									{/*/main-content-wrap */}
 
 								</div>
