@@ -8,7 +8,7 @@ import { useParams,useNavigate } from 'react-router-dom';
 
 function CategoryUpdateForm() {
     const { uid } = useParams();
-    const [selectedIcon, setSelectedIcon] = useState('FaList');
+    // const [selectedIcon, setSelectedIcon] = useState('FaList');
     // const [isOpen, setIsOpen] = useState(false);
     // const [searchTerm, setSearchTerm] = useState('');
     // const [iconsList, setIconsList] = useState([]);
@@ -17,6 +17,9 @@ function CategoryUpdateForm() {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
+    const [metaTitle, setMetaTitle] = useState('');
+    const [metaDesc, setMetaDesc] = useState('');
+    const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
     // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
@@ -37,11 +40,14 @@ function CategoryUpdateForm() {
             const result = await response.json();
             if (result.status) {
                 let category = result.data
-                setSelectedIcon(category.icon)
+                // setSelectedIcon(category.icon)
                 setIsActive(category.status)
                 setIsNewTag(category.new_tag)
                 setPreview(category.icon_img_path ? `${config.backEndBaseUrl}${category.icon_img_path}`: null)
                 setCategoryName(category.name)
+                setMetaTitle(category.meta_title)
+                setMetaDesc(category.meta_description)
+                setNewTagText(category.new_tag_text)
                 console.log(result)
             } else {
                 console.log(result)
@@ -52,9 +58,7 @@ function CategoryUpdateForm() {
     }
 
     useEffect(() => {
-        // Extract icon names from the imported icons
-        // const iconNames = Object.keys(Icons);
-        // setIconsList(iconNames);
+     
         fetchCategoryData(uid)
     }, []);
 
@@ -71,16 +75,20 @@ function CategoryUpdateForm() {
                 // Create JSON object with file as base64 string
                 jsonData = {
                     file: fileData,
-                    icon: selectedIcon,
                     name: categoryName,
                     new_tag: isNewTag,
+                    new_tag_text: newTagText,
+                    meta_title: metaTitle,
+                    meta_description: metaDesc,
                     status: isActive
                 };
             } else {
                 jsonData = {
-                    icon: selectedIcon,
                     name: categoryName,
                     new_tag: isNewTag,
+                    new_tag_text: newTagText,
+                    meta_title: metaTitle,
+                    meta_description: metaDesc,
                     status: isActive
                 };
             }
@@ -188,6 +196,15 @@ function CategoryUpdateForm() {
                         <div className="body-title">Category name <span className="tf-color-1">*</span></div>
                         <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />
                     </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Meta Title </div>
+                        <input className="flex-grow" type="text" placeholder="Meta Title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Meta Description </div>
+                        <input className="flex-grow" type="text" placeholder="Meta Description" value={metaDesc} onChange={(e) => setMetaDesc(e.target.value)} />
+                    </fieldset>
+                   
                     <fieldset>
                         <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
@@ -246,6 +263,10 @@ function CategoryUpdateForm() {
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">New Tag Text</div>
+                        <input className="flex-grow" type="text" placeholder="New Tag Text" value={newTagText} onChange={(e) => setNewTagText(e.target.value)} />
                     </fieldset>
                     <div className="bot">
                         <div></div>

@@ -70,6 +70,7 @@ function CategoryList() {
             }
 
             const result = await response.json();
+            console.log(result)
             setCategoryList(result.data);
             setCategoryCount(result.data.length);
 
@@ -129,6 +130,18 @@ function CategoryList() {
                         onUpdate={() => getCategories(selectedOption.value)}
                     />
                 ),
+            },
+            {
+                accessorKey: 'meta_title',
+                header: 'Meta Title',
+            },
+            {
+                accessorKey: 'meta_description',
+                header: 'Meta Description',
+            },
+            {
+                accessorKey: 'new_tag_text',
+                header: 'New Tag Text',
             },
             {
                 accessorKey: 'created_by',

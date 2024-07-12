@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as Icons from 'react-icons/fa';
-import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
 import './SubCategoryUpdate.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
-import { useParams } from 'react-router-dom';
+import { useParams,useNavigate } from 'react-router-dom';
 
 
 function SubCategoryUpdateForm() {
@@ -16,10 +15,6 @@ function SubCategoryUpdateForm() {
     const [selectedCategoriesUid, setSelectedCategoriesUid] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
-    const [selectedIcon, setSelectedIcon] = useState('FaList');
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [iconsList, setIconsList] = useState([]);
     const [isActive, setIsActive] = useState(1);
     const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
@@ -27,10 +22,14 @@ function SubCategoryUpdateForm() {
     const [preview, setPreview] = useState(null);
     const [coverImagePreview, setCoverImagePreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
+    const [metaTitle, setMetaTitle] = useState('');
+    const [metaDesc, setMetaDesc] = useState('');
+    const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
     const coverImageInputRef = useRef(null);
-    const IconMenuRef = useRef(null);
     const CategoryMenuRef = useRef(null);
+    const navigate = useNavigate();
+
 
     const fetchCategoryData = async (uid) => {
         try{
@@ -47,7 +46,6 @@ function SubCategoryUpdateForm() {
             const result = await response.json();
             if (result.status) {
                 let category = result.data
-                setSelectedIcon(category.icon)
                 setIsActive(category.status)
                 setIsNewTag(category.new_tag)
                 setPreview(category.icon_img_path ? `${config.backEndBaseUrl}${category.icon_img_path}`: null)
@@ -55,6 +53,9 @@ function SubCategoryUpdateForm() {
                 setCategoryName(category.name)
                 setSelectedCategories(category.parent_name)
                 setSelectedCategoriesUid(category.parent_id)
+                setMetaTitle(category.meta_title)
+                setMetaDesc(category.meta_description)
+                setNewTagText(category.new_tag_text)
                 console.log(result)
             } else {
                 console.log(result)
@@ -65,8 +66,6 @@ function SubCategoryUpdateForm() {
     }
     useEffect(() => {
         // Extract icon names from the imported icons
-        const iconNames = Object.keys(Icons);
-        setIconsList(iconNames);
         fetchCategories(); // Invoke the async function inside useEffect
         fetchCategoryData(uid);
     }, []);
@@ -83,28 +82,28 @@ function SubCategoryUpdateForm() {
                     position: 'top-center',
                 });
             }else{
-                let fileData = '';
-                if (file) {
-                    // Convert file to Base64 string and wait for the result
-                    fileData = await readFileAsBase64(file);
-                }
-    
-                let coverFileData = '';
-                if (coverFile) {
-                    // Convert cover file to Base64 string and wait for the result
-                    coverFileData = await readFileAsBase64(coverFile);
-                }
-    
                 // Create JSON object with files as base64 strings
                 jsonData = {
-                    file: fileData,
-                    coverFile: coverFileData,
                     parent_id:selectedCategoriesUid,
-                    icon: selectedIcon,
                     name: categoryName,
                     new_tag: isNewTag,
-                    status: isActive
+                    status: isActive,
+                    new_tag_text: newTagText,
+                    meta_title: metaTitle,
+                    meta_description: metaDesc,
                 };
+                if (file) {
+                    // Convert file to Base64 string and wait for the result
+                    let fileData = await readFileAsBase64(file);
+                    jsonData.file = fileData
+
+                }
+                if (coverFile) {
+                    // Convert cover file to Base64 string and wait for the result
+                    let coverFileData = await readFileAsBase64(coverFile);
+                    jsonData.coverFile = coverFileData
+
+                }
     
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/category/update/${uid}`, {
@@ -129,6 +128,7 @@ function SubCategoryUpdateForm() {
                         position: 'top-center',
                     });
                     fetchCategoryData(uid);    
+                    navigate(`/admin/sub-category/list/${selectedCategoriesUid}`);
                 }
             }
 
@@ -149,27 +149,6 @@ function SubCategoryUpdateForm() {
                 reject(error);
             };
         });
-    };
-
-    const resetForm = () => {
-        setSelectedCategories('Categories')
-        setSelectedCategoriesUid('')
-        setSelectedIcon('FaList');
-        setIsOpen(false);
-        setSearchTerm('');
-        setIsActive(1);
-        setIsNewTag(1);
-        setFile(null);
-        setPreview(null);
-        setCoverFile(null);
-        setCoverImagePreview(null);
-        setCategoryName('');
-        if (fileInputRef.current) {
-            fileInputRef.current.value = ''; // Reset file input
-        }
-        if (coverImageInputRef.current) {
-            coverImageInputRef.current.value = ''; // Reset cover image input
-        }
     };
 
     const onCategoryNameChange = (event) => {
@@ -251,23 +230,11 @@ function SubCategoryUpdateForm() {
         setIsOpenCategoriesList(false);
     };
 
-    const handleSelectChange = (iconName) => {
-        setSelectedIcon(iconName);
-        setIsOpen(false);
-    };
+ 
 
-    const handleSearchChange = (event) => {
-        setSearchTerm(event.target.value);
-    };
 
-    const filteredIconsList = iconsList.filter(iconName =>
-        iconName.toLowerCase().includes(searchTerm.toLowerCase())
-    );
 
-    // Dropdown menu close on outside click
-    useOutsideClickListener(IconMenuRef, () => {
-        setIsOpen(false);
-    })
+    
     useOutsideClickListener(CategoryMenuRef, () => {
         setIsOpenCategoriesList(false);
     })
@@ -282,6 +249,14 @@ function SubCategoryUpdateForm() {
                     <fieldset className="name">
                         <div className="body-title">Sub Category name <span className="tf-color-1">*</span></div>
                         <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={onCategoryNameChange} />
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Meta Title </div>
+                        <input className="flex-grow" type="text" placeholder="Meta Title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Meta Description </div>
+                        <input className="flex-grow" type="text" placeholder="Meta Description" value={metaDesc} onChange={(e) => setMetaDesc(e.target.value)} />
                     </fieldset>
                     <fieldset className="name">
                         <div className="body-title">Choose Category<span className="tf-color-1">*</span></div>
@@ -380,6 +355,10 @@ function SubCategoryUpdateForm() {
                             <input type="checkbox" checked={isNewTag} onChange={handleIsNewTagCheckboxChange} />
                             <span className="slider round"></span>
                         </label>
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">New Tag Text</div>
+                        <input className="flex-grow" type="text" placeholder="New Tag Text" value={newTagText} onChange={(e) => setNewTagText(e.target.value)} />
                     </fieldset>
                     <div className="bot">
                         <div></div>

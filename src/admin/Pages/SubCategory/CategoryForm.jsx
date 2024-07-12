@@ -46,22 +46,31 @@ function CategoryForm() {
         let jsonData;
 
         try {
+            let fileData = '';
+            if (file) {
+                // Convert file to Base64 string and wait for the result
+                fileData = await readFileAsBase64(file);
+            }
+
+            let coverFileData = '';
+            if (coverFile) {
+                // Convert cover file to Base64 string and wait for the result
+                coverFileData = await readFileAsBase64(coverFile);
+            }
+
             if (selectedCategoriesUid == '') {
                 toast.error('please select a category', {
                     position: 'top-center',
                 });
+            } else if (categoryName == '') {
+                toast.error('please add category name', {
+                    position: 'top-center',
+                });
+            } else if (fileData == '') {
+                toast.error('please Upload a Category Icon', {
+                    position: 'top-center',
+                });
             } else {
-                let fileData = '';
-                if (file) {
-                    // Convert file to Base64 string and wait for the result
-                    fileData = await readFileAsBase64(file);
-                }
-
-                let coverFileData = '';
-                if (coverFile) {
-                    // Convert cover file to Base64 string and wait for the result
-                    coverFileData = await readFileAsBase64(coverFile);
-                }
 
                 // Create JSON object with files as base64 strings
                 jsonData = {
@@ -287,7 +296,7 @@ function CategoryForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Upload bg image: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Upload bg image: </div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
                                 <label className="uploadfile" htmlFor="coverFile">
