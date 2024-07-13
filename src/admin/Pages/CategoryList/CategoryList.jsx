@@ -10,14 +10,15 @@ import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import './ToggleButton.css'
+import './EditableCell.css';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function CategoryList() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [categoryCount, setCategoryCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [categoryList, setCategoryList] = useState([]);
-
-
 
     const handleDelete = (uid) => {
         confirmAlert({
@@ -51,6 +52,39 @@ function CategoryList() {
         });
     };
 
+    const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
+        const [status, setStatus] = useState(initialStatus);
+
+        const handleToggleChange = async () => {
+            const newStatus = !status;
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus ? 1 : 0 }),
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                setStatus(newStatus);
+                if (onUpdate) onUpdate();
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        };
+
+        return (
+            <div className="toggle-container" onClick={handleToggleChange}>
+                <div className={`toggle-switch ${status ? 'active' : ''}`}>
+                    <div className="toggle-knob"></div>
+                </div>
+                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+            </div>
+        );
+    };
+
     const getCategories = async (status) => {
         let params = '';
         if (status !== 'all') {
@@ -79,16 +113,70 @@ function CategoryList() {
         }
     };
 
+    const EditableCell = ({ id, initialValue, onSave }) => {
+        const [value, setValue] = useState(initialValue);
+        const [isChanged, setIsChanged] = useState(false);
+        const [isLoading, setIsLoading] = useState(false);
+
+        useEffect(() => {
+            setIsChanged(value !== initialValue);
+        }, [value, initialValue]);
+
+        const handleInputChange = (e) => {
+            setValue(e.target.value);
+        };
+
+        const handleSave = async () => {
+            setIsLoading(true);
+            await onSave(id, value);
+            setIsLoading(false);
+            setIsChanged(false);
+        };
+
+        return (
+            <div className="editable-cell">
+                <input
+                    className="editable-input"
+                    type="number"
+                    value={value}
+                    onChange={handleInputChange}
+                    disabled={isLoading}
+                />
+                {isChanged && (
+                    <button
+                        className="editable-button"
+                        onClick={handleSave}
+                        disabled={isLoading}
+                    >
+                        {isLoading ? (
+                            <div className="spinner">
+                                {/* Spinner CSS here */}
+                            </div>
+                        ) : (
+                            'Save'
+                        )}
+                    </button>
+                )}
+            </div>
+        );
+    };
+
     useEffect(() => {
         getCategories(selectedOption.value);
-    }, [selectedOption.value]); // Include selectedOption.value in the dependency array
+    }, [selectedOption.value]);
 
     const columns = useMemo(
         () => [
             {
-                accessorKey: 'uid',
-                header: 'Id',
-                Cell: ({ row }) => row.index + 1,
+                accessorKey: 'position',
+                header: 'Position',
+                Cell: ({ row, cell }) => (
+                    <EditableCell
+                        id={row.original.uid}
+                        initialValue={cell.getValue()}
+                        onSave={handleSave}
+                    />
+                ),
             },
             {
                 accessorKey: 'icon',
@@ -166,41 +254,8 @@ function CategoryList() {
                 ),
             }
         ],
-        [selectedOption.value,categoryList] // Update the dependency array
+        [selectedOption.value, categoryList]
     );
-
-    const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
-        const [status, setStatus] = useState(initialStatus);
-    
-        const handleToggleChange = async () => {
-            const newStatus = !status;
-            try {
-                const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ status: newStatus ? 1 : 0 }),
-                });
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                setStatus(newStatus);
-                if (onUpdate) onUpdate();
-            } catch (error) {
-                console.error('Error updating status:', error);
-            }
-        };
-    
-        return (
-            <div className="toggle-container" onClick={handleToggleChange}>
-                <div className={`toggle-switch ${status ? 'active' : ''}`}>
-                    <div className="toggle-knob"></div>
-                </div>
-                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
-            </div>
-        );
-    };
 
     const options = useMemo(() => [
         { value: 'all', label: 'All' },
@@ -209,12 +264,44 @@ function CategoryList() {
     ], []);
 
     const handleChange = (selectedOption) => {
-        setSelectedOption(selectedOption); // set selectedOption directly, no need for selectedOption.value
-        getCategories(selectedOption.value)
+        setSelectedOption(selectedOption);
+        getCategories(selectedOption.value);
+    };
+
+    const handleSave = async (id, value) => {
+        if(!value){
+            toast.error('Please Select a value', {
+                position: 'top-center',
+            });
+        }else{
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/category/update/rank/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ rank: value }),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+    
+                const result = await response.json();
+                if(result.status){
+                    toast.success('Position Updated', {
+                        position: 'top-center',
+                    });
+                    await getCategories(selectedOption.value); 
+                }
+            } catch (error) {
+                console.error('Updating category rank failed', error);
+            }
+        }
     };
 
     return (
         <div className="body">
+            <ToastContainer />
             <div id="wrapper">
                 <div id="page" className="">
                     <div className="layout-wrap">
