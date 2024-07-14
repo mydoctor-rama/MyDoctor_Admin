@@ -8,17 +8,19 @@ import { useParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
-import { FaEdit , FaRegTrashAlt } from "react-icons/fa";
+import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import './ToggleButton.css'
-
+import './EditableCell.css'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [subCategoryCount, setSubCategoryCount] = useState(0);
 	const { uid } = useParams();
-    const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
-    const [categoryList, setCategoryList] = useState([]);
+	const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
+	const [categoryList, setCategoryList] = useState([]);
 
 	const handleDelete = (uid) => {
 		confirmAlert({
@@ -52,19 +54,19 @@ function SubCategoryList() {
 		});
 	};
 
-	
+
 
 	const options = useMemo(() => [
-        { value: 'all', label: 'All' },
-        { value: 1, label: 'Active' },
-        { value: 0, label: 'Deactive' },
-    ], []);
+		{ value: 'all', label: 'All' },
+		{ value: 1, label: 'Active' },
+		{ value: 0, label: 'Deactive' },
+	], []);
 
 	const getCategories = async (status) => {
 		let params = '';
-        if (status !== 'all') {
-            params = `?status=${status}`;
-        }
+		if (status !== 'all') {
+			params = `?status=${status}`;
+		}
 		try {
 			const response = await fetch(uid ? `${config.backEndBaseUrl}api/category/sub-category/${uid}${params}` : `${config.backEndBaseUrl}api/category/childrens${params}`, {
 				headers: {
@@ -80,53 +82,142 @@ function SubCategoryList() {
 			const result = await response.json();
 			setCategoryList(result.data)
 			setSubCategoryCount(result.data.length);
-			
+
 		} catch (error) {
 			console.error('Fetching categories failed', error);
 		}
 	};
 
 	const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
-        const [status, setStatus] = useState(initialStatus);
-    
-        const handleToggleChange = async () => {
-            const newStatus = !status;
-            try {
-                const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ status: newStatus ? 1 : 0 }),
-                });
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                setStatus(newStatus);
-                if (onUpdate) {
-                    onUpdate();
-                }
-            } catch (error) {
-                console.error('Error updating status:', error);
-            }
-        };
-    
-        return (
-            <div className="toggle-container" onClick={handleToggleChange}>
-                <div className={`toggle-switch ${status ? 'active' : ''}`}>
-                    <div className="toggle-knob"></div>
-                </div>
-                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
-            </div>
-        );
-    };
+		const [status, setStatus] = useState(initialStatus);
+
+		const handleToggleChange = async () => {
+			const newStatus = !status;
+			try {
+				const response = await fetch(`${config.backEndBaseUrl}api/category/update/status/${uid}`, {
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify({ status: newStatus ? 1 : 0 }),
+				});
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+				}
+				setStatus(newStatus);
+				if (onUpdate) {
+					onUpdate();
+				}
+			} catch (error) {
+				console.error('Error updating status:', error);
+			}
+		};
+
+		return (
+			<div className="toggle-container" onClick={handleToggleChange}>
+				<div className={`toggle-switch ${status ? 'active' : ''}`}>
+					<div className="toggle-knob"></div>
+				</div>
+				<span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+			</div>
+		);
+	};
+
+	const EditableCell = ({ id, initialValue, onSave, parent_id }) => {
+		const [value, setValue] = useState(initialValue);
+		const [isChanged, setIsChanged] = useState(false);
+		const [isLoading, setIsLoading] = useState(false);
+
+		useEffect(() => {
+			setIsChanged(value !== initialValue);
+		}, [value, initialValue]);
+
+		const handleInputChange = (e) => {
+			setValue(e.target.value);
+		};
+
+		const handleSave = async () => {
+			setIsLoading(true);
+			await onSave(id, value,parent_id);
+			setIsLoading(false);
+			setIsChanged(false);
+		};
+
+		return (
+			<div className="editable-cell">
+				<input
+					className="editable-input"
+					type="number"
+					value={value}
+					onChange={handleInputChange}
+					disabled={isLoading}
+				/>
+				{isChanged && (
+					<button
+						className="editable-button"
+						onClick={handleSave}
+						disabled={isLoading}
+					>
+						{isLoading ? (
+							<div className="spinner">
+								{/* Spinner CSS here */}
+							</div>
+						) : (
+							'Save'
+						)}
+					</button>
+				)}
+			</div>
+		);
+	};
+
+	const handleSave = async (id, value,parent_id) => {
+		if (!value) {
+			toast.error('Please Select a value', {
+				position: 'top-center',
+			});
+		} else {
+			try {
+				const response = await fetch(`${config.backEndBaseUrl}api/category/sub-category/update/rank/${id}`, {
+					method: 'PUT',
+					body: JSON.stringify({
+						rank: value,
+						parent_id:parent_id
+					}),
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				});
+				if (!response.ok) {
+					throw new Error(`HTTP error! status: ${response.status}`);
+				}
+
+				const result = await response.json();
+				if (result.status) {
+					toast.success('Position Updated', {
+						position: 'top-center',
+					});
+					await getCategories(selectedOption.value);
+				}
+			} catch (error) {
+				console.error('Updating category rank failed', error);
+			}
+		}
+	};
 
 	const columns = useMemo(
 		() => [
 			{
-				accessorKey: 'uid',
-				header: 'Id',
-				Cell: ({ row }) => row.index + 1,
+				accessorKey: 'position',
+				header: 'Position',
+				Cell: ({ row, cell }) => (
+					<EditableCell
+						id={row.original.uid}
+						initialValue={cell.getValue()}
+						onSave={handleSave}
+						parent_id={row.original.parent_id}
+					/>
+				),
 			},
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
@@ -143,7 +234,7 @@ function SubCategoryList() {
 			{
 				// accessorKey: 'cover_image', 
 				// header: 'Cover Image',
-				accessorKey: 'bg_image', 
+				accessorKey: 'bg_image',
 				header: 'Bg Image',
 				Cell: ({ cell }) => {
 					return cell.row.original.cover_img_path ? (
@@ -151,7 +242,7 @@ function SubCategoryList() {
 							<img
 								style={{ height: "100px", cursor: "pointer" }}
 								src={`${config.backEndBaseUrl}${cell.row.original.cover_img_path}`}
-							alt=''/>
+								alt='' />
 						</Link>
 					) : 'Unset';
 				},
@@ -185,23 +276,23 @@ function SubCategoryList() {
 						<ToggleButton
 							uid={cell.row.original.uid}
 							initialStatus={cell.getValue()}
-							onUpdate={()=>{ getCategories(selectedOption.value)}} // Refresh data after status update
+							onUpdate={() => { getCategories(selectedOption.value) }} // Refresh data after status update
 						/>
 					);
 				},
 			},
 			{
-                accessorKey: 'meta_title',
-                header: 'Meta Title',
-            },
-            {
-                accessorKey: 'meta_description',
-                header: 'Meta Description',
-            },
-            {
-                accessorKey: 'new_tag_text',
-                header: 'New Tag Text',
-            },
+				accessorKey: 'meta_title',
+				header: 'Meta Title',
+			},
+			{
+				accessorKey: 'meta_description',
+				header: 'Meta Description',
+			},
+			{
+				accessorKey: 'new_tag_text',
+				header: 'New Tag Text',
+			},
 			{
 				accessorKey: 'created_by',
 				header: 'Created By',
@@ -229,22 +320,23 @@ function SubCategoryList() {
 				},
 			}
 		],
-		[selectedOption.value,categoryList]
+		[selectedOption.value, categoryList]
 	);
 
 	useEffect(() => {
 		getCategories(selectedOption.value);
-    }, [selectedOption.value]); 
+	}, [selectedOption.value]);
 
 
 	const handleChange = (selectedOption) => {
-        setSelectedOption(selectedOption); 
+		setSelectedOption(selectedOption);
 		getCategories(selectedOption.value);
-    };
+	};
 
 	return (
 		<>
 			<div className="body">
+				<ToastContainer />
 				<div id="wrapper">
 					<div id="page" className="">
 						<div className="layout-wrap">
