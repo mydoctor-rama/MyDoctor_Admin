@@ -20,7 +20,6 @@ function AllBanners() {
 	const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
 	const [bannersList, setBannersList] = useState([]);
 
-
 	const handleDelete = (uid) => {
 		confirmAlert({
 			title: 'Confirm to delete',
@@ -284,6 +283,7 @@ function AllBanners() {
 		setSelectedOption(selectedOption); // set selectedOption directly, no need for selectedOption.value
 		getBanners(selectedOption.value)
 	};
+
 	return (
 		<>
 			<div className="body">

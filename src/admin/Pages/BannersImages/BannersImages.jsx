@@ -11,7 +11,9 @@ import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import './ToggleButton.css'
-
+import './EditableCell.css'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const BannersImages = () => {
     const { uid } = useParams();
@@ -127,13 +129,102 @@ const BannersImages = () => {
         getBannerImages(selectedOption.value)
     };
 
+    const EditableCell = ({ id, initialValue, onSave, banner_id }) => {
+		const [value, setValue] = useState(initialValue);
+		const [isChanged, setIsChanged] = useState(false);
+		const [isLoading, setIsLoading] = useState(false);
+
+		useEffect(() => {
+			setIsChanged(value !== initialValue);
+		}, [value, initialValue]);
+
+		const handleInputChange = (e) => {
+			setValue(e.target.value);
+		};
+
+		const handleSave = async () => {
+			setIsLoading(true);
+			await onSave(id, value, banner_id);
+			setIsLoading(false);
+			setIsChanged(false);
+		};
+
+		return (
+			<div className="editable-cell">
+				<input
+					className="editable-input"
+					type="number"
+					value={value}
+					onChange={handleInputChange}
+					disabled={isLoading}
+				/>
+				{isChanged && (
+					<button
+						className="editable-button"
+						onClick={handleSave}
+						disabled={isLoading}
+					>
+						{isLoading ? (
+							<div className="spinner">
+								{/* Spinner CSS here */}
+							</div>
+						) : (
+							'Save'
+						)}
+					</button>
+				)}
+			</div>
+		);
+	};
+
+	const handleSave = async (id, value, banner_id) => {
+		if (!value) {
+			toast.error('Please Select a value', {
+				position: 'top-center',
+			});
+		} else {
+			try {
+				const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/rank/${id}`, {
+					method: 'PUT',
+					body: JSON.stringify({
+						rank: value,
+						banner_id: banner_id
+					}),
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				});
+				if (!response.ok) {
+					throw new Error(`HTTP error! status: ${response.status}`);
+				}
+
+				const result = await response.json();
+				if (result.status) {
+					toast.success('Position Updated', {
+						position: 'top-center',
+					});
+					await getBannerImages(selectedOption.value);
+				}
+			} catch (error) {
+				console.error('Updating category rank failed', error);
+			}
+		}
+	};
+
     const columns = useMemo(
         () => [
             {
-                accessorKey: 'uid',
-                header: 'Id',
-                Cell: ({ row }) => row.index + 1,
-            },
+				accessorKey: 'position',
+				header: 'Position',
+				Cell: ({ row, cell }) => (
+					<EditableCell
+						id={row.original.uid}
+						initialValue={cell.getValue()}
+						onSave={handleSave}
+						banner_id={row.original.banner_id}
+					/>
+				),
+			},
             {
                 accessorKey: 'path',
                 header: 'Image',
@@ -151,10 +242,6 @@ const BannersImages = () => {
             {
                 accessorKey: 'title',
                 header: 'Title',
-            },
-            {
-                accessorKey: 'img_index',
-                header: 'Position',
             },
             {
                 accessorKey: 'link',
@@ -200,6 +287,7 @@ const BannersImages = () => {
     return (
         <>
             <div className="body">
+                <ToastContainer/>
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
@@ -215,7 +303,7 @@ const BannersImages = () => {
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
                                                     <Link to={`/admin/banner/image/add/${uid}`}>
                                                         <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
-                                                            Add Category
+                                                            Add Banner Image
                                                         </button>
                                                     </Link>
                                                     <CustomSelect
