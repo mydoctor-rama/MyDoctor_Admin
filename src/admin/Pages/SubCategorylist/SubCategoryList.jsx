@@ -211,12 +211,17 @@ function SubCategoryList() {
 				accessorKey: 'position',
 				header: 'Position',
 				Cell: ({ row, cell }) => (
+					uid
+					?
 					<EditableCell
 						id={row.original.uid}
 						initialValue={cell.getValue()}
 						onSave={handleSave}
 						parent_id={row.original.parent_id}
 					/>
+					:
+					row.index + 1
+					
 				),
 			},
 			{
@@ -325,7 +330,7 @@ function SubCategoryList() {
 
 	useEffect(() => {
 		getCategories(selectedOption.value);
-	}, [selectedOption.value]);
+	}, [selectedOption.value,uid]);
 
 
 	const handleChange = (selectedOption) => {
