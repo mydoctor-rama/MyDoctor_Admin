@@ -7,19 +7,12 @@
 }
 
 
-/* Store details */
-
-/* .custom-body-title {
-    font-size: 16px;
-    margin-bottom: 5px;
-} */
-
+/* Store details form*/
 .custom-select-container {
     position: relative;
     display: inline-block;
     width: 100%;
 }
-
 
 .custom-selected-item {
     display: flex;
@@ -29,9 +22,7 @@
     cursor: pointer;
     border-radius: 10px;
 }
-/* .custom-dropdown-item svg{
-    font-size: 30px;
-} */
+
 .custom-dropdown-item span{
     font-size: 15px;
 }
@@ -41,9 +32,6 @@
     font-size: 20px;
 
 }
-/* .custom-selected-item svg {
-    font-size: 20px;
-} */
 
 .custom-dropdown-menu {
     display: none;
@@ -137,4 +125,8 @@
     margin-bottom: 5px !important;
     cursor: pointer;
 }
+/* ______________ */
 
+/* Add photos form */
+
+/* ______________ */

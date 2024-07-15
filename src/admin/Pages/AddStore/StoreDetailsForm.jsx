@@ -168,7 +168,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={whatsapp.isEnabled} onChange={() => handleFieldToggle(setWhatsappNumbers, whatsappNumbers, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{whatsapp.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{whatsapp.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -183,7 +183,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers,phoneNumbers, index,)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{phone.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{phone.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -198,7 +198,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={gmail.isEnabled} onChange={() => handleFieldToggle(setGmails, gmails, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{gmail.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{gmail.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -213,7 +213,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={youtube.isEnabled} onChange={() => handleFieldToggle(setYoutubeLinks, youtubeLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{youtube.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{youtube.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -228,7 +228,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={facebook.isEnabled} onChange={() => handleFieldToggle(setFacebookLinks, facebookLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{facebook.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{facebook.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -243,7 +243,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={instagram.isEnabled} onChange={() => handleFieldToggle(setInstagramLinks, instagramLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{instagram.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{instagram.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -258,7 +258,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={twitter.isEnabled} onChange={() => handleFieldToggle(setTwitterLinks, twitterLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{twitter.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{instagram.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -273,7 +273,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={googleMap.isEnabled} onChange={() => handleFieldToggle(setGoogleMapLinks, googleMapLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{googleMap.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{googleMap.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
@@ -288,7 +288,7 @@ function StoreDetailsForm() {
                                     <input type="checkbox" checked={website.isEnabled} onChange={() => handleFieldToggle(setWebsiteLinks, websiteLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                <span>{website.isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                {/* <span>{website.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
