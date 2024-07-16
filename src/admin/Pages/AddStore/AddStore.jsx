@@ -9,10 +9,10 @@ import StoreOffersAddForm from './StoreOffersAddForm';
 import StoreSEODetailsForm from './StoreSEODetailsForm';
 
 function AddProducts() {
-	const { isSidebar } = useContext(AdminSidebarContext);
-	const [activeTab, setActiveTab] = useState('store_details');
-	
-	const handleTabClick = (tab) => {
+    const { isSidebar } = useContext(AdminSidebarContext);
+    const [activeTab, setActiveTab] = useState('store_details');
+
+    const handleTabClick = (tab) => {
         setActiveTab(tab);
     };
 
@@ -20,7 +20,6 @@ function AddProducts() {
         cursor: 'pointer',
         padding: '12px 23px',
         marginBottom: '0px',
-        borderTopLeftRadius: '11px',
         backgroundColor: '#f1f1f1',
     };
 
@@ -35,27 +34,27 @@ function AddProducts() {
 
 
 
-	return (
-		<>
-			<div class="body">
+    return (
+        <>
+            <div class="body">
 
-				{/*#wrapper */}
-				<div id="wrapper">
-					{/*#page */}
-					<div id="page" class="">
-						{/*layout-wrap */}
-						<div class="layout-wrap">
+                {/*#wrapper */}
+                <div id="wrapper">
+                    {/*#page */}
+                    <div id="page" class="">
+                        {/*layout-wrap */}
+                        <div class="layout-wrap">
 
 
-							<SectionMenuLeft />
+                            <SectionMenuLeft />
 
-							<div class="section-content-right">
+                            <div class="section-content-right">
 
-								{/*main-content */}
-								<div class="main-content"style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
-									{/*main-content-wrap */}
-									<div className="main-content-inner" >
-                                        <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', borderTopRightRadius: '12px', borderTopLeftRadius: '12px', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)'}}>
+                                {/*main-content */}
+                                <div class="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
+                                    {/*main-content-wrap */}
+                                    <div className="main-content-inner" >
+                                        <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)' }}>
                                             <h3 onClick={() => handleTabClick('store_details')} style={activeTab === 'store_details' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-layers"></i></span> Store Details </h3>
                                             <h3 onClick={() => handleTabClick('Store_photos_add_Form')} style={activeTab === 'Store_photos_add_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-camera"></i></span> Add Photos / Videos</h3>
                                             <h3 onClick={() => handleTabClick('Store_products_add_Form')} style={activeTab === 'Store_products_add_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-box"></i></span> Add Products / Services</h3>
@@ -71,22 +70,22 @@ function AddProducts() {
                                         {activeTab === 'Store_offers_add_Form' && <StoreOffersAddForm />}
                                         {activeTab === 'Store_seo_details_Form' && <StoreSEODetailsForm />}
                                     </div>
-									{/*/main-content-wrap */}
+                                    {/*/main-content-wrap */}
 
-								</div>
-							</div>
-							{/*/section-content-right */}
-						</div>
-						{/*/layout-wrap */}
-					</div>
-					{/*/#page */}
-				</div>
-				{/*/#wrapper */}
+                                </div>
+                            </div>
+                            {/*/section-content-right */}
+                        </div>
+                        {/*/layout-wrap */}
+                    </div>
+                    {/*/#page */}
+                </div>
+                {/*/#wrapper */}
 
 
-			</div>
-		</>
-	)
+            </div>
+        </>
+    )
 }
 
 export default AddProducts

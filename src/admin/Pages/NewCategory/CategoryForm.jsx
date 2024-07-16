@@ -50,30 +50,41 @@ function CategoryForm() {
                 status: isActive
             }
 
-            // Send the request
-            const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(jsonData),
-            });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (!result.status) {
-                toast.error(result.errors[0].msg, {
+            if(fileData == ''){
+                toast.error('please Upload a Category Icon', {
                     position: 'top-center',
                 });
-            } else {
-                toast.success(result.message, {
+            }else if(categoryName == ''){
+                toast.error('please add Category Name', {
                     position: 'top-center',
                 });
-                resetForm();
-                navigate('/admin/category/list');
+            }else{
+                // Send the request
+                const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData),
+                });
+    
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+    
+                const result = await response.json();
+                if (!result.status) {
+                    toast.error(result.errors[0].msg, {
+                        position: 'top-center',
+                    });
+                } else {
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    resetForm();
+                    navigate('/admin/category/list');
+                }
             }
 
         } catch (error) {
