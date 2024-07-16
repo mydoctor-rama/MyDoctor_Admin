@@ -9,12 +9,12 @@ function StoreDetailsForm() {
     const [searchCategories, setSearchCategories] = useState('');
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
     const [categoriesList, setCategoriesList] = useState([]);
-    const [selectedCategories, setSelectedCategories] = useState("Select categories");
+    const [selectedCategories, setSelectedCategories] = useState("Select categories ⮟");
 
     const [searchSubCategories, setSearchSubCategories] = useState('');
     const [isOpenSubCategoriesList, setIsOpenSubCategoriesList] = useState(false);
     const [subCategoriesList, setSubCategoriesList] = useState([]);  
-    const [selectedSubCategories, setSelectedSubCategories] = useState(["Select sub-categories"]);
+    const [selectedSubCategories, setSelectedSubCategories] = useState(["Select sub-categories ⮟"]);
 
     const [whatsappNumbers, setWhatsappNumbers] = useState([{ number: '', isEnabled: true }]);
     const [phoneNumbers, setPhoneNumbers] = useState([{ number: '', isEnabled: true }]);
@@ -25,6 +25,17 @@ function StoreDetailsForm() {
     const [instagramLinks, setInstagramLinks] = useState([{ link: '', isEnabled: true }]);
     const [twitterLinks, setTwitterLinks] = useState([{ link: '', isEnabled: true }]);
     const [websiteLinks, setWebsiteLinks] = useState([{ link: '', isEnabled: true }]);
+
+    const [storeTiming, setStoreTiming] = useState([
+        { day: 'Sunday', fromTime:'', toTime:'', isEnabled: true },
+        { day: 'Monday', fromTime:'',  toTime:'', isEnabled: true },
+        { day: 'Tuesday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Wednesday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
+    ]);
+
 
     // Dropdown section
     const filteredCategoriesList = categoriesList.filter(item =>
@@ -77,6 +88,16 @@ function StoreDetailsForm() {
         newField[index].isEnabled = !newField[index].isEnabled;
         setField(newField);
     };
+
+    const handleStoreTimingChange = (index, field, value) => {
+        const newStoreTiming = [...storeTiming];
+        if (newStoreTiming[index].isEnabled) {
+            newStoreTiming[index][field] = value;
+            setStoreTiming(newStoreTiming);
+        }
+    };
+    
+
     // __________
 
     // Dropdown menu close on outside click
@@ -87,6 +108,10 @@ function StoreDetailsForm() {
     useOutsideClickListener(SubCategoryMenuRef, () => {
         setIsOpenSubCategoriesList(false);
     });
+
+    const testing = () => {
+        console.log(storeTiming);
+    };
 
     return (
         <>
@@ -301,15 +326,15 @@ function StoreDetailsForm() {
 
                     <fieldset className="store-timing">
                         <div className="body-title">Store Timing:</div>
-                        {['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((day, index) => (
+                        {storeTiming.map((timing, index) => (
                             <div key={index} className="store-timing-day">
-                                <span>{day}</span>
+                                <span>{timing.day}</span>
                                 <div className="store-timing-time">
-                                    <input type="time" />
+                                    <input type="time" value={timing.fromTime} onChange={(e) => handleStoreTimingChange(index, 'fromTime', e.target.value)}/>
                                     <span>to</span>
-                                    <input type="time" />
+                                    <input type="time" value={timing.toTime} onChange={(e) => handleStoreTimingChange(index, 'toTime', e.target.value)}/>
                                     <label className="switch">
-                                        <input type="checkbox" />
+                                        <input type="checkbox" checked={timing.isEnabled} onChange={()=>handleFieldToggle(setStoreTiming, storeTiming, index)} />
                                         <span className="slider round"></span>
                                     </label>
                                 </div>
@@ -330,7 +355,7 @@ function StoreDetailsForm() {
 
                     
                     <div className="bot mx-auto">
-                        <button type="submit" className="tf-button w208 h10 px-5">Save</button>
+                        <button type="submit" className="tf-button w208 h10 px-5" onClick={testing}>Save</button>
                     </div>
                 </form>
             </div>
