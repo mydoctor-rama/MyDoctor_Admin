@@ -3,6 +3,9 @@ import './AddStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { config } from '../../../config';
 import { AiOutlineClose } from "react-icons/ai";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
 
@@ -141,20 +144,29 @@ function StoreDetailsForm() {
 
         };
         console.log(storeData)
+        try {
 
-        const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(storeData),
-        });
+            const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(storeData),
+            });
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.status) {
+                toast.error(result.errors[0].msg, {
+                    position: 'top-center',
+                });
+            }
+        } catch (error) {
+            console.error('Error adding data:', error);
         }
-
-
 
 
     }
@@ -168,6 +180,7 @@ function StoreDetailsForm() {
     return (
         <>
             <div className="wg-box wg-box-container">
+                <ToastContainer />
                 <form className="form-new-product form-style-1" onSubmit={addStore}>
 
                     <fieldset className="name">
