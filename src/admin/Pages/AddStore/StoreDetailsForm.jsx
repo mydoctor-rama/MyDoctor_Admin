@@ -46,6 +46,38 @@ function StoreDetailsForm() {
         { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
     ]);
 
+
+    const validateTimeFormat = (time) => {
+        const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+        return timeRegex.test(time);
+    };
+
+    const validateStoreTiming = () => {
+        let hasValidDay = false;
+
+        for (const entry of storeTiming) {
+            if (entry.isEnabled) {
+                if (entry.fromTime && entry.toTime) {
+                    if (!validateTimeFormat(entry.fromTime) || !validateTimeFormat(entry.toTime)) {
+                        return { valid: false, message: `Invalid time format for ${entry.day}` };
+                    }
+                    if (entry.fromTime >= entry.toTime) {
+                        return { valid: false, message: `From time should be earlier than to time for ${entry.day}` };
+                    }
+                    hasValidDay = true;
+                }
+            } else {
+                return { valid: false, message: 'At least one day must have valid timings And Enabled' };
+            }
+        }
+
+        if (!hasValidDay) {
+            return { valid: false, message: 'At least one day must have valid timings' };
+        }
+
+        return { valid: true, message: 'All entries are valid' };
+    };
+
     const handleAddField = (setField, field) => {
         setField([...field, { value: '', isEnabled: true }]);
     };
@@ -125,52 +157,109 @@ function StoreDetailsForm() {
 
     const addStore = async (event) => {
         event.preventDefault();
-        const storeData = {
-            storeName: storeName,
-            ownerName: ownerName,
-            storeAddress: storeAddress,
-            storeShortDesc: storeShortDesc,
-            storeLongDesc: storeLongDesc,
-            whatsappNumbers: whatsappNumbers,
-            phoneNumbers: phoneNumbers,
-            googleMapLinks: googleMapLinks,
-            gmails: gmails,
-            youtubeLinks: youtubeLinks,
-            facebookLinks: facebookLinks,
-            instagramLinks: instagramLinks,
-            twitterLinks: twitterLinks,
-            websiteLinks: websiteLinks,
-            selectedCategories: selectedCategories
 
-        };
-        console.log(storeData)
-        try {
+        const timeValidate = validateStoreTiming();
 
-            const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(storeData),
+        if (storeName == '') {
+            toast.error('Store Name is Required', {
+                position: 'top-center',
             });
+        } else if (ownerName == '') {
+            toast.error('Owner Name is Required', {
+                position: 'top-center',
+            });
+        } else if (storeAddress == '') {
+            toast.error('Store Address is Required', {
+                position: 'top-center',
+            });
+        } else if (!timeValidate.valid) {
+            toast.error(timeValidate.message, {
+                position: 'top-center',
+            });
+        } else {
+            const storeData = {
+                storeName: storeName,
+                ownerName: ownerName,
+                storeAddress: storeAddress,
+                storeTiming: storeTiming,
+                storeShortDesc: storeShortDesc,
+                storeLongDesc: storeLongDesc,
+                whatsappNumbers: whatsappNumbers[0].value == '' ? [] : whatsappNumbers,
+                phoneNumbers: phoneNumbers[0].value == '' ? [] : phoneNumbers,
+                googleMapLinks: googleMapLinks[0].value == '' ? [] : googleMapLinks,
+                gmails: gmails[0].value == '' ? [] : gmails,
+                youtubeLinks: youtubeLinks[0].value == '' ? [] : youtubeLinks,
+                facebookLinks: facebookLinks[0].value == '' ? [] : facebookLinks,
+                instagramLinks: instagramLinks[0].value == '' ? [] : instagramLinks,
+                twitterLinks: twitterLinks[0].value == '' ? [] : twitterLinks,
+                websiteLinks: websiteLinks[0].value == '' ? [] : websiteLinks,
+                selectedCategories: selectedCategories
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+            };
+            console.log(storeData)
+            try {
 
-            const result = await response.json();
-            if (!result.status) {
-                toast.error(result.errors[0].msg, {
-                    position: 'top-center',
+                const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(storeData),
                 });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (!result.status) {
+                    toast.error(result.errors[0].msg, {
+                        position: 'top-center',
+                    });
+                }else{
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    }); 
+                    await resetForm();
+                }
+            } catch (error) {
+                console.error('Error adding data:', error);
             }
-        } catch (error) {
-            console.error('Error adding data:', error);
         }
+
+
 
 
     }
 
+
+    const resetForm = async () => {
+        setSelectedCategories([])
+        setStoreName('')
+        setOwnerName('')
+        setStoreAddress('')
+        setStoreShortDesc('')
+        setStoreLongDesc('')
+        setWhatsappNumbers([{ value: '', isEnabled: true }])
+        setPhoneNumbers([{ value: '', isEnabled: true }])
+        setGoogleMapLinks([{ value: '', isEnabled: true }])
+        setGmails([{ value: '', isEnabled: true }])
+        setYoutubeLinks([{ value: '', isEnabled: true }])
+        setFacebookLinks([{ value: '', isEnabled: true }])
+        setInstagramLinks([{ value: '', isEnabled: true }])
+        setTwitterLinks([{ value: '', isEnabled: true }])
+        setWebsiteLinks([{ value: '', isEnabled: true }])
+        setStoreTiming([
+            { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Tuesday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Wednesday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
+        ])    
+        await fetchCategories(1)
+    }
 
 
     useEffect(() => {
@@ -185,12 +274,12 @@ function StoreDetailsForm() {
 
                     <fieldset className="name">
                         <div className="body-title">Store/Business name: <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Store name" name="text" tabIndex="0" aria-required="true" value={storeName} onChange={(event) => setStoreName(event.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Store name" name="text" tabIndex="0" value={storeName} onChange={(event) => setStoreName(event.target.value)} />
                     </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Owner name: <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Owner name" name="text" tabIndex="0" aria-required="true" value={ownerName} onChange={(event) => setOwnerName(event.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Owner name" name="text" tabIndex="0" value={ownerName} onChange={(event) => setOwnerName(event.target.value)} />
                     </fieldset>
 
                     <fieldset className="name">
@@ -230,7 +319,7 @@ function StoreDetailsForm() {
                     {whatsappNumbers.map((whatsapp, index) => (
                         <fieldset key={index}>
                             <div className="body-title">WhatsApp Number {index + 1}: </div>
-                            <input className="flex-grow" type="number" placeholder="WhatsApp Number" name="text" tabIndex="0" value={whatsapp.number} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="number" placeholder="WhatsApp Number" name="text" tabIndex="0" value={whatsapp.value} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={whatsapp.isEnabled} onChange={() => handleFieldToggle(setWhatsappNumbers, whatsappNumbers, index)} />
@@ -245,7 +334,7 @@ function StoreDetailsForm() {
                     {phoneNumbers.map((phone, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Phone Number {index + 1}: </div>
-                            <input className="flex-grow" type="number" placeholder="Phone Number" name="text" tabIndex="0" value={phone.number} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="number" placeholder="Phone Number" name="text" tabIndex="0" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers, phoneNumbers, index,)} />
@@ -260,7 +349,7 @@ function StoreDetailsForm() {
                     {gmails.map((gmail, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Gmail {index + 1}: </div>
-                            <input className="flex-grow" type="email" placeholder="Gmail" name="text" tabIndex="0" value={gmail.email} onChange={(e) => handleFieldChange(setGmails, gmails, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="email" placeholder="Gmail" name="text" tabIndex="0" value={gmail.value} onChange={(e) => handleFieldChange(setGmails, gmails, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={gmail.isEnabled} onChange={() => handleFieldToggle(setGmails, gmails, index)} />
@@ -275,7 +364,7 @@ function StoreDetailsForm() {
                     {youtubeLinks.map((youtube, index) => (
                         <fieldset key={index}>
                             <div className="body-title">YouTube Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="YouTube Link" name="text" tabIndex="0" value={youtube.value} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="YouTube Link" name="text" tabIndex="0" value={youtube.value} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={youtube.isEnabled} onChange={() => handleFieldToggle(setYoutubeLinks, youtubeLinks, index)} />
@@ -290,7 +379,7 @@ function StoreDetailsForm() {
                     {facebookLinks.map((facebook, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Facebook Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Facebook Link" name="text" tabIndex="0" value={facebook.value} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Facebook Link" name="text" tabIndex="0" value={facebook.value} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={facebook.isEnabled} onChange={() => handleFieldToggle(setFacebookLinks, facebookLinks, index)} />
@@ -305,7 +394,7 @@ function StoreDetailsForm() {
                     {instagramLinks.map((instagram, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Instagram Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Instagram Link" name="text" tabIndex="0" value={instagram.value} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Instagram Link" name="text" tabIndex="0" value={instagram.value} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={instagram.isEnabled} onChange={() => handleFieldToggle(setInstagramLinks, instagramLinks, index)} />
@@ -320,7 +409,7 @@ function StoreDetailsForm() {
                     {twitterLinks.map((twitter, index) => (
                         <fieldset key={index}>
                             <div className="body-title">X Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="X Link" name="text" tabIndex="0" value={twitter.value} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="X Link" name="text" tabIndex="0" value={twitter.value} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={twitter.isEnabled} onChange={() => handleFieldToggle(setTwitterLinks, twitterLinks, index)} />
@@ -335,7 +424,7 @@ function StoreDetailsForm() {
                     {googleMapLinks.map((googleMap, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Google Map Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Google Map Link" name="text" tabIndex="0" value={googleMap.value} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Google Map Link" name="text" tabIndex="0" value={googleMap.value} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={googleMap.isEnabled} onChange={() => handleFieldToggle(setGoogleMapLinks, googleMapLinks, index)} />
@@ -350,7 +439,7 @@ function StoreDetailsForm() {
                     {websiteLinks.map((website, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Website Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Website Link" name="text" tabIndex="0" value={website.value} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Website Link" name="text" tabIndex="0" value={website.value} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={website.isEnabled} onChange={() => handleFieldToggle(setWebsiteLinks, websiteLinks, index)} />
@@ -364,7 +453,7 @@ function StoreDetailsForm() {
 
                     <fieldset className="name">
                         <div className="body-title">Store Address: </div>
-                        <textarea className="flex-grow" type="text" placeholder="Store Address state, city, area, near by, pin" name="text" tabIndex="0" aria-required="true" value={storeAddress} onChange={(e) => setStoreAddress(e.target.value)} />
+                        <textarea className="flex-grow" type="text" placeholder="Store Address state, city, area, near by, pin" name="text" tabIndex="0" value={storeAddress} onChange={(e) => setStoreAddress(e.target.value)} />
                     </fieldset>
 
                     <fieldset className="store-timing">
@@ -387,13 +476,13 @@ function StoreDetailsForm() {
 
                     <fieldset class="description">
                         <div class="body-title mb-10">Short Description: </div>
-                        <textarea class="mb-10" name="description" placeholder="Short Description.." tabindex="0" aria-required="true" value={storeShortDesc} onChange={(e) => setStoreShortDesc(e.target.value)} ></textarea>
+                        <textarea class="mb-10" name="description" placeholder="Short Description.." tabindex="0" value={storeShortDesc} onChange={(e) => setStoreShortDesc(e.target.value)} ></textarea>
                         <div class="text-tiny">Do not exceed 100 characters when entering the product name.</div>
                     </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Long Description: </div>
-                        <textarea className="flex-grow" placeholder="Long Description.." name="text" tabIndex="0" aria-required="true" value={storeLongDesc} onChange={(e) => setStoreLongDesc(e.target.value)} ></textarea>
+                        <textarea className="flex-grow" placeholder="Long Description.." name="text" tabIndex="0" value={storeLongDesc} onChange={(e) => setStoreLongDesc(e.target.value)} ></textarea>
                     </fieldset>
 
 
