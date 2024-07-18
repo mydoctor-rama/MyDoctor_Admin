@@ -55,7 +55,7 @@ function AddProducts() {
                                     <div className="main-content-inner" >
 
                                         {/* top side tabs */}
-                                        <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', borderTopRightRadius: '12px', borderTopLeftRadius: '12px', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)' }}>
+                                        <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)' }}>
 
                                             <h3 onClick={() => handleTabClick('store_details')} style={activeTab === 'store_details' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-layers"></i></span> Store Details </h3>
                                             <h3 onClick={() => handleTabClick('Store_photos_add_Form')} style={activeTab === 'Store_photos_add_Form' ? activeTabStyle : inactiveTabStyle}><span className="icon"><i className="icon-camera"></i></span> Add Photos / Videos</h3>

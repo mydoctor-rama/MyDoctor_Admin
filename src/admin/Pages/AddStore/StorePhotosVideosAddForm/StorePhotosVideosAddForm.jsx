@@ -24,7 +24,8 @@ function StorePhotosVideosAddForm() {
 
     const activeTabStyle = {
         ...tabStyle,
-        backgroundColor: '#cccccc',
+        backgroundColor: '#e7e7e7',
+        borderLeft: '4px solid #cccccc' 
     };
 
     const inactiveTabStyle = {
