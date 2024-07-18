@@ -259,6 +259,11 @@ function SubCategoryList() {
 			{
 				accessorKey: 'parent_name',
 				header: 'Category',
+				Cell: ({ cell }) => (
+                    <Link  to={`/admin/category/list/`} className='link' style={{cursor: 'pointer'}}>
+                        {cell.getValue()}
+                    </Link>
+                )
 			},
 			{
 				// accessorKey: 'sub_categories',
