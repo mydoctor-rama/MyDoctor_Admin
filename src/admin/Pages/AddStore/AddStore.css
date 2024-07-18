@@ -1,7 +1,7 @@
 .wg-box-container{
     border-radius: 0px !important;
-    /* border-bottom-left-radius: 12px !important; */
-    /* border-bottom-right-radius: 12px !important; */
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
     border: 1px solid #cccccc;
     border-top: none;
 }
@@ -169,6 +169,10 @@
     display: flex !important;
     flex-wrap: wrap !important;
     padding: 0px !important;
+    border-right: 1px solid #cccccc !important;
+    border-bottom: 1px solid #cccccc !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
 
 }
 .all-forms{

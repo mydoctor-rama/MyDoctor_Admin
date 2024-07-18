@@ -181,10 +181,10 @@ function StoreDetailsForm() {
                     </fieldset>
 
                     <fieldset className="name">
-                        <div className="body-title">Choose Category: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Choose Sub-Category: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
-                                <span>select category</span>
+                                <span>select sub-category</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
