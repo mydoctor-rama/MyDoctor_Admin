@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './AddStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { config } from '../../../config';
-
+import { AiOutlineClose } from "react-icons/ai";
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
 
@@ -21,16 +21,15 @@ function StoreDetailsForm() {
     const [storeAddress, setStoreAddress] = useState('')
     const [storeShortDesc, setStoreShortDesc] = useState('')
     const [storeLongDesc, setStoreLongDesc] = useState('')
-    const [whatsappNumbers, setWhatsappNumbers] = useState([{ link: '', isEnabled: true }]);
-    const [phoneNumbers, setPhoneNumbers] = useState([{ link: '', isEnabled: true }]);
-    const [googleMapLinks, setGoogleMapLinks] = useState([{ link: '', isEnabled: true }]);
-    const [gmails, setGmails] = useState([{ link: '', isEnabled: true }]);
-    const [youtubeLinks, setYoutubeLinks] = useState([{ link: '', isEnabled: true }]);
-    const [facebookLinks, setFacebookLinks] = useState([{ link: '', isEnabled: true }]);
-    const [instagramLinks, setInstagramLinks] = useState([{ link: '', isEnabled: true }]);
-    const [twitterLinks, setTwitterLinks] = useState([{ link: '', isEnabled: true }]);
-    const [websiteLinks, setWebsiteLinks] = useState([{ link: '', isEnabled: true }]);
-    const [selectedCategoriesUid, setSelectedCategoriesUid] = useState('');
+    const [whatsappNumbers, setWhatsappNumbers] = useState([{ value: '', isEnabled: true }]);
+    const [phoneNumbers, setPhoneNumbers] = useState([{ value: '', isEnabled: true }]);
+    const [googleMapLinks, setGoogleMapLinks] = useState([{ value: '', isEnabled: true }]);
+    const [gmails, setGmails] = useState([{ value: '', isEnabled: true }]);
+    const [youtubeLinks, setYoutubeLinks] = useState([{ value: '', isEnabled: true }]);
+    const [facebookLinks, setFacebookLinks] = useState([{ value: '', isEnabled: true }]);
+    const [instagramLinks, setInstagramLinks] = useState([{ value: '', isEnabled: true }]);
+    const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true }]);
+    const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true }]);
 
 
 
@@ -45,12 +44,12 @@ function StoreDetailsForm() {
     ]);
 
     const handleAddField = (setField, field) => {
-        setField([...field, { link: '', isEnabled: true }]);
+        setField([...field, { value: '', isEnabled: true }]);
     };
 
     const handleFieldChange = (setField, field, index, value) => {
         const newField = [...field];
-        newField[index].link = value;
+        newField[index].value = value;
         setField(newField);
     };
 
@@ -87,6 +86,7 @@ function StoreDetailsForm() {
 
             const result = await response.json();
             setCategoriesList(result.data); // Assuming response.data is the correct structure
+            //console.log(result.data)
 
         } catch (error) {
             console.error('Error fetching categories:', error);
@@ -100,30 +100,66 @@ function StoreDetailsForm() {
             ...prevSelectedCategories,
             { name: itemName, uid: itemUid }
         ]);
-        setSelectedCategoriesUid(itemUid);
+        setCategoriesList(categoriesList.filter(entry => entry.uid !== itemUid))
         setIsOpenCategoriesList(false);
     };
+
+    const removeCtegory = (name, uid) => {
+        setSelectedCategories(selectedCategories.filter(entry => entry.uid !== uid))
+        setCategoriesList(prevCategories => [
+            ...prevCategories,
+            { name: name, uid: uid }
+        ])
+    }
 
     const filteredCategoriesList = categoriesList.length > 0 ? categoriesList.filter(item =>
         item.name.toLowerCase().includes(searchCategories.toLowerCase())
     ) : []
 
-    const testing = () => {
-        console.log(storeTiming);
-    };
-
-    const addStore = (event) => {
-        event.preventDefault();
-        const storeData = {
-
-        };
-        console.log(selectedCategories)
-
-    }
-
     useOutsideClickListener(CategoryMenuRef, () => {
         setIsOpenCategoriesList(false);
     })
+
+    const addStore = async (event) => {
+        event.preventDefault();
+        const storeData = {
+            storeName: storeName,
+            ownerName: ownerName,
+            storeAddress: storeAddress,
+            storeShortDesc: storeShortDesc,
+            storeLongDesc: storeLongDesc,
+            whatsappNumbers: whatsappNumbers,
+            phoneNumbers: phoneNumbers,
+            googleMapLinks: googleMapLinks,
+            gmails: gmails,
+            youtubeLinks: youtubeLinks,
+            facebookLinks: facebookLinks,
+            instagramLinks: instagramLinks,
+            twitterLinks: twitterLinks,
+            websiteLinks: websiteLinks,
+            selectedCategories: selectedCategories
+
+        };
+        console.log(storeData)
+
+        const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(storeData),
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+
+
+
+    }
+
+
 
     useEffect(() => {
         fetchCategories(1)
@@ -167,7 +203,10 @@ function StoreDetailsForm() {
                             <div className="selected_categories">
                                 {selectedCategories.length > 0 ? (
                                     selectedCategories.map((item) => (
-                                        <span key={item.itemUid}>{item.name}</span>
+                                        <div key={item.itemUid} className='selectedCats'>
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose className='icon' onClick={() => removeCtegory(item.name, item.uid)} />
+                                        </div>
                                     ))
                                 ) : ''}
                             </div>
@@ -223,7 +262,7 @@ function StoreDetailsForm() {
                     {youtubeLinks.map((youtube, index) => (
                         <fieldset key={index}>
                             <div className="body-title">YouTube Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="YouTube Link" name="text" tabIndex="0" value={youtube.link} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="YouTube Link" name="text" tabIndex="0" value={youtube.value} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} aria-required="true" />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={youtube.isEnabled} onChange={() => handleFieldToggle(setYoutubeLinks, youtubeLinks, index)} />
@@ -238,7 +277,7 @@ function StoreDetailsForm() {
                     {facebookLinks.map((facebook, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Facebook Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Facebook Link" name="text" tabIndex="0" value={facebook.link} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Facebook Link" name="text" tabIndex="0" value={facebook.value} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} aria-required="true" />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={facebook.isEnabled} onChange={() => handleFieldToggle(setFacebookLinks, facebookLinks, index)} />
@@ -253,7 +292,7 @@ function StoreDetailsForm() {
                     {instagramLinks.map((instagram, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Instagram Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Instagram Link" name="text" tabIndex="0" value={instagram.link} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Instagram Link" name="text" tabIndex="0" value={instagram.value} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} aria-required="true" />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={instagram.isEnabled} onChange={() => handleFieldToggle(setInstagramLinks, instagramLinks, index)} />
@@ -268,7 +307,7 @@ function StoreDetailsForm() {
                     {twitterLinks.map((twitter, index) => (
                         <fieldset key={index}>
                             <div className="body-title">X Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="X Link" name="text" tabIndex="0" value={twitter.link} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="X Link" name="text" tabIndex="0" value={twitter.value} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} aria-required="true" />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={twitter.isEnabled} onChange={() => handleFieldToggle(setTwitterLinks, twitterLinks, index)} />
@@ -283,7 +322,7 @@ function StoreDetailsForm() {
                     {googleMapLinks.map((googleMap, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Google Map Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Google Map Link" name="text" tabIndex="0" value={googleMap.link} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Google Map Link" name="text" tabIndex="0" value={googleMap.value} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} aria-required="true" />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={googleMap.isEnabled} onChange={() => handleFieldToggle(setGoogleMapLinks, googleMapLinks, index)} />
@@ -298,7 +337,7 @@ function StoreDetailsForm() {
                     {websiteLinks.map((website, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Website Link {index + 1}: </div>
-                            <input className="flex-grow" type="text" placeholder="Website Link" name="text" tabIndex="0" value={website.link} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} aria-required="true" />
+                            <input className="flex-grow" type="text" placeholder="Website Link" name="text" tabIndex="0" value={website.value} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} aria-required="true" />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={website.isEnabled} onChange={() => handleFieldToggle(setWebsiteLinks, websiteLinks, index)} />
@@ -341,12 +380,12 @@ function StoreDetailsForm() {
 
                     <fieldset className="name">
                         <div className="body-title">Long Description: </div>
-                        <textarea className="flex-grow" placeholder="Long Description.." name="text" tabIndex="0"  aria-required="true" value={storeLongDesc} onChange={(e) => setStoreLongDesc(e.target.value)} ></textarea>
+                        <textarea className="flex-grow" placeholder="Long Description.." name="text" tabIndex="0" aria-required="true" value={storeLongDesc} onChange={(e) => setStoreLongDesc(e.target.value)} ></textarea>
                     </fieldset>
 
 
                     <div className="bot mx-auto">
-                        <button type="submit" className="tf-button w208 h10 px-5" onClick={testing}>Save</button>
+                        <button type="submit" className="tf-button w208 h10 px-5">Save</button>
                     </div>
                 </form>
             </div>
