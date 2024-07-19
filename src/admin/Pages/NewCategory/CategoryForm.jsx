@@ -1,19 +1,13 @@
 import React, { useState, useRef } from 'react';
-// import * as Icons from 'react-icons/fa';
-// import { DynamicIcon } from "../../components/DynamicIcon/DynamicIcon";
 import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-// import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
 import { useNavigate } from 'react-router-dom';
 
 function CategoryForm() {
-    // const [selectedIcon, setSelectedIcon] = useState('FaList');
-    // const [isOpen, setIsOpen] = useState(false);
-    // const [searchTerm, setSearchTerm] = useState('');
-    // const [iconsList, setIconsList] = useState([]);
+   
     const [isActive, setIsActive] = useState(0);
     const [isNewTag, setIsNewTag] = useState(0);
     const [file, setFile] = useState(null);
