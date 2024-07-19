@@ -1,11 +1,16 @@
 import React, { useRef, useState } from 'react';
 import './AddStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
+
 
 
 
 function StoreProductsAddForm() {
     const ProductCategoryMenuRef = useRef(null);
+    const inputRef1 = useRef(null);
+    const inputRef2 = useRef(null);
+    const inputRef3 = useRef(null);
 
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
 
@@ -35,10 +40,15 @@ function StoreProductsAddForm() {
         setIsOpenCategoriesList(false);
     };
 
-
+    // custom hooks
     useOutsideClickListener(ProductCategoryMenuRef, () => {
         setIsOpenCategoriesList(false);
     })
+
+    useArrowKeyDisable(inputRef1);
+    useArrowKeyDisable(inputRef2);
+    useArrowKeyDisable(inputRef3);
+    // _________
 
     return (
         <>
@@ -80,17 +90,17 @@ function StoreProductsAddForm() {
 
                     <fieldset>
                         <div className="body-title">Price(MRP): </div>
-                        <input className="flex-grow" type="Number" placeholder="MRP" name="text" tabindex="0" value={price} onChange={(e)=>setPrice(e.target.value)} aria-required="true" required="" />
+                        <input ref={inputRef1} className="flex-grow" type="Number" placeholder="MRP" name="text" tabindex="0" value={price} onChange={(e)=>setPrice(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
                     <fieldset>
                         <div className="body-title">Discount Amount:</div>
-                        <input className="flex-grow" type="Number" placeholder="Discount in %" name="text" tabindex="0" value={discount} onChange={(e)=>setDiscount(e.target.value)} aria-required="true" required="" />
+                        <input ref={inputRef2} className="flex-grow" type="Number" placeholder="Discount in %" name="text" tabindex="0" value={discount} onChange={(e)=>setDiscount(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
                     <fieldset>
                         <div className="body-title">Selling Price:</div>
-                        <input className="flex-grow" type="Number" placeholder="Selling Price" name="text" tabindex="0" value={sellingPrice} onChange={(e)=>setSellingPrice(e.target.value)} aria-required="true" required="" />
+                        <input ref={inputRef3} className="flex-grow" type="Number" placeholder="Selling Price" name="text" tabindex="0" value={sellingPrice} onChange={(e)=>setSellingPrice(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
                     <fieldset>

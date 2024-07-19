@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { config } from '../../../../config';
+import useArrowKeyDisable from '../../../customhook/useArrowKeyDisable';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+
 function AboutUsForm() {
+
+  const inputRef1 = useRef(null);
+  const inputRef2 = useRef(null);
+
   const [formData, setFormData] = useState({
     email: '',
     facebook: '',
@@ -70,6 +76,11 @@ function AboutUsForm() {
     });
   };
 
+  // custom hook
+  useArrowKeyDisable(inputRef1);
+  useArrowKeyDisable(inputRef2);
+
+
   return (
     <>
       <ToastContainer />
@@ -89,7 +100,7 @@ function AboutUsForm() {
           </fieldset>
           <fieldset className="name">
             <div className="body-title input_label">WhatsApp :</div>
-            <input className="flex-grow input_field" type="text" name="whatsapp" placeholder="Enter WhatsApp number" value={formData.whatsapp} onChange={onInputChange} />
+            <input ref={inputRef1} className="flex-grow input_field" type="Number" name="whatsapp" placeholder="Enter WhatsApp number" value={formData.whatsapp} onChange={onInputChange} />
           </fieldset>
           <fieldset className="name">
             <div className="body-title input_label">Twitter :</div>
@@ -97,7 +108,7 @@ function AboutUsForm() {
           </fieldset>
           <fieldset className="name">
             <div className="body-title input_label">Call :</div>
-            <input className="flex-grow input_field" type="text" name="call" placeholder="Enter call number" value={formData.call} onChange={onInputChange} />
+            <input ref={inputRef2} className="flex-grow input_field" type="Number" name="call" placeholder="Enter call number" value={formData.call} onChange={onInputChange} />
           </fieldset>
           <fieldset className="name">
             <div className="body-title input_label">Address :</div>

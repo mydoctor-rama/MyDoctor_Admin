@@ -251,7 +251,7 @@ function Header() {
                                 </button>
                                 <ul className="dropdown-menu dropdown-menu-end has-content" aria-labelledby="dropdownMenuButton3" >
                                     <li>
-                                        <Link to="account" className="user-item">
+                                        <Link to="setting" className="user-item">
                                             <div className="icon">
                                                 <i className="icon-user"></i>
                                             </div>
