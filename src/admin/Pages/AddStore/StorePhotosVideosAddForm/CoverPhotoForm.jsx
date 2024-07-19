@@ -4,6 +4,7 @@ import { config } from '../../../../config';
 import { readFileAsBase64 } from '../../../../utils/fileHandle'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
 
 
 function CoverPhotoForm() {
@@ -18,6 +19,8 @@ function CoverPhotoForm() {
     const [preview, setPreview] = useState(null);
     const fileInputRef = useRef(null);
     const [coverTitle, setCoverTitle] = useState('')
+
+    const navigate = useNavigate();
 
     const handlefilteredStoreList = (storeId, storeName) => {
         setIsOpenStoreList(false);
@@ -123,6 +126,7 @@ function CoverPhotoForm() {
                         position: 'top-center',
                     });
                     resetForm();
+                    navigate('/admin/store/list');
                 }
             }
 

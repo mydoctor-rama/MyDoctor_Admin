@@ -6,12 +6,13 @@ import { config } from '../../../config';
 import { AiOutlineClose } from "react-icons/ai";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
+
 
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
-
 
     const [searchCategories, setSearchCategories] = useState('');
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
@@ -32,8 +33,6 @@ function StoreDetailsForm() {
     const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true }]);
     const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true }]);
 
-
-
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
@@ -43,6 +42,8 @@ function StoreDetailsForm() {
         { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
     ]);
+
+    const navigate = useNavigate();
 
 
     const validateTimeFormat = (time) => {
@@ -217,6 +218,7 @@ function StoreDetailsForm() {
                         position: 'top-center',
                     });
                     await resetForm();
+                    navigate('/admin/store/list');
                 }
             } catch (error) {
                 console.error('Error adding data:', error);
