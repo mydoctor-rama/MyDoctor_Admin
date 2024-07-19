@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './AddStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
 import { config } from '../../../config';
 import { AiOutlineClose } from "react-icons/ai";
 import { ToastContainer, toast } from 'react-toastify';
@@ -8,15 +9,14 @@ import 'react-toastify/dist/ReactToastify.css';
 
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
+    const inputRef1 = useRef(null);
+    const inputRef2 = useRef(null);
+
 
     const [searchCategories, setSearchCategories] = useState('');
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
     const [categoriesList, setCategoriesList] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
-
-
-
-
 
 
     const [storeName, setStoreName] = useState('');
@@ -151,9 +151,6 @@ function StoreDetailsForm() {
         item.name.toLowerCase().includes(searchCategories.toLowerCase())
     ) : []
 
-    useOutsideClickListener(CategoryMenuRef, () => {
-        setIsOpenCategoriesList(false);
-    })
 
     const addStore = async (event) => {
         event.preventDefault();
@@ -216,10 +213,10 @@ function StoreDetailsForm() {
                     toast.error(result.errors[0].msg, {
                         position: 'top-center',
                     });
-                }else{
+                } else {
                     toast.success(result.message, {
                         position: 'top-center',
-                    }); 
+                    });
                     await resetForm();
                 }
             } catch (error) {
@@ -257,14 +254,25 @@ function StoreDetailsForm() {
             { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
             { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
             { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
-        ])    
+        ])
         await fetchCategories(1)
     }
 
 
     useEffect(() => {
         fetchCategories(1)
-    }, [])
+    }, []);
+
+
+    // custom hooks
+    useOutsideClickListener(CategoryMenuRef, () => {
+        setIsOpenCategoriesList(false);
+    });
+
+    useArrowKeyDisable(inputRef1);
+    useArrowKeyDisable(inputRef2);
+    // _______
+
 
     return (
         <>
@@ -319,7 +327,7 @@ function StoreDetailsForm() {
                     {whatsappNumbers.map((whatsapp, index) => (
                         <fieldset key={index}>
                             <div className="body-title">WhatsApp Number {index + 1}: </div>
-                            <input className="flex-grow" type="number" placeholder="WhatsApp Number" name="text" tabIndex="0" value={whatsapp.value} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} />
+                            <input ref={inputRef1} className="flex-grow" type="number" placeholder="WhatsApp Number" name="text" tabIndex="0" value={whatsapp.value} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={whatsapp.isEnabled} onChange={() => handleFieldToggle(setWhatsappNumbers, whatsappNumbers, index)} />
@@ -334,7 +342,7 @@ function StoreDetailsForm() {
                     {phoneNumbers.map((phone, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Phone Number {index + 1}: </div>
-                            <input className="flex-grow" type="number" placeholder="Phone Number" name="text" tabIndex="0" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
+                            <input ref={inputRef2} className="flex-grow" type="number" placeholder="Phone Number" name="text" tabIndex="0" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers, phoneNumbers, index,)} />

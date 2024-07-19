@@ -1,11 +1,11 @@
 import React, { useState, useContext } from 'react';
-import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
+import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
-import AccountForm from './AccountForm';
-import AboutUsForm from '../AboutUs/AboutUsForm';
-import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
+import AccountForm from './AdminAccount/AccountForm';
+import AboutUsForm from './AboutUs/AboutUsForm';
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 
-function AdminAccount() {
+function AdminSetting() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [activeTab, setActiveTab] = useState('account');
 
@@ -18,6 +18,7 @@ function AdminAccount() {
         padding: '12px 17px',
         marginBottom: '0px',
         borderTopLeftRadius: '11px',
+        borderTopRightRadius: '11px',
         backgroundColor: '#f1f1f1',
     };
 
@@ -71,4 +72,4 @@ function AdminAccount() {
     );
 }
 
-export default AdminAccount;
+export default AdminSetting;
