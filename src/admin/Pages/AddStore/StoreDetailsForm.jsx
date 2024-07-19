@@ -16,9 +16,6 @@ function StoreDetailsForm() {
 
 
 
-
-
-
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
     const [storeAddress, setStoreAddress] = useState('')
@@ -177,11 +174,12 @@ function StoreDetailsForm() {
                 position: 'top-center',
             });
         } else {
+            const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
             const storeData = {
                 storeName: storeName,
                 ownerName: ownerName,
                 storeAddress: storeAddress,
-                storeTiming: storeTiming,
+                storeTiming: filteredTime,
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
                 whatsappNumbers: whatsappNumbers[0].value == '' ? [] : whatsappNumbers,
@@ -216,10 +214,10 @@ function StoreDetailsForm() {
                     toast.error(result.errors[0].msg, {
                         position: 'top-center',
                     });
-                }else{
+                } else {
                     toast.success(result.message, {
                         position: 'top-center',
-                    }); 
+                    });
                     await resetForm();
                 }
             } catch (error) {
@@ -257,7 +255,7 @@ function StoreDetailsForm() {
             { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
             { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
             { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
-        ])    
+        ])
         await fetchCategories(1)
     }
 
