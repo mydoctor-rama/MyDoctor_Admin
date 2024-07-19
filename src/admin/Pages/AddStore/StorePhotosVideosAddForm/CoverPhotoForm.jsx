@@ -126,7 +126,7 @@ function CoverPhotoForm() {
                         position: 'top-center',
                     });
                     resetForm();
-                    navigate('/admin/store/list');
+                    // navigate('/admin/store/list');
                 }
             }
 
