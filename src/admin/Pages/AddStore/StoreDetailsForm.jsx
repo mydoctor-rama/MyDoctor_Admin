@@ -20,6 +20,8 @@ function StoreDetailsForm() {
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
+    const [keywordInput, setKeywordInput] = useState('');
+    const [keywords, setKeywords] = useState([]);
     const [storeAddress, setStoreAddress] = useState('')
     const [storeShortDesc, setStoreShortDesc] = useState('')
     const [storeLongDesc, setStoreLongDesc] = useState('')
@@ -86,6 +88,18 @@ function StoreDetailsForm() {
         newField[index].value = value;
         setField(newField);
     };
+
+    const addKeyword = () => {
+        if (keywordInput.trim() !== '') {
+            setKeywords(prevKeywords => [...prevKeywords, keywordInput.trim()]);
+            setKeywordInput('');
+        }
+    };
+
+    const removeKeyword = (keywordToRemove) => {
+        setKeywords(keywords.filter(keyword => keyword !== keywordToRemove));
+    };
+
 
     const handleFieldToggle = (setField, field, index) => {
         const newField = [...field];
@@ -190,8 +204,8 @@ function StoreDetailsForm() {
                 instagramLinks: instagramLinks[0].value == '' ? [] : instagramLinks,
                 twitterLinks: twitterLinks[0].value == '' ? [] : twitterLinks,
                 websiteLinks: websiteLinks[0].value == '' ? [] : websiteLinks,
-                selectedCategories: selectedCategories
-
+                selectedCategories: selectedCategories,
+                keywords: keywords
             };
             console.log(storeData)
             try {
@@ -235,6 +249,8 @@ function StoreDetailsForm() {
         setSelectedCategories([])
         setStoreName('')
         setOwnerName('')
+        setKeywords([])
+        setKeywordInput('')
         setStoreAddress('')
         setStoreShortDesc('')
         setStoreLongDesc('')
@@ -295,7 +311,7 @@ function StoreDetailsForm() {
                         <div className="body-title">Choose Sub-Category: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
-                                <span>select sub-category</span>
+                                <span>select sub-category ⮟</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
@@ -324,6 +340,23 @@ function StoreDetailsForm() {
                         </div>
                     </fieldset>
 
+                    <fieldset className="name">
+                        <div className="body-title">Set Keywords:</div>
+                        <div className="custom-select-container">
+                            <div className="keyword-input-container">
+                                <input type="text" placeholder="Enter keyword" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
+                                <button type="button" className="add-more-btn" onClick={addKeyword}> Add </button>
+                            </div>
+                            <div className="selected_categories">
+                                {keywords.map((keyword, index) => (
+                                    <div key={index} className='selectedCats'>
+                                        <span>{keyword}</span>
+                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword)} />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </fieldset>
 
                     {whatsappNumbers.map((whatsapp, index) => (
                         <fieldset key={index}>
