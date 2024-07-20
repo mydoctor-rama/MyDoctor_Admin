@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
-import { confirmAlert } from 'react-confirm-alert'; // Import
+// import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import './ToggleButton.css'
 import './EditableCell.css'
@@ -22,37 +22,37 @@ function SubCategoryList() {
 	const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
 	const [categoryList, setCategoryList] = useState([]);
 
-	const handleDelete = (uid) => {
-		confirmAlert({
-			title: 'Confirm to delete',
-			message: 'Are you sure you want to delete this category?',
-			buttons: [
-				{
-					label: 'Yes',
-					onClick: async () => {
-						try {
-							const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
-								method: 'DELETE',
-								headers: {
-									'Content-Type': 'application/json',
-								},
-							});
-							if (!response.ok) {
-								throw new Error('Network response was not ok');
-							}
-							getCategories(selectedOption.value);
-						} catch (error) {
-							console.error('Error deleting category:', error);
-						}
-					}
-				},
-				{
-					label: 'No',
-					onClick: () => { }
-				}
-			]
-		});
-	};
+	// const handleDelete = (uid) => {
+	// 	confirmAlert({
+	// 		title: 'Confirm to delete',
+	// 		message: 'Are you sure you want to delete this category?',
+	// 		buttons: [
+	// 			{
+	// 				label: 'Yes',
+	// 				onClick: async () => {
+	// 					try {
+	// 						const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+	// 							method: 'DELETE',
+	// 							headers: {
+	// 								'Content-Type': 'application/json',
+	// 							},
+	// 						});
+	// 						if (!response.ok) {
+	// 							throw new Error('Network response was not ok');
+	// 						}
+	// 						getCategories(selectedOption.value);
+	// 					} catch (error) {
+	// 						console.error('Error deleting category:', error);
+	// 					}
+	// 				}
+	// 			},
+	// 			{
+	// 				label: 'No',
+	// 				onClick: () => { }
+	// 			}
+	// 		]
+	// 	});
+	// };
 
 
 
@@ -280,7 +280,7 @@ function SubCategoryList() {
 			},
 			{
 				accessorKey: 'status',
-				header: 'Status',
+				header: 'Status(Hide/Unhide)',
 				Cell: ({ cell }) => {
 					return (
 						<ToggleButton
@@ -317,11 +317,11 @@ function SubCategoryList() {
 				Cell: ({ cell }) => {
 					return (
 						<>
-							<div
+							{/* <div
 								className='actionBtn btn btn-lg btn-danger m-2'
 								onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
-							</div>
+							</div> */}
 							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/sub-category/update/${cell.row.original.uid}`}>
 								<FaEdit />
 							</Link>
