@@ -130,10 +130,16 @@
 .add-more-btn {
     background-color: #2196f3;
     color: white;
-    padding: 9px 16px; 
+    width: 100px;
+    padding: 9px 10px; 
+    text-align: center;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 14px; 
+    font-size: 13px; 
+}
+.add-more-btn:hover {
+    color: white;
+    background-color: #0069bf;
 }
 
 .prvImg, .prvIcon{
@@ -153,6 +159,10 @@
     color: #00779e;
     font-weight: 400;
     font-size: 12px;
+}
+
+.others-title-field{
+    max-width: 250px !important;
 }
 
 .store-timing .body-title{

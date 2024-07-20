@@ -13,6 +13,7 @@ function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
+    const inputRef3 = useRef(null);
 
     const [searchCategories, setSearchCategories] = useState('');
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
@@ -22,9 +23,13 @@ function StoreDetailsForm() {
     const [ownerName, setOwnerName] = useState('');
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
-    const [storeAddress, setStoreAddress] = useState('')
-    const [storeShortDesc, setStoreShortDesc] = useState('')
-    const [storeLongDesc, setStoreLongDesc] = useState('')
+    const [storeState, setStoreState] = useState('');
+    const [storeCity, setStoreCity] = useState('');
+    const [storeArea, setStoreArea] = useState('');
+    const [storeNearBy, setStoreNearBy] = useState('');
+    const [storePin, setStorePin] = useState('');
+    const [storeShortDesc, setStoreShortDesc] = useState('');
+    const [storeLongDesc, setStoreLongDesc] = useState('');
     const [whatsappNumbers, setWhatsappNumbers] = useState([{ value: '', isEnabled: true }]);
     const [phoneNumbers, setPhoneNumbers] = useState([{ value: '', isEnabled: true }]);
     const [googleMapLinks, setGoogleMapLinks] = useState([{ value: '', isEnabled: true }]);
@@ -34,6 +39,7 @@ function StoreDetailsForm() {
     const [instagramLinks, setInstagramLinks] = useState([{ value: '', isEnabled: true }]);
     const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true }]);
     const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true }]);
+    const [others, setOthers] = useState([{ value: '', isEnabled: true }]);
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -178,8 +184,24 @@ function StoreDetailsForm() {
             toast.error('Owner Name is Required', {
                 position: 'top-center',
             });
-        } else if (storeAddress == '') {
-            toast.error('Store Address is Required', {
+        } else if (storeState == '') {
+            toast.error('Store State is Required', {
+                position: 'top-center',
+            });
+        } else if (storeCity == '') {
+            toast.error('Store City is Required', {
+                position: 'top-center',
+            });
+        } else if (storeArea == '') {
+            toast.error('Store Area is Required', {
+                position: 'top-center',
+            });
+        } else if (storeNearBy == '') {
+            toast.error('Store Near by is Required', {
+                position: 'top-center',
+            });
+        } else if (storePin == '') {
+            toast.error('Store Pin is Required', {
                 position: 'top-center',
             });
         } else if (!timeValidate.valid) {
@@ -191,7 +213,11 @@ function StoreDetailsForm() {
             const storeData = {
                 storeName: storeName,
                 ownerName: ownerName,
-                storeAddress: storeAddress,
+                storeState: storeState,
+                storeCity: storeCity,
+                storeArea: storeArea,
+                storeNearBy: storeNearBy,
+                storePin: storePin,
                 storeTiming: filteredTime,
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
@@ -204,6 +230,7 @@ function StoreDetailsForm() {
                 instagramLinks: instagramLinks[0].value == '' ? [] : instagramLinks,
                 twitterLinks: twitterLinks[0].value == '' ? [] : twitterLinks,
                 websiteLinks: websiteLinks[0].value == '' ? [] : websiteLinks,
+                others: others[0].value == '' ? [] : others,
                 selectedCategories: selectedCategories,
                 keywords: keywords
             };
@@ -251,7 +278,11 @@ function StoreDetailsForm() {
         setOwnerName('')
         setKeywords([])
         setKeywordInput('')
-        setStoreAddress('')
+        setStoreState('')
+        setStoreCity('')
+        setStoreArea('')
+        setStoreNearBy('')
+        storePin('')
         setStoreShortDesc('')
         setStoreLongDesc('')
         setWhatsappNumbers([{ value: '', isEnabled: true }])
@@ -263,6 +294,7 @@ function StoreDetailsForm() {
         setInstagramLinks([{ value: '', isEnabled: true }])
         setTwitterLinks([{ value: '', isEnabled: true }])
         setWebsiteLinks([{ value: '', isEnabled: true }])
+        setOthers([{ value: '', isEnabled: true }])
         setStoreTiming([
             { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
             { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
@@ -288,6 +320,7 @@ function StoreDetailsForm() {
 
     useArrowKeyDisable(inputRef1);
     useArrowKeyDisable(inputRef2);
+    useArrowKeyDisable(inputRef3);
     // _______
 
 
@@ -345,7 +378,7 @@ function StoreDetailsForm() {
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
                                 <input type="text" placeholder="Enter keyword" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
-                                <button type="button" className="add-more-btn" onClick={addKeyword}> Add </button>
+                                <button type="button" className="add-more-btn" onClick={addKeyword}> Add Keyword</button>
                             </div>
                             <div className="selected_categories">
                                 {keywords.map((keyword, index) => (
@@ -493,9 +526,36 @@ function StoreDetailsForm() {
                     ))}
                     <button type="button" className='Add-more' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>+ Add more Website link</button>
 
+                    {others.map((website, index) => (
+                        <fieldset key={index}>
+                            <div className="body-title">Others {index + 1}: </div>
+                            <input className="others-title-field" type="text" placeholder="Title / Label" name="text" tabIndex="0" value={others.value} onChange={(e) => handleFieldChange(setOthers, others, index, e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="Others" name="text" tabIndex="0" value='' />
+                            <div>
+                                <label className="switch">
+                                    <input type="checkbox" checked={website.isEnabled} onChange={() => handleFieldToggle(setOthers, others, index)} />
+                                    <span className="slider round"></span>
+                                </label>
+                                {/* <span>{website.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
+                            </div>
+                        </fieldset>
+                    ))}
+                    <button type="button" className='Add-more' onClick={() => handleAddField(setOthers, others)}>+ Add more others</button>
+
                     <fieldset className="name">
                         <div className="body-title">Store Address: </div>
-                        <textarea className="flex-grow" type="text" placeholder="Store Address state, city, area, near by, pin" name="text" tabIndex="0" value={storeAddress} onChange={(e) => setStoreAddress(e.target.value)} />
+                        <div>
+                            <input className="flex-grow mb-3" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
+                        </div>
+                        <div>
+                            <input className="flex-grow mb-3" type="text" placeholder="Area" name="text" tabIndex="0" value={storeArea} onChange={(e) => setStoreArea(e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="Near by" name="text" tabIndex="0" value={storeNearBy} onChange={(e) => setStoreNearBy(e.target.value)} />
+                        </div>
+                        <div>
+                            <input ref={inputRef3} className="flex-grow" type="number" placeholder="Pin" name="text" tabIndex="0" value={storePin} onChange={(e) => setStorePin(e.target.value)} />
+                        </div>
+
                     </fieldset>
 
                     <fieldset className="store-timing">
