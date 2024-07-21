@@ -15,23 +15,23 @@
 }
 
 .selectedCats{
-    padding: 10px;
+    padding: 7px;
     background: white;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 1px 1px;
     border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 10px;
 }
 .selectedCats:hover{
     background-color: #f7f7f7;
 }
 .selectedCats span{
-    font-size: 15px;
+    font-size: 11px;
 }
 .selectedCats .icon{
-    font-size: 15px;
+    font-size: 12px;
     color: red;
     cursor: pointer;
     font-weight: 900;
@@ -39,7 +39,9 @@
 .selectedCats .icon:active{
     transform: scale(0.8);
 }
-/* Store details form*/
+
+
+/* =========Store details form==========*/
 .custom-select-container {
     position: relative;
     display: inline-block;
@@ -108,7 +110,6 @@
     cursor: pointer;
 }
 
-
 .custom-dropdown-item:hover {
     background-color: #f0f0f0;
 }
@@ -116,6 +117,31 @@
 .custom-dropdown-item span {
     margin-left: 10px;
 }
+
+.keyword-input-container {
+    display: flex;
+    align-items: center;
+}
+
+.keyword-input-container input[type="text"] {
+    margin-right: 10px; 
+}
+
+.add-more-btn {
+    background-color: #2196f3;
+    color: white;
+    width: 100px;
+    padding: 9px 10px; 
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px; 
+}
+.add-more-btn:hover {
+    color: white;
+    background-color: #0069bf;
+}
+
 .prvImg, .prvIcon{
     width: 200px;
     height: 200px;
@@ -133,6 +159,10 @@
     color: #00779e;
     font-weight: 400;
     font-size: 12px;
+}
+
+.others-title-field{
+    max-width: 250px !important;
 }
 
 .store-timing .body-title{
@@ -160,7 +190,7 @@
 /* ______________ */
 
 
-/* Add photos/Videos add form */
+/* ==========Add photos/Videos add form========= */
 .wg-box-wrapper{
     padding: 0px !important;
     border: 0px !important;

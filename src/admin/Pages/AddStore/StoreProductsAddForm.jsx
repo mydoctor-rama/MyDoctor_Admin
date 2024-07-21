@@ -2,18 +2,19 @@ import React, { useRef, useState } from 'react';
 import './AddStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
-
-
+import { AiOutlineClose } from "react-icons/ai";
 
 
 function StoreProductsAddForm() {
+
     const ProductCategoryMenuRef = useRef(null);
+    const KeywordsMenuRef = useRef(null);
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
     const inputRef3 = useRef(null);
 
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
-
+    const [isOpenKeywordList, setIsOpenKeywordList] = useState(false);
 
     const [productName, setProductName] = useState('');
     const [newProductCategory, setNewProductCategory] = useState('');
@@ -25,25 +26,48 @@ function StoreProductsAddForm() {
     const [searchCategories, setSearchCategories] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
 
+    const [searchKeyword, setSearchKeyword] = useState('');
+    const [keywordList, setKeywordList] = useState([]);
+    const [selectedKeyword, setSelectedKeyword] = useState([]);
 
 
-
-    const handleSearchCategories = (event) => {
-        setSearchCategories(event.target.value);
-    };
-
+    // Select Category fields
     const filteredCategoriesList = categoriesList.filter(item =>
         item.name.toLowerCase().includes(searchCategories.toLowerCase())
     );
-    const handlefilteredCategoriesList = (itemName, itemUid) => {
+    const handleFilteredCategoriesList = (itemName, itemUid) => {
         setSelectedCategories(itemName);
         setIsOpenCategoriesList(false);
     };
+    // ________
+
+    // Keywords fields
+    const filteredKeywordList = keywordList.length > 0 ? keywordList.filter(item =>
+        item.name.toLowerCase().includes(searchKeyword.toLowerCase())
+    ) : [];
+
+    const handleFilteredKeywordList = (itemName, itemUid) => {
+        setSelectedKeyword(prevSelectedKeyword => [
+            ...prevSelectedKeyword,
+            { name: itemName, uid: itemUid }
+        ]);
+        setKeywordList(keywordList.filter(entry => entry.uid !== itemUid))
+        setIsOpenKeywordList(false);
+    };
+
+    const removeKeywords = (name, uid) => {
+        setSelectedKeyword(selectedKeyword.filter(ele => ele.uid !== uid));
+        setKeywordList(preKeywords => [...preKeywords, { name: name, uid: uid }]);
+    };
+    // ________
 
     // custom hooks
     useOutsideClickListener(ProductCategoryMenuRef, () => {
         setIsOpenCategoriesList(false);
-    })
+    });
+    useOutsideClickListener(KeywordsMenuRef, () => {
+        setIsOpenKeywordList(false);
+    });
 
     useArrowKeyDisable(inputRef1);
     useArrowKeyDisable(inputRef2);
@@ -69,11 +93,11 @@ function StoreProductsAddForm() {
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchCategories} onChange={handleSearchCategories} className="custom-search-input" />
+                                        <input type="text" placeholder='search...' value={searchCategories} onChange={(e)=>setSearchCategories(e.target.value)} className="custom-search-input" />
                                     </div>
                                     <ul className="custom-dropdown-list">
                                         {filteredCategoriesList.map((item) => (
-                                            <li key={item.uid} onClick={() => handlefilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                            <li key={item.uid} onClick={() => handleFilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
                                                 <span>{item.name}</span>
                                             </li>
                                         ))}
@@ -83,9 +107,42 @@ function StoreProductsAddForm() {
                         </div>
                     </fieldset>
 
+                    <fieldset className="name">
+                        <div className="body-title">Select Keywords: </div>
+                        <div className="custom-select-container" ref={KeywordsMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenKeywordList(!isOpenKeywordList)}>
+                                <span>Select keywords ⮟</span>
+                            </div>
+                            {isOpenKeywordList && (
+                                <div className="custom-dropdown-menu">
+                                    <div className="custom-search-input-wrapper">
+                                        <input type="text" placeholder='search...' value={searchKeyword} onChange={(e) => setSearchKeyword(e.target.value)} className="custom-search-input" />
+                                    </div>
+                                    <ul className="custom-dropdown-list">
+                                        {filteredKeywordList.map((item) => (
+                                            <li key={item.uid} onClick={() => handleFilteredKeywordList(item.name, item.uid)} className="custom-dropdown-item">
+                                                <span>{item.name}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                            <div className="selected_categories">
+                                {selectedKeyword.length > 0 ? (
+                                    selectedKeyword.map((item) => (
+                                        <div key={item.itemUid} className='selectedCats'>
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose className='icon' onClick={() => removeKeywords(item.name, item.uid)} />
+                                        </div>
+                                    ))
+                                ) : ''}
+                            </div>
+                        </div>
+                    </fieldset>
+
                     <fieldset>
-                        <div className="body-title">Create New Product/Service Cetagory: </div>
-                        <input className="flex-grow" type="text" placeholder="Create New Product/Service Cetagory" name="text" tabindex="0" value={newProductCategory} onChange={(e)=>setNewProductCategory(e.target.value)} aria-required="true" required="" />
+                        <div className="body-title">Create New Product/Service Category: </div>
+                        <input className="flex-grow" type="text" placeholder="Create New Product/Service Category" name="text" tabindex="0" value={newProductCategory} onChange={(e)=>setNewProductCategory(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
                     <fieldset>
@@ -119,7 +176,7 @@ function StoreProductsAddForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Product Enble/Disble:</div>
+                        <div className="body-title">Product Enable/Disable:</div>
                         <p>OFF</p>
                         <label className="switch">
                             <input type="checkbox" checked />
