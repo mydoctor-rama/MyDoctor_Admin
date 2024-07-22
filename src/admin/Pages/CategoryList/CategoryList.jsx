@@ -13,12 +13,17 @@ import './ToggleButton.css'
 import './EditableCell.css';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 function CategoryList() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [categoryCount, setCategoryCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [categoryList, setCategoryList] = useState([]);
+    const [selectedOptionSubCat, setSelectedOptionSubCat] = useState({ value: 'all', label: 'All' });
+    const [startDate, setStartDate] = useState(null);
+    const [endDate, setEndDate] = useState(null);
 
     // const handleDelete = (uid) => {
     //     confirmAlert({
@@ -89,7 +94,8 @@ function CategoryList() {
         let params = '';
         if (status !== 'all') {
             params = `?status=${status}`;
-        }
+        };
+
 
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/category/parents${params}`, {
@@ -268,6 +274,16 @@ function CategoryList() {
         getCategories(selectedOption.value);
     };
 
+    const optionSubCat = useMemo(() => [
+        { value: 'all', label: 'All' },
+        { value: 1, label: 'With sub-category' },
+        { value: 0, label: ' Without sub-category' },
+    ], []);
+
+    const handleChangeOfSubCat = (selectedOptionSubCat) => {
+        setSelectedOptionSubCat(selectedOptionSubCat);
+    };
+
     const handleSave = async (id, value) => {
         if(!value){
             toast.error('Please Select a value', {
@@ -325,6 +341,33 @@ function CategoryList() {
                                                     onChange={handleChange}
                                                     value={options.find(option => option.value === selectedOption.value)}
                                                 />
+                                                <CustomSelect
+                                                    options={optionSubCat}
+                                                    onChange={handleChangeOfSubCat}
+                                                    value={optionSubCat.find(option => option.value === selectedOptionSubCat.value)}
+                                                />
+                                                <div style={{ display: 'flex', fontSize: '13px', alignItems: 'center', gap: '10px', zIndex:'99999' }}>
+                                                    <label htmlFor="startDate">From:</label>
+                                                    <DatePicker
+                                                        id="startDate"
+                                                        selected={startDate}
+                                                        onChange={(date) => {
+                                                            setStartDate(date);
+                                                        }}
+                                                        dateFormat="yyyy-MM-dd"
+                                                        placeholderText="Select start date"
+                                                    />
+                                                    <label htmlFor="endDate">To:</label>
+                                                    <DatePicker
+                                                        id="endDate"
+                                                        selected={endDate}
+                                                        onChange={(date) => {
+                                                            setEndDate(date);
+                                                        }}
+                                                        dateFormat="yyyy-MM-dd"
+                                                        placeholderText="Select end date"
+                                                    />
+                                                </div>
                                             </div>
                                         </div>
                                         <ReactTable columns={columns} data={categoryList} />

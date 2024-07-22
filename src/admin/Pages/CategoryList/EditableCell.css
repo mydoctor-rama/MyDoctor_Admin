@@ -76,3 +76,9 @@
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+#endDate, #startDate{
+    padding-left: 5px;
+    cursor: pointer;
+    outline: none;
+}
