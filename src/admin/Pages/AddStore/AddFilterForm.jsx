@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import './AddFillter.css'
 import { AiOutlineClose } from "react-icons/ai";
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
@@ -26,13 +25,14 @@ function AddFilterForm() {
             const result = await response.json();
             setKeywords(result.data); // Assuming response.data is the correct structure
             //console.log(result.data)
-
+        
         } catch (error) {
             console.error('Error fetching categories:', error);
             // Handle error state or display error message
         }
     }
 
+  
     useEffect(() => {
         getKeywords()
     }, []);
@@ -42,8 +42,13 @@ function AddFilterForm() {
             let jsonData = {
                 keyword: keywordInput,
             }
+            let keywordExists = keywords.some(item => item.keyword === keywordInput);
             if(keywordInput == ''){
                 toast.error('Please Add Keyword', {
+                    position: 'top-center',
+                });
+            }else if(keywordExists){
+                toast.error('Key Word Allreday exists', {
                     position: 'top-center',
                 });
             }else{

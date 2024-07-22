@@ -7,14 +7,15 @@ import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
-// import { confirmAlert } from 'react-confirm-alert'; 
+import { confirmAlert } from 'react-confirm-alert'; 
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import './ToggleButton.css'
 import './EditableCell.css';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import "./CategoryList.css"
 
 function CategoryList() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -25,37 +26,37 @@ function CategoryList() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
 
-    // const handleDelete = (uid) => {
-    //     confirmAlert({
-    //         title: 'Confirm to delete',
-    //         message: 'Are you sure you want to delete this category?',
-    //         buttons: [
-    //             {
-    //                 label: 'Yes',
-    //                 onClick: async () => {
-    //                     try {
-    //                         const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
-    //                             method: 'DELETE',
-    //                             headers: {
-    //                                 'Content-Type': 'application/json',
-    //                             },
-    //                         });
-    //                         if (!response.ok) {
-    //                             throw new Error('Network response was not ok');
-    //                         }
-    //                         getCategories(selectedOption.value);
-    //                     } catch (error) {
-    //                         console.error('Error deleting category:', error);
-    //                     }
-    //                 }
-    //             },
-    //             {
-    //                 label: 'No',
-    //                 onClick: () => { }
-    //             }
-    //         ]
-    //     });
-    // };
+    const handleDelete = (uid) => {
+        confirmAlert({
+            title: 'Confirm to delete',
+            message: 'Are you sure you want to delete this category?',
+            buttons: [
+                {
+                    label: 'Yes',
+                    onClick: async () => {
+                        try {
+                            const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            getCategories(selectedOption.value);
+                        } catch (error) {
+                            console.error('Error deleting category:', error);
+                        }
+                    }
+                },
+                {
+                    label: 'No',
+                    onClick: () => { }
+                }
+            ]
+        });
+    };
 
     const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
         const [status, setStatus] = useState(initialStatus);
@@ -110,9 +111,22 @@ function CategoryList() {
             }
 
             const result = await response.json();
-            console.log(result)
-            setCategoryList(result.data);
-            setCategoryCount(result.data.length);
+            
+            let categoryList = result.data
+            if(selectedOptionSubCat.value == 1){
+                categoryList = categoryList.filter((item,index)=>{
+                    return item.sub_categories > 0
+                })
+            }else if(selectedOptionSubCat.value == 0){
+                categoryList = categoryList.filter((item,index)=>{
+                    return item.sub_categories == 0
+                })
+            }else{
+                categoryList = result.data
+            }
+            console.log(categoryList)
+            setCategoryList(categoryList);
+            setCategoryCount(categoryList.length);
 
         } catch (error) {
             console.error('Fetching categories failed', error);
@@ -169,7 +183,7 @@ function CategoryList() {
 
     useEffect(() => {
         getCategories(selectedOption.value);
-    }, [selectedOption.value]);
+    }, [selectedOption.value,selectedOptionSubCat]);
 
     const columns = useMemo(
         () => [
@@ -250,9 +264,9 @@ function CategoryList() {
                 header: 'Action',
                 Cell: ({ cell }) => (
                     <>
-                        {/* <div className='actionBtn btn btn-lg btn-danger m-2' onClick={() => handleDelete(cell.row.original.uid)}>
+                        <div className='actionBtn btn btn-lg btn-danger m-2' onClick={() => handleDelete(cell.row.original.uid)}>
                             <FaRegTrashAlt />
-                        </div> */}
+                        </div> 
                         <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
                             <FaEdit />
                         </Link>
@@ -277,11 +291,12 @@ function CategoryList() {
     const optionSubCat = useMemo(() => [
         { value: 'all', label: 'All' },
         { value: 1, label: 'With sub-category' },
-        { value: 0, label: ' Without sub-category' },
+        { value: 0, label: 'Without sub-category' },
     ], []);
 
     const handleChangeOfSubCat = (selectedOptionSubCat) => {
         setSelectedOptionSubCat(selectedOptionSubCat);
+        getCategories(selectedOption.value)
     };
 
     const handleSave = async (id, value) => {
@@ -346,26 +361,37 @@ function CategoryList() {
                                                     onChange={handleChangeOfSubCat}
                                                     value={optionSubCat.find(option => option.value === selectedOptionSubCat.value)}
                                                 />
-                                                <div style={{ display: 'flex', fontSize: '13px', alignItems: 'center', gap: '10px', zIndex:'99999' }}>
-                                                    <label htmlFor="startDate">From:</label>
+                                                <div style={{ 
+                                                        display: 'flex', 
+                                                        fontSize: '13px', 
+                                                        alignItems: 'center', 
+                                                        gap: '10px', 
+                                                        zIndex:'99999', 
+                                                        outline: '1px solid lightgray',
+                                                        padding : '10px',
+                                                        borderRadius: '5px'
+                                                    }}>
                                                     <DatePicker
+                                                       
                                                         id="startDate"
                                                         selected={startDate}
                                                         onChange={(date) => {
                                                             setStartDate(date);
                                                         }}
                                                         dateFormat="yyyy-MM-dd"
-                                                        placeholderText="Select start date"
+                                                        placeholderText="start date"
+                                                       
                                                     />
-                                                    <label htmlFor="endDate">To:</label>
+                                                   
                                                     <DatePicker
+                                                        
                                                         id="endDate"
                                                         selected={endDate}
                                                         onChange={(date) => {
                                                             setEndDate(date);
                                                         }}
                                                         dateFormat="yyyy-MM-dd"
-                                                        placeholderText="Select end date"
+                                                        placeholderText="end date"
                                                     />
                                                 </div>
                                             </div>
