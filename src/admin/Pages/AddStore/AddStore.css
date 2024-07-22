@@ -142,6 +142,16 @@
     background-color: #0069bf;
 }
 
+.remove-field{
+    border: none !important;
+    padding: 5px !important;
+    color: red;
+    cursor: pointer;
+}
+.remove-field:hover{
+    color: red;
+}
+
 .prvImg, .prvIcon{
     width: 200px;
     height: 200px;

@@ -7,6 +7,8 @@ import { AiOutlineClose } from "react-icons/ai";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from 'react-router-dom';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 
 function StoreDetailsForm() {
@@ -21,8 +23,8 @@ function StoreDetailsForm() {
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
-    const [keywordInput, setKeywordInput] = useState('');
-    const [keywords, setKeywords] = useState([]);
+    // const [keywordInput, setKeywordInput] = useState('');
+    // const [keywords, setKeywords] = useState([]);
     const [storeState, setStoreState] = useState('');
     const [storeCity, setStoreCity] = useState('');
     const [storeArea, setStoreArea] = useState('');
@@ -30,16 +32,16 @@ function StoreDetailsForm() {
     const [storePin, setStorePin] = useState('');
     const [storeShortDesc, setStoreShortDesc] = useState('');
     const [storeLongDesc, setStoreLongDesc] = useState('');
-    const [whatsappNumbers, setWhatsappNumbers] = useState([{ value: '', isEnabled: true }]);
-    const [phoneNumbers, setPhoneNumbers] = useState([{ value: '', isEnabled: true }]);
-    const [googleMapLinks, setGoogleMapLinks] = useState([{ value: '', isEnabled: true }]);
-    const [gmails, setGmails] = useState([{ value: '', isEnabled: true }]);
-    const [youtubeLinks, setYoutubeLinks] = useState([{ value: '', isEnabled: true }]);
-    const [facebookLinks, setFacebookLinks] = useState([{ value: '', isEnabled: true }]);
-    const [instagramLinks, setInstagramLinks] = useState([{ value: '', isEnabled: true }]);
-    const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true }]);
-    const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true }]);
-    const [others, setOthers] = useState([{ value: '', isEnabled: true }]);
+    const [whatsappNumbers, setWhatsappNumbers] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [phoneNumbers, setPhoneNumbers] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [googleMapLinks, setGoogleMapLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [gmails, setGmails] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [youtubeLinks, setYoutubeLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [facebookLinks, setFacebookLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [instagramLinks, setInstagramLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [others, setOthers] = useState([{ value: '', isEnabled: true, isNew: false }]);
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -86,7 +88,11 @@ function StoreDetailsForm() {
     };
 
     const handleAddField = (setField, field) => {
-        setField([...field, { value: '', isEnabled: true }]);
+        setField([...field, { value: '', isEnabled: true, isNew: true }]);
+    };
+
+    const handleRemoveField = (setState, state, index) => {
+        setState(state.filter((_, i) => i !== index));
     };
 
     const handleFieldChange = (setField, field, index, value) => {
@@ -95,16 +101,16 @@ function StoreDetailsForm() {
         setField(newField);
     };
 
-    const addKeyword = () => {
-        if (keywordInput.trim() !== '') {
-            setKeywords(prevKeywords => [...prevKeywords, keywordInput.trim()]);
-            setKeywordInput('');
-        }
-    };
+    // const addKeyword = () => {
+    //     if (keywordInput.trim() !== '') {
+    //         setKeywords(prevKeywords => [...prevKeywords, keywordInput.trim()]);
+    //         setKeywordInput('');
+    //     }
+    // };
 
-    const removeKeyword = (keywordToRemove) => {
-        setKeywords(keywords.filter(keyword => keyword !== keywordToRemove));
-    };
+    // const removeKeyword = (keywordToRemove) => {
+    //     setKeywords(keywords.filter(keyword => keyword !== keywordToRemove));
+    // };
 
 
     const handleFieldToggle = (setField, field, index) => {
@@ -149,7 +155,7 @@ function StoreDetailsForm() {
     };
 
 
-    const handlefilteredCategoriesList = (itemName, itemUid) => {
+    const handleFilteredCategoriesList = (itemName, itemUid) => {
         setSelectedCategories(prevSelectedCategories => [
             ...prevSelectedCategories,
             { name: itemName, uid: itemUid }
@@ -158,7 +164,7 @@ function StoreDetailsForm() {
         setIsOpenCategoriesList(false);
     };
 
-    const removeCtegory = (name, uid) => {
+    const removeCategory = (name, uid) => {
         setSelectedCategories(selectedCategories.filter(entry => entry.uid !== uid))
         setCategoriesList(prevCategories => [
             ...prevCategories,
@@ -232,7 +238,7 @@ function StoreDetailsForm() {
                 websiteLinks: websiteLinks[0].value == '' ? [] : websiteLinks,
                 others: others[0].value == '' ? [] : others,
                 selectedCategories: selectedCategories,
-                keywords: keywords
+                // keywords: keywords
             };
             console.log(storeData)
             try {
@@ -276,8 +282,8 @@ function StoreDetailsForm() {
         setSelectedCategories([])
         setStoreName('')
         setOwnerName('')
-        setKeywords([])
-        setKeywordInput('')
+        // setKeywords([])
+        // setKeywordInput('')
         setStoreState('')
         setStoreCity('')
         setStoreArea('')
@@ -353,7 +359,7 @@ function StoreDetailsForm() {
                                     </div>
                                     <ul className="custom-dropdown-list">
                                         {filteredCategoriesList.map((item) => (
-                                            <li key={item.uid} onClick={() => handlefilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                            <li key={item.uid} onClick={() => handleFilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
                                                 <span>{item.name}</span>
                                             </li>
                                         ))}
@@ -365,7 +371,7 @@ function StoreDetailsForm() {
                                     selectedCategories.map((item) => (
                                         <div key={item.itemUid} className='selectedCats'>
                                             <span>{item.name}</span>
-                                            <AiOutlineClose className='icon' onClick={() => removeCtegory(item.name, item.uid)} />
+                                            <AiOutlineClose className='icon' onClick={() => removeCategory(item.name, item.uid)} />
                                         </div>
                                     ))
                                 ) : ''}
@@ -373,7 +379,7 @@ function StoreDetailsForm() {
                         </div>
                     </fieldset>
 
-                    <fieldset className="name">
+                    {/* <fieldset className="name">
                         <div className="body-title">Set Keywords:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
@@ -389,11 +395,14 @@ function StoreDetailsForm() {
                                 ))}
                             </div>
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     {whatsappNumbers.map((whatsapp, index) => (
                         <fieldset key={index}>
                             <div className="body-title">WhatsApp Number {index + 1}: </div>
+                            {whatsapp.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setWhatsappNumbers, whatsappNumbers, index)}> X </button>
+                            )}
                             <input ref={inputRef1} className="flex-grow" type="number" placeholder="WhatsApp Number" name="text" tabIndex="0" value={whatsapp.value} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -409,10 +418,13 @@ function StoreDetailsForm() {
                     {phoneNumbers.map((phone, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Phone Number {index + 1}: </div>
+                            {phone.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setPhoneNumbers, phoneNumbers, index)}> X </button>
+                            )}
                             <input ref={inputRef2} className="flex-grow" type="number" placeholder="Phone Number" name="text" tabIndex="0" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
-                                    <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers, phoneNumbers, index,)} />
+                                    <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers, phoneNumbers, index)} />
                                     <span className="slider round"></span>
                                 </label>
                                 {/* <span>{phone.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
@@ -424,6 +436,9 @@ function StoreDetailsForm() {
                     {gmails.map((gmail, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Gmail {index + 1}: </div>
+                            {gmail.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setGmails, gmails, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="email" placeholder="Gmail" name="text" tabIndex="0" value={gmail.value} onChange={(e) => handleFieldChange(setGmails, gmails, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -439,6 +454,9 @@ function StoreDetailsForm() {
                     {youtubeLinks.map((youtube, index) => (
                         <fieldset key={index}>
                             <div className="body-title">YouTube Link {index + 1}: </div>
+                            {youtube.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setYoutubeLinks, youtubeLinks, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="text" placeholder="YouTube Link" name="text" tabIndex="0" value={youtube.value} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -454,6 +472,9 @@ function StoreDetailsForm() {
                     {facebookLinks.map((facebook, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Facebook Link {index + 1}: </div>
+                            {facebook.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setFacebookLinks, facebookLinks, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="text" placeholder="Facebook Link" name="text" tabIndex="0" value={facebook.value} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -469,6 +490,9 @@ function StoreDetailsForm() {
                     {instagramLinks.map((instagram, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Instagram Link {index + 1}: </div>
+                            {instagram.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setInstagramLinks, instagramLinks, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="text" placeholder="Instagram Link" name="text" tabIndex="0" value={instagram.value} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -484,6 +508,9 @@ function StoreDetailsForm() {
                     {twitterLinks.map((twitter, index) => (
                         <fieldset key={index}>
                             <div className="body-title">X Link {index + 1}: </div>
+                            {twitter.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setTwitterLinks, twitterLinks, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="text" placeholder="X Link" name="text" tabIndex="0" value={twitter.value} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -499,6 +526,9 @@ function StoreDetailsForm() {
                     {googleMapLinks.map((googleMap, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Google Map Link {index + 1}: </div>
+                            {googleMap.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setGoogleMapLinks, googleMapLinks, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="text" placeholder="Google Map Link" name="text" tabIndex="0" value={googleMap.value} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -514,6 +544,9 @@ function StoreDetailsForm() {
                     {websiteLinks.map((website, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Website Link {index + 1}: </div>
+                            {website.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setWebsiteLinks, websiteLinks, index)}> X </button>
+                            )}
                             <input className="flex-grow" type="text" placeholder="Website Link" name="text" tabIndex="0" value={website.value} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
@@ -526,14 +559,17 @@ function StoreDetailsForm() {
                     ))}
                     <button type="button" className='Add-more' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>+ Add more Website link</button>
 
-                    {others.map((website, index) => (
+                    {others.map((other, index) => (
                         <fieldset key={index}>
                             <div className="body-title">Others {index + 1}: </div>
+                            {other.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setOthers, others, index)}> X </button>
+                            )}
                             <input className="others-title-field" type="text" placeholder="Title / Label" name="text" tabIndex="0" value={others.value} onChange={(e) => handleFieldChange(setOthers, others, index, e.target.value)} />
                             <input className="flex-grow" type="text" placeholder="Others" name="text" tabIndex="0" value='' />
                             <div>
                                 <label className="switch">
-                                    <input type="checkbox" checked={website.isEnabled} onChange={() => handleFieldToggle(setOthers, others, index)} />
+                                    <input type="checkbox" checked={other.isEnabled} onChange={() => handleFieldToggle(setOthers, others, index)} />
                                     <span className="slider round"></span>
                                 </label>
                                 {/* <span>{website.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
@@ -576,15 +612,36 @@ function StoreDetailsForm() {
                         ))}
                     </fieldset>
 
-                    <fieldset class="description">
-                        <div class="body-title mb-10">Short Description: </div>
-                        <textarea class="mb-10" name="description" placeholder="Short Description.." tabindex="0" value={storeShortDesc} onChange={(e) => setStoreShortDesc(e.target.value)} ></textarea>
-                        <div class="text-tiny">Do not exceed 100 characters when entering the product name.</div>
+                    <fieldset className="description">
+                        <div className="body-title mb-10">Short Description: </div>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={storeShortDesc}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setStoreShortDesc(data);
+                            }}
+                            config={{
+                                placeholder: 'Short Description..',
+                                removePlugins: ['MediaEmbed'] 
+                            }}
+                        />
+                        {/* <div className="text-tiny">Do not exceed 100 characters when entering the product name.</div> */}
                     </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Long Description: </div>
-                        <textarea className="flex-grow" placeholder="Long Description.." name="text" tabIndex="0" value={storeLongDesc} onChange={(e) => setStoreLongDesc(e.target.value)} ></textarea>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={storeLongDesc}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setStoreLongDesc(data);
+                            }}
+                            config={{
+                                placeholder: 'Long Description..',
+                            }}
+                        />
                     </fieldset>
 
 
