@@ -9,7 +9,7 @@ import StoreOffersAddForm from './StoreOffersAddForm';
 import StoreSEODetailsForm from './StoreSEODetailsForm';
 import AddFilterForm from './AddFilterForm'
 
-function AddProducts() {
+function AddStore() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [activeTab, setActiveTab] = useState('store_details');
 
@@ -117,4 +117,4 @@ function AddProducts() {
     )
 
 }
-export default AddProducts
+export default AddStore
