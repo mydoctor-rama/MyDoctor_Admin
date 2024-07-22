@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import './AddFillter.css'
 import { AiOutlineClose } from "react-icons/ai";
 import { config } from '../../../config';
-
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function AddFilterForm() {
     const [keywordInput, setKeywordInput] = useState('');
@@ -11,7 +12,7 @@ function AddFilterForm() {
     const getKeywords = async () =>{
 
         try {
-            const response = await fetch(`${config.backEndBaseUrl}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -36,19 +37,81 @@ function AddFilterForm() {
         getKeywords()
     }, []);
 
-    const addKeyword = () => {
-        if (keywordInput.trim() !== '') {
-            setKeywords(prevKeywords => [...prevKeywords, keywordInput.trim()]);
-            setKeywordInput('');
+    const addKeyword = async () => {
+        try {
+            let jsonData = {
+                keyword: keywordInput,
+            }
+            if(keywordInput == ''){
+                toast.error('Please Add Keyword', {
+                    position: 'top-center',
+                });
+            }else{
+                // Send the request
+                const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData),
+                });
+    
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+    
+                const result = await response.json();
+                if (!result.status) {
+                    toast.error(result.errors[0].msg, {
+                        position: 'top-center',
+                    });
+                } else {
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    setKeywordInput('');
+                    getKeywords()
+                }
+            }
+
+        } catch (error) {
+            console.error('Error adding data:', error);
         }
     };
 
-    const removeKeyword = (keywordToRemove) => {
-        setKeywords(keywords.filter(keyword => keyword !== keywordToRemove));
+    const removeKeyword = async (uid) => {
+        
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${uid}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if(result.status){
+                toast.success(result.message, {
+                    position: 'top-center',
+                });
+            }
+            getKeywords()
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+
+
     };
     return (
         <>
             <div class="wg-box wg-box-container">
+                <ToastContainer/>
                 <form class="form-new-product form-style-1" >
 
                     <fieldset className="name">
@@ -61,8 +124,8 @@ function AddFilterForm() {
                             <div className="selected_categories">
                                 {keywords.map((keyword, index) => (
                                     <div key={index} className='selectedCats'>
-                                        <span>{keyword}</span>
-                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword)} />
+                                        <span>{keyword.keyword}</span>
+                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword.uid)} />
                                     </div>
                                 ))}
                             </div>
