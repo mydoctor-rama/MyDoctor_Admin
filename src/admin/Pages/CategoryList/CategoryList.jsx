@@ -338,7 +338,7 @@ function CategoryList() {
     };
 
     const handleDateChange = (newStartDate, newEndDate) => {
-        console.log(newStartDate, newEndDate);
+        // console.log(newStartDate, newEndDate);
         let dates = {
             newStartDate: newStartDate,
             newEndDate: newEndDate
@@ -399,7 +399,7 @@ function CategoryList() {
                                                     fontSize: '13px',
                                                     alignItems: 'center',
                                                     gap: '10px',
-                                                    zIndex: '99999',
+                                                    zIndex: '10',
                                                     outline: '1px solid lightgray',
                                                     padding: '10px',
                                                     borderRadius: '5px',
