@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import './AddStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { config } from '../../../config';
-import { useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { AiOutlineClose } from "react-icons/ai";
@@ -23,6 +22,7 @@ function StoreSEODetailsForm() {
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
 
+    
 
     // Store list sec.
     const handleFilteredStoreList = (storeId, storeName) => {
@@ -34,38 +34,9 @@ function StoreSEODetailsForm() {
         item.name.toLowerCase().includes(searchStore.toLowerCase())
     ) : []
 
-    useEffect(() => {
-        const fetchStore = async () => {
-
-            try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store`, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                setStoreList(result.data);
-
-            } catch (error) {
-                console.error('Error fetching categories:', error);
-            }
-        };
-
-        fetchStore(1);
-    }, [])
-    // ____
-
-    // Meta Keyword sec.
-    const getKeywords = async () => {
-
+    const fetchStore = async () => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -77,109 +48,57 @@ function StoreSEODetailsForm() {
             }
 
             const result = await response.json();
-            setKeywords(result.data);
+            setStoreList(result.data);
 
         } catch (error) {
             console.error('Error fetching categories:', error);
         }
-    }
+    };
+
+
     useEffect(() => {
-        getKeywords()
-    }, []);
+        fetchStore(1);
+    }, [])
 
-    const addKeyword = async () => {
-        try {
-            let jsonData = {
-                keyword: keywordInput,
-            }
-            let keywordExists = keywords.some(item => item.keyword === keywordInput);
-            if (keywordInput == '') {
-                toast.error('Please Add Keyword', {
-                    position: 'top-center',
-                });
-            } else if (keywordExists) {
-                toast.error('Key Word Already Exists', {
-                    position: 'top-center',
-                });
-            } else {
-                // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(jsonData),
-                });
 
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                if (!result.status) {
-                    toast.error(result.errors[0].msg, {
-                        position: 'top-center',
-                    });
-                } else {
-                    toast.success(result.message, {
-                        position: 'top-center',
-                    });
-                    setKeywordInput('');
-                    getKeywords()
-                }
-            }
-
-        } catch (error) {
-            console.error('Error adding data:', error);
-        }
-    };
-
-    const removeKeyword = async (uid) => {
-
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/`, {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+    const addKeyword = () => {
+        let keywordExists = keywords.some(item => item === keywordInput);
+        if (keywordExists) {
+            toast.error('Key Word Allreday exists', {
+                position: 'top-center',
             });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (result.status) {
-                toast.success(result.message, {
-                    position: 'top-center',
-                });
-            }
-            getKeywords()
-
-        } catch (error) {
-            console.error('Error fetching categories:', error);
+        } else if (keywordInput.trim() !== '') {
+            setKeywords(prevKeywords => [...prevKeywords, keywordInput.trim()]);
+            setKeywordInput('');
         }
     };
-    // ___
+
+    const removeKeyword = (keywordToRemove) => {
+        setKeywords(keywords.filter(keyword => keyword !== keywordToRemove));
+    };
+
 
     // Form Submit sec.
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         try {
-            let jsonData = {
-                metaTitle: metaTitle,
-                metaDescription: metaDescription,
-                keywordInput: keywordInput
-            }
-
             if (selectedStore == '') {
                 toast.error('Please select a store', {
                     position: 'top-center',
                 });
+            }else if(metaTitle == ''){
+                toast.error('Please Add meta title', {
+                    position: 'top-center',
+                });
             } else {
+                let jsonData = {
+                    metaTitle: metaTitle,
+                    metaDescription: metaDescription,
+                    keywords: keywords
+                }
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/metadata/${selectedStore}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -201,7 +120,7 @@ function StoreSEODetailsForm() {
                         position: 'top-center',
                     });
                     resetForm();
-                   
+
                 }
             }
 
@@ -216,7 +135,7 @@ function StoreSEODetailsForm() {
         setStoreName('');
         setMetaTitle('');
         setMetaDescription('');
-
+        setKeywords([])
     };
 
     // custom hook
@@ -273,8 +192,8 @@ function StoreSEODetailsForm() {
                             <div className="selected_categories">
                                 {keywords.map((keyword, index) => (
                                     <div key={index} className='selectedCats'>
-                                        <span>{keyword.keyword}</span>
-                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword.uid)} />
+                                        <span>{keyword}</span>
+                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword)} />
                                     </div>
                                 ))}
                             </div>

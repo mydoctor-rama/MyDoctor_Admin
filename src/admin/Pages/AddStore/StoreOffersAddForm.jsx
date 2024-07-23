@@ -5,7 +5,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import { config } from '../../../config';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import 'react-toastify/dist/ReactToastify.css';
-import { useNavigate } from 'react-router-dom';
+
 
 
 
@@ -35,29 +35,29 @@ function StoreOffersAddForm() {
         item.name.toLowerCase().includes(searchStore.toLowerCase())
     ) : []
 
-    useEffect(() => {
-        const fetchStore = async () => {
+    const fetchStore = async () => {
 
-            try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store`, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                });
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
 
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                setStoreList(result.data);
-
-            } catch (error) {
-                console.error('Error fetching categories:', error);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
             }
-        };
 
+            const result = await response.json();
+            setStoreList(result.data);
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+        }
+    };
+
+    useEffect(() => {
         fetchStore(1);
     }, [])
 
@@ -65,18 +65,28 @@ function StoreOffersAddForm() {
         event.preventDefault();
 
         try {
-            let jsonData = {
-                discountTitle: discountTitle,
-                discountPercentage: discountPercentage
-            }
+
 
             if (selectedStore == '') {
                 toast.error('Please select a store', {
                     position: 'top-center',
                 });
+            } else if (discountTitle == '') {
+                toast.error('Please discount title', {
+                    position: 'top-center',
+                });
+            } else if (discountPercentage == '') {
+                toast.error('Please discount percentage', {
+                    position: 'top-center',
+                });
             } else {
+                let jsonData = {
+                    discountTitle: discountTitle,
+                    discountPercentage: discountPercentage
+                }
+
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/offer/${selectedStore}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -98,7 +108,7 @@ function StoreOffersAddForm() {
                         position: 'top-center',
                     });
                     resetForm();
-  
+
                 }
             }
 

@@ -83,8 +83,7 @@ function StoreProductsAddForm() {
                         <div className="body-title">Product/Service Name: <span class="tf-color-1">*</span> </div>
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e)=>setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
-
-                    <fieldset className="category">
+                    {/*<fieldset className="category">
                         <div className="body-title">Select Product/Service Category: <span class="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={ProductCategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
@@ -105,7 +104,7 @@ function StoreProductsAddForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     <fieldset className="name">
                         <div className="body-title">Select Keywords: </div>
