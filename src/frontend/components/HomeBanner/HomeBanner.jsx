@@ -6,15 +6,15 @@ import { Carousel } from 'react-responsive-carousel';
 
 const images = [
     {
-        src: "https://s3-alpha-sig.figma.com/img/5494/7011/1926b41e18fe9bd199633c5933040e4b?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=j0Ih8BnBtQkdhCL4cNDdRWO-rK4iXnqhcb6T2MLCqTN80t0xA7IizKkGuVNZlCHHBEZvFPtGhclDipOY5tCY72bC8gc1b1lUeV6yL2hBGoy-rkTz7pYh00lyfUlG20IFigq7-98h8hlZ0AvMiC5uI~7GjjMlTxfCOoTJGNJjEtaEVubjxLyH8mJfN35zhAvLD8MPiaMMjgny08sdljwj4lWxfpxKPf0lyN6Q8y5CzPa~n-vWOQQVeA7qmUsyNVMqz9ydm6O6nz7JYMkfX2aYej7QHiCdZ5DVcQF4g9MUWzvoudJmaSfaYgXkB1XVEMigj-EEFathTkE9oro1P8mnrA__",
+        src: "https://s3-alpha-sig.figma.com/img/5494/7011/1926b41e18fe9bd199633c5933040e4b?Expires=1722816000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=CajxxzvJ~6SvGW7Z~Tm4LzzPDDqEwrkLqWncyoKPedvuCTKFSTejCiIyExBTda5iQmYp40Bz~CeEmTWYQcK0yucUyRSCqjG8OYHN1~zHtCM-V3R2QUheu6XGWb6nNMxBTfW3ygLknedBVsEm0~eoRMOEp1GMJpy9zTnxEmtC1WoXhWCl-9b5vL0PfdcEzt0VNO45yWoqlsvktnx5TfZtSnsf-rKBAFqDO7ZwaJ4Kco9M-Cs8gUpPKJ8bBDtnpPAd7HgRTx-AkTFjEUUe~WhaQIt~5VvKV0SKCpCCVj8AfhGm8HV29nYajBFb~gTzmsltVq0OGzglJZV3E20FAKNDbw__",
         alt: "Slide 1"
     },
     {
-        src: "https://s3-alpha-sig.figma.com/img/5494/7011/1926b41e18fe9bd199633c5933040e4b?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=j0Ih8BnBtQkdhCL4cNDdRWO-rK4iXnqhcb6T2MLCqTN80t0xA7IizKkGuVNZlCHHBEZvFPtGhclDipOY5tCY72bC8gc1b1lUeV6yL2hBGoy-rkTz7pYh00lyfUlG20IFigq7-98h8hlZ0AvMiC5uI~7GjjMlTxfCOoTJGNJjEtaEVubjxLyH8mJfN35zhAvLD8MPiaMMjgny08sdljwj4lWxfpxKPf0lyN6Q8y5CzPa~n-vWOQQVeA7qmUsyNVMqz9ydm6O6nz7JYMkfX2aYej7QHiCdZ5DVcQF4g9MUWzvoudJmaSfaYgXkB1XVEMigj-EEFathTkE9oro1P8mnrA__",
+        src: "https://s3-alpha-sig.figma.com/img/5494/7011/1926b41e18fe9bd199633c5933040e4b?Expires=1722816000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=CajxxzvJ~6SvGW7Z~Tm4LzzPDDqEwrkLqWncyoKPedvuCTKFSTejCiIyExBTda5iQmYp40Bz~CeEmTWYQcK0yucUyRSCqjG8OYHN1~zHtCM-V3R2QUheu6XGWb6nNMxBTfW3ygLknedBVsEm0~eoRMOEp1GMJpy9zTnxEmtC1WoXhWCl-9b5vL0PfdcEzt0VNO45yWoqlsvktnx5TfZtSnsf-rKBAFqDO7ZwaJ4Kco9M-Cs8gUpPKJ8bBDtnpPAd7HgRTx-AkTFjEUUe~WhaQIt~5VvKV0SKCpCCVj8AfhGm8HV29nYajBFb~gTzmsltVq0OGzglJZV3E20FAKNDbw__",
         alt: "Slide 2"
     },
     {
-        src: "https://s3-alpha-sig.figma.com/img/5494/7011/1926b41e18fe9bd199633c5933040e4b?Expires=1718582400&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=j0Ih8BnBtQkdhCL4cNDdRWO-rK4iXnqhcb6T2MLCqTN80t0xA7IizKkGuVNZlCHHBEZvFPtGhclDipOY5tCY72bC8gc1b1lUeV6yL2hBGoy-rkTz7pYh00lyfUlG20IFigq7-98h8hlZ0AvMiC5uI~7GjjMlTxfCOoTJGNJjEtaEVubjxLyH8mJfN35zhAvLD8MPiaMMjgny08sdljwj4lWxfpxKPf0lyN6Q8y5CzPa~n-vWOQQVeA7qmUsyNVMqz9ydm6O6nz7JYMkfX2aYej7QHiCdZ5DVcQF4g9MUWzvoudJmaSfaYgXkB1XVEMigj-EEFathTkE9oro1P8mnrA__",
+        src: "https://s3-alpha-sig.figma.com/img/5494/7011/1926b41e18fe9bd199633c5933040e4b?Expires=1722816000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=CajxxzvJ~6SvGW7Z~Tm4LzzPDDqEwrkLqWncyoKPedvuCTKFSTejCiIyExBTda5iQmYp40Bz~CeEmTWYQcK0yucUyRSCqjG8OYHN1~zHtCM-V3R2QUheu6XGWb6nNMxBTfW3ygLknedBVsEm0~eoRMOEp1GMJpy9zTnxEmtC1WoXhWCl-9b5vL0PfdcEzt0VNO45yWoqlsvktnx5TfZtSnsf-rKBAFqDO7ZwaJ4Kco9M-Cs8gUpPKJ8bBDtnpPAd7HgRTx-AkTFjEUUe~WhaQIt~5VvKV0SKCpCCVj8AfhGm8HV29nYajBFb~gTzmsltVq0OGzglJZV3E20FAKNDbw__",
         alt: "Slide 3"
     }
 ];

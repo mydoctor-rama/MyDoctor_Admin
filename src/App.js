@@ -29,11 +29,12 @@ const AllBanners = lazy(() => import('./admin/Pages/AllBanners/AllBanners'));
 const CategoryUpdate = lazy(() => import('./admin/Pages/CategoryUpdate/CategoryUpdate'));
 const SubCategoryUpdateForm = lazy(() => import('./admin/Pages/SubCategoryUpdate/SubCategoryUpdate'))
 const Notifications = lazy(() => import('./admin/Pages/Notifications/Notifications'))
-const BannersImages = lazy(()=> import('./admin/Pages/BannersImages/BannersImages'))
-const AdminSetting = lazy(()=> import('./admin/Pages/AdminSetting/AdminSetting'))
-const BannerUpdate = lazy(()=> import('./admin/Pages/BannerUpdate/BannerUpdate'))
-const AddBannerIamge = lazy(()=> import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
+const BannersImages = lazy(() => import('./admin/Pages/BannersImages/BannersImages'))
+const AdminSetting = lazy(() => import('./admin/Pages/AdminSetting/AdminSetting'))
+const BannerUpdate = lazy(() => import('./admin/Pages/BannerUpdate/BannerUpdate'))
+const AddBannerIamge = lazy(() => import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
 const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
+const BottomNav = lazy(() => import('./frontend/components/BottomNav/BottomNav'))
 
 function App() {
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -53,6 +54,7 @@ function App() {
 					<FrontendNavbar />
 					<Outlet />
 					<FrontendFooter />
+					<BottomNav />
 				</Suspense>
 			</>
 		);
@@ -69,7 +71,7 @@ function App() {
 	const LayoutAdmin = () => {
 		return (
 			<>
-				<Suspense fallback={<Preload/>}>
+				<Suspense fallback={<Preload />}>
 					<AdminNavbar />
 					<Outlet />
 					<AdminFooter />
@@ -79,6 +81,7 @@ function App() {
 	};
 
 	const router = createBrowserRouter([
+		// frontendRoutes
 		{
 			path: '/',
 			element: (
@@ -200,7 +203,7 @@ function App() {
 		{
 			path: '/admin/login',
 			element: (
-				<Suspense fallback={<Preload/>}>
+				<Suspense fallback={<Preload />}>
 					<AdminLogin />
 				</Suspense>
 			),
