@@ -9,50 +9,55 @@ import { Link } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
-// import { confirmAlert } from 'react-confirm-alert';
+import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import './ToggleButton.css'
 import './EditableCell.css'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import DatePicker from "react-datepicker";
+
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [subCategoryCount, setSubCategoryCount] = useState(0);
 	const { uid } = useParams();
 	const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
 	const [categoryList, setCategoryList] = useState([]);
+	const [startDate, setStartDate] = useState(null);
+	const [endDate, setEndDate] = useState(null);
+	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 
-	// const handleDelete = (uid) => {
-	// 	confirmAlert({
-	// 		title: 'Confirm to delete',
-	// 		message: 'Are you sure you want to delete this category?',
-	// 		buttons: [
-	// 			{
-	// 				label: 'Yes',
-	// 				onClick: async () => {
-	// 					try {
-	// 						const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
-	// 							method: 'DELETE',
-	// 							headers: {
-	// 								'Content-Type': 'application/json',
-	// 							},
-	// 						});
-	// 						if (!response.ok) {
-	// 							throw new Error('Network response was not ok');
-	// 						}
-	// 						getCategories(selectedOption.value);
-	// 					} catch (error) {
-	// 						console.error('Error deleting category:', error);
-	// 					}
-	// 				}
-	// 			},
-	// 			{
-	// 				label: 'No',
-	// 				onClick: () => { }
-	// 			}
-	// 		]
-	// 	});
-	// };
+	const handleDelete = (uid) => {
+		confirmAlert({
+			title: 'Confirm to delete',
+			message: 'Are you sure you want to delete this category?',
+			buttons: [
+				{
+					label: 'Yes',
+					onClick: async () => {
+						try {
+							const response = await fetch(`${config.backEndBaseUrl}api/category/delete/${uid}`, {
+								method: 'DELETE',
+								headers: {
+									'Content-Type': 'application/json',
+								},
+							});
+							if (!response.ok) {
+								throw new Error('Network response was not ok');
+							}
+							getCategories(selectedOption.value);
+						} catch (error) {
+							console.error('Error deleting category:', error);
+						}
+					}
+				},
+				{
+					label: 'No',
+					onClick: () => { }
+				}
+			]
+		});
+	};
 
 
 
@@ -62,7 +67,7 @@ function SubCategoryList() {
 		{ value: 0, label: 'Deactive' },
 	], []);
 
-	const getCategories = async (status) => {
+	const getCategories = async (status, dates) => {
 		let params = '';
 		if (status !== 'all') {
 			params = `?status=${status}`;
@@ -80,8 +85,20 @@ function SubCategoryList() {
 			}
 
 			const result = await response.json();
-			setCategoryList(result.data)
-			setSubCategoryCount(result.data.length);
+			let categoryList = result.data;
+			// Filter based on dates
+			if (dates) {
+				const { newStartDate, newEndDate } = dates;
+				if (newStartDate && newEndDate) {
+					categoryList = categoryList.filter(item => {
+						const createdAt = new Date(item.created_at);
+						return createdAt >= newStartDate && createdAt <= newEndDate;
+					});
+				}
+			}
+			// console.log(categoryList);
+			setCategoryList(categoryList)
+			setSubCategoryCount(categoryList.length);
 
 		} catch (error) {
 			console.error('Fetching categories failed', error);
@@ -138,7 +155,7 @@ function SubCategoryList() {
 
 		const handleSave = async () => {
 			setIsLoading(true);
-			await onSave(id, value,parent_id);
+			await onSave(id, value, parent_id);
 			setIsLoading(false);
 			setIsChanged(false);
 		};
@@ -171,7 +188,7 @@ function SubCategoryList() {
 		);
 	};
 
-	const handleSave = async (id, value,parent_id) => {
+	const handleSave = async (id, value, parent_id) => {
 		if (!value) {
 			toast.error('Please Select a value', {
 				position: 'top-center',
@@ -182,7 +199,7 @@ function SubCategoryList() {
 					method: 'PUT',
 					body: JSON.stringify({
 						rank: value,
-						parent_id:parent_id
+						parent_id: parent_id
 					}),
 					headers: {
 						'Content-Type': 'application/json',
@@ -212,16 +229,16 @@ function SubCategoryList() {
 				header: 'Position',
 				Cell: ({ row, cell }) => (
 					uid
-					?
-					<EditableCell
-						id={row.original.uid}
-						initialValue={cell.getValue()}
-						onSave={handleSave}
-						parent_id={row.original.parent_id}
-					/>
-					:
-					row.index + 1
-					
+						?
+						<EditableCell
+							id={row.original.uid}
+							initialValue={cell.getValue()}
+							onSave={handleSave}
+							parent_id={row.original.parent_id}
+						/>
+						:
+						row.index + 1
+
 				),
 			},
 			{
@@ -237,8 +254,6 @@ function SubCategoryList() {
 				},
 			},
 			{
-				// accessorKey: 'cover_image', 
-				// header: 'Cover Image',
 				accessorKey: 'bg_image',
 				header: 'Bg Image',
 				Cell: ({ cell }) => {
@@ -260,14 +275,12 @@ function SubCategoryList() {
 				accessorKey: 'parent_name',
 				header: 'Category',
 				Cell: ({ cell }) => (
-                    <Link  to={`/admin/category/list/`} className='link' style={{cursor: 'pointer'}}>
-                        {cell.getValue()}
-                    </Link>
-                )
+					<Link to={`/admin/category/list/`} className='link' style={{ cursor: 'pointer' }}>
+						{cell.getValue()}
+					</Link>
+				)
 			},
 			{
-				// accessorKey: 'sub_categories',
-				// header: 'Sub-Categories',
 				accessorKey: 'store_view',
 				header: 'Store View',
 				Cell: ({ cell }) => {
@@ -317,11 +330,11 @@ function SubCategoryList() {
 				Cell: ({ cell }) => {
 					return (
 						<>
-							{/* <div
+							<div
 								className='actionBtn btn btn-lg btn-danger m-2'
 								onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
-							</div> */}
+							</div>
 							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/sub-category/update/${cell.row.original.uid}`}>
 								<FaEdit />
 							</Link>
@@ -335,13 +348,40 @@ function SubCategoryList() {
 
 	useEffect(() => {
 		getCategories(selectedOption.value);
-	}, [selectedOption.value,uid]);
+	}, [selectedOption.value, uid]);
 
 
 	const handleChange = (selectedOption) => {
 		setSelectedOption(selectedOption);
 		getCategories(selectedOption.value);
 	};
+
+	const handleDateChange = (newStartDate, newEndDate) => {
+		// console.log(newStartDate, newEndDate);
+		let dates = {
+			newStartDate: newStartDate,
+			newEndDate: newEndDate
+		};
+		getCategories(selectedOption.value, dates);
+		setIsClearBtnShown(true)
+	};
+
+	const handleStartDateChange = (date) => {
+		setStartDate(date);
+		handleDateChange(date, endDate);
+	};
+
+	const handleEndDateChange = (date) => {
+		setEndDate(date);
+		handleDateChange(startDate, date);
+	};
+
+	const hideClearBtn = () => {
+		setIsClearBtnShown(false)
+		setStartDate(null)
+		setEndDate(null)
+		getCategories(selectedOption.value);
+	}
 
 	return (
 		<>
@@ -359,7 +399,7 @@ function SubCategoryList() {
 												<h3>
 													<span style={{ marginRight: 40 }}>Sub Category Count : <b>{subCategoryCount}</b></span>
 												</h3>
-												<div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+												<div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
 													<Link to="/admin/sub-category/add">
 														<button className='btn btn-lg btn-success' style={{ padding: '10px 15px', fontSize: '14px' }}>
 															Add Sub Category
@@ -370,6 +410,42 @@ function SubCategoryList() {
 														onChange={handleChange}
 														value={options.find(option => option.value === selectedOption.value)}
 													/>
+													<div style={{
+														display: 'flex',
+														fontSize: '13px',
+														alignItems: 'center',
+														gap: '10px',
+														zIndex: '10',
+														outline: '1px solid lightgray',
+														padding: '10px',
+														borderRadius: '5px',
+														flexWrap: 'wrap'
+													}}>
+														<DatePicker
+															id="startDate"
+															selected={startDate}
+															onChange={handleStartDateChange}
+															dateFormat="dd MMM yyyy"
+															placeholderText="Start Date"
+														/>
+														<DatePicker
+															id="endDate"
+															selected={endDate}
+															onChange={handleEndDateChange}
+															dateFormat="dd MMM yyyy"
+															placeholderText="End Date"
+														/>
+														{
+															isClearBtnShown
+															&&
+															<button
+																className='btn btn-lg btn-dark'
+																style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}
+																onClick={() => hideClearBtn()}>
+																Clear
+															</button>
+														}
+													</div>
 												</div>
 											</div>
 											<ReactTable columns={columns} data={categoryList} />

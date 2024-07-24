@@ -7,7 +7,7 @@ import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
-import { confirmAlert } from 'react-confirm-alert'; 
+import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import './ToggleButton.css'
 import './EditableCell.css';
@@ -25,6 +25,7 @@ function CategoryList() {
     const [selectedOptionSubCat, setSelectedOptionSubCat] = useState({ value: 'all', label: 'All' });
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
+    const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 
     const handleDelete = (uid) => {
         confirmAlert({
@@ -91,12 +92,11 @@ function CategoryList() {
         );
     };
 
-    const getCategories = async (status) => {
+    const getCategories = async (status, dates) => {
         let params = '';
         if (status !== 'all') {
             params = `?status=${status}`;
         };
-
 
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/category/parents${params}`, {
@@ -111,20 +111,27 @@ function CategoryList() {
             }
 
             const result = await response.json();
-            
-            let categoryList = result.data
-            if(selectedOptionSubCat.value == 1){
-                categoryList = categoryList.filter((item,index)=>{
-                    return item.sub_categories > 0
-                })
-            }else if(selectedOptionSubCat.value == 0){
-                categoryList = categoryList.filter((item,index)=>{
-                    return item.sub_categories == 0
-                })
-            }else{
-                categoryList = result.data
+
+            let categoryList = result.data;
+
+            // Filter based on sub-categories condition
+            if (selectedOptionSubCat.value == 1) {
+                categoryList = categoryList.filter(item => item.sub_categories > 0);
+            } else if (selectedOptionSubCat.value == 0) {
+                categoryList = categoryList.filter(item => item.sub_categories == 0);
             }
-            console.log(categoryList)
+
+            // Filter based on dates
+            if (dates) {
+                const { newStartDate, newEndDate } = dates;
+                if(newStartDate && newEndDate){
+                    categoryList = categoryList.filter(item => {
+                        const createdAt = new Date(item.created_at);
+                        return createdAt >= newStartDate && createdAt <= newEndDate;
+                    });
+                }
+            }
+
             setCategoryList(categoryList);
             setCategoryCount(categoryList.length);
 
@@ -183,7 +190,7 @@ function CategoryList() {
 
     useEffect(() => {
         getCategories(selectedOption.value);
-    }, [selectedOption.value,selectedOptionSubCat]);
+    }, [selectedOption.value, selectedOptionSubCat]);
 
     const columns = useMemo(
         () => [
@@ -266,7 +273,7 @@ function CategoryList() {
                     <>
                         <div className='actionBtn btn btn-lg btn-danger m-2' onClick={() => handleDelete(cell.row.original.uid)}>
                             <FaRegTrashAlt />
-                        </div> 
+                        </div>
                         <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/category/update/${cell.row.original.uid}`}>
                             <FaEdit />
                         </Link>
@@ -300,11 +307,11 @@ function CategoryList() {
     };
 
     const handleSave = async (id, value) => {
-        if(!value){
+        if (!value) {
             toast.error('Please Select a value', {
                 position: 'top-center',
             });
-        }else{
+        } else {
             try {
                 const response = await fetch(`${config.backEndBaseUrl}api/category/update/rank/${id}`, {
                     method: 'PUT',
@@ -316,13 +323,13 @@ function CategoryList() {
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-    
+
                 const result = await response.json();
-                if(result.status){
+                if (result.status) {
                     toast.success('Position Updated', {
                         position: 'top-center',
                     });
-                    await getCategories(selectedOption.value); 
+                    await getCategories(selectedOption.value);
                 }
             } catch (error) {
                 console.error('Updating category rank failed', error);
@@ -330,6 +337,32 @@ function CategoryList() {
         }
     };
 
+    const handleDateChange = (newStartDate, newEndDate) => {
+        // console.log(newStartDate, newEndDate);
+        let dates = {
+            newStartDate: newStartDate,
+            newEndDate: newEndDate
+        };
+        getCategories(selectedOption.value, dates);
+        setIsClearBtnShown(true)
+    };
+
+    const handleStartDateChange = (date) => {
+        setStartDate(date);
+        handleDateChange(date, endDate);
+    };
+
+    const handleEndDateChange = (date) => {
+        setEndDate(date);
+        handleDateChange(startDate, date);
+    };
+
+    const hideClearBtn = () =>{
+        setIsClearBtnShown(false)
+        setStartDate(null)
+        setEndDate(null)
+        getCategories(selectedOption.value);
+    }
     return (
         <div className="body">
             <ToastContainer />
@@ -345,7 +378,7 @@ function CategoryList() {
                                             <h3>
                                                 <span style={{ marginRight: 40 }}>All Category Count : <b>{categoryCount}</b></span>
                                             </h3>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                                                 <Link to="/admin/category/add">
                                                     <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                                         Add Category
@@ -361,38 +394,41 @@ function CategoryList() {
                                                     onChange={handleChangeOfSubCat}
                                                     value={optionSubCat.find(option => option.value === selectedOptionSubCat.value)}
                                                 />
-                                                <div style={{ 
-                                                        display: 'flex', 
-                                                        fontSize: '13px', 
-                                                        alignItems: 'center', 
-                                                        gap: '10px', 
-                                                        zIndex:'99999', 
-                                                        outline: '1px solid lightgray',
-                                                        padding : '10px',
-                                                        borderRadius: '5px'
-                                                    }}>
+                                                <div style={{
+                                                    display: 'flex',
+                                                    fontSize: '13px',
+                                                    alignItems: 'center',
+                                                    gap: '10px',
+                                                    zIndex: '10',
+                                                    outline: '1px solid lightgray',
+                                                    padding: '10px',
+                                                    borderRadius: '5px',
+                                                    flexWrap: 'wrap'
+                                                }}>
                                                     <DatePicker
-                                                       
                                                         id="startDate"
                                                         selected={startDate}
-                                                        onChange={(date) => {
-                                                            setStartDate(date);
-                                                        }}
-                                                        dateFormat="yyyy-MM-dd"
-                                                        placeholderText="start date"
-                                                       
+                                                        onChange={handleStartDateChange}
+                                                        dateFormat="dd MMM yyyy"
+                                                        placeholderText="Start Date"
                                                     />
-                                                   
                                                     <DatePicker
-                                                        
                                                         id="endDate"
                                                         selected={endDate}
-                                                        onChange={(date) => {
-                                                            setEndDate(date);
-                                                        }}
-                                                        dateFormat="yyyy-MM-dd"
-                                                        placeholderText="end date"
+                                                        onChange={handleEndDateChange}
+                                                        dateFormat="dd MMM yyyy"
+                                                        placeholderText="End Date"
                                                     />
+                                                    {
+                                                        isClearBtnShown
+                                                        &&
+                                                        <button
+                                                            className='btn btn-lg btn-dark'
+                                                            style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}
+                                                            onClick={() => hideClearBtn()}>
+                                                            Clear
+                                                        </button>
+                                                    }
                                                 </div>
                                             </div>
                                         </div>
