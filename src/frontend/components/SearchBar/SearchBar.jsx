@@ -1,20 +1,13 @@
-import React from 'react';
-import './SearchBar.css';
-import { FaSearch } from 'react-icons/fa';
-
+import React from 'react'
+import search_icon from '../Assets/Images/red_search.png'
+import '../SearchBar/SearchBar.css'
 const SearchBar = () => {
-    return (
-        <>
-        <div className="search-bar">
-            <FaSearch className="search-icon" />
-            <input
-                type="text"
-                className="search-input"
-                placeholder="Search Stores, Services, Products..."
-            />
-        </div>
-        </>
-    );
-};
+  return (
+    <div className='search-bar'>
+        <img src={search_icon} alt="" />
+        <input type="text"  placeholder='Search Category'/>
+    </div>
+  )
+}
 
-export default SearchBar;
+export default SearchBar

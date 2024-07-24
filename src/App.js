@@ -35,6 +35,8 @@ const BannerUpdate = lazy(() => import('./admin/Pages/BannerUpdate/BannerUpdate'
 const AddBannerIamge = lazy(() => import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
 const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
 const BottomNav = lazy(() => import('./frontend/components/BottomNav/BottomNav'))
+const SubcategoryCardList = lazy(()=> import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
+
 
 function App() {
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -94,6 +96,14 @@ function App() {
 					path: '/',
 					element: <Home />,
 				},
+				// {
+				// 	path: '/sub-category/list/:id',
+				// 	element: <SubcategoryIconList />,
+				// },
+				{
+					path: '/sub-categories/:id',
+					element: <SubcategoryCardList />,
+				}
 			],
 		},
 		{
