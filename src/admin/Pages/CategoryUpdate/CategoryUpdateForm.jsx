@@ -3,7 +3,7 @@ import './CategoryUpdate.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useParams,useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 
 function CategoryUpdateForm() {
@@ -15,12 +15,15 @@ function CategoryUpdateForm() {
     const [isActive, setIsActive] = useState(1);
     const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
+    const [bannerfile, setBannerFile] = useState(null);
     const [preview, setPreview] = useState(null);
+    const [bannerPreview, setBannerPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
     const [metaTitle, setMetaTitle] = useState('');
     const [metaDesc, setMetaDesc] = useState('');
     const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
+    const fileBannerInputRef = useRef(null);
     const listTypeMenuRef = useRef(null);
     const [selectedListType, setSelectedListType] = useState('Select Category List Type');
     const [selectedListTypeList, setSelectedListTypeList] = useState([]);
@@ -33,7 +36,7 @@ function CategoryUpdateForm() {
     })
 
     const fetchCategoryData = async (uid) => {
-        try{
+        try {
             const response = await fetch(`${config.backEndBaseUrl}api/category/${uid}`, {
                 method: 'GET',
                 headers: {
@@ -43,25 +46,25 @@ function CategoryUpdateForm() {
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-    
+
             const result = await response.json();
             if (result.status) {
                 let category = result.data
                 // setSelectedIcon(category.icon)
                 setIsActive(category.status)
                 setIsNewTag(category.new_tag)
-                setPreview(category.icon_img_path ? `${config.backEndBaseUrl}${category.icon_img_path}`: null)
+                setPreview(category.icon_img_path ? `${config.backEndBaseUrl}${category.icon_img_path}` : null)
                 setCategoryName(category.name)
                 setMetaTitle(category.meta_title)
                 setMetaDesc(category.meta_description)
                 setNewTagText(category.new_tag_text)
                 setSelectedListType(category.list_type)
-
+                setBannerPreview(category.banner_path ? `${config.backEndBaseUrl}${category.banner_path}` : null)
                 console.log(result)
             } else {
                 console.log(result)
             }
-        }catch (error) {
+        } catch (error) {
             console.error('Error adding data:', error);
         }
     }
@@ -79,36 +82,27 @@ function CategoryUpdateForm() {
     const updateCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
 
-        let jsonData;
 
+        
         try {
+            let jsonData = {
+                name: categoryName,
+                new_tag: isNewTag,
+                new_tag_text: newTagText,
+                list_type: selectedListType,
+                meta_title: metaTitle,
+                meta_description: metaDesc,
+                status: isActive
+            };
             if (file) {
-                // Convert file to Base64 string and wait for the result
                 const fileData = await readFileAsBase64(file);
-
-                // Create JSON object with file as base64 string
-                jsonData = {
-                    file: fileData,
-                    name: categoryName,
-                    new_tag: isNewTag,
-                    new_tag_text: newTagText,
-                    meta_title: metaTitle,
-                    list_type: selectedListType,
-                    meta_description: metaDesc,
-                    status: isActive
-                };
-            } else {
-                jsonData = {
-                    name: categoryName,
-                    new_tag: isNewTag,
-                    new_tag_text: newTagText,
-                    list_type: selectedListType,
-                    meta_title: metaTitle,
-                    meta_description: metaDesc,
-                    status: isActive
-                };
+                jsonData.file = fileData
             }
 
+            if(bannerfile) {
+                 const bannerFileData = await readFileAsBase64(bannerfile);
+                 jsonData.bannerfile = bannerFileData
+            }
             // Send the request
             const response = await fetch(`${config.backEndBaseUrl}api/category/update/${uid}`, {
                 method: 'PUT',
@@ -154,7 +148,7 @@ function CategoryUpdateForm() {
         });
     };
 
-   
+
 
     const onCategoryNameChange = (event) => {
         setCategoryName(event.target.value);
@@ -175,6 +169,21 @@ function CategoryUpdateForm() {
         }
     };
 
+    const handleBannerFileChange = (e) => {
+        const selectedFile = e.target.files[0];
+        setBannerFile(selectedFile);
+
+        if (selectedFile) {
+            const fileReader = new FileReader();
+            fileReader.onloadend = () => {
+                setBannerPreview(fileReader.result);
+            };
+            fileReader.readAsDataURL(selectedFile);
+        } else {
+            setBannerPreview(null);
+        }
+    }
+
     const handleIsActiveCheckboxChange = () => {
         setIsActive(isActive == 1 ? 0 : 1);
     };
@@ -183,9 +192,9 @@ function CategoryUpdateForm() {
         setIsNewTag(isNewTag == 1 ? 0 : 1);
     };
 
-   
 
-   
+
+
 
     return (
         <>
@@ -204,7 +213,7 @@ function CategoryUpdateForm() {
                         <div className="body-title">Meta Description </div>
                         <input className="flex-grow" type="text" placeholder="Meta Description" value={metaDesc} onChange={(e) => setMetaDesc(e.target.value)} />
                     </fieldset>
-                   
+
                     <fieldset>
                         <div className="body-title">Upload icon <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
@@ -225,6 +234,30 @@ function CategoryUpdateForm() {
                             </div>
                         </div>
                     </fieldset>
+
+
+                    <fieldset>
+                        <div className="body-title">Upload Banner <span className="tf-color-1">*</span></div>
+                        <div className="upload-image flex-grow">
+                            <div className="item up-load">
+                                <label className="uploadfile" htmlFor="myBannerFile">
+                                    <span className="icon">
+                                        <i className="icon-upload-cloud"></i>
+                                    </span>
+                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
+                                    </span>
+                                    <input type="file" id="myBannerFile" onChange={handleBannerFileChange} ref={fileBannerInputRef} />
+                                    {bannerPreview && (
+                                        <div className="image-preview">
+                                            <img src={bannerPreview} alt="Image_Preview" className='prvImg' />
+                                        </div>
+                                    )}
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+
                     <fieldset className="name">
                         <div className="body-title">Category List Type: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={listTypeMenuRef}>
