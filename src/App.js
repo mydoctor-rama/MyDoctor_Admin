@@ -45,7 +45,6 @@ const AdminSetting = lazy(() => import('./admin/Pages/AdminSetting/AdminSetting'
 const BannerUpdate = lazy(() => import('./admin/Pages/BannerUpdate/BannerUpdate'))
 const AddBannerIamge = lazy(() => import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
 const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
-const BottomNav = lazy(() => import('./frontend/components/BottomNav/BottomNav'))
 const AddCategoryBanner = lazy(()=>import('./admin/Pages/AddCategoryBanner/AddCategoryBanner'))
 
 
