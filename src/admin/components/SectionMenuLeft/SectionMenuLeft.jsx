@@ -130,6 +130,11 @@ function SectionMenuLeft() {
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
+                                        <Link to="/admin/category/banner/add" className="">
+                                            <div className="text" onClick={handleSidebarClose}>Add Category Banners</div>
+                                        </Link>
+                                    </li>
+                                    <li className="sub-menu-item">
                                         <Link to="/admin/banner/add" className="">
                                             <div className="text" onClick={handleSidebarClose}>Add Banners</div>
                                         </Link>

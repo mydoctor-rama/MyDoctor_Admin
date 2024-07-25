@@ -36,6 +36,7 @@ const AddBannerIamge = lazy(() => import('./admin/Pages/AddBannerIamge/AddBanner
 const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
 const BottomNav = lazy(() => import('./frontend/components/BottomNav/BottomNav'))
 const SubcategoryCardList = lazy(()=> import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
+const AddCategoryBanner = lazy(()=>import('./admin/Pages/AddCategoryBanner/AddCategoryBanner'))
 
 
 function App() {
@@ -208,6 +209,10 @@ function App() {
 					path: '/admin/setting',
 					element: <AdminSetting />,
 				},
+				{
+					path: '/admin/category/banner/add',
+					element: <AddCategoryBanner/>
+				}
 			],
 		},
 		{
