@@ -1,6 +1,9 @@
 import React from 'react'
 import search_icon from '../Assets/Images/red_search.png'
-import '../SearchBar/SearchBar.css'
+import './SearchBar.css'
+import './mediaQuery.css'
+
+
 const SearchBar = () => {
   return (
     <div className='search-bar'>

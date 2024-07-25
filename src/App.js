@@ -1,16 +1,27 @@
 import './App.css';
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
 import Preload from './admin/components/Preload/Preload'
 
 
 // Lazy loaded components for frontend
+import Feedback from './frontend/components/Feedback/Feedback';
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
 const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
+
+const SubcategoryCardList = lazy(()=> import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
+const SubcategoryIconList = lazy(()=> import('./frontend/pages/SubcategoryIconList/SubcategoryIconList'))
+const StoresView = lazy(()=> import('./frontend/pages/StoresView/StoresView'))
+const StoreDetail = lazy(()=> import('./frontend/pages/StoreDetail/StoreDetail'))
+const ProductService = lazy(() => import('./frontend/pages/ProductService/ProductService'))
+const OrderHistory = lazy(() => import('./frontend/pages/OrderHistory/OrderHistory'))
+const Notification = lazy(() => import('./frontend/pages/Notification/Notification'))
+const Profile = lazy(() => import('./frontend/pages/Profile/Profile'))
+
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
@@ -39,7 +50,10 @@ const SubcategoryCardList = lazy(()=> import('./frontend/pages/SubcategoryCardLi
 const AddCategoryBanner = lazy(()=>import('./admin/Pages/AddCategoryBanner/AddCategoryBanner'))
 
 
+
 function App() {
+	const [feedbackOn, setFeedbackOn] = useState(false);
+
 	let currentUser = localStorage.getItem('userAuthToken')
 	let currentAdmin = localStorage.getItem('adminAuthToken')
 
@@ -53,11 +67,11 @@ function App() {
 	const LayoutFrontEnd = () => {
 		return (
 			<>
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Preload />}>
+					<Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} />
 					<FrontendNavbar />
 					<Outlet />
 					<FrontendFooter />
-					<BottomNav />
 				</Suspense>
 			</>
 		);
@@ -84,7 +98,7 @@ function App() {
 	};
 
 	const router = createBrowserRouter([
-		// frontendRoutes
+		// ----frontendRoutes-----
 		{
 			path: '/',
 			element: (
@@ -97,14 +111,38 @@ function App() {
 					path: '/',
 					element: <Home />,
 				},
-				// {
-				// 	path: '/sub-category/list/:id',
-				// 	element: <SubcategoryIconList />,
-				// },
+				{
+					path: '/sub-category/list/:id',
+					element: <SubcategoryIconList />,
+				},
 				{
 					path: '/sub-categories/:id',
 					element: <SubcategoryCardList />,
-				}
+				},
+				{
+					path: '/stores/view/:id',
+					element: <StoresView />,
+				},
+				{
+					path: '/store/details/:id',
+					element: <StoreDetail />,
+				},
+				{
+					path: '/product/service/:id',
+					element: <ProductService />,
+				},
+				{
+					path: '/order/history',
+					element: <OrderHistory />,
+				},
+				{
+					path: '/notifications',
+					element: <Notification />,
+				},
+				{
+					path: '/profile',
+					element: <Profile />,
+				},
 			],
 		},
 		{
@@ -124,7 +162,7 @@ function App() {
 			),
 		},
 
-		//admin routes
+		// ------admin routes--------
 		{
 			path: '/admin',
 			element: (

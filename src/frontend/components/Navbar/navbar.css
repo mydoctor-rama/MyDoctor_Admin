@@ -1,111 +1,5 @@
-/*---------- mobile screen top bar -----------*/
-.header{
-  background-color: #fff;
-}
-
-.navTop_container {
-  height: 4.0625rem;
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 99999;
-}
-
-.navTop_wrapper {
-  width: 96%;
-  height: 100%;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #fff;
-
-}
-
-.col_left,
-.col_right {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 140px;
-  height: 60px;
-  cursor: pointer;
-}
-
-.brand_logo {
-  width: 50px;
-  height: 50px;
-  cursor: pointer;
-}
-
-.brand_name {
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 2.25rem;
-  padding-top: 8px;
-  color: var(--black-color);
-  font-family: 'Poppins', sans-serif;
-}
-
-.col_right {
-  width: 80px;
-}
-
-/*  mobile screen top bar responsive */
-@media all and (min-width: 769px) {
-  .mobile_only {
-    display: none;
-    background-color: #fff;
-  }
-}
-
-@media all and (max-width: 376px) {
-  .navTop_container {
-    height: 58px;
-    padding: 6px 0;
-    background-color: #fff;
-
-  }
-
-  .navTop_wrapper {
-    width: 90%;
-    height: 40px;
-    margin: 0 auto;
-    background-color: #fff;
-
-  }
-
-  .col_left {
-    width: 160px;
-  }
-
-  .col_right {
-    width: 49px;
-  }
-
-  .brand_logo {
-    width: 30px;
-    height: 30px;
-  }
-
-  .brand_name {
-    font-size: 1.8rem;
-    font-weight: 600;
-  }
-  .icon {
-    width: 1.8rem;
-    height: 1.8rem;
-  }
-  .call_icon {
-    width: 2.3rem;
-    height: 2.3rem;
-    transform: rotate(-10deg);
-  }
-}
-
-/*------------ Desktop Header -----------*/
-.header {
+/*------------ Desktop Mobile Navbar -----------*/
+.desktop_mobile_navbar {
   width: 100%;
   position: fixed;
   top: 0;
@@ -120,7 +14,7 @@
   box-shadow: -5px 5px 19px rgba(0, 0, 0, 0.1);
 }
 
-.nav {
+.desktop_navbar {
   height: 70px;
   margin: 0 auto;
   width: 96%;
@@ -142,6 +36,13 @@
   font-weight: 700;
   margin-left: 15px;
   color: var(--black-color);
+}
+
+
+.desktop_navbar .brand_logo {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
 }
 
 .nav__list {
@@ -188,6 +89,7 @@
   font-size: 1.2rem;
   font-weight: 500;
   text-align: center;
+  cursor: pointer;
 }
 
 .profile_img {
@@ -206,17 +108,14 @@
   justify-content: center;
 }
 
-/* .nav_icon {
+.nav_icon {
   height: 20px;
   width: 20px;
-} */
+}
 
-/* Desktop header responsiveness  */
+/* Desktop navbar responsiveness  */
 @media (max-width: 768px) {
-  .contact_btn,
-  .profile_img,
-  .header_brand_logo,
-  .desktop_only {
+  .desktop_navbar{
     display: none;
   }
 }
@@ -246,20 +145,19 @@
   }
 }
 
-/* mobile bottom nav css with responsive */
+/* =====mobile navbar css with responsive===== */
 @media screen and (max-width: 768px) {
   .nav__menu {
-    /* position: fixed;
+    position: fixed;
     bottom: 0;
     background-color: var(--white-color);
     width: 100%;
     left: 0;
     right: 0;
     margin: 0 auto;
-    padding: 8px 0; */
-    display: none;
+    padding: 8px 0;
   }
-  /* .nav__list {
+  .nav__list {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -284,5 +182,10 @@
     width: 17px;
     height: 17px;
     font-size: 11px;
-  } */
+  }
+}
+@media (min-width: 768px) {
+  .mobile_navbar span{
+    display: none;
+  }
 }

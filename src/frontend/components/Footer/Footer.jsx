@@ -52,8 +52,8 @@ function Footer() {
 								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/facebook_png.png`} alt="facebook_icon" /></Link>
 								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/insta_png.png`} alt="insta_icon" /></Link>
 								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/twitter_png.png`} alt="twitter_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/whatsapp_pnp.png`} className='desktop_only' alt="whatsapp_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/contact_call_png.png`} className='desktop_only' alt="call_icon" /></Link>
+								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/whatsapp_pnp.png`} className='desktop_only_position' alt="whatsapp_icon" /></Link>
+								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/contact_call_png.png`} className='desktop_only_position' alt="call_icon" /></Link>
 							</div>
 							<div><p>2024 @Copyright Adilabad</p></div>
 						</div>

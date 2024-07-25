@@ -1,0 +1,54 @@
+/* desktop screen */
+@media (min-width: 768px) {
+  .card-3 {
+    background-color: #fefefe;
+    border: 1px solid lightgray;
+    box-shadow: none;
+    margin-left: 35px;
+    margin-bottom: 35px;
+    padding: 0px;
+    width: 90%;
+    box-shadow: 0 3px 10px rgba(88, 88, 88, 0.134);
+  }
+
+  .store-card {
+    padding: 0px;
+    margin-bottom: 15px;
+    height: 200px;
+    background-color: #fefefe;
+  }
+  .store-image {
+    flex-basis: 35%;
+    height: 90%;
+    margin-top: 15px;
+    margin-left: 15px;
+    margin: 20px;
+  }
+
+  .store-infos {
+    margin: auto 0 auto 0;
+    padding-left: 8px;
+  }
+
+  .store-name {
+    font-size: 1.3rem;
+  }
+
+  .store-location {
+    font-size: 0.9rem;
+  }
+
+  .view-details-btn {
+    padding: 5px 15px;
+    margin-top: 5px;
+    font-size: 1rem;
+  }
+
+  .card-details {
+    height: 25px;
+    padding: 0 8px;
+    background-color: #f8f8f8;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+}

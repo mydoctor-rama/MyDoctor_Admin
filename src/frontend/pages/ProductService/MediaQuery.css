@@ -1,0 +1,87 @@
+/* Desktop screen */
+@media all and (min-width: 768px) {
+  .store-title {
+    padding: 20px 0;
+    gap: 20px;
+  }
+  .store-title img {
+    width: 3em;
+  }
+  .store-title h3 {
+    font-size: 1.5em;
+    font-weight: 500;
+  }
+
+  .product-types-btn {
+    gap: 15px;
+  }
+  .product-types-btn button {
+    cursor: pointer;
+    font-size: 14px;
+    padding: 13px 23px;
+  }
+  .product-types-btn .btn-on:hover {
+    background: white;
+    color: red;
+  }
+  .product-types-btn .btn-off:hover {
+    background: #000;
+    color: white;
+  }
+
+  .product-service-lists-desktop-screen {
+    display: flex;
+    gap: 30px;
+    margin-left: 20px;
+    margin-left: 20px;
+  }
+
+  .product-service-lists-desktop-screen .cards-container {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-service-lists-desktop-screen .review {
+    flex: 1;
+    margin: 20px;
+    align-self: flex-start;
+    position: sticky !important;
+  }
+
+  .star-icon {
+    cursor: pointer;
+  }
+
+  .notification-admin {
+    width: 100%;
+    background-color: #ccc;
+    display: flex;
+    align-items: center;
+    padding: 15px 15px;
+    position: relative;
+    margin-bottom: 15px;
+  }
+
+  .product-service .header,
+  .body-product-service {
+    padding: 20px;
+  }
+
+  .card-6 {
+    justify-content: space-evenly;
+    margin: 10px 30px;
+  }
+
+  .product-service-lists {
+    display: none;
+  }
+}
+
+/* mobile screen */
+@media (max-width: 767px) {
+  .product-service-lists-desktop-screen {
+    display: none;
+  }
+}
