@@ -1,0 +1,10 @@
+/* Desktop styles */
+@media all and (min-width: 768px) {
+    .category-detail .sub-category {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+    }
+    .category-detail{
+        margin-top: 67px;
+    }
+}

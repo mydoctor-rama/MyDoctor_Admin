@@ -1,9 +1,41 @@
-import React from 'react';
-import "./notification.css";
+import React from 'react'
+import MobileHeader from '../../components/MobileHeader/MobileHeader'
+import { sub_category_data } from '../../../ftdSubCatData.js'
+import Card5 from '../../components/Card5/Card5'
+import chat from '../../components/Assets/Images/Chat.png'
+import './Notification.css'
+import './mediaQuery.css'
 
-function Notification() {
+
+const Notification = () => {
+  
   return (
-    <div>Notification</div>
+    <div>
+   
+        <MobileHeader title={"Notification"}/>
+        {
+          sub_category_data.length>0?<div className="notification-body">
+              {
+                sub_category_data.map((e)=>{
+                  return (
+                    <Card5 image={e.image} title={e.name} time={e.sub_category} />
+                  )
+                })
+              }
+          </div>
+          
+          
+          :
+          
+          
+          <div className="no-Notification">
+            <img src={chat} alt="" />
+            <h4>No Notifications</h4>
+            <p>We’ll let you know when there will be something to update you.</p>
+
+          </div>
+        }
+    </div>
   )
 }
 

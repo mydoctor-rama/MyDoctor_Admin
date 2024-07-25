@@ -1,5 +1,6 @@
 import React from 'react'
-import '../Card2/Card2.css'
+import './Card2.css'
+import './mediaQuery.css'
 import { Link } from 'react-router-dom'
 const Card2 = ({image, name, amount}) => {
   return (
