@@ -4,7 +4,7 @@ import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useParams,useNavigate } from 'react-router-dom';
-
+import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 
 function CategoryUpdateForm() {
     const { uid } = useParams();
@@ -21,9 +21,16 @@ function CategoryUpdateForm() {
     const [metaDesc, setMetaDesc] = useState('');
     const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
+    const listTypeMenuRef = useRef(null);
+    const [selectedListType, setSelectedListType] = useState('Select Category List Type');
+    const [selectedListTypeList, setSelectedListTypeList] = useState([]);
+    const [isOpenListType, setIsOpenListType] = useState(false);
     // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
 
+    useOutsideClickListener(listTypeMenuRef, () => {
+        setIsOpenListType(false);
+    })
 
     const fetchCategoryData = async (uid) => {
         try{
@@ -48,6 +55,8 @@ function CategoryUpdateForm() {
                 setMetaTitle(category.meta_title)
                 setMetaDesc(category.meta_description)
                 setNewTagText(category.new_tag_text)
+                setSelectedListType(category.list_type)
+
                 console.log(result)
             } else {
                 console.log(result)
@@ -58,9 +67,14 @@ function CategoryUpdateForm() {
     }
 
     useEffect(() => {
-     
+        setSelectedListTypeList(['List', 'cards'])
         fetchCategoryData(uid)
     }, []);
+
+    const handleListTypeChange = (type) => {
+        setSelectedListType(type);
+        setIsOpenListType(false);
+    };
 
     const updateCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
@@ -79,6 +93,7 @@ function CategoryUpdateForm() {
                     new_tag: isNewTag,
                     new_tag_text: newTagText,
                     meta_title: metaTitle,
+                    list_type: selectedListType,
                     meta_description: metaDesc,
                     status: isActive
                 };
@@ -87,6 +102,7 @@ function CategoryUpdateForm() {
                     name: categoryName,
                     new_tag: isNewTag,
                     new_tag_text: newTagText,
+                    list_type: selectedListType,
                     meta_title: metaTitle,
                     meta_description: metaDesc,
                     status: isActive
@@ -169,23 +185,7 @@ function CategoryUpdateForm() {
 
    
 
-    // const handleSelectChange = (iconName) => {
-    //     setSelectedIcon(iconName);
-    //     setIsOpen(false);
-    // };
-
-    // const handleSearchChange = (event) => {
-    //     setSearchTerm(event.target.value);
-    // };
-
-    // const filteredIconsList = iconsList.filter(iconName =>
-    //     iconName.toLowerCase().includes(searchTerm.toLowerCase())
-    // );
-
-    // Dropdown menu close on outside click
-    // useOutsideClickListener(IconMenuRef, () => {
-    //     setIsOpen(false);
-    // })
+   
 
     return (
         <>
@@ -225,31 +225,25 @@ function CategoryUpdateForm() {
                             </div>
                         </div>
                     </fieldset>
-                    {/* <fieldset className="custom-category">
-                        <div className="body-title">Select category icon</div>
-                        <div className="custom-select-container" ref={IconMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
-                                <DynamicIcon name={selectedIcon} />
-                                <span>{selectedIcon}</span>
+                    <fieldset className="name">
+                        <div className="body-title">Category List Type: <span className="tf-color-1">*</span></div>
+                        <div className="custom-select-container" ref={listTypeMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenListType(!isOpenListType)}>
+                                <span>{selectedListType}</span>
                             </div>
-                            {isOpen && (
+                            {isOpenListType && (
                                 <div className="custom-dropdown-menu">
-                                    <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearchChange} className="custom-search-input" id="custom-search-input" />
-                                    </div>
-
                                     <ul className="custom-dropdown-list">
-                                        {filteredIconsList.map((iconName) => (
-                                            <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
-                                                <DynamicIcon name={iconName} className="custom-dropdown-item-icon" />
-                                                <span>{iconName}</span>
+                                        {selectedListTypeList.map((item, index) => (
+                                            <li key={index} onClick={() => handleListTypeChange(item)} className="custom-dropdown-item">
+                                                <span>{item}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
                             )}
                         </div>
-                    </fieldset> */}
+                    </fieldset>
                     <fieldset>
                         <div className="body-title">Category Disable/Enable</div>
                         <label className="switch">

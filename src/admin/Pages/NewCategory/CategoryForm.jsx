@@ -1,13 +1,14 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './CategoryForm.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
+import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { useNavigate } from 'react-router-dom';
 
 function CategoryForm() {
-   
+
     const [isActive, setIsActive] = useState(0);
     const [isNewTag, setIsNewTag] = useState(0);
     const [file, setFile] = useState(null);
@@ -18,26 +19,34 @@ function CategoryForm() {
     const fileInputRef = useRef(null);
     const [newTagText, setNewTagText] = useState('');
 
+    const [selectedListType, setSelectedListType] = useState('Select Category List Type');
+    const [selectedListTypeList, setSelectedListTypeList] = useState([]);
+    const [isOpenListType, setIsOpenListType] = useState(false);
+    const listTypeMenuRef = useRef(null);
     // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
 
+    useOutsideClickListener(listTypeMenuRef, () => {
+        setIsOpenListType(false);
+    })
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
 
-        
+
         try {
             let fileData = ''
             if (file) {
                 // Convert file to Base64 string and wait for the result
                 const str = await readFileAsBase64(file);
                 fileData = str
-            } 
+            }
 
             let jsonData = {
                 file: fileData,
                 name: categoryName,
                 new_tag_text: newTagText,
+                list_type: selectedListType,
                 meta_title: metaTitle,
                 meta_description: metaDescription,
                 new_tag: isNewTag,
@@ -45,15 +54,19 @@ function CategoryForm() {
             }
 
 
-            if(fileData == ''){
+            if (fileData == '') {
                 toast.error('please Upload a Category Icon', {
                     position: 'top-center',
                 });
-            }else if(categoryName == ''){
+            } else if (categoryName == '') {
                 toast.error('please add Category Name', {
                     position: 'top-center',
                 });
-            }else{
+            }else if (selectedListType == 'Select Category List Type'){
+                toast.error('please add Category List Type', {
+                    position: 'top-center',
+                });
+            }else {
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
                     method: 'POST',
@@ -62,11 +75,11 @@ function CategoryForm() {
                     },
                     body: JSON.stringify(jsonData),
                 });
-    
+
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-    
+
                 const result = await response.json();
                 if (!result.status) {
                     toast.error(result.errors[0].msg, {
@@ -86,7 +99,10 @@ function CategoryForm() {
         }
     };
 
-   
+    useEffect(() => {
+        setSelectedListTypeList(['List', 'cards'])
+    }, [])
+
 
     const resetForm = () => {
         // setSelectedIcon('FaList');
@@ -103,7 +119,7 @@ function CategoryForm() {
             fileInputRef.current.value = ''; // Reset file input
         }
     };
-    
+
     const handleFileChange = (e) => {
         const selectedFile = e.target.files[0];
         setFile(selectedFile);
@@ -127,33 +143,14 @@ function CategoryForm() {
         setIsNewTag(isNewTag == 1 ? 0 : 1);
     };
 
-    // useEffect(() => {
-        // Extract icon names from the imported icons
-        // const iconNames = Object.keys(Icons);
-        // setIconsList(iconNames);
-    // }, []);
-
-    // const handleSelectChange = (iconName) => {
-    //     setSelectedIcon(iconName);
-    //     setIsOpen(false);
-    // };
-
-    // const handleSearchChange = (event) => {
-    //     setSearchTerm(event.target.value);
-    // };
-
-    // const filteredIconsList = iconsList.filter(iconName =>
-    //     iconName.toLowerCase().includes(searchTerm.toLowerCase())
-    // );
-
-    // Dropdown menu close on outside click
-    // useOutsideClickListener(IconMenuRef, () => {
-    //     setIsOpen(false);
-    // })
 
     const handleIsNewTagTextChange = (event) => {
         setNewTagText(event.target.value);
     }
+    const handleListTypeChange = (type) => {
+        setSelectedListType(type);
+        setIsOpenListType(false);
+    };
     return (
         <>
             <ToastContainer />
@@ -161,17 +158,17 @@ function CategoryForm() {
                 <form className="form-new-product form-style-1" onSubmit={addCategory}>
                     <fieldset className="name">
                         <div className="body-title">Category name: <span className="tf-color-1">*</span></div>
-                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={(e)=>setCategoryName(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Category name" value={categoryName} onChange={(e) => setCategoryName(e.target.value)} />
                     </fieldset>
-                    
+
                     <fieldset className="name">
                         <div className="body-title">Meta Title:</div>
-                        <input className="flex-grow" type="text" placeholder="Meta title" value={metaTitle} onChange={(e)=>setMetaTitle(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Meta title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
                     </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Meta Description:</div>
-                        <input className="flex-grow" type="text" placeholder="Meta descriptions" value={metaDescription} onChange={(e)=>setMetaDescription(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Meta descriptions" value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)} />
                     </fieldset>
 
                     <fieldset>
@@ -195,31 +192,27 @@ function CategoryForm() {
                         </div>
                     </fieldset>
 
-                    {/* <fieldset className="custom-category">
-                        <div className="body-title">Select category icon</div>
-                        <div className="custom-select-container" ref={IconMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
-                                <DynamicIcon name={selectedIcon} />
-                                <span>{selectedIcon}</span>
-                            </div>
-                            {isOpen && (
-                                <div className="custom-dropdown-menu">
-                                    <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearchChange} className="custom-search-input" id="custom-search-input" />
-                                    </div>
 
+                    <fieldset className="name">
+                        <div className="body-title">Category List Type: <span className="tf-color-1">*</span></div>
+                        <div className="custom-select-container" ref={listTypeMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenListType(!isOpenListType)}>
+                                <span>{selectedListType}</span>
+                            </div>
+                            {isOpenListType && (
+                                <div className="custom-dropdown-menu">
                                     <ul className="custom-dropdown-list">
-                                        {filteredIconsList.map((iconName) => (
-                                            <li key={iconName} onClick={() => handleSelectChange(iconName)} className="custom-dropdown-item">
-                                                <DynamicIcon name={iconName} className="custom-dropdown-item-icon" />
-                                                <span>{iconName}</span>
+                                        {selectedListTypeList.map((item, index) => (
+                                            <li key={index} onClick={() => handleListTypeChange(item)} className="custom-dropdown-item">
+                                                <span>{item}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
                             )}
                         </div>
-                    </fieldset> */}
+                    </fieldset>
+
 
                     <fieldset>
                         <div className="body-title">Category Disable/Enable:</div>
