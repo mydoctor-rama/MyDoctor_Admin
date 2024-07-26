@@ -6,6 +6,7 @@ import Preload from './admin/components/Preload/Preload'
 
 
 // Lazy loaded components for frontend
+import Loading from './frontend/components/Loading/Loading';
 import Feedback from './frontend/components/Feedback/Feedback';
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
@@ -65,7 +66,7 @@ function App() {
 	const LayoutFrontEnd = () => {
 		return (
 			<>
-				<Suspense fallback={<Preload />}>
+				<Suspense fallback={<Loading />}>
 					<Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} />
 					<FrontendNavbar />
 					<Outlet />
@@ -146,7 +147,7 @@ function App() {
 		{
 			path: '/login',
 			element: (
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Loading />}>
 					<Login />
 				</Suspense>
 			),
@@ -154,7 +155,7 @@ function App() {
 		{
 			path: '/signup',
 			element: (
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Loading />}>
 					<Signup />
 				</Suspense>
 			),

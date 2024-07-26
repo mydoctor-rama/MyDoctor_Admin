@@ -1,0 +1,51 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #ffd6dd;
+}
+
+.loading-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 150px;
+  border: 4px solid #fff;
+  box-shadow: 0 3px 10px #c9c9c9;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-circle::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: red;
+  animation: fill 1.5s ease infinite;
+  z-index: 0;
+}
+
+@keyframes fill {
+  0%, 100% { height: 0; }
+  50% { height: 100%; }
+}
+
+.loading-text {
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  position: absolute;
+  z-index: 1;
+  animation: change 1.5s ease infinite;
+}
+
+@keyframes change {
+  0%, 100% { color: red; }
+  50% { color: white; }
+}
