@@ -1,0 +1,26 @@
+.Sub-Cat-Icon-Card{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e9e9e9;
+    padding: 10px;
+    width: 100vw;
+}
+.card-box{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+ 
+}
+.box-left img{
+    width: 2.5em;
+    height: 2.5em;
+}
+.box-left{
+    gap: 10px;
+}
+.box-left p{
+    font-family: 'Poppins' !important;
+    flex: 1;
+}

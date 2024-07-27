@@ -1,7 +1,7 @@
 import React from 'react'
 import MobileHeader from '../../components/MobileHeader/MobileHeader'
 import { sub_category_data } from '../../../ftdSubCatData.js'
-import Card5 from '../../components/Card5/Card5'
+import NotiCard from './NotiCard/NotiCard.jsx'
 import chat from '../../components/Assets/Images/Chat.png'
 import './Notification.css'
 import './mediaQuery.css'
@@ -18,7 +18,7 @@ const Notification = () => {
               {
                 sub_category_data.map((e)=>{
                   return (
-                    <Card5 image={e.image} title={e.name} time={e.sub_category} />
+                    <NotiCard image={e.image} title={e.name} time={e.sub_category} />
                   )
                 })
               }

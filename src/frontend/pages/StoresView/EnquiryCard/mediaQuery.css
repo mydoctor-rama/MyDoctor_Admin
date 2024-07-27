@@ -1,0 +1,13 @@
+/* desktop screen */
+@media (min-width: 768px) {
+  .enquiry-card {
+    width: 95%;
+  }
+  .enquiry-card .card {
+    margin: 0 15px;
+  }
+  .enquiry-card .card form button:hover {
+    background: #f25356;
+    cursor: pointer;
+  }
+}

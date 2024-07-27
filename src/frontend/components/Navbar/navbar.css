@@ -1,4 +1,4 @@
-/*------------ Desktop Mobile Navbar -----------*/
+/*======Desktop Navbar=======*/
 .desktop_mobile_navbar {
   width: 100%;
   position: fixed;
@@ -113,6 +113,11 @@
   width: 20px;
 }
 
+.desktop_navbar .nav__item .nav__link.active {
+    color: #ff0000; 
+    text-decoration: underline !important; 
+}
+
 /* Desktop navbar responsiveness  */
 @media (max-width: 768px) {
   .desktop_navbar{
@@ -145,7 +150,7 @@
   }
 }
 
-/* =====mobile navbar css with responsive===== */
+/* =====Mobile Navbar css with responsive===== */
 @media screen and (max-width: 768px) {
   .nav__menu {
     position: fixed;

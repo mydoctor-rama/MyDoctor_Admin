@@ -1,7 +1,7 @@
 import "./home.css";
-import HomeBanner from '../../components/HomeBanner/HomeBanner';
+import HomeBanner from './HomeBanner/HomeBanner';
 import Navbar from "../../components/Navbar/Navbar";
-import HomeMobHeader from "./HomeMobHeader";
+import HomeMobHeader from "./HomeMobHeader/HomeMobHeader";
 
 
 

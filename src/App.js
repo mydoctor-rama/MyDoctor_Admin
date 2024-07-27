@@ -2,11 +2,11 @@ import './App.css';
 import React, { Suspense, lazy, useState } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
-import Preload from './admin/components/Preload/Preload'
+// import Preload from './admin/components/Preload/Preload'
+import Loading from './Loading/Loading';
 
 
 // Lazy loaded components for frontend
-import Loading from './frontend/components/Loading/Loading';
 import Feedback from './frontend/components/Feedback/Feedback';
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
@@ -87,7 +87,7 @@ function App() {
 	const LayoutAdmin = () => {
 		return (
 			<>
-				<Suspense fallback={<Preload />}>
+				<Suspense fallback={<Loading />}>
 					<AdminNavbar />
 					<Outlet />
 					<AdminFooter />
@@ -255,7 +255,7 @@ function App() {
 		{
 			path: '/admin/login',
 			element: (
-				<Suspense fallback={<Preload />}>
+				<Suspense fallback={<Loading />}>
 					<AdminLogin />
 				</Suspense>
 			),

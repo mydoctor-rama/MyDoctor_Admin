@@ -13,7 +13,7 @@ import { CiShare2 } from 'react-icons/ci';
 import fb from '../../components/Assets/Images/fb.png';
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
 import { sub_category_data } from '../../../ftdSubCatData.js'
-import Card3 from '../../components/Card3/Card3';
+import Card1 from '../../components/Card1/Card1.jsx';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
 import location from "../../components/Assets/Images/location.png";
 
@@ -286,7 +286,7 @@ const StoreDetail = () => {
               <span className={`left-side-blurry ${showLeftBlurrySimilarStores ? '' : 'db-none'}`}></span>
               <span className={`right-side-blurry ${showRightBlurrySimilarStores ? '' : 'db-none'}`}></span>
               {sub_category_data.map((e, i) => (
-                <Card3 key={i} image={image1} id={i} className="card-3" />
+                <Card1 key={i} image={image1} id={i} className="card-1" />
               ))}
             </div>
             <div className="navigation-buttons">

@@ -43,6 +43,7 @@
 .brand_details .brand_name {
   color: var(--white-color) !important;
   font-size: 2.3rem;
+  font-family: 'Poppins';
 }
 
 .brand_details .brand_Location {
@@ -93,6 +94,7 @@
   font-size: 0.9rem;
   font-weight: 200;
   word-spacing: 2px;
+  font-family: 'Poppins';
 }
 
 

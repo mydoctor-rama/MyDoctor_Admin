@@ -1,5 +1,14 @@
 /* Desktop screen */
 @media all and (min-width: 768px) {
+  .product-service{
+    margin-top: 70px;
+    margin-bottom: 30px;
+  }
+
+  .product-header{
+    display: none;
+  }
+
   .store-title {
     padding: 20px 0;
     gap: 20px;
@@ -64,14 +73,9 @@
     margin-bottom: 15px;
   }
 
-  .product-service .header,
+  .product-service .product-header,
   .body-product-service {
     padding: 20px;
-  }
-
-  .card-6 {
-    justify-content: space-evenly;
-    margin: 10px 30px;
   }
 
   .product-service-lists {
