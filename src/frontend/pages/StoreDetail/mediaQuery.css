@@ -1,6 +1,7 @@
 @media (min-width: 768px) {
   .store-detail {
     margin: 0 auto;
+    margin-top: 70px;
   }
 
   .slider {
@@ -244,7 +245,7 @@
     display: none;
   }
 
-  .similar-store .list-stores .card-3 {
+  .similar-store .list-stores .card-1 {
     min-width: 400px;
   }
 

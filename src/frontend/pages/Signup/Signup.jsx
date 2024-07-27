@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link } from 'react-router-dom';
 import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
 import './signup.css';
-import { config } from '../../../config'
+import brand_logo from '../../components/Assets/Images/brand_logo.png';
+import image from '../../components/Assets/Images/image.png';
 
 
 
 const Signup = () => {
-	const { frontEndBaseUrl } = config;
 
     const [showPassword, setShowPassword] = useState(false);
 
@@ -17,12 +17,12 @@ const Signup = () => {
         <>
             <div className="login-main">
                 <div className="login-left">
-                    <img src={`${frontEndBaseUrl}frontendAssets/image.png`} alt="img" />
+                    <img src={image} alt="img" />
                 </div>
                 <div className="login-right">
                     <div className="login-right-container">
                         <div className="login-logo">
-                            <img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} alt="logo" />
+                            <img src={brand_logo} alt="logo" />
                         </div>
                         <div className="login-center">
                             <p>Please enter your details</p>

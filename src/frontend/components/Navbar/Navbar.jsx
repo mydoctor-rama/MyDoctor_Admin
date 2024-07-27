@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import "./navbar.css";
 import { Link, NavLink } from 'react-router-dom';
-import { config } from '../../../config';
 import home from '../Assets/Images/home.png'
 import notification from '../Assets/Images/notification.png'
 import order from '../Assets/Images/order.png'
 import profile from '../Assets/Images/profile.png'
+import brand_logo from '../Assets/Images/brand_logo.png'
+import profile_img from '../Assets/Images/profile_img.png'
 
 
 
 function Navbar() {
-	const { frontEndBaseUrl } = config;
 	const [isScrolled, setIsScrolled] = useState(false);
 
 	useEffect(() => {
@@ -33,7 +33,7 @@ function Navbar() {
 					<div>
 						<Link to="/" className="brand_logo header_brand_logo">
 							<div className="brand">
-								<img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} className="brand_logo" alt="brand_logo" />
+								<img src={brand_logo} className="brand_logo" alt="brand_logo" />
 								<span>Adilabad App</span>
 							</div>
 						</Link>
@@ -56,13 +56,13 @@ function Navbar() {
 								</NavLink>
 							</li>
 							<li className="nav__item">
-								<NavLink to="/sub-category/list/:id" className="nav__link">
+								<NavLink to="/stores/view/:id" className="nav__link">
 									<span className='desktop_only'>Store</span>
 								</NavLink>
 							</li>
 
 							<li className="nav__item">
-								<NavLink to="/stores/view/:id" className="nav__link">
+								<NavLink to="/sub-category/list/:id" className="nav__link">
 									<span className='desktop_only'>Category</span>
 								</NavLink>
 							</li>
@@ -75,7 +75,7 @@ function Navbar() {
 
 					<div>
 						<Link to="/profile">
-							<img src={`${frontEndBaseUrl}frontendAssets/profile_img.png`} className="profile_img" alt="profile_img" />
+							<img src={profile_img} className="profile_img" alt="profile_img" />
 						</Link>
 					</div>
 				</nav>

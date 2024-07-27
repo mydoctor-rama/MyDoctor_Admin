@@ -1,0 +1,27 @@
+/* Desktop styles */
+@media all and (min-width: 768px) {
+  .Sub-Cat-Card {
+    width: auto;
+    height: 23vh;
+    margin: 20px;
+    border-radius: 25px;
+    transition: transform 0.3s;
+  }
+
+  .Sub-Cat-Card:hover {
+    transform: scale(1.05);
+  }
+
+  .Sub-Cat-Card img {
+    border-radius: 25px;
+  }
+
+  .Sub-Cat-Card .title_detail {
+    width: auto;
+    bottom: 10px;
+    border-radius: 25px;
+    padding: 5px 10px;
+    font-size: 1.2em;
+    color: #fff;
+  }
+}

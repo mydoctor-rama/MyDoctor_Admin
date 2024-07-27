@@ -2,7 +2,8 @@ import './App.css';
 import React, { Suspense, lazy, useState } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
-import Preload from './admin/components/Preload/Preload'
+// import Preload from './admin/components/Preload/Preload'
+import Loading from './Loading/Loading';
 
 
 // Lazy loaded components for frontend
@@ -65,7 +66,7 @@ function App() {
 	const LayoutFrontEnd = () => {
 		return (
 			<>
-				<Suspense fallback={<Preload />}>
+				<Suspense fallback={<Loading />}>
 					<Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} />
 					<FrontendNavbar />
 					<Outlet />
@@ -86,7 +87,7 @@ function App() {
 	const LayoutAdmin = () => {
 		return (
 			<>
-				<Suspense fallback={<Preload />}>
+				<Suspense fallback={<Loading />}>
 					<AdminNavbar />
 					<Outlet />
 					<AdminFooter />
@@ -146,7 +147,7 @@ function App() {
 		{
 			path: '/login',
 			element: (
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Loading />}>
 					<Login />
 				</Suspense>
 			),
@@ -154,7 +155,7 @@ function App() {
 		{
 			path: '/signup',
 			element: (
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<Loading />}>
 					<Signup />
 				</Suspense>
 			),
@@ -254,7 +255,7 @@ function App() {
 		{
 			path: '/admin/login',
 			element: (
-				<Suspense fallback={<Preload />}>
+				<Suspense fallback={<Loading />}>
 					<AdminLogin />
 				</Suspense>
 			),

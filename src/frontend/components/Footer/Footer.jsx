@@ -1,12 +1,16 @@
 import React from 'react';
 import "./footer.css";
 import { Link } from 'react-router-dom';
-import { config } from '../../../config'
+import brand_logo from '../Assets/Images/brand_logo.png';
+import contact_call_png from '../Assets/Images/contact_call_png.png';
+import whatsapp_pnp from '../Assets/Images/whatsapp_pnp.png';
+import facebook_png from '../Assets/Images/facebook_png.png';
+import insta_png from '../Assets/Images/insta_png.png';
+import twitter_png from '../Assets/Images/twitter_png.png';
 
 
 
 function Footer() {
-	const { frontEndBaseUrl } = config;
 
 	return (
 		<>
@@ -16,7 +20,7 @@ function Footer() {
 
 						<div className="brand_info">
 							<div className="brand_img">
-								<img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} alt="logo" />
+								<img src={brand_logo} alt="logo" />
 							</div>
 							<div className="brand_details">
 								<p className='brand_name'>Adilabad App</p>
@@ -25,8 +29,8 @@ function Footer() {
 								<span className='brand_Location'>India, Asia</span>
 							</div>
 							<div className="social mobile_only_pos">
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/contact_call_png.png`} className='call_icon' alt="call_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/whatsapp_pnp.png`} alt="whatsapp_icon" /></Link>
+								<Link to='/'><img src={contact_call_png} className='call_icon' alt="call_icon" /></Link>
+								<Link to='/'><img src={whatsapp_pnp} alt="whatsapp_icon" /></Link>
 							</div>
 						</div>
 
@@ -49,11 +53,11 @@ function Footer() {
 						</div>
 						<div className="footer_social_links">
 							<div className="social">
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/facebook_png.png`} alt="facebook_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/insta_png.png`} alt="insta_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/twitter_png.png`} alt="twitter_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/whatsapp_pnp.png`} className='desktop_only_position' alt="whatsapp_icon" /></Link>
-								<Link to='/'><img src={`${frontEndBaseUrl}frontendAssets/contact_call_png.png`} className='desktop_only_position' alt="call_icon" /></Link>
+								<Link to='/'><img src={facebook_png} alt="facebook_icon" /></Link>
+								<Link to='/'><img src={insta_png} alt="insta_icon" /></Link>
+								<Link to='/'><img src={twitter_png} alt="twitter_icon" /></Link>
+								<Link to='/'><img src={whatsapp_pnp} className='desktop_only_position' alt="whatsapp_icon" /></Link>
+								<Link to='/'><img src={contact_call_png} className='desktop_only_position' alt="call_icon" /></Link>
 							</div>
 							<div><p>2024 @Copyright Adilabad</p></div>
 						</div>

@@ -1,70 +1,54 @@
-/* Desktop styles */
-@media all and (min-width: 768px) {
-  .card-1 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    border: 1px solid #ffe3e3;
-    background-color: #fff8f8;
-    width: 200px;
-    height: 178px;
-    margin: 18px;
-    border-radius: 30px;
-    box-sizing: border-box;
-    transition: all 0.4s ease;
-    box-shadow: 0 4px 10px #f5f5f5;
-  }
-  .card-1:hover {
-    background-color: #ffe3e3;
-    border-radius: 50px;
+/* desktop screen */
+@media (min-width: 768px) {
+  .card-3 {
+    background-color: #fefefe;
+    border: 1px solid lightgray;
+    box-shadow: none;
+    margin-left: 35px;
+    margin-bottom: 35px;
+    padding: 0px;
+    width: 90%;
+    box-shadow: 0 3px 10px rgba(88, 88, 88, 0.134);
   }
 
-  .card-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+  .store-card {
+    padding: 0px;
+    margin-bottom: 15px;
+    height: 200px;
+    background-color: #fefefe;
+  }
+  .store-image {
+    flex-basis: 35%;
+    height: 90%;
+    margin-top: 15px;
+    margin-left: 15px;
+    margin: 20px;
   }
 
-  .box-left {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 120px;
-    position: relative;
-    overflow: hidden;
+  .store-infos {
+    margin: auto 0 auto 0;
+    padding-left: 8px;
   }
 
-  .box-left img {
-    width: 45px;
-    height: 45px;
+  .store-name {
+    font-size: 1.3rem;
   }
 
-  .box-left p {
-    position: absolute;
-    bottom: 10px;
-    width: 100%;
-    text-align: center;
+  .store-location {
+    font-size: 0.9rem;
   }
 
-  .box-right {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 10px 0;
+  .view-details-btn {
+    padding: 5px 15px;
+    margin-top: 5px;
+    font-size: 1rem;
   }
 
-  .box-right p {
-    margin-right: 10px;
-  }
-
-  .box-right img {
-    width: 1em;
-    height: 1em;
+  .card-details {
+    height: 25px;
+    padding: 0 8px;
+    background-color: #f8f8f8;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
   }
 }

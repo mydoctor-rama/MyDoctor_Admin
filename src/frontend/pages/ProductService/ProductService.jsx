@@ -6,7 +6,7 @@ import { IoSearch } from 'react-icons/io5';
 import { CiShare2 } from 'react-icons/ci';
 import image from '../../components/Assets/Images/Vector.png';
 import { RxCross1 } from 'react-icons/rx';
-import Card6 from '../../components/Card6/Card6';
+import ProductCard from './ProductCard/ProductCard.jsx';
 import { sub_category_data } from '../../../ftdSubCatData.js'
 import image1 from '../../components/Assets/Images/card1.png';
 import { useNavigate } from 'react-router-dom';
@@ -24,7 +24,7 @@ const ProductService = ({ feedbackOn, setFeedbackOn }) => {
     };
     return (
         <div className='product-service'>
-            <div className="header">
+            <div className="product-header">
                 <FaArrowLeft onClick={() => goBack()} className='icons' />
                 <div className="title">
                     <h3>Product/Service (6)</h3>
@@ -69,7 +69,7 @@ const ProductService = ({ feedbackOn, setFeedbackOn }) => {
                             </div>
                         </div>
                     ) : (
-                        <Card6 image={image1} key={i} />
+                        <ProductCard image={image1} key={i} />
                     )
                 ))}
             </div>
@@ -79,7 +79,7 @@ const ProductService = ({ feedbackOn, setFeedbackOn }) => {
             <div className="product-service-lists-desktop-screen">
                 <div className="cards-container">
                     {sub_category_data.map((e, i) => (
-                        i !== 4 && <Card6 image={image1} key={i} />
+                        i !== 4 && <ProductCard image={image1} key={i} />
                     ))}
                 </div>
                 {sub_category_data[4] && (
