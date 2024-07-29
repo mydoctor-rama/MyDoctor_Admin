@@ -227,7 +227,7 @@ function App() {
 					element: <SubCategoryUpdateForm />,
 				},
 				{
-					path: '/admin/sub-category/add',
+					path: '/admin/sub-category/add/:uid',
 					element: <SubCategory />,
 				},
 				{

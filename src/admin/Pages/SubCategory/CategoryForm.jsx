@@ -8,7 +8,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
 import { useNavigate } from 'react-router-dom';
-
+import { useParams } from 'react-router-dom';
 
 function CategoryForm() {
     const [searchCategories, setSearchCategories] = useState('');
@@ -18,10 +18,6 @@ function CategoryForm() {
     const [selectedCategoriesUid, setSelectedCategoriesUid] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
-    // const [selectedIcon, setSelectedIcon] = useState('FaList');
-    // const [isOpen, setIsOpen] = useState(false);
-    // const [searchTerm, setSearchTerm] = useState('');
-    // const [iconsList, setIconsList] = useState([]);
     const [isActive, setIsActive] = useState(0);
     const [isNewTag, setIsNewTag] = useState(0);
     const [file, setFile] = useState(null);
@@ -32,8 +28,8 @@ function CategoryForm() {
     const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
     const coverImageInputRef = useRef(null);
-    // const IconMenuRef = useRef(null);
     const CategoryMenuRef = useRef(null);
+    const { uid } = useParams();
 
     const navigate = useNavigate();
 
@@ -44,7 +40,7 @@ function CategoryForm() {
         event.preventDefault(); // Prevent default form submission
 
         let jsonData;
-
+        console.log(selectedCategoriesUid)
         try {
             let fileData = '';
             if (file) {
@@ -85,6 +81,7 @@ function CategoryForm() {
                     status: isActive
                 };
 
+               
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
                     method: 'POST',
@@ -108,7 +105,7 @@ function CategoryForm() {
                         position: 'top-center',
                     });
                     resetForm();
-                    navigate('/admin/sub-category/list');
+                    navigate(`/admin/sub-category/list/${uid}`);
 
                 }
             }
@@ -197,6 +194,7 @@ function CategoryForm() {
             const result = await response.json();
             setCategoriesList(result.data); // Assuming response.data is the correct structure
 
+
         } catch (error) {
             console.error('Error fetching categories:', error);
             // Handle error state or display error message
@@ -204,12 +202,18 @@ function CategoryForm() {
     };
 
     useEffect(() => {
-        // Extract icon names from the imported icons
-        // const iconNames = Object.keys(Icons);
-        // setIconsList(iconNames);
-        fetchCategories(); // Invoke the async function inside useEffect
+        fetchCategories();
+        setSelectedCategoriesUid(uid)
+    }, []); // Fetch categories once on component mount
 
-    }, []);
+    useEffect(() => {
+        if (categoriesList.length > 0) {
+            const selectedItem = categoriesList.find((item) => item.uid === uid);
+            if (selectedItem) {
+                setSelectedCategories(selectedItem.name);
+            }
+        }
+    }, [categoriesList, uid]);
 
     const handleSearchCategories = (event) => {
         setSearchCategories(event.target.value);
