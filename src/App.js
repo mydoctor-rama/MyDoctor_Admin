@@ -1,8 +1,7 @@
 import './App.css';
-import React, { Suspense, lazy, useState } from 'react';
-import { createBrowserRouter, Navigate, Outlet, RouterProvider } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
-// import Preload from './admin/components/Preload/Preload'
 import Loading from './Loading/Loading';
 
 
@@ -14,6 +13,7 @@ const Home = lazy(() => import('./frontend/pages/Home/Home'));
 const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
 
+const HomeAllCategory = lazy(()=> import('./frontend/pages/Home/HomeAllCategory/HomeAllCategory'))
 const SubcategoryCardList = lazy(()=> import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
 const SubcategoryIconList = lazy(()=> import('./frontend/pages/SubcategoryIconList/SubcategoryIconList'))
 const StoresView = lazy(()=> import('./frontend/pages/StoresView/StoresView'))
@@ -64,6 +64,11 @@ function App() {
 	};
 
 	const LayoutFrontEnd = () => {
+		const location = useLocation();
+		useEffect(() => {
+			window.scrollTo(0, 0);
+		}, [location.pathname]);
+
 		return (
 			<>
 				<Suspense fallback={<Loading />}>
@@ -85,6 +90,11 @@ function App() {
 	};
 
 	const LayoutAdmin = () => {
+		const location = useLocation();
+		useEffect(() => {
+			window.scrollTo(0, 0);
+		}, [location.pathname]);
+
 		return (
 			<>
 				<Suspense fallback={<Loading />}>
@@ -109,6 +119,10 @@ function App() {
 				{
 					path: '/',
 					element: <Home />,
+				},
+				{
+					path: '/all-categories',
+					element: <HomeAllCategory />,
 				},
 				{
 					path: '/sub-category/list/:id',
