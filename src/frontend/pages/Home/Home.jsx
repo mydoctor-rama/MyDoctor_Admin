@@ -2,7 +2,7 @@ import "./home.css";
 import HomeBanner from './HomeBanner/HomeBanner';
 import Navbar from "../../components/Navbar/Navbar";
 import HomeMobHeader from "./HomeMobHeader/HomeMobHeader";
-import HomeCategory from "./HomeCategory/HomeCategory";
+import HomeSomeCategory from "./HomeSomeCategory/HomeSomeCategory";
 import SearchBar from "../../components/SearchBar/SearchBar";
 
 
@@ -17,7 +17,7 @@ function Home() {
             <HomeMobHeader/>
             <HomeBanner />
             <SearchBar/>
-            <HomeCategory />
+            <HomeSomeCategory />
         </div>
     )
 }
