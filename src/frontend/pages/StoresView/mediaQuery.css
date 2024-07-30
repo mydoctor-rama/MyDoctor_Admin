@@ -3,7 +3,7 @@
   .sub-category-desktop-only {
     display: flex;
     flex-direction: row;
-    margin-top: 30px;
+    margin-top: 5px;
   }
 
   .card1-container {

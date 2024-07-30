@@ -37,6 +37,54 @@ export const category_data = [
         name: "Wallet",
     },
     {
+        image: vector4,
+        name: "Transport",
+    },
+    {
+        image: vector5,
+        name: "Fashion",
+    },
+    {
+        image: vector1,
+        name: "Wallet",
+    },
+    {
+        image: vector4,
+        name: "Transport",
+    },
+    {
+        image: vector5,
+        name: "Fashion",
+    },
+    {
+        image: vector1,
+        name: "Wallet",
+    },
+    {
+        image: vector4,
+        name: "Transport",
+    },
+    {
+        image: vector5,
+        name: "Fashion",
+    },
+    {
+        image: vector1,
+        name: "Wallet",
+    },
+    {
+        image: vector4,
+        name: "Transport",
+    },
+    {
+        image: vector5,
+        name: "Fashion",
+    },
+    {
+        image: vector1,
+        name: "Wallet",
+    },
+    {
         image: vector2,
         name: "Gift",
     },
