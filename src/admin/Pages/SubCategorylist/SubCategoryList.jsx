@@ -400,7 +400,7 @@ function SubCategoryList() {
 													<span style={{ marginRight: 40 }}>All Sub-category Count : <b>{subCategoryCount}</b></span>
 												</h3>
 												<div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
-													<Link to={`/admin/sub-category/add/${uid}`}>
+													<Link to={`/admin/sub-category/add${uid ? '/'+ uid : ''}`}>
 														<button className='btn btn-lg btn-success' style={{ padding: '10px 15px', fontSize: '14px' }}>
 															Add Sub Category
 														</button>

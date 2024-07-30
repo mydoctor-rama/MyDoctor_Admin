@@ -245,6 +245,10 @@ function App() {
 					element: <SubCategory />,
 				},
 				{
+					path: '/admin/sub-category/add/',
+					element: <SubCategory />,
+				},
+				{
 					path: '/admin/sub-category/list',
 					element: <SubCategoryList />,
 				},
