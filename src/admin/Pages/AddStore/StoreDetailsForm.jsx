@@ -55,7 +55,6 @@ function StoreDetailsForm() {
 
     const navigate = useNavigate();
 
-
     const validateTimeFormat = (time) => {
         const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
         return timeRegex.test(time);
@@ -100,18 +99,6 @@ function StoreDetailsForm() {
         newField[index].value = value;
         setField(newField);
     };
-
-    // const addKeyword = () => {
-    //     if (keywordInput.trim() !== '') {
-    //         setKeywords(prevKeywords => [...prevKeywords, keywordInput.trim()]);
-    //         setKeywordInput('');
-    //     }
-    // };
-
-    // const removeKeyword = (keywordToRemove) => {
-    //     setKeywords(keywords.filter(keyword => keyword !== keywordToRemove));
-    // };
-
 
     const handleFieldToggle = (setField, field, index) => {
         const newField = [...field];
@@ -238,7 +225,6 @@ function StoreDetailsForm() {
                 websiteLinks: websiteLinks[0].value == '' ? [] : websiteLinks,
                 others: others[0].value == '' ? [] : others,
                 selectedCategories: selectedCategories,
-                // keywords: keywords
             };
             console.log(storeData)
             try {
@@ -612,7 +598,7 @@ function StoreDetailsForm() {
                         ))}
                     </fieldset>
 
-                    <fieldset className="description">
+                    <fieldset className="description ckEdit">
                         <div className="body-title mb-10">Short Description: </div>
                         <CKEditor
                             editor={ClassicEditor}
@@ -626,10 +612,9 @@ function StoreDetailsForm() {
                                 removePlugins: ['MediaEmbed'] 
                             }}
                         />
-                        {/* <div className="text-tiny">Do not exceed 100 characters when entering the product name.</div> */}
                     </fieldset>
 
-                    <fieldset className="name">
+                    <fieldset className="name ckEdit">
                         <div className="body-title">Long Description: </div>
                         <CKEditor
                             editor={ClassicEditor}

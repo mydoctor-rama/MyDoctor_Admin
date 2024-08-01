@@ -222,4 +222,28 @@
     border: 0px;
     box-shadow: none;
 }
-/* ______________ */
+
+.ckEdit .ck .ck-reset .ck-editor .ck-rounded-corners{
+    width: 100% !important;
+
+}
+
+.ckEdit .ck-editor__editable {
+    min-height: 150px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #fff;
+    width: 100%;
+    box-sizing: border-box; /* Ensure padding and border are included in the element's total width and height */
+}
+
+.ckEdit .ck-toolbar {
+    border: none;
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #ddd;
+    border-radius: 4px 4px 0 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
