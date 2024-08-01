@@ -6,22 +6,26 @@ import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
-
+import { useNavigate } from 'react-router-dom';
 function BannerForm() {
     const [selectedType, setSelectedType] = useState('Select Banner Types');
     const [selectedBannerPos, setSelectedBannerPos] = useState('Select Banner Position');
+    const [selectedBannerTextPos, setSelectedBannerTextPos] = useState('Select Banner Text Position');
     const [isOpen, setIsOpen] = useState(false);
     const [isOpenForBannerPos, setIsOpenForBannerPos] = useState(false);
+    const [isOpenForBannerTextPos, setIsOpenForBannerTextPos] = useState(false);
     const [typeList, setTypesList] = useState([]);
     const [bannerPosList, setBannerPosList] = useState([]);
+    const [bannerTextPosList, setBannertextPosList] = useState([]);
     const [isActive, setIsActive] = useState(0);
     const [bannerName, setBannerTitle] = useState('');
     const [images, setImages] = useState([]);
     const [imageDetails, setImageDetails] = useState([]);
-
+    const navigate = useNavigate();
     const maxNumber = 69;
     const TypeMenuRef = useRef(null);
     const positionMenuRef = useRef(null);
+    const textPositionMenuRef = useRef(null);
 
     const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
@@ -63,6 +67,7 @@ function BannerForm() {
                 title: bannerName,
                 type: selectedType,
                 position: selectedBannerPos,
+                textPosition: selectedBannerTextPos == 'Select Banner Text Position' ? '' : selectedBannerTextPos,
                 isActive: isActive ? 1 : 0,
                 images: imgArr.map((img, index) => ({
                     base64: img,
@@ -88,6 +93,7 @@ function BannerForm() {
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
                     resetForm();
+                    navigate('/admin/banner/list');
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }
@@ -109,6 +115,7 @@ function BannerForm() {
     useEffect(() => {
         setTypesList(["cover", "card", "carousel", "slider"]);
         setBannerPosList(["home"]);
+        setBannertextPosList(['inside', 'bottom']);
     }, []);
 
     const handleSelectChange = (typeName) => {
@@ -119,6 +126,10 @@ function BannerForm() {
         setSelectedBannerPos(bannerTypes);
         setIsOpenForBannerPos(false);
     };
+    const handleSelectBannerTextPosChange = (bannerTextPos) => {
+        setSelectedBannerTextPos(bannerTextPos);
+        setIsOpenForBannerTextPos(false);
+    };
 
     useOutsideClickListener(TypeMenuRef, () => {
         setIsOpen(false);
@@ -126,6 +137,10 @@ function BannerForm() {
 
     useOutsideClickListener(positionMenuRef, () => {
         setIsOpenForBannerPos(false);
+    });
+
+    useOutsideClickListener(textPositionMenuRef, () => {
+        setIsOpenForBannerTextPos(false);
     });
 
     return (
@@ -227,7 +242,7 @@ function BannerForm() {
                         </div>
                     </fieldset>
                     <fieldset className="custom-category">
-                        <div className="body-title">Banner Type</div>
+                        <div className="body-title">Banner Type<span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={TypeMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
                                 <span>{selectedType}</span>
@@ -246,7 +261,7 @@ function BannerForm() {
                         </div>
                     </fieldset>
                     <fieldset className="custom-category">
-                        <div className="body-title">Banner Position</div>
+                        <div className="body-title">Banner Position<span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={positionMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpenForBannerPos)}>
                                 <span>{selectedBannerPos}</span>
@@ -257,6 +272,25 @@ function BannerForm() {
                                         {bannerPosList.map((posType) => (
                                             <li key={posType} onClick={() => handleSelectBannerPosChange(posType)} className="custom-dropdown-item">
                                                 <span>{posType}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+                    </fieldset>
+                    <fieldset className="custom-category">
+                        <div className="body-title">Banner Text Position</div>
+                        <div className="custom-select-container" ref={textPositionMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenForBannerTextPos(!isOpenForBannerTextPos)}>
+                                <span>{selectedBannerTextPos}</span>
+                            </div>
+                            {isOpenForBannerTextPos && (
+                                <div className="custom-dropdown-menu">
+                                    <ul className="custom-dropdown-list">
+                                        {bannerTextPosList.map((posTextType) => (
+                                            <li key={posTextType} onClick={() => handleSelectBannerTextPosChange(posTextType)} className="custom-dropdown-item">
+                                                <span>{posTextType}</span>
                                             </li>
                                         ))}
                                     </ul>

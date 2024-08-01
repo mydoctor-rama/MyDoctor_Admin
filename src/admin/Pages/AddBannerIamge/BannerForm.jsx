@@ -6,12 +6,14 @@ import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
 import { useParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
 
 function BannerForm() {
     const [images, setImages] = useState([]);
     const [imageDetails, setImageDetails] = useState([]);
     const { uid } = useParams();
     const maxNumber = 69;
+    const navigate = useNavigate();
 
     const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
@@ -64,6 +66,7 @@ function BannerForm() {
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
                     resetForm();
+                    navigate(`/admin/banner/image/${uid}`);
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

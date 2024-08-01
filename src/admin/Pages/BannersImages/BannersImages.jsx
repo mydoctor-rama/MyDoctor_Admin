@@ -21,6 +21,7 @@ const BannersImages = () => {
     const [bannersImagesCount, setbannersImagesCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [bannersImagesList, setBannersImagesList] = useState([]);
+    const [bannerData, setBannerData] = useState({})
 
     const handleDelete = (uid) => {
         confirmAlert({
@@ -107,6 +108,8 @@ const BannersImages = () => {
             }
 
             const result = await response.json();
+            console.log(result)
+            setBannerData(result.bannerData)
             setBannersImagesList(result.data)
             setbannersImagesCount(result.data.length);
         } catch (error) {
@@ -298,7 +301,7 @@ const BannersImages = () => {
                                         <div className="main-content-wrap">
                                             <div className="flex items-center flex-wrap gap20 mb-27">
                                                 <h3>
-                                                    <span style={{ marginRight: 40 }}>Banner Images Count : <b>{bannersImagesCount}</b></span>
+                                                    <span style={{ marginRight: 40 }}><b>{bannerData.title}</b> Images Count : <b>{bannersImagesCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
                                                     <Link to={`/admin/banner/image/add/${uid}`}>
