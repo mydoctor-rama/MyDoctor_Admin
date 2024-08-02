@@ -6,8 +6,8 @@ import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
-
-
+import { useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 function AddCategoryBannerForm() {
     const StoreMenuRef = useRef(null);
     const [isOpenCategoryList, setIsOpenCategoryList] = useState(false);
@@ -18,6 +18,8 @@ function AddCategoryBannerForm() {
     const [CategoriesList, setCategoriesList] = useState([]);
     const [imageDetails, setImageDetails] = useState([]);
     const maxNumber = 69;
+    const { uid } = useParams();
+    const navigate = useNavigate();
 
     const fetchCategories = async (status) => {
         let params = '';
@@ -106,6 +108,7 @@ function AddCategoryBannerForm() {
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
                     resetForm();
+                    navigate(`/admin/category/banner/image/${selectedCategory}`);
                 } else {
                     toast.error('Error uploading galary', { position: 'top-center' });
                 }
@@ -122,6 +125,15 @@ function AddCategoryBannerForm() {
     useEffect(() => {
         fetchCategories(1)
     }, [])
+    useEffect(() => {
+        if (CategoriesList.length > 0) {
+            const selectedItem = CategoriesList.find((item) => item.uid === uid);
+            if (selectedItem) {
+                setCategoryName(selectedItem.name);
+            }
+            setSelectedCategory(uid);
+        }
+    }, [CategoriesList, uid]);
     const handleDetailChange = (index, field, value) => {
         const newImageDetails = [...imageDetails];
         newImageDetails[index][field] = value;

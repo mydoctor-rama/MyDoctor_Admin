@@ -47,7 +47,7 @@ const BannerUpdate = lazy(() => import('./admin/Pages/BannerUpdate/BannerUpdate'
 const AddBannerIamge = lazy(() => import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
 const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
 const AddCategoryBanner = lazy(()=>import('./admin/Pages/AddCategoryBanner/AddCategoryBanner'))
-
+const CategoryBannerImages = lazy(()=> import('./admin/Pages/CategoryBannerImages/CategoryBannerImages'))
 
 
 function App() {
@@ -205,6 +205,10 @@ function App() {
 					element: <AllBanners />,
 				},
 				{
+					path: '/admin/category/banner/image/:uid',
+					element: <CategoryBannerImages />,
+				},
+				{
 					path: '/admin/banner/image/add/:uid',
 					element: <AddBannerIamge />,
 				},
@@ -266,6 +270,10 @@ function App() {
 				},
 				{
 					path: '/admin/category/banner/add',
+					element: <AddCategoryBanner/>
+				},
+				{
+					path: '/admin/category/banner/add/:uid',
 					element: <AddCategoryBanner/>
 				}
 			],
