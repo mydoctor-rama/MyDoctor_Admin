@@ -16,7 +16,7 @@ function AddCategoryBannerForm() {
     const [images, setImages] = useState([]);
     const [selectedCategory, setSelectedCategory] = useState('')
     const [CategoriesList, setCategoriesList] = useState([]);
-
+    const [imageDetails, setImageDetails] = useState([]);
     const maxNumber = 69;
 
     const fetchCategories = async (status) => {
@@ -50,8 +50,9 @@ function AddCategoryBannerForm() {
         setIsOpenCategoryList(false);
     })
 
-    const onChange = (imageList) => {
+    const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
     };
     const handlefilteredCategoryList = (storeId, storeName) => {
         setIsOpenCategoryList(false);
@@ -64,7 +65,7 @@ function AddCategoryBannerForm() {
     ) : []
 
 
-    const addGallery= async (e) => {
+    const addGallery = async (e) => {
         e.preventDefault();
 
 
@@ -83,6 +84,8 @@ function AddCategoryBannerForm() {
             const bannerData = {
                 images: imgArr.map((img, index) => ({
                     base64: img,
+                    title: imageDetails[index].title,
+                    linkText: imageDetails[index].linkText
                 }))
             };
 
@@ -119,6 +122,11 @@ function AddCategoryBannerForm() {
     useEffect(() => {
         fetchCategories(1)
     }, [])
+    const handleDetailChange = (index, field, value) => {
+        const newImageDetails = [...imageDetails];
+        newImageDetails[index][field] = value;
+        setImageDetails(newImageDetails);
+    };
     return (
         <>
             <div className="wg-box wg-box-container">
@@ -157,11 +165,12 @@ function AddCategoryBannerForm() {
                                     onChange={onChange}
                                     maxNumber={maxNumber}
                                     dataURLKey="data_url"
-                                    acceptType={["jpg","png","jpeg"]}
+                                    acceptType={["jpg", "png", "jpeg"]}
                                 >
                                     {({
                                         imageList,
                                         onImageUpload,
+                                        onImageUpdate,
                                         onImageRemoveAll,
                                         onImageRemove,
                                         isDragging,
@@ -191,8 +200,31 @@ function AddCategoryBannerForm() {
                                                     <div key={index} className="image-item">
                                                         <img src={image.data_url} alt="" width="100" />
                                                         <div className="image-item__btn-wrapper">
-                                                            <h4 align="left">image : {index + 1}</h4>
+                                                            <h4 align="left">Position : {index + 1}</h4>
+                                                            <div>
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Image ${index + 1} Title`}
+                                                                    value={imageDetails[index]?.title || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
+                                                                />
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Image ${index + 1} Link`}
+                                                                    value={imageDetails[index]?.linkText || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                />
+                                                            </div>
                                                             <div className='btn_con'>
+                                                                <button
+                                                                    type='button'
+                                                                    className='btn btn-lg btn-secondary p-2 m-1'
+                                                                    onClick={() => onImageUpdate(index)}
+                                                                >
+                                                                    Update
+                                                                </button>
                                                                 <button
                                                                     type='button'
                                                                     className='btn btn-lg btn-danger p-2 m-1'
