@@ -209,7 +209,7 @@ function App() {
 					element: <AddBannerIamge />,
 				},
 				{
-					path: '/admin/banner/image/update/:uid',
+					path: '/admin/banner/image/update/:uid/',
 					element: <BannersImagesUpdate />,
 				},
 				{

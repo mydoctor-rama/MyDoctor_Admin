@@ -6,12 +6,14 @@ import ImageUploading from "react-images-uploading";
 import { config } from '../../../config';
 import { readFileAsBase64 } from '../../../utils/fileHandle';
 import { useParams } from 'react-router-dom';
-
+import { useNavigate } from 'react-router-dom';
 function BannerForm() {
     const [bannerImageTitle, setBannerImageTitle] = useState('');
     const [bannerImageLink, setBannerImageLink] = useState('');
     const [images, setImages] = useState([]);
     const [prefetchedImage, setPrefetchedImage] = useState(null);
+    const [bannerId, setBannerId] = useState('');
+    const navigate = useNavigate();
 
     const { uid } = useParams();
     const maxNumber = 69;
@@ -38,6 +40,7 @@ function BannerForm() {
             if (!result.status) {
                 throw new Error(`Error: ${result.message}`);
             } else {
+                setBannerId(result.data.banner_id)
                 setBannerImageTitle(result.data.title);
                 setBannerImageLink(result.data.link);
                 setPrefetchedImage(result.data.path);
@@ -87,6 +90,7 @@ function BannerForm() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
+                    navigate(`/admin/banner/image/${bannerId}`);
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

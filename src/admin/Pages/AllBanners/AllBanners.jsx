@@ -229,12 +229,20 @@ function AllBanners() {
 				header: 'Page',
 			},
 			{
+                accessorKey: 'created_by',
+                header: 'Created By',
+            },
+            {
+                accessorKey: 'created_at',
+                header: 'Created On',
+            },
+			{
 				accessorKey: 'banners',
 				header: 'Banners',
 				Cell: ({ cell }) => {
 					return (
 						<Link className='btn btn-lg btn-success' to={`/admin/banner/image/${cell.row.original.uid}`}>
-							View Images
+							View Images ({cell.row.original.banners.length})
 						</Link>
 					);
 				},

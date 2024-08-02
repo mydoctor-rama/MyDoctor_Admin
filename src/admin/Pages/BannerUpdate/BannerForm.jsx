@@ -5,7 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { config } from '../../../config';
 import { useParams } from 'react-router-dom';
-
+import { useNavigate } from 'react-router-dom';
 
 function BannerForm() {
     const [selectedType, setSelectedType] = useState('Select Banner Types');
@@ -18,7 +18,7 @@ function BannerForm() {
     const [bannerName, setBannerTitle] = useState('');
     const TypeMenuRef = useRef(null);
     const positionMenuRef = useRef(null);
-
+    const navigate = useNavigate();
     const { uid } = useParams();
 
     const getBanner = async () => {
@@ -83,6 +83,7 @@ function BannerForm() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
+                    navigate('/admin/banner/list');
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

@@ -131,7 +131,7 @@ function CategoryList() {
                     });
                 }
             }
-
+            console.log(categoryList)
             setCategoryList(categoryList);
             setCategoryCount(categoryList.length);
 
