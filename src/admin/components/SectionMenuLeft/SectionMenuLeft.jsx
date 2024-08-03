@@ -126,10 +126,10 @@ function SectionMenuLeft() {
                             <li className={`menu-item has-children ${isActiveBanner ? 'active' : ''}`} onClick={() => toggleSubMenu(isActiveBanner, setIsActiveBanner)}>
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-flag"></i></div>
-                                    <div className="text">Promotion</div>
+                                    <div className="text">Promotion Banners</div>
                                 </Link>
                                 <ul className="sub-menu">
-                                    <li className="sub-menu-item">
+                                    {/* <li className="sub-menu-item">
                                         <Link to="/admin/category/banner/add" className="">
                                             <div className="text" onClick={handleSidebarClose}>Add Category Banners</div>
                                         </Link>
@@ -138,7 +138,7 @@ function SectionMenuLeft() {
                                         <Link to="/admin/banner/add" className="">
                                             <div className="text" onClick={handleSidebarClose}>Add Home Banner</div>
                                         </Link>
-                                    </li>
+                                    </li> */}
                                     <li className="sub-menu-item">
                                         <Link to="/admin/banner/list" className="">
                                             <div className="text" onClick={handleSidebarClose}>All Banners</div>

@@ -219,7 +219,7 @@ function CategoryList() {
             },
             {
                 accessorKey: 'name',
-                header: `Category Name (${categoryList.length})`,
+                header: `Categories (${categoryList.length})`,
             },
             {
                 accessorKey: 'sub_categories',
@@ -237,7 +237,7 @@ function CategoryList() {
             },
             {
                 accessorKey: 'status',
-                header: 'Status(Hide/Unhide)',
+                header: 'Hide/Unhide',
                 Cell: ({ cell }) => (
                     <ToggleButton
                         uid={cell.row.original.uid}

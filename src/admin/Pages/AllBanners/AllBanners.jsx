@@ -29,7 +29,7 @@ function AllBanners() {
 									<div className="main-content-inner">
 										<Tabs>
 											<TabList>
-												<Tab>Page Banners</Tab>
+												<Tab>Home Banners</Tab>
 												<Tab>Category Banners</Tab>
 											</TabList>
 											<TabPanel>

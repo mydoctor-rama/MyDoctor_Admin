@@ -269,7 +269,7 @@ function SubCategoryList() {
 			},
 			{
 				accessorKey: 'name', // Assuming 'icon' is a property in your data
-				header: 'Sub Categories Name',
+				header: 'Sub Categories',
 			},
 			{
 				accessorKey: 'parent_name',
@@ -293,7 +293,7 @@ function SubCategoryList() {
 			},
 			{
 				accessorKey: 'status',
-				header: 'Status(Hide/Unhide)',
+				header: 'Hide/Unhide',
 				Cell: ({ cell }) => {
 					return (
 						<ToggleButton

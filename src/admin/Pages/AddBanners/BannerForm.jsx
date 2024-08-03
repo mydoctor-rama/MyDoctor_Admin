@@ -118,6 +118,10 @@ function BannerForm() {
         setBannertextPosList(['inside', 'bottom']);
     }, []);
 
+    useEffect(() => {
+        setSelectedBannerPos('home')
+    },[])
+
     const handleSelectChange = (typeName) => {
         setSelectedType(typeName);
         setIsOpen(false);

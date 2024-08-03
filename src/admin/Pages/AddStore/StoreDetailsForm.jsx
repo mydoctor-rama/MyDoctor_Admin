@@ -120,7 +120,7 @@ function StoreDetailsForm() {
             params = `?status=${status}`;
         }
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/category/childrens${params}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/category${params}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -333,10 +333,10 @@ function StoreDetailsForm() {
                     </fieldset>
 
                     <fieldset className="name">
-                        <div className="body-title">Choose Sub-Category: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Choose Category & Sub-Category : <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
-                                <span>select sub-category ⮟</span>
+                                <span>select Category & Sub-Category ⮟</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">

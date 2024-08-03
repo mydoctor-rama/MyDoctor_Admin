@@ -105,6 +105,17 @@ function CategoryBanners() {
                     );
                 },
             },
+            {
+                accessorKey: 'banners',
+                header: 'Banners',
+                Cell: ({ cell }) => {
+                    return (
+                        <Link className='btn btn-lg btn-success' to={`/admin/category/banner/add/${cell.row.original.uid}`}>
+                            Add Banner 
+                        </Link>
+                    );
+                },
+            },
         ],
         [selectedOption.value, bannersList]
     );
@@ -127,6 +138,14 @@ function CategoryBanners() {
                     <h3>
                         <span style={{ marginRight: 40 }}>All Category Count : <b>{bannersCount}</b></span>
                     </h3>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+                        {/* <Link to="/admin/category/banner/add/">
+                            <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
+                                Add Banners
+                            </button>
+                        </Link> */}
+                       
+                    </div>
                 </div>
                 <ReactTable columns={columns} data={bannersList} />
             </div>
