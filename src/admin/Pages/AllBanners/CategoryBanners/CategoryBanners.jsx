@@ -3,12 +3,9 @@ import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import { config } from '../../../../config';
 import { Link } from 'react-router-dom';
 import CustomSelect from '../../../components/CustomSelect/CustomSelect.jsx';
-import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
-import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import '../ToggleButton.css'
 import '../EditableCell.css'
-import { toast } from 'react-toastify';
 import 'react-tabs/style/react-tabs.css';
 
 function CategoryBanners() {
@@ -16,42 +13,10 @@ function CategoryBanners() {
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [bannersList, setBannersList] = useState([]);
 
-    const handleDelete = (uid) => {
-        confirmAlert({
-            title: 'Confirm to delete',
-            message: 'Are you sure you want to delete this category?',
-            buttons: [
-                {
-                    label: 'Yes',
-                    onClick: async () => {
-                        try {
-                            const response = await fetch(`${config.backEndBaseUrl}api/banner/delete/${uid}`, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                },
-                            });
-                            if (!response.ok) {
-                                throw new Error('Network response was not ok');
-                            }
-                            getBanners(selectedOption.value); // Refresh data after delete
-                        } catch (error) {
-                            console.error('Error deleting category:', error);
-                        }
-                    }
-                },
-                {
-                    label: 'No',
-                    onClick: () => { }
-                }
-            ]
-        });
-    };
-
     const getBanners = async (status) => {
         let params = '';
         if (status !== 'all') {
-            params = `?status=${status}`;
+            params = `?banner_status=${status}`;
         }
 
         console.log(`${config.backEndBaseUrl}api/banner${params}`)
@@ -106,6 +71,19 @@ function CategoryBanners() {
                 },
             },
             {
+                accessorKey: 'banner_status',
+                header: 'Status',
+                Cell: ({ cell }) => {
+                    return (
+                        <ToggleButton
+                            uid={cell.row.original.uid}
+                            initialStatus={cell.getValue() === 1}
+                            onUpdate={() => { getBanners(selectedOption.value) }} // Refresh data after status update
+                        />
+                    );
+                },
+            },
+            {
                 accessorKey: 'banners',
                 header: 'Banners',
                 Cell: ({ cell }) => {
@@ -123,6 +101,39 @@ function CategoryBanners() {
     useEffect(() => {
         getBanners(selectedOption.value);
     }, [selectedOption.value]);
+
+    const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
+        const [status, setStatus] = useState(initialStatus);
+
+        const handleToggleChange = async () => {
+            setStatus(!status);
+            const newStatus = !status;
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/update/status/${uid}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                setStatus(newStatus);
+                if (onUpdate) onUpdate(); // Notify parent component to refresh data
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        };
+
+        return (
+            <div className="toggle-container" onClick={handleToggleChange}>
+                <div className={`toggle-switch ${status ? 'active' : ''}`}>
+                    <div className="toggle-knob"></div>
+                </div>
+                <span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+            </div>
+        );
+    };
 
 
     const handleChange = (selectedOption) => {
@@ -144,7 +155,11 @@ function CategoryBanners() {
                                 Add Banners
                             </button>
                         </Link> */}
-                       
+                       <CustomSelect
+                            options={options}
+                            onChange={handleChange}
+                            value={options.find(option => option.value === selectedOption.value)}
+                        />
                     </div>
                 </div>
                 <ReactTable columns={columns} data={bannersList} />

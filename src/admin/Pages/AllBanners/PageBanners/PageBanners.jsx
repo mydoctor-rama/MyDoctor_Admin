@@ -10,11 +10,44 @@ import '../ToggleButton.css'
 import '../EditableCell.css'
 import { toast } from 'react-toastify';
 import 'react-tabs/style/react-tabs.css';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import "./PageBanners.css"
 
 function PageBanners() {
     const [bannersCount, setbannersCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [bannersList, setBannersList] = useState([]);
+    const [startDate, setStartDate] = useState(null);
+    const [endDate, setEndDate] = useState(null);
+    const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+
+    const handleDateChange = (newStartDate, newEndDate) => {
+        // console.log(newStartDate, newEndDate);
+        let dates = {
+            newStartDate: newStartDate,
+            newEndDate: newEndDate
+        };
+        getBanners(selectedOption.value, dates);
+        setIsClearBtnShown(true)
+    };
+
+    const handleStartDateChange = (date) => {
+        setStartDate(date);
+        handleDateChange(date, endDate);
+    };
+
+    const handleEndDateChange = (date) => {
+        setEndDate(date);
+        handleDateChange(startDate, date);
+    };
+
+    const hideClearBtn = () =>{
+        setIsClearBtnShown(false)
+        setStartDate(null)
+        setEndDate(null)
+        getBanners(selectedOption.value);
+    }
 
     const handleDelete = (uid) => {
         confirmAlert({
@@ -48,7 +81,7 @@ function PageBanners() {
         });
     };
 
-    const getBanners = async (status) => {
+    const getBanners = async (status,dates) => {
         let params = '';
         if (status !== 'all') {
             params = `?status=${status}`;
@@ -69,9 +102,21 @@ function PageBanners() {
             }
 
             const result = await response.json();
+            let banners = result.data
+
+            if (dates) {
+                const { newStartDate, newEndDate } = dates;
+                if(newStartDate && newEndDate){
+                    banners = banners.filter(item => {
+                        const createdAt = new Date(item.created_at);
+                        return createdAt >= newStartDate && createdAt <= newEndDate;
+                    });
+                }
+            }
+
             console.log(result)
-            setBannersList(result.data);
-            setbannersCount(result.data.length);
+            setBannersList(banners);
+            setbannersCount(banners.length);
 
         } catch (error) {
             console.error('Fetching banners failed', error);
@@ -307,6 +352,42 @@ function PageBanners() {
                             onChange={handleChange}
                             value={options.find(option => option.value === selectedOption.value)}
                         />
+                        <div style={{
+                            display: 'flex',
+                            fontSize: '13px',
+                            alignItems: 'center',
+                            gap: '10px',
+                            zIndex: '10',
+                            outline: '1px solid lightgray',
+                            padding: '10px',
+                            borderRadius: '5px',
+                            flexWrap: 'wrap'
+                        }}>
+                            <DatePicker
+                                id="startDate"
+                                selected={startDate}
+                                onChange={handleStartDateChange}
+                                dateFormat="dd MMM yyyy"
+                                placeholderText="Start Date"
+                            />
+                            <DatePicker
+                                id="endDate"
+                                selected={endDate}
+                                onChange={handleEndDateChange}
+                                dateFormat="dd MMM yyyy"
+                                placeholderText="End Date"
+                            />
+                            {
+                                isClearBtnShown
+                                &&
+                                <button
+                                    className='btn btn-lg btn-dark'
+                                    style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}
+                                    onClick={() => hideClearBtn()}>
+                                    Clear
+                                </button>
+                            }
+                        </div>
                     </div>
                 </div>
                 <ReactTable columns={columns} data={bannersList} />
