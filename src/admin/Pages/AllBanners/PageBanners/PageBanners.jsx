@@ -294,7 +294,7 @@ function PageBanners() {
             <div className="main-content-wrap">
                 <div className="flex items-center flex-wrap gap20 mb-27">
                     <h3>
-                        <span style={{ marginRight: 40 }}>All Banner Count : <b>{bannersCount}</b></span>
+                        <span style={{ marginRight: 40 }}>All Home Banner Count : <b>{bannersCount}</b></span>
                     </h3>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
                         <Link to="/admin/banner/add">
