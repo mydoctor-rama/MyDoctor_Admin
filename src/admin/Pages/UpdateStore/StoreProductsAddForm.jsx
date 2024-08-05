@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import './AddStore.css';
+import './UpdateStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
 import { AiOutlineClose } from "react-icons/ai";
