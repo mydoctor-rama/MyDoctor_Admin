@@ -14,6 +14,9 @@ import './ToggleButton.css'
 import './EditableCell.css'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import "./CategoryBannerImages.css"
 
 const CategoryBannerImages = () => {
     const { uid } = useParams();
@@ -21,7 +24,9 @@ const CategoryBannerImages = () => {
     const [bannersImagesCount, setbannersImagesCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [bannersImagesList, setBannersImagesList] = useState([]);
-    // const [bannerData, setBannerData] = useState({})
+    const [startDate, setStartDate] = useState(null);
+    const [endDate, setEndDate] = useState(null);
+    const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 
     const handleDelete = (uid) => {
         confirmAlert({
@@ -55,6 +60,33 @@ const CategoryBannerImages = () => {
         });
     };
 
+    const handleDateChange = (newStartDate, newEndDate) => {
+        // console.log(newStartDate, newEndDate);
+        let dates = {
+            newStartDate: newStartDate,
+            newEndDate: newEndDate
+        };
+        getBannerImages(selectedOption.value, dates);
+        setIsClearBtnShown(true)
+    };
+
+    const handleStartDateChange = (date) => {
+        setStartDate(date);
+        handleDateChange(date, endDate);
+    };
+
+    const handleEndDateChange = (date) => {
+        setEndDate(date);
+        handleDateChange(startDate, date);
+    };
+
+    const hideClearBtn = () =>{
+        setIsClearBtnShown(false)
+        setStartDate(null)
+        setEndDate(null)
+        getBannerImages(selectedOption.value);
+    }
+
     const ToggleButton = ({ uid, initialStatus, onUpdate }) => {
         const [status, setStatus] = useState(initialStatus);
 
@@ -62,7 +94,7 @@ const CategoryBannerImages = () => {
             setStatus(!status);
             const newStatus = !status;
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/status/${uid}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/category/images/update/status/${uid}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -89,7 +121,7 @@ const CategoryBannerImages = () => {
     };
 
 
-    const getBannerImages = async (status) => {
+    const getBannerImages = async (status,dates) => {
         let params = '';
         if (status !== 'all') {
             params = `?status=${status}`;
@@ -108,10 +140,20 @@ const CategoryBannerImages = () => {
             }
 
             const result = await response.json();
-            console.log(result)
+            let banners = result.data
+
+            if (dates) {
+                const { newStartDate, newEndDate } = dates;
+                if(newStartDate && newEndDate){
+                    banners = banners.filter(item => {
+                        const createdAt = new Date(item.created_at);
+                        return createdAt >= newStartDate && createdAt <= newEndDate;
+                    });
+                }
+            }
             // setBannerData(result.bannerData)
-            setBannersImagesList(result.data)
-            setbannersImagesCount(result.data.length);
+            setBannersImagesList(banners)
+            setbannersImagesCount(banners.length);
         } catch (error) {
             console.error('Fetching categories failed', error);
         }
@@ -119,7 +161,7 @@ const CategoryBannerImages = () => {
 
     useEffect(() => {
         getBannerImages(selectedOption.value);
-    },[selectedOption.value]);
+    }, [selectedOption.value]);
 
     const options = useMemo(() => [
         { value: 'all', label: 'All' },
@@ -133,90 +175,90 @@ const CategoryBannerImages = () => {
     };
 
     const EditableCell = ({ id, initialValue, onSave, banner_id }) => {
-		const [value, setValue] = useState(initialValue);
-		const [isChanged, setIsChanged] = useState(false);
-		const [isLoading, setIsLoading] = useState(false);
+        const [value, setValue] = useState(initialValue);
+        const [isChanged, setIsChanged] = useState(false);
+        const [isLoading, setIsLoading] = useState(false);
 
-		useEffect(() => {
-			setIsChanged(value !== initialValue);
-		}, [value, initialValue]);
+        useEffect(() => {
+            setIsChanged(value !== initialValue);
+        }, [value, initialValue]);
 
-		const handleInputChange = (e) => {
-			setValue(e.target.value);
-		};
+        const handleInputChange = (e) => {
+            setValue(e.target.value);
+        };
 
-		const handleSave = async () => {
-			setIsLoading(true);
-			await onSave(id, value, banner_id);
-			setIsLoading(false);
-			setIsChanged(false);
-		};
+        const handleSave = async () => {
+            setIsLoading(true);
+            await onSave(id, value, banner_id);
+            setIsLoading(false);
+            setIsChanged(false);
+        };
 
-		return (
-			<div className="editable-cell">
-				<input
-					className="editable-input"
-					type="number"
-					value={value}
-					onChange={handleInputChange}
-					disabled={isLoading}
-				/>
-				{isChanged && (
-					<button
-						className="editable-button"
-						onClick={handleSave}
-						disabled={isLoading}
-					>
-						{isLoading ? (
-							<div className="spinner">
-								{/* Spinner CSS here */}
-							</div>
-						) : (
-							'Save'
-						)}
-					</button>
-				)}
-			</div>
-		);
-	};
+        return (
+            <div className="editable-cell">
+                <input
+                    className="editable-input"
+                    type="number"
+                    value={value}
+                    onChange={handleInputChange}
+                    disabled={isLoading}
+                />
+                {isChanged && (
+                    <button
+                        className="editable-button"
+                        onClick={handleSave}
+                        disabled={isLoading}
+                    >
+                        {isLoading ? (
+                            <div className="spinner">
+                                {/* Spinner CSS here */}
+                            </div>
+                        ) : (
+                            'Save'
+                        )}
+                    </button>
+                )}
+            </div>
+        );
+    };
 
-	const handleSave = async (id, value, banner_id) => {
-		if (!value) {
-			toast.error('Please Select a value', {
-				position: 'top-center',
-			});
-		} else {
-			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/rank/${id}`, {
-					method: 'PUT',
-					body: JSON.stringify({
-						rank: value,
-						banner_id: banner_id
-					}),
-					headers: {
-						'Content-Type': 'application/json',
-					},
-				});
-				if (!response.ok) {
-					throw new Error(`HTTP error! status: ${response.status}`);
-				}
+    const handleSave = async (id, value, banner_id) => {
+        if (!value) {
+            toast.error('Please Select a value', {
+                position: 'top-center',
+            });
+        } else {
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/rank/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        rank: value,
+                        banner_id: banner_id
+                    }),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
 
-				const result = await response.json();
-				if (result.status) {
-					toast.success('Position Updated', {
-						position: 'top-center',
-					});
-					await getBannerImages(selectedOption.value);
-				}
-			} catch (error) {
-				console.error('Updating category rank failed', error);
-			}
-		}
-	};
+                const result = await response.json();
+                if (result.status) {
+                    toast.success('Position Updated', {
+                        position: 'top-center',
+                    });
+                    await getBannerImages(selectedOption.value);
+                }
+            } catch (error) {
+                console.error('Updating category rank failed', error);
+            }
+        }
+    };
 
     const columns = useMemo(
         () => [
-            
+
             {
                 accessorKey: 'path',
                 header: 'Image',
@@ -239,19 +281,23 @@ const CategoryBannerImages = () => {
                 accessorKey: 'url',
                 header: 'Link',
             },
-            // {
-            //     accessorKey: 'status',
-            //     header: 'Status',
-            //     Cell: ({ cell }) => {
-            //         return (
-            //             <ToggleButton
-            //                 uid={cell.row.original.uid}
-            //                 initialStatus={cell.getValue()}
-            //                 onUpdate={() => {getBannerImages(selectedOption.value)}} 
-            //             />
-            //         );
-            //     },
-            // },
+            {
+                accessorKey: 'created_at',
+                header: 'Created On',
+            },
+            {
+                accessorKey: 'status',
+                header: 'Status',
+                Cell: ({ cell }) => {
+                    return (
+                        <ToggleButton
+                            uid={cell.row.original.uid}
+                            initialStatus={cell.getValue()}
+                            onUpdate={() => { getBannerImages(selectedOption.value) }}
+                        />
+                    );
+                },
+            },
             {
                 accessorKey: 'uid',
                 header: 'action',
@@ -271,7 +317,7 @@ const CategoryBannerImages = () => {
                 },
             }
         ],
-        [selectedOption.value,bannersImagesList]
+        [selectedOption.value, bannersImagesList]
     );
 
 
@@ -279,7 +325,7 @@ const CategoryBannerImages = () => {
     return (
         <>
             <div className="body">
-                <ToastContainer/>
+                <ToastContainer />
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
@@ -303,6 +349,42 @@ const CategoryBannerImages = () => {
                                                         onChange={handleChange}
                                                         value={options.find(option => option.value === selectedOption.value)}
                                                     />
+                                                    <div style={{
+                                                        display: 'flex',
+                                                        fontSize: '13px',
+                                                        alignItems: 'center',
+                                                        gap: '10px',
+                                                        zIndex: '10',
+                                                        outline: '1px solid lightgray',
+                                                        padding: '10px',
+                                                        borderRadius: '5px',
+                                                        flexWrap: 'wrap'
+                                                    }}>
+                                                        <DatePicker
+                                                            id="startDate"
+                                                            selected={startDate}
+                                                            onChange={handleStartDateChange}
+                                                            dateFormat="dd MMM yyyy"
+                                                            placeholderText="Start Date"
+                                                        />
+                                                        <DatePicker
+                                                            id="endDate"
+                                                            selected={endDate}
+                                                            onChange={handleEndDateChange}
+                                                            dateFormat="dd MMM yyyy"
+                                                            placeholderText="End Date"
+                                                        />
+                                                        {
+                                                            isClearBtnShown
+                                                            &&
+                                                            <button
+                                                                className='btn btn-lg btn-dark'
+                                                                style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}
+                                                                onClick={() => hideClearBtn()}>
+                                                                Clear
+                                                            </button>
+                                                        }
+                                                    </div>
                                                 </div>
                                             </div>
                                             <ReactTable columns={columns} data={bannersImagesList} />

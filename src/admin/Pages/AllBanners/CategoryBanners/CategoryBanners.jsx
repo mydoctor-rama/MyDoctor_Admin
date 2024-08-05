@@ -109,7 +109,7 @@ function CategoryBanners() {
             setStatus(!status);
             const newStatus = !status;
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/banner/update/status/${uid}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/category/update/status/${uid}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
