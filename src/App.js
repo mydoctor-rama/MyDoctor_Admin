@@ -7,6 +7,7 @@ import Loading from './Loading/Loading';
 
 // Lazy loaded components for frontend
 import Feedback from './frontend/components/Feedback/Feedback';
+import UpdateStore from './admin/Pages/UpdateStore/UpdateStore';
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
@@ -191,6 +192,10 @@ function App() {
 				{
 					path: '/admin/store/add',
 					element: <AddStore />,
+				},
+				{
+					path: '/admin/store/update',
+					element: <UpdateStore />,
 				},
 				{
 					path: '/admin/store/list',

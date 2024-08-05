@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import './AddStore.css';
+import './UpdateStore.css';
 import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
 import { ToastContainer, toast } from 'react-toastify';
 import { config } from '../../../config';

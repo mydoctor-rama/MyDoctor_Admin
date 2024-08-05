@@ -1,0 +1,417 @@
+import React, { useEffect, useRef, useState } from 'react';
+import './UpdateStore.css';
+import useOutsideClickListener from '../../customhook/useOutsideClickListener';
+import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
+import { config } from '../../../config';
+import { AiOutlineClose } from "react-icons/ai";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+
+
+function StoreDetailsForm() {
+    const CategoryMenuRef = useRef(null);
+    const inputRef1 = useRef(null);
+    const inputRef2 = useRef(null);
+    const inputRef3 = useRef(null);
+
+    const [searchCategories, setSearchCategories] = useState('');
+    const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
+    const [categoriesList, setCategoriesList] = useState([]);
+    const [selectedCategories, setSelectedCategories] = useState([]);
+    const [storeName, setStoreName] = useState('');
+    const [ownerName, setOwnerName] = useState('');
+    // const [keywordInput, setKeywordInput] = useState('');
+    // const [keywords, setKeywords] = useState([]);
+    const [storeState, setStoreState] = useState('');
+    const [storeCity, setStoreCity] = useState('');
+    const [storeArea, setStoreArea] = useState('');
+    const [storeNearBy, setStoreNearBy] = useState('');
+    const [storePin, setStorePin] = useState('');
+    const [storeShortDesc, setStoreShortDesc] = useState('');
+    const [storeLongDesc, setStoreLongDesc] = useState('');
+
+    const [storeTiming, setStoreTiming] = useState([
+        { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Tuesday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Wednesday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
+    ]);
+
+    const navigate = useNavigate();
+
+    const validateTimeFormat = (time) => {
+        const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+        return timeRegex.test(time);
+    };
+
+    const validateStoreTiming = () => {
+        let hasValidDay = false;
+
+        for (const entry of storeTiming) {
+            if (entry.isEnabled) {
+                if (entry.fromTime && entry.toTime) {
+                    if (!validateTimeFormat(entry.fromTime) || !validateTimeFormat(entry.toTime)) {
+                        return { valid: false, message: `Invalid time format for ${entry.day}` };
+                    }
+                    if (entry.fromTime >= entry.toTime) {
+                        return { valid: false, message: `From time should be earlier than to time for ${entry.day}` };
+                    }
+                    hasValidDay = true;
+                }
+            } else {
+                return { valid: false, message: 'At least one day must have valid timings And Enabled' };
+            }
+        }
+
+        if (!hasValidDay) {
+            return { valid: false, message: 'At least one day must have valid timings' };
+        }
+
+        return { valid: true, message: 'All entries are valid' };
+    };
+
+    const handleFieldToggle = (setField, field, index) => {
+        const newField = [...field];
+        newField[index].isEnabled = !newField[index].isEnabled;
+        setField(newField);
+    };
+
+    const handleStoreTimingChange = (index, field, value) => {
+        const newStoreTiming = [...storeTiming];
+        if (newStoreTiming[index].isEnabled) {
+            newStoreTiming[index][field] = value;
+            setStoreTiming(newStoreTiming);
+        }
+    };
+
+    const fetchCategories = async (status) => {
+        let params = '';
+        if (status !== 'all') {
+            params = `?status=${status}`;
+        }
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/category${params}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setCategoriesList(result.data); // Assuming response.data is the correct structure
+            //console.log(result.data)
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    };
+
+
+    const handleFilteredCategoriesList = (itemName, itemUid) => {
+        setSelectedCategories(prevSelectedCategories => [
+            ...prevSelectedCategories,
+            { name: itemName, uid: itemUid }
+        ]);
+        setCategoriesList(categoriesList.filter(entry => entry.uid !== itemUid))
+        setIsOpenCategoriesList(false);
+    };
+
+    const removeCategory = (name, uid) => {
+        setSelectedCategories(selectedCategories.filter(entry => entry.uid !== uid))
+        setCategoriesList(prevCategories => [
+            ...prevCategories,
+            { name: name, uid: uid }
+        ])
+    }
+
+    const filteredCategoriesList = categoriesList.length > 0 ? categoriesList.filter(item =>
+        item.name.toLowerCase().includes(searchCategories.toLowerCase())
+    ) : []
+
+
+    const addStore = async (event) => {
+        event.preventDefault();
+
+        const timeValidate = validateStoreTiming();
+
+        if (storeName == '') {
+            toast.error('Store Name is Required', {
+                position: 'top-center',
+            });
+        } else if (ownerName == '') {
+            toast.error('Owner Name is Required', {
+                position: 'top-center',
+            });
+        } else if (storeState == '') {
+            toast.error('Store State is Required', {
+                position: 'top-center',
+            });
+        } else if (storeCity == '') {
+            toast.error('Store City is Required', {
+                position: 'top-center',
+            });
+        } else if (storeArea == '') {
+            toast.error('Store Area is Required', {
+                position: 'top-center',
+            });
+        } else if (storeNearBy == '') {
+            toast.error('Store Near by is Required', {
+                position: 'top-center',
+            });
+        } else if (storePin == '') {
+            toast.error('Store Pin is Required', {
+                position: 'top-center',
+            });
+        } else if (!timeValidate.valid) {
+            toast.error(timeValidate.message, {
+                position: 'top-center',
+            });
+        } else {
+            const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
+            const storeData = {
+                storeName: storeName,
+                ownerName: ownerName,
+                storeState: storeState,
+                storeCity: storeCity,
+                storeArea: storeArea,
+                storeNearBy: storeNearBy,
+                storePin: storePin,
+                storeTiming: filteredTime,
+                storeShortDesc: storeShortDesc,
+                storeLongDesc: storeLongDesc,
+                selectedCategories: selectedCategories,
+            };
+            console.log(storeData)
+            try {
+
+                const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(storeData),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (!result.status) {
+                    toast.error(result.errors[0].msg, {
+                        position: 'top-center',
+                    });
+                } else {
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    await resetForm();
+                    navigate('/admin/store/list');
+                }
+            } catch (error) {
+                console.error('Error adding data:', error);
+            }
+        }
+
+
+
+
+    }
+
+
+    const resetForm = async () => {
+        setSelectedCategories([])
+        setStoreName('')
+        setOwnerName('')
+        // setKeywords([])
+        // setKeywordInput('')
+        setStoreState('')
+        setStoreCity('')
+        setStoreArea('')
+        setStoreNearBy('')
+        storePin('')
+        setStoreShortDesc('')
+        setStoreLongDesc('')
+        setStoreTiming([
+            { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Tuesday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Wednesday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
+            { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
+        ])
+        await fetchCategories(1)
+    }
+
+
+    useEffect(() => {
+        fetchCategories(1)
+    }, []);
+
+
+    // custom hooks
+    useOutsideClickListener(CategoryMenuRef, () => {
+        setIsOpenCategoriesList(false);
+    });
+
+    useArrowKeyDisable(inputRef1);
+    useArrowKeyDisable(inputRef2);
+    useArrowKeyDisable(inputRef3);
+    // _______
+
+
+    return (
+        <>
+            <div className="wg-box wg-box-container">
+                <ToastContainer />
+                <form className="form-new-product form-style-1" onSubmit={addStore}>
+
+                    <fieldset className="name">
+                        <div className="body-title">Store/Business name: <span className="tf-color-1">*</span></div>
+                        <input className="flex-grow" type="text" placeholder="Store name" name="text" tabIndex="0" value={storeName} onChange={(event) => setStoreName(event.target.value)} />
+                    </fieldset>
+
+                    <fieldset className="name">
+                        <div className="body-title">Owner name: <span className="tf-color-1">*</span></div>
+                        <input className="flex-grow" type="text" placeholder="Owner name" name="text" tabIndex="0" value={ownerName} onChange={(event) => setOwnerName(event.target.value)} />
+                    </fieldset>
+
+                    <fieldset className="name">
+                        <div className="body-title">Choose Category & Sub-Category : <span className="tf-color-1">*</span></div>
+                        <div className="custom-select-container" ref={CategoryMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
+                                <span>select Category & Sub-Category ⮟</span>
+                            </div>
+                            {isOpenCategoriesList && (
+                                <div className="custom-dropdown-menu">
+                                    <div className="custom-search-input-wrapper">
+                                        <input type="text" placeholder='search...' value={searchCategories} onChange={(e) => setSearchCategories(e.target.value)} className="custom-search-input" />
+                                    </div>
+                                    <ul className="custom-dropdown-list">
+                                        {filteredCategoriesList.map((item) => (
+                                            <li key={item.uid} onClick={() => handleFilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                                <span>{item.name}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                            <div className="selected_categories">
+                                {selectedCategories.length > 0 ? (
+                                    selectedCategories.map((item) => (
+                                        <div key={item.itemUid} className='selectedCats'>
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose className='icon' onClick={() => removeCategory(item.name, item.uid)} />
+                                        </div>
+                                    ))
+                                ) : ''}
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    {/* <fieldset className="name">
+                        <div className="body-title">Set Keywords:</div>
+                        <div className="custom-select-container">
+                            <div className="keyword-input-container">
+                                <input type="text" placeholder="Enter keyword" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
+                                <button type="button" className="add-more-btn" onClick={addKeyword}> Add Keyword</button>
+                            </div>
+                            <div className="selected_categories">
+                                {keywords.map((keyword, index) => (
+                                    <div key={index} className='selectedCats'>
+                                        <span>{keyword}</span>
+                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword)} />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </fieldset> */}
+
+                    <fieldset className="name">
+                        <div className="body-title">Store Address: </div>
+                        <div>
+                            <input className="flex-grow mb-3" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
+                        </div>
+                        <div>
+                            <input className="flex-grow mb-3" type="text" placeholder="Area" name="text" tabIndex="0" value={storeArea} onChange={(e) => setStoreArea(e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="Near by" name="text" tabIndex="0" value={storeNearBy} onChange={(e) => setStoreNearBy(e.target.value)} />
+                        </div>
+                        <div>
+                            <input ref={inputRef3} className="flex-grow" type="number" placeholder="Pin" name="text" tabIndex="0" value={storePin} onChange={(e) => setStorePin(e.target.value)} />
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset className="store-timing">
+                        <div className="body-title">Store Timing:</div>
+                        {storeTiming.map((timing, index) => (
+                            <div key={index} className="store-timing-day">
+                                <span>{timing.day}</span>
+                                <div className="store-timing-time">
+                                    <input type="time" value={timing.fromTime} onChange={(e) => handleStoreTimingChange(index, 'fromTime', e.target.value)} />
+                                    <span>to</span>
+                                    <input type="time" value={timing.toTime} onChange={(e) => handleStoreTimingChange(index, 'toTime', e.target.value)} />
+                                    <label className="switch">
+                                        <input type="checkbox" checked={timing.isEnabled} onChange={() => handleFieldToggle(setStoreTiming, storeTiming, index)} />
+                                        <span className="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        ))}
+                    </fieldset>
+
+                    <fieldset className="description ckEdit">
+                        <div className="body-title mb-10">Short Description: </div>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={storeShortDesc}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setStoreShortDesc(data);
+                            }}
+                            config={{
+                                placeholder: 'Short Description..',
+                                removePlugins: ['MediaEmbed'] 
+                            }}
+                        />
+                    </fieldset>
+
+                    <fieldset className="name ckEdit">
+                        <div className="body-title">Long Description: </div>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={storeLongDesc}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setStoreLongDesc(data);
+                            }}
+                            config={{
+                                placeholder: 'Long Description..',
+                            }}
+                        />
+                    </fieldset>
+
+
+                    <div className="bot mx-auto">
+                        <button type="submit" className="tf-button w208 h10 px-5">Save</button>
+                    </div>
+                </form>
+            </div>
+        </>
+    );
+}
+
+export default StoreDetailsForm;

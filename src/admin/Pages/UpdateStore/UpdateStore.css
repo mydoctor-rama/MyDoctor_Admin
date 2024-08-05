@@ -40,6 +40,18 @@
     transform: scale(0.8);
 }
 
+.tabs-wrapper{
+    background-color: #f1f1f1;
+    border-top: 1px solid #cccccc;
+    border-left: 1px solid #cccccc;
+    border-right: 1px solid #cccccc;
+    box-shadow: 0px 4px 24px 2px rgba(20, 25, 38, 0.05)
+}
+
+.main-content-inner .tabs-wrapper h3{
+    font-size: 16px !important;
+}
+
 
 /* =========Store details form==========*/
 .custom-select-container {

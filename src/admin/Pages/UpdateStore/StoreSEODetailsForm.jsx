@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import './AddStore.css';
+import './UpdateStore.css';
 import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';

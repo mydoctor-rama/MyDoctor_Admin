@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../../AddStore/AddStore.css';
+import '../../UpdateStore/UpdateStore.css';
 import CoverPhotoForm from './CoverPhotoForm';
 import BannerSliderForm from './BannerSliderForm';
 import LogoOwnerPhotosForm from './LogoOwnerPhotosForm';
