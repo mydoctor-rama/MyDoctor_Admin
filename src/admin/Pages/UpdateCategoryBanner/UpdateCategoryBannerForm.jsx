@@ -83,7 +83,10 @@ function UpdateCategoryBannerForm() {
     useOutsideClickListener(StoreMenuRef, () => {
         setIsOpenCategoryList(false);
     })
-
+    const isValidURL = (string) => {
+        const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
+        return (res !== null);
+    };
 
     const handlefilteredCategoryList = (storeId, storeName) => {
         setIsOpenCategoryList(false);
@@ -104,9 +107,9 @@ function UpdateCategoryBannerForm() {
             toast.error('please Select a Category', {
                 position: 'top-center',
             });
+        } else if (!isValidURL(link)) {
+            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
         } else {
-
-
             const bannerData = {
                 title: title,
                 link: link,

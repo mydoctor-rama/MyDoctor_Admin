@@ -47,6 +47,11 @@ function BannerForm() {
         setImageDetails(newImageDetails);
     };
 
+    const isValidURL = (string) => {
+        const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
+        return (res !== null);
+    };
+
     const addBanner = async (event) => {
         event.preventDefault();
         if (bannerName === '') {
@@ -58,6 +63,13 @@ function BannerForm() {
         } else if (images.length === 0) {
             toast.error('Please select banner images', { position: 'top-center' });
         } else {
+            for (let i = 0; i < imageDetails.length; i++) {
+                if (!isValidURL(imageDetails[i].linkText)) {
+                    toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                    return;
+                }
+            }
+
             const imgArr = await Promise.all(images.map(async (img) => {
                 const base64String = await readFileAsBase64(img.file);
                 return base64String;
@@ -120,7 +132,7 @@ function BannerForm() {
 
     useEffect(() => {
         setSelectedBannerPos('home')
-    },[])
+    }, [])
 
     const handleSelectChange = (typeName) => {
         setSelectedType(typeName);
@@ -166,7 +178,7 @@ function BannerForm() {
                                     onChange={onChange}
                                     maxNumber={maxNumber}
                                     dataURLKey="data_url"
-                                    acceptType={["jpg","png","jpeg"]}
+                                    acceptType={["jpg", "png", "jpeg"]}
                                 >
                                     {({
                                         imageList,
@@ -224,18 +236,17 @@ function BannerForm() {
                                                                     className='btn btn-lg btn-secondary p-2 m-1'
                                                                     onClick={() => onImageUpdate(index)}
                                                                 >
-                                                                    Update
+                                                                    Change Image
                                                                 </button>
                                                                 <button
                                                                     type='button'
                                                                     className='btn btn-lg btn-danger p-2 m-1'
                                                                     onClick={() => onImageRemove(index)}
                                                                 >
-                                                                    Remove
+                                                                    Delete Image
                                                                 </button>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 ))}
                                             </div>

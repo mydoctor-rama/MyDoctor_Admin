@@ -50,12 +50,19 @@ function BannerForm() {
         }
     };
 
+    const isValidURL = (string) => {
+        const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
+        return (res !== null);
+    };
+
     const updateBannerImage = async (event) => {
         event.preventDefault();
         if (bannerImageTitle === '') {
             toast.error('Please add a banner title', { position: 'top-center' });
         } else if (bannerImageLink === '') {
             toast.error('Please add a banner Link', { position: 'top-center' });
+        } else if(!isValidURL(bannerImageLink)){
+            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
         } else if (images.length === 0 && !prefetchedImage) {
             toast.error('Please select banner images', { position: 'top-center' });
         } else {
@@ -154,7 +161,7 @@ function BannerForm() {
                                                                     className='btn btn-lg btn-secondary p-2 m-1'
                                                                     onClick={onImageUpload}
                                                                 >
-                                                                    Update
+                                                                    Update Image
                                                                 </button>
                                                             </div>
                                                         </div>

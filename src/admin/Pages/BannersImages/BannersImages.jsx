@@ -249,6 +249,13 @@ const BannersImages = () => {
             {
                 accessorKey: 'link',
                 header: 'Link',
+                Cell: ({ cell }) => {
+                    return (
+                        <Link to={cell.row.original.link} style={{'cursor':'pointer'}}>
+                            {cell.row.original.link}
+                        </Link>
+                    );
+                },
             },
             {
                 accessorKey: 'status',

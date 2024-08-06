@@ -280,6 +280,13 @@ const CategoryBannerImages = () => {
             {
                 accessorKey: 'url',
                 header: 'Link',
+                Cell: ({ cell }) => {
+                    return (
+                        <Link to={cell.row.original.url} style={{'cursor':'pointer'}}>
+                            {cell.row.original.url}
+                        </Link>
+                    );
+                },
             },
             {
                 accessorKey: 'created_at',

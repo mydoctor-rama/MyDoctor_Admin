@@ -114,7 +114,7 @@ function PageBanners() {
                 }
             }
 
-            console.log(result)
+            // console.log(result)
             setBannersList(banners);
             setbannersCount(banners.length);
 
@@ -335,7 +335,6 @@ function PageBanners() {
 
     return (
         <>
-
             <div className="main-content-wrap">
                 <div className="flex items-center flex-wrap gap20 mb-27">
                     <h3>
@@ -392,8 +391,6 @@ function PageBanners() {
                 </div>
                 <ReactTable columns={columns} data={bannersList} />
             </div>
-
-
         </>
     )
 }
