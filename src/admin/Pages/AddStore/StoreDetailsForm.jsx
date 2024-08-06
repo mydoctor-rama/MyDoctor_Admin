@@ -22,6 +22,8 @@ function StoreDetailsForm() {
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
+    const [phoneNumber, setPhoneNumber] = useState('');
+    const [whatsApp, setWhatsApp] = useState('');
     const [storeState, setStoreState] = useState('');
     const [storeCity, setStoreCity] = useState('');
     const [storeArea, setStoreArea] = useState('');
@@ -154,6 +156,10 @@ function StoreDetailsForm() {
             toast.error('Store State is Required', {
                 position: 'top-center',
             });
+        } else if (phoneNumber == '') {
+            toast.error('Phone NUmber is Required', {
+                position: 'top-center',
+            });
         } else if (storeCity == '') {
             toast.error('Store City is Required', {
                 position: 'top-center',
@@ -180,6 +186,8 @@ function StoreDetailsForm() {
                 storeName: storeName,
                 ownerName: ownerName,
                 storeState: storeState,
+                phoneNumber: phoneNumber,
+                whatsApp:whatsApp,
                 storeCity: storeCity,
                 storeArea: storeArea,
                 storeNearBy: storeNearBy,
@@ -213,8 +221,8 @@ function StoreDetailsForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
-                    await resetForm();
                     navigate('/admin/store/list');
+                    await resetForm();
                 }
             } catch (error) {
                 console.error('Error adding data:', error);
@@ -284,6 +292,14 @@ function StoreDetailsForm() {
                         <div className="body-title">Owner name: <span className="tf-color-1">*</span></div>
                         <input className="flex-grow" type="text" placeholder="Owner name" name="text" tabIndex="0" value={ownerName} onChange={(event) => setOwnerName(event.target.value)} />
                     </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Phone Number: <span className="tf-color-1">*</span></div>
+                        <input className="flex-grow" type="number" placeholder="Phone Number" name="number" tabIndex="0" value={phoneNumber} onChange={(event) => setPhoneNumber(event.target.value)} />
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">WhatsApp Number: <span className="tf-color-1">*</span></div>
+                        <input className="flex-grow" type="number" placeholder="WhatsApp Number" name="number" tabIndex="0" value={whatsApp} onChange={(event) => setWhatsApp(event.target.value)} />
+                    </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Choose Category & Sub-Category : <span className="tf-color-1">*</span></div>
@@ -319,7 +335,7 @@ function StoreDetailsForm() {
                     </fieldset>
 
                     <fieldset className="name">
-                        <div className="body-title">Store Address: </div>
+                        <div className="body-title">Store Address: <span className="tf-color-1">*</span></div>
                         <div>
                             <input className="flex-grow mb-3" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
                             <input className="flex-grow" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
@@ -335,7 +351,7 @@ function StoreDetailsForm() {
                     </fieldset>
 
                     <fieldset className="store-timing">
-                        <div className="body-title">Store Timing:</div>
+                        <div className="body-title">Store Timing: <span className="tf-color-1">*</span></div>
                         {storeTiming.map((timing, index) => (
                             <div key={index} className="store-timing-day">
                                 <span>{timing.day}</span>

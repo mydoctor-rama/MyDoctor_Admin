@@ -194,7 +194,7 @@ function App() {
 					element: <AddStore />,
 				},
 				{
-					path: '/admin/store/update',
+					path: '/admin/store/update/:uid',
 					element: <UpdateStore />,
 				},
 				{

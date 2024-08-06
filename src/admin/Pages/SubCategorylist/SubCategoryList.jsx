@@ -16,7 +16,7 @@ import './EditableCell.css'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import DatePicker from "react-datepicker";
-
+import "react-datepicker/dist/react-datepicker.css";
 function SubCategoryList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [subCategoryCount, setSubCategoryCount] = useState(0);
@@ -427,6 +427,7 @@ function SubCategoryList() {
 															onChange={handleStartDateChange}
 															dateFormat="dd MMM yyyy"
 															placeholderText="Start Date"
+															autoComplete='off'
 														/>
 														<DatePicker
 															id="endDate"
@@ -434,6 +435,7 @@ function SubCategoryList() {
 															onChange={handleEndDateChange}
 															dateFormat="dd MMM yyyy"
 															placeholderText="End Date"
+															autoComplete='off'
 														/>
 														{
 															isClearBtnShown

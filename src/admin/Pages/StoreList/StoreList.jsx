@@ -7,18 +7,25 @@ import { config } from '../../../config';
 import { Link } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
-import { confirmAlert } from 'react-confirm-alert'; 
-import 'react-confirm-alert/src/react-confirm-alert.css'; 
+import { confirmAlert } from 'react-confirm-alert';
+import 'react-confirm-alert/src/react-confirm-alert.css';
 import './ToggleButton.css'
 import './EditableCell.css'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import './StoreList.css'
 
 function StoreList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [storesCount, setStoresCount] = useState(0);
 	const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
 	const [storesList, setStoresList] = useState([]);
+
+	const [startDate, setStartDate] = useState(null);
+	const [endDate, setEndDate] = useState(null);
+	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 
 	const handleDelete = (uid) => {
 		confirmAlert({
@@ -29,7 +36,7 @@ function StoreList() {
 					label: 'Yes',
 					onClick: async () => {
 						try {
-							const response = await fetch(`${config.backEndBaseUrl}api/banner/delete/${uid}`, {
+							const response = await fetch(`${config.backEndBaseUrl}api/store/delete/${uid}`, {
 								method: 'DELETE',
 								headers: {
 									'Content-Type': 'application/json',
@@ -38,7 +45,7 @@ function StoreList() {
 							if (!response.ok) {
 								throw new Error('Network response was not ok');
 							}
-							getStores(selectedOption.value); 
+							getStores(selectedOption.value);
 						} catch (error) {
 							console.error('Error deleting category:', error);
 						}
@@ -52,7 +59,7 @@ function StoreList() {
 		});
 	};
 
-	const getStores = async (status) => {
+	const getStores = async (status, dates) => {
 		let params = '';
 		if (status !== 'all') {
 			params = `?status=${status}`;
@@ -73,8 +80,19 @@ function StoreList() {
 			}
 
 			const result = await response.json();
-			setStoresList(result.data);
-			setStoresCount(result.data.length);
+			let storeList = result.data
+			if (dates) {
+				const { newStartDate, newEndDate } = dates;
+				if (newStartDate && newEndDate) {
+					storeList = storeList.filter(item => {
+						const createdAt = new Date(item.created_at);
+						return createdAt >= newStartDate && createdAt <= newEndDate;
+					});
+				}
+			}
+
+			setStoresList(storeList);
+			setStoresCount(storeList.length);
 
 		} catch (error) {
 			console.error('Fetching banners failed', error);
@@ -201,24 +219,87 @@ function StoreList() {
 		}
 	};
 
+	const handleDateChange = (newStartDate, newEndDate) => {
+		// console.log(newStartDate, newEndDate);
+		let dates = {
+			newStartDate: newStartDate,
+			newEndDate: newEndDate
+		};
+		getStores(selectedOption.value, dates);
+		setIsClearBtnShown(true)
+	};
+
+	const handleStartDateChange = (date) => {
+		setStartDate(date);
+		handleDateChange(date, endDate);
+	};
+
+	const handleEndDateChange = (date) => {
+		setEndDate(date);
+		handleDateChange(startDate, date);
+	};
+
+	const hideClearBtn = () => {
+		setIsClearBtnShown(false)
+		setStartDate(null)
+		setEndDate(null)
+		getStores(selectedOption.value);
+	}
+
+
 	const columns = useMemo(
 		() => [
+			// {
+			// 	accessorKey: 'position',
+			// 	header: 'Position',
+			// 	Cell: ({ row, cell }) => (
+			// 		<EditableCell
+			// 			id={row.original.uid}
+			// 			initialValue={cell.getValue()}
+			// 			onSave={handleSave}
+			// 			page={row.original.page}
+			// 		/>
+			// 	),
+			// },
 			{
-				accessorKey: 'position',
-				header: 'Position',
-				Cell: ({ row, cell }) => (
-					<EditableCell
-						id={row.original.uid}
-						initialValue={cell.getValue()}
-						onSave={handleSave}
-						page={row.original.page}
-					/>
-				),
+				accessorKey: 'name',
+				header: 'Store',
 			},
 			{
-				accessorKey: 'store_name',
-				header: 'Store Name',
+				accessorKey: 'owner_name',
+				header: 'Owner',
 			},
+			{
+				accessorKey: 'created_at',
+				header: 'Created On',
+			},
+			{
+				accessorKey: 'uid',
+				header: 'Images',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/images/${cell.row.original.uid}`}>
+								View Images
+							</Link>
+						</>
+					);
+				}
+			},
+			{
+				accessorKey: 'uid',
+				header: 'Products',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
+								View Products
+							</Link>
+						</>
+					);
+				}
+			},
+			
 			
 			{
 				accessorKey: 'status',
@@ -235,7 +316,7 @@ function StoreList() {
 			},
 			{
 				accessorKey: 'uid',
-				header: 'action',
+				header: 'Action',
 				Cell: ({ cell }) => {
 					return (
 						<>
@@ -244,7 +325,7 @@ function StoreList() {
 								onClick={() => handleDelete(cell.row.original.uid)}>
 								<FaRegTrashAlt />
 							</div>
-							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/update/${cell.row.original.uid}`}>
+							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/store/update/${cell.row.original.uid}`}>
 								<FaEdit />
 							</Link>
 						</>
@@ -292,6 +373,45 @@ function StoreList() {
 														onChange={handleChange}
 														value={options.find(option => option.value === selectedOption.value)}
 													/>
+													<div style={{
+														display: 'flex',
+														fontSize: '13px',
+														alignItems: 'center',
+														gap: '10px',
+														zIndex: '10',
+														outline: '1px solid lightgray',
+														padding: '10px',
+														borderRadius: '5px',
+														flexWrap: 'wrap'
+													}}>
+														<DatePicker
+															id="startDate"
+															selected={startDate}
+															onChange={handleStartDateChange}
+															dateFormat="dd MMM yyyy"
+															placeholderText="Start Date"
+															autoComplete='off'
+														/>
+														<DatePicker
+															id="endDate"
+															selected={endDate}
+															onChange={handleEndDateChange}
+															dateFormat="dd MMM yyyy"
+															placeholderText="End Date"
+															autoComplete='off'
+
+														/>
+														{
+															isClearBtnShown
+															&&
+															<button
+																className='btn btn-lg btn-dark'
+																style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}
+																onClick={() => hideClearBtn()}>
+																Clear
+															</button>
+														}
+													</div>
 												</div>
 											</div>
 											<ReactTable columns={columns} data={storesList} />

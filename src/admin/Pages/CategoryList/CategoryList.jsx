@@ -411,6 +411,7 @@ function CategoryList() {
                                                         onChange={handleStartDateChange}
                                                         dateFormat="dd MMM yyyy"
                                                         placeholderText="Start Date"
+                                                        autoComplete='off'
                                                     />
                                                     <DatePicker
                                                         id="endDate"
@@ -418,6 +419,7 @@ function CategoryList() {
                                                         onChange={handleEndDateChange}
                                                         dateFormat="dd MMM yyyy"
                                                         placeholderText="End Date"
+                                                        autoComplete='off'
                                                     />
                                                     {
                                                         isClearBtnShown

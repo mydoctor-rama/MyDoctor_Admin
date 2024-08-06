@@ -1,11 +1,12 @@
-.wg-box-container{
+.wg-box-container {
     border-radius: 0px !important;
     border-bottom-left-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
     border: 1px solid #cccccc;
     border-top: none;
 }
-.selected_categories{
+
+.selected_categories {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -14,7 +15,7 @@
     flex-wrap: wrap;
 }
 
-.selectedCats{
+.selectedCats {
     padding: 7px;
     background: white;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 1px 1px;
@@ -24,23 +25,27 @@
     justify-content: center;
     gap: 10px;
 }
-.selectedCats:hover{
+
+.selectedCats:hover {
     background-color: #f7f7f7;
 }
-.selectedCats span{
+
+.selectedCats span {
     font-size: 11px;
 }
-.selectedCats .icon{
+
+.selectedCats .icon {
     font-size: 12px;
     color: red;
     cursor: pointer;
     font-weight: 900;
 }
-.selectedCats .icon:active{
+
+.selectedCats .icon:active {
     transform: scale(0.8);
 }
 
-.tabs-wrapper{
+.tabs-wrapper {
     background-color: #f1f1f1;
     border-top: 1px solid #cccccc;
     border-left: 1px solid #cccccc;
@@ -48,7 +53,7 @@
     box-shadow: 0px 4px 24px 2px rgba(20, 25, 38, 0.05)
 }
 
-.main-content-inner .tabs-wrapper h3{
+.main-content-inner .tabs-wrapper h3 {
     font-size: 16px !important;
 }
 
@@ -69,7 +74,7 @@
     border-radius: 10px;
 }
 
-.custom-dropdown-item span{
+.custom-dropdown-item span {
     font-size: 15px;
 }
 
@@ -92,7 +97,7 @@
     border-radius: 5px;
 }
 
-.custom-search-input-wrapper{
+.custom-search-input-wrapper {
     padding: 5px;
     width: 100%;
     background-color: #f7f7f7;
@@ -136,35 +141,38 @@
 }
 
 .keyword-input-container input[type="text"] {
-    margin-right: 10px; 
+    margin-right: 10px;
 }
 
 .add-more-btn {
     background-color: #2196f3;
     color: white;
     width: 100px;
-    padding: 9px 10px; 
+    padding: 9px 10px;
     text-align: center;
     border-radius: 10px;
     cursor: pointer;
-    font-size: 13px; 
+    font-size: 13px;
 }
+
 .add-more-btn:hover {
     color: white;
     background-color: #0069bf;
 }
 
-.remove-field{
+.remove-field {
     border: none !important;
     padding: 5px !important;
     color: red;
     cursor: pointer;
 }
-.remove-field:hover{
+
+.remove-field:hover {
     color: red;
 }
 
-.prvImg, .prvIcon{
+.prvImg,
+.prvIcon {
     width: 200px;
     height: 200px;
     margin: 10px;
@@ -173,7 +181,7 @@
     padding: 10px;
 }
 
-.Add-more{
+.Add-more {
     margin-left: 310px;
     margin-top: -15px;
     padding: 8px;
@@ -183,14 +191,15 @@
     font-size: 12px;
 }
 
-.others-title-field{
+.others-title-field {
     max-width: 250px !important;
 }
 
-.store-timing .body-title{
+.store-timing .body-title {
     margin-right: -30px;
 }
-.store-timing-day{
+
+.store-timing-day {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -200,24 +209,27 @@
     margin-left: 60px;
 }
 
-.store-timing-day{
+.store-timing-day {
     cursor: pointer;
 }
-.store-timing-time input{
+
+.store-timing-time input {
     font-size: 12px !important;
     padding: 10px !important;
     margin-bottom: 5px !important;
     cursor: pointer;
 }
+
 /* ______________ */
 
 
 /* ==========Add photos/Videos add form========= */
-.wg-box-wrapper{
+.wg-box-wrapper {
     padding: 0px !important;
     border: 0px !important;
 }
-.main-content-wrapper{
+
+.main-content-wrapper {
     display: flex !important;
     flex-wrap: wrap !important;
     padding: 0px !important;
@@ -227,15 +239,17 @@
     border-bottom-right-radius: 12px !important;
 
 }
-.all-forms{
+
+.all-forms {
     width: 80%;
 }
-.all-forms .wg-box-container{
+
+.all-forms .wg-box-container {
     border: 0px;
     box-shadow: none;
 }
 
-.ckEdit .ck .ck-reset .ck-editor .ck-rounded-corners{
+.ckEdit .ck .ck-reset .ck-editor .ck-rounded-corners {
     width: 100% !important;
 
 }
@@ -247,7 +261,8 @@
     padding: 10px;
     background-color: #fff;
     width: 100%;
-    box-sizing: border-box; /* Ensure padding and border are included in the element's total width and height */
+    box-sizing: border-box;
+    /* Ensure padding and border are included in the element's total width and height */
 }
 
 .ckEdit .ck-toolbar {
@@ -259,3 +274,8 @@
     box-sizing: border-box;
 }
 
+@media (max-width: 720px) {
+    .tab-content{
+        display: block;
+    }
+}

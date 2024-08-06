@@ -60,7 +60,7 @@ function UpdateStore() {
                                     <div className="main-content-inner" >
 
                                         {/* topside tabs */}
-                                        <div className="flex items-center flex-wrap tabs-wrapper">
+                                        <div className="flex items-center flex-wrap tabs-wrapper tab-content">
 
                                             <h3 onClick={() => handleTabClick('store_details')} style={activeTab === 'store_details' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
