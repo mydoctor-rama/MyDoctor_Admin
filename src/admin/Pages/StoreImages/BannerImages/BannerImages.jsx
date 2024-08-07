@@ -275,10 +275,10 @@ function BannerImages() {
                 accessorKey: 'cover_title',
                 header: 'Title',
             },
-            {
-                accessorKey: 'type',
-                header: 'Type',
-            },
+            // {
+            //     accessorKey: 'type',
+            //     header: 'Type',
+            // },
             {
                 accessorKey: 'created_by',
                 header: 'Created By',

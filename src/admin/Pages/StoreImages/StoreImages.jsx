@@ -12,6 +12,7 @@ import 'react-tabs/style/react-tabs.css';
 import './StoreImages.css'
 import CoverImages from './CoverImages/CoverImages'
 import BannerImages from './BannerImages/BannerImages';
+import GallaryImages from './GallaryImages/GallaryImages';
 function StoreImages() {
     const { isSidebar } = useContext(AdminSidebarContext);
 
@@ -31,7 +32,7 @@ function StoreImages() {
                                             <TabList>
                                                 <Tab>Cover Images</Tab>
                                                 <Tab>Banner Images</Tab>
-                                                <Tab>Gallary Images</Tab>
+                                                <Tab>Gallery Images</Tab>
                                                 <Tab>Logo</Tab>
                                             </TabList>
                                             <TabPanel>
@@ -41,7 +42,7 @@ function StoreImages() {
                                                 <BannerImages/>
                                             </TabPanel>
                                             <TabPanel>
-
+                                                <GallaryImages/>
                                             </TabPanel>
                                             <TabPanel>
 

@@ -53,6 +53,7 @@ const UpdateCategoryBanner = lazy(() => import('./admin/Pages/UpdateCategoryBann
 const StoreImages = lazy(() => import('./admin/Pages/StoreImages/StoreImages'))
 const AddCoverImage = lazy(() => import('./admin/Pages/StoreImages/CoverImages/AddCoverImage/AddCoverImage'))
 const AddStoreBannerImage =  lazy(() => import('./admin/Pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImage'))
+const AddStoreGallaryImage = lazy(()=> import('./admin/Pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImage'))
 
 function App() {
 	useEffect(() => {
@@ -259,6 +260,10 @@ function App() {
 				{
 					path: '/admin/store/banner/add/:uid',
 					element: <AddStoreBannerImage/>
+				},
+				{
+					path: '/admin/store/gallary/add/:uid',
+					element: <AddStoreGallaryImage/>
 				},
 				{
 					path: '/admin/category/update/:uid',
