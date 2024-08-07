@@ -67,7 +67,7 @@ const Login = () => {
 				<div className="login-right">
 					<div className="login-right-container">
 						<div className="login-logo">
-							<img src={`${frontEndBaseUrl}frontendAssets/brand_logo.png`} alt="logo" />
+							<img src={`${frontEndBaseUrl}adminAssets/images/logo.png`} alt="logo" />
 						</div>
 						<div className="login-center">
 							<h2>Welcome back Admin!</h2>

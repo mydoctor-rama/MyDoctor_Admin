@@ -345,7 +345,7 @@ const CategoryBannerImages = () => {
                                                 <h3>
                                                     <span style={{ marginRight: 40 }}><b>{/*bannerData.title*/}</b> Images Count : <b>{bannersImagesCount}</b></span>
                                                 </h3>
-                                                <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                                                     <Link to={`/admin/category/banner/add/${uid}`}>
                                                         <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                                             Add Banner Image

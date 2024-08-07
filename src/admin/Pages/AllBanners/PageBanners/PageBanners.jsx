@@ -340,7 +340,7 @@ function PageBanners() {
                     <h3>
                         <span style={{ marginRight: 40 }}>All Home Banner Count : <b>{bannersCount}</b></span>
                     </h3>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                         <Link to="/admin/banner/add">
                             <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                 Add Banners

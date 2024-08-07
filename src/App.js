@@ -3,11 +3,11 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext'
 import Loading from './Loading/Loading';
-
+import loadAssets from './utils/loadAssets';
 
 // Lazy loaded components for frontend
-import Feedback from './frontend/components/Feedback/Feedback';
-import UpdateStore from './admin/Pages/UpdateStore/UpdateStore';
+const Feedback = lazy(() => import('./frontend/components/Feedback/Feedback'));
+const UpdateStore = lazy(() => import('./admin/Pages/UpdateStore/UpdateStore'));
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
@@ -52,6 +52,10 @@ const CategoryBannerImages = lazy(()=> import('./admin/Pages/CategoryBannerImage
 const UpdateCategoryBanner = lazy(() => import('./admin/Pages/UpdateCategoryBanner/UpdateCategoryBanner'))
 
 function App() {
+	useEffect(() => {
+		const isAdmin = window.location.href.includes('admin');
+		loadAssets(isAdmin);
+	  }, []);
 	const [feedbackOn, setFeedbackOn] = useState(false);
 
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -73,7 +77,7 @@ function App() {
 		return (
 			<>
 				<Suspense fallback={<Loading />}>
-					<Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} />
+					{/* <Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} /> */}
 					<FrontendNavbar />
 					<Outlet />
 					<FrontendFooter />
