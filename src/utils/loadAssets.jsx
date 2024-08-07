@@ -34,8 +34,8 @@ const loadAssets = (isAdmin) => {
     const commonAssets = [
         'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css',
         // 'https://cdn.quilljs.com/1.3.6/quill.snow.css',
-        // `${baseUrl}js/jquery.min.js`,
-        // `${baseUrl}js/bootstrap.min.js`,
+        `${baseUrl}js/jquery.min.js`,
+        `${baseUrl}js/bootstrap.min.js`,
         // `${baseUrl}js/bootstrap-select.min.js`,
         // `${baseUrl}js/zoom.js`,
         // `${baseUrl}js/jvectormap-1.2.2.min.js`,

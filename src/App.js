@@ -14,11 +14,11 @@ const Home = lazy(() => import('./frontend/pages/Home/Home'));
 const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
 
-const HomeAllCategory = lazy(()=> import('./frontend/pages/Home/HomeAllCategory/HomeAllCategory'))
-const SubcategoryCardList = lazy(()=> import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
-const SubcategoryIconList = lazy(()=> import('./frontend/pages/SubcategoryIconList/SubcategoryIconList'))
-const StoresView = lazy(()=> import('./frontend/pages/StoresView/StoresView'))
-const StoreDetail = lazy(()=> import('./frontend/pages/StoreDetail/StoreDetail'))
+const HomeAllCategory = lazy(() => import('./frontend/pages/Home/HomeAllCategory/HomeAllCategory'))
+const SubcategoryCardList = lazy(() => import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
+const SubcategoryIconList = lazy(() => import('./frontend/pages/SubcategoryIconList/SubcategoryIconList'))
+const StoresView = lazy(() => import('./frontend/pages/StoresView/StoresView'))
+const StoreDetail = lazy(() => import('./frontend/pages/StoreDetail/StoreDetail'))
 const ProductService = lazy(() => import('./frontend/pages/ProductService/ProductService'))
 const OrderHistory = lazy(() => import('./frontend/pages/OrderHistory/OrderHistory'))
 const Notification = lazy(() => import('./frontend/pages/Notification/Notification'))
@@ -47,15 +47,18 @@ const AdminSetting = lazy(() => import('./admin/Pages/AdminSetting/AdminSetting'
 const BannerUpdate = lazy(() => import('./admin/Pages/BannerUpdate/BannerUpdate'))
 const AddBannerIamge = lazy(() => import('./admin/Pages/AddBannerIamge/AddBannerIamge'))
 const BannersImagesUpdate = lazy(() => import('./admin/Pages/BannersImagesUpdate/BannersImagesUpdate'))
-const AddCategoryBanner = lazy(()=>import('./admin/Pages/AddCategoryBanner/AddCategoryBanner'))
-const CategoryBannerImages = lazy(()=> import('./admin/Pages/CategoryBannerImages/CategoryBannerImages'))
+const AddCategoryBanner = lazy(() => import('./admin/Pages/AddCategoryBanner/AddCategoryBanner'))
+const CategoryBannerImages = lazy(() => import('./admin/Pages/CategoryBannerImages/CategoryBannerImages'))
 const UpdateCategoryBanner = lazy(() => import('./admin/Pages/UpdateCategoryBanner/UpdateCategoryBanner'))
+const StoreImages = lazy(() => import('./admin/Pages/StoreImages/StoreImages'))
+const AddCoverImage = lazy(() => import('./admin/Pages/StoreImages/CoverImages/AddCoverImage/AddCoverImage'))
+const AddStoreBannerImage =  lazy(() => import('./admin/Pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImage'))
 
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
 		loadAssets(isAdmin);
-	  }, []);
+	}, []);
 	const [feedbackOn, setFeedbackOn] = useState(false);
 
 	let currentUser = localStorage.getItem('userAuthToken')
@@ -246,6 +249,18 @@ function App() {
 					element: <NewCategory />,
 				},
 				{
+					path: '/admin/store/images/:uid',
+					element: <StoreImages />
+				},
+				{
+					path: '/admin/store/cover/add/:uid',
+					element: <AddCoverImage/>
+				},
+				{
+					path: '/admin/store/banner/add/:uid',
+					element: <AddStoreBannerImage/>
+				},
+				{
 					path: '/admin/category/update/:uid',
 					element: <CategoryUpdate />,
 				},
@@ -279,15 +294,15 @@ function App() {
 				},
 				{
 					path: '/admin/category/banner/add',
-					element: <AddCategoryBanner/>
+					element: <AddCategoryBanner />
 				},
 				{
 					path: '/admin/category/banner/add/:uid',
-					element: <AddCategoryBanner/>
+					element: <AddCategoryBanner />
 				},
 				{
 					path: '/admin/category/banner/image/update/:uid',
-					element: <UpdateCategoryBanner/>
+					element: <UpdateCategoryBanner />
 				}
 			],
 		},
