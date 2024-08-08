@@ -275,7 +275,7 @@ function StoreList() {
 			},
 			{
 				accessorKey: 'uid',
-				header: 'Images',
+				header: 'Store Images',
 				Cell: ({ cell }) => {
 					return (
 						<>

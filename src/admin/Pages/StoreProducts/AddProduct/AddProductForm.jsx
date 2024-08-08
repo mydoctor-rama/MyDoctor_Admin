@@ -1,9 +1,11 @@
-import React, { useState, useContext, useRef } from 'react';
+import React, { useState, useContext, useRef, useEffect } from 'react';
 import useOutsideClickListener from '../../../customhook/useOutsideClickListener';
 import useArrowKeyDisable from '../../../customhook/useArrowKeyDisable';
 import './AddProduct.css'
 import { useParams } from 'react-router-dom';
 import { AiOutlineClose } from "react-icons/ai";
+import { config } from '../../../../config';
+
 
 function AddProductForm() {
     const { uid } = useParams();
@@ -23,7 +25,29 @@ function AddProductForm() {
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
 
+    const getKeywords = async () =>{
 
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setKeywordList(result.data); // Assuming response.data is the correct structure
+            //console.log(result.data)
+        
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    }
 
     // Keywords fields
     const filteredKeywordList = keywordList.length > 0 ? keywordList.filter(item =>
@@ -52,6 +76,9 @@ function AddProductForm() {
     useArrowKeyDisable(inputRef2);
     useArrowKeyDisable(inputRef3);
 
+    // useEffect(()=>{
+    //     getKeywords()
+    // },[])
 
     return (
         <>
