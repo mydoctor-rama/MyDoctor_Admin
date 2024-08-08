@@ -6,14 +6,11 @@ import { AiOutlineClose } from "react-icons/ai";
 
 
 function StoreProductsAddForm() {
-
-    const ProductCategoryMenuRef = useRef(null);
     const KeywordsMenuRef = useRef(null);
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
     const inputRef3 = useRef(null);
 
-    const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
     const [isOpenKeywordList, setIsOpenKeywordList] = useState(false);
 
     const [productName, setProductName] = useState('');
@@ -22,25 +19,14 @@ function StoreProductsAddForm() {
     const [discount, setDiscount] = useState();
     const [sellingPrice, setSellingPrice] = useState();
 
-    const [selectedCategories, setSelectedCategories] = useState('Select category');
-    const [searchCategories, setSearchCategories] = useState('');
-    const [categoriesList, setCategoriesList] = useState([]);
+  
 
     const [searchKeyword, setSearchKeyword] = useState('');
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
 
 
-    // Select Category fields
-    const filteredCategoriesList = categoriesList.filter(item =>
-        item.name.toLowerCase().includes(searchCategories.toLowerCase())
-    );
-    const handleFilteredCategoriesList = (itemName, itemUid) => {
-        setSelectedCategories(itemName);
-        setIsOpenCategoriesList(false);
-    };
-    // ________
-
+   
     // Keywords fields
     const filteredKeywordList = keywordList.length > 0 ? keywordList.filter(item =>
         item.name.toLowerCase().includes(searchKeyword.toLowerCase())
@@ -61,10 +47,7 @@ function StoreProductsAddForm() {
     };
     // ________
 
-    // custom hooks
-    useOutsideClickListener(ProductCategoryMenuRef, () => {
-        setIsOpenCategoriesList(false);
-    });
+    
     useOutsideClickListener(KeywordsMenuRef, () => {
         setIsOpenKeywordList(false);
     });
@@ -76,35 +59,13 @@ function StoreProductsAddForm() {
 
     return (
         <>
-            <div className="wg-box wg-box-container">
-                <form className="form-new-product form-style-1" >
+            <div className="wg-box wg-box-container ">
+                <form className="form-new-product form-style-1 " >
 
                     <fieldset>
                         <div className="body-title">Product/Service Name: <span class="tf-color-1">*</span> </div>
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e)=>setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
-                    {/*<fieldset className="category">
-                        <div className="body-title">Select Product/Service Category: <span class="tf-color-1">*</span></div>
-                        <div className="custom-select-container" ref={ProductCategoryMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
-                                <span>{selectedCategories} ⮟</span>
-                            </div>
-                            {isOpenCategoriesList && (
-                                <div className="custom-dropdown-menu">
-                                    <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchCategories} onChange={(e)=>setSearchCategories(e.target.value)} className="custom-search-input" />
-                                    </div>
-                                    <ul className="custom-dropdown-list">
-                                        {filteredCategoriesList.map((item) => (
-                                            <li key={item.uid} onClick={() => handleFilteredCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
-                                                <span>{item.name}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
-                    </fieldset> */}
 
                     <fieldset className="name">
                         <div className="body-title">Select Keywords: </div>

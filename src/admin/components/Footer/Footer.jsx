@@ -9,9 +9,8 @@ function Footer() {
         <>
             {/* bottom-page */}
             <div className="bottom-page">
-                <div className="body-text">Copyright © 2024 Remos. Developed with</div>
-                <CiHeart className="heart-icon"/>
-                <div className="body-text">by <Link to="">Quanutm Brize </Link> All rights reserved.</div>
+                {/* <CiHeart className="heart-icon"/> */}
+                <div className="body-text">Copyright © 2024 <Link to="">Quanutm Brize </Link> All rights reserved.</div>
             </div>
 
         </>

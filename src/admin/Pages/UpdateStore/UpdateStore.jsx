@@ -77,11 +77,11 @@ function UpdateStore() {
                                                     <i className="icon-camera"></i>
                                                 </span> Add Photos / Videos
                                             </h3> */}
-                                            <h3 onClick={() => handleTabClick('Store_products_add_Form')} style={activeTab === 'Store_products_add_Form' ? activeTabStyle : inactiveTabStyle}>
+                                            {/* <h3 onClick={() => handleTabClick('Store_products_add_Form')} style={activeTab === 'Store_products_add_Form' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-box"></i>
                                                 </span> Add Products / Services
-                                            </h3>
+                                            </h3> */}
                                             <h3 onClick={() => handleTabClick('Store_offers_add_Form')} style={activeTab === 'Store_offers_add_Form' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-tag"></i>
@@ -104,7 +104,7 @@ function UpdateStore() {
                                         {activeTab === 'store_details' && <StoreDetailsForm />}
                                         {activeTab === 'contact_details' && <ContactDetailsForm />}
                                         {/* {activeTab === 'Store_photos_add_Form' && <StorePhotosVideosAddForm />} */}
-                                        {activeTab === 'Store_products_add_Form' && <StoreProductsAddForm />}
+                                        {/* {activeTab === 'Store_products_add_Form' && <StoreProductsAddForm />} */}
                                         {activeTab === 'Store_offers_add_Form' && <StoreOffersAddForm />}
                                         {activeTab === 'Store_seo_details_Form' && <StoreSEODetailsForm />}
                                         {activeTab === 'Store_filters' && <AddFilterForm />}

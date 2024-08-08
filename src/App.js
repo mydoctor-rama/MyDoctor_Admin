@@ -52,9 +52,12 @@ const CategoryBannerImages = lazy(() => import('./admin/Pages/CategoryBannerImag
 const UpdateCategoryBanner = lazy(() => import('./admin/Pages/UpdateCategoryBanner/UpdateCategoryBanner'))
 const StoreImages = lazy(() => import('./admin/Pages/StoreImages/StoreImages'))
 const AddCoverImage = lazy(() => import('./admin/Pages/StoreImages/CoverImages/AddCoverImage/AddCoverImage'))
-const AddStoreBannerImage =  lazy(() => import('./admin/Pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImage'))
-const AddStoreGallaryImage = lazy(()=> import('./admin/Pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImage'))
-const AddLogo = lazy(()=>import('./admin/Pages/StoreImages/LogoImage/AddLogo/AddLogo'))
+const AddStoreBannerImage = lazy(() => import('./admin/Pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImage'))
+const AddStoreGallaryImage = lazy(() => import('./admin/Pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImage'))
+const AddLogo = lazy(() => import('./admin/Pages/StoreImages/LogoImage/AddLogo/AddLogo'))
+const StoreProducts = lazy(() =>import('./admin/Pages/StoreProducts/StoreProducts'))
+const AddProduct = lazy(()=> import('./admin/Pages/StoreProducts/AddProduct/AddProduct'))
+
 
 function App() {
 	useEffect(() => {
@@ -255,20 +258,28 @@ function App() {
 					element: <StoreImages />
 				},
 				{
+					path: '/admin/store/product/add/:uid',
+					element: <AddProduct/>
+				},
+				{
+					path: '/admin/store/products/:uid',
+					element: <StoreProducts/>
+				},
+				{
 					path: '/admin/store/cover/add/:uid',
-					element: <AddCoverImage/>
+					element: <AddCoverImage />
 				},
 				{
 					path: '/admin/store/logo/add/:uid',
-					element: <AddLogo/>
+					element: <AddLogo />
 				},
 				{
 					path: '/admin/store/banner/add/:uid',
-					element: <AddStoreBannerImage/>
+					element: <AddStoreBannerImage />
 				},
 				{
 					path: '/admin/store/gallary/add/:uid',
-					element: <AddStoreGallaryImage/>
+					element: <AddStoreGallaryImage />
 				},
 				{
 					path: '/admin/category/update/:uid',
