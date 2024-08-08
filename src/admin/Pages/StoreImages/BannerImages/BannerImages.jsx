@@ -271,10 +271,10 @@ function BannerImages() {
                     );
                 },
             },
-            {
-                accessorKey: 'cover_title',
-                header: 'Title',
-            },
+            // {
+            //     accessorKey: 'cover_title',
+            //     header: 'Title',
+            // },
             // {
             //     accessorKey: 'type',
             //     header: 'Type',

@@ -13,9 +13,16 @@ import './StoreImages.css'
 import CoverImages from './CoverImages/CoverImages'
 import BannerImages from './BannerImages/BannerImages';
 import GallaryImages from './GallaryImages/GallaryImages';
+import LogoImage from './LogoImage/LogoImage';
+import { useLocation } from 'react-router-dom';
+
 function StoreImages() {
     const { isSidebar } = useContext(AdminSidebarContext);
-
+    const useQuery = () => {
+        return new URLSearchParams(useLocation().search);
+    }
+    const query = useQuery();
+    const defaultTab = parseInt(query.get('tab')) || 0;
 
     return (
         <>
@@ -28,7 +35,7 @@ function StoreImages() {
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
-                                        <Tabs>
+                                        <Tabs defaultIndex={defaultTab}>
                                             <TabList>
                                                 <Tab>Cover Images</Tab>
                                                 <Tab>Banner Images</Tab>
@@ -36,16 +43,16 @@ function StoreImages() {
                                                 <Tab>Logo</Tab>
                                             </TabList>
                                             <TabPanel>
-                                                <CoverImages/>
+                                                <CoverImages />
                                             </TabPanel>
                                             <TabPanel>
-                                                <BannerImages/>
+                                                <BannerImages />
                                             </TabPanel>
                                             <TabPanel>
-                                                <GallaryImages/>
+                                                <GallaryImages />
                                             </TabPanel>
                                             <TabPanel>
-
+                                                <LogoImage />
                                             </TabPanel>
                                         </Tabs>
 

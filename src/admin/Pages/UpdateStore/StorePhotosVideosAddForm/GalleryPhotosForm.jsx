@@ -82,7 +82,7 @@ function GalleryPhotosForm() {
             };
 
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store/galary/add/${selectedStore}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/gallery/add/${selectedStore}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

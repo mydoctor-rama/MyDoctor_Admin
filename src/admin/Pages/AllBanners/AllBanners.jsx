@@ -12,9 +12,15 @@ import 'react-tabs/style/react-tabs.css';
 import './AllBanners.css'
 import PageBanners from './PageBanners/PageBanners'
 import CategoryBanners from './CategoryBanners/CategoryBanners'
+import { useLocation } from 'react-router-dom';
+
 function AllBanners() {
 	const { isSidebar } = useContext(AdminSidebarContext);
-
+	const useQuery = () => {
+        return new URLSearchParams(useLocation().search);
+    }
+    const query = useQuery();
+    const defaultTab = parseInt(query.get('tab')) || 0;
 
 	return (
 		<>
@@ -27,7 +33,7 @@ function AllBanners() {
 							<div className="section-content-right">
 								<div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
 									<div className="main-content-inner">
-										<Tabs>
+										<Tabs defaultIndex={defaultTab}>
 											<TabList>
 												<Tab>Home Banners</Tab>
 												<Tab>Category Banners</Tab>

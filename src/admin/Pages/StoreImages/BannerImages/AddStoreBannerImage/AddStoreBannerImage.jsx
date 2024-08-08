@@ -63,7 +63,7 @@ function AddStoreBannerImage() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
-                    navigate(`/admin/store/images/${uid}`);
+                    navigate(`/admin/store/images/${uid}?tab=1`);
                     resetForm();
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });

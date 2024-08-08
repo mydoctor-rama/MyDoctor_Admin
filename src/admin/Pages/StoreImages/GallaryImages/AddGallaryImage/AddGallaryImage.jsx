@@ -15,7 +15,6 @@ function AddGallaryImage() {
     const [images, setImages] = useState([]);
 
     const maxNumber = 69;
-
     const {uid} = useParams()
     const navigate = useNavigate();
 
@@ -33,7 +32,7 @@ function AddGallaryImage() {
 
 
         if (images.length === 0) {
-            toast.error('Please select galary images', { position: 'top-center' });
+            toast.error('Please select gallery images', { position: 'top-center' });
         } else {
             const imgArr = await Promise.all(images.map(async (img) => {
                 const base64String = await readFileAsBase64(img.file);
@@ -47,7 +46,7 @@ function AddGallaryImage() {
             };
 
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store/galary/add/${uid}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/gallery/add/${uid}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -62,7 +61,7 @@ function AddGallaryImage() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
-                    navigate(`/admin/store/images/${uid}`);
+                    navigate(`/admin/store/images/${uid}?tab=2`);
                     resetForm();
                 } else {
                     toast.error('Error uploading galary', { position: 'top-center' });

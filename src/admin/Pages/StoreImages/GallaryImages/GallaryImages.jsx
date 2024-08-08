@@ -85,7 +85,7 @@ function GallaryImages() {
     };
 
     const getBanners = async (status, dates) => {
-        let params = '?type=galary';
+        let params = '?type=gallery';
         if (status !== 'all') {
             params += `&status=${status}`;
         }
@@ -271,10 +271,10 @@ function GallaryImages() {
                     );
                 },
             },
-            {
-                accessorKey: 'cover_title',
-                header: 'Title',
-            },
+            // {
+            //     accessorKey: 'cover_title',
+            //     header: 'Title',
+            // },
             // {
             //     accessorKey: 'type',
             //     header: 'Type',

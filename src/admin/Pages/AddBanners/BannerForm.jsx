@@ -105,7 +105,7 @@ function BannerForm() {
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
                     resetForm();
-                    navigate('/admin/banner/list');
+                    navigate('/admin/banner/list?tab=0');
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

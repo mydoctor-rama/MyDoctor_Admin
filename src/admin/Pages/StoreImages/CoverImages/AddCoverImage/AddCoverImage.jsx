@@ -93,7 +93,7 @@ function AddCoverImage() {
                         position: 'top-center',
                     });
                     resetForm();
-                    navigate(`/admin/store/images/${uid}`);
+                    navigate(`/admin/store/images/${uid}?tab=0`);
                 }
             }
 
