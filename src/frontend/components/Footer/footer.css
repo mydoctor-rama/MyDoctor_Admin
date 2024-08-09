@@ -1,6 +1,4 @@
 .footer_container {
-  padding: 20px 0;
-  padding-bottom: 30px;
   width: 100%;
   position: relative;
   background-color: var(--gray-color);
@@ -25,7 +23,7 @@
 
 .brand_info {
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: center;
 }
 
@@ -38,17 +36,20 @@
 .brand_img img {
   width: 65px;
   height: auto;
+  margin-top: 10px;
 }
 
 .brand_details .brand_name {
   color: var(--white-color) !important;
-  font-size: 2.3rem;
-  font-family: 'Poppins';
+  font-family: "Poppins";
+  font-size: 23px;
+  font-weight: 600;
+  margin-bottom: 0px;
 }
 
 .brand_details .brand_Location {
   color: var(--white-color) !important;
-  font-size: 1rem;
+  font-size: 12px;
   font-weight: 300 !important;
 }
 
@@ -64,6 +65,7 @@
 
 .footer_links li a {
   font-weight: 300 !important;
+  font-size: 12px;
   color: white;
   text-decoration: none;
   cursor: pointer;
@@ -91,20 +93,30 @@
 
 .footer_social_links p {
   color: var(--white-color);
-  font-size: 0.9rem;
+  font-size: 10px;
   font-weight: 200;
   word-spacing: 2px;
-  font-family: 'Poppins';
+  font-family: "Poppins";
 }
 
-
-
 /* Responsiveness */
+@media screen and (min-width: 768px) {
+  .footer_container {
+      padding: 25px;
+  }
+
+  .brand_details .brand_name {
+    margin-left: 0px;
+  }
+}
 @media screen and (max-width: 768px) {
+  .footer_container {
+    padding-bottom: 92px;
+  }
   .footer_links {
     display: none;
   }
-  .social .desktop_only_position{
+  .social .desktop_only_position {
     display: none;
   }
 }
@@ -123,28 +135,31 @@
     display: flex;
     flex-direction: column;
   }
-
   .brand_info {
-    margin-bottom: 10px;
+    margin-top: 10px;
   }
 
   .brand_img {
     width: 45px;
     height: 45px;
+    margin-top: 5px;
   }
-
+  
   .brand_img img {
-    width: 45px;
+    margin-top: 0px;
+    width: 55px;
   }
 
   .brand_details .brand_name {
     font-size: 1.5rem;
     margin-bottom: -3px;
+    padding-top: 0px;
   }
 
   .brand_details .brand_Location {
-    font-size: .8rem;
+    font-size: 0.8rem;
     font-weight: 300 !important;
+    margin-left: 5px;
   }
 
   .footer_links li {
@@ -157,16 +172,18 @@
   }
 
   .social img {
-    width: 27px;
-    height: 27px;
+    width: 35px;
+    height: 35px;
     cursor: pointer;
+    margin-top: 5px;
+    margin-bottom: 10px;
   }
+
 
   .footer_social_links {
     margin-top: 10px;
     margin-bottom: -16px;
   }
-
 }
 
 @media all and (min-width: 425px) {
