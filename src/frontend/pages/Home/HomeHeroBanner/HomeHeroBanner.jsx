@@ -1,5 +1,5 @@
 import React from 'react';
-import "./HomeBanner.css";
+import "./HomeHeroBanner.css";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Carousel } from 'react-responsive-carousel';
 
@@ -21,7 +21,7 @@ const images = [
     }
 ];
 
-const HomeBanner = () => {
+const HomeHeroBanner = () => {
     return (
         <>
             <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false}>
@@ -35,4 +35,4 @@ const HomeBanner = () => {
     );
 }
 
-export default HomeBanner;
+export default HomeHeroBanner;
