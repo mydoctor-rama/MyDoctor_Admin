@@ -15,15 +15,15 @@ function CategoryUpdateForm() {
     const [isActive, setIsActive] = useState(1);
     const [isNewTag, setIsNewTag] = useState(1);
     const [file, setFile] = useState(null);
-    const [bannerfile, setBannerFile] = useState(null);
+    // const [bannerfile, setBannerFile] = useState(null);
     const [preview, setPreview] = useState(null);
-    const [bannerPreview, setBannerPreview] = useState(null);
+    // const [bannerPreview, setBannerPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
     const [metaTitle, setMetaTitle] = useState('');
     const [metaDesc, setMetaDesc] = useState('');
     const [newTagText, setNewTagText] = useState('');
     const fileInputRef = useRef(null);
-    const fileBannerInputRef = useRef(null);
+    // const fileBannerInputRef = useRef(null);
     const listTypeMenuRef = useRef(null);
     const [selectedListType, setSelectedListType] = useState('Select Category List Type');
     const [selectedListTypeList, setSelectedListTypeList] = useState([]);
@@ -59,7 +59,7 @@ function CategoryUpdateForm() {
                 setMetaDesc(category.meta_description)
                 setNewTagText(category.new_tag_text)
                 setSelectedListType(category.list_type)
-                setBannerPreview(category.banner_path ? `${config.backEndBaseUrl}${category.banner_path}` : null)
+                // setBannerPreview(category.banner_path ? `${config.backEndBaseUrl}${category.banner_path}` : null)
                 console.log(result)
             } else {
                 console.log(result)
@@ -99,10 +99,10 @@ function CategoryUpdateForm() {
                 jsonData.file = fileData
             }
 
-            if(bannerfile) {
-                 const bannerFileData = await readFileAsBase64(bannerfile);
-                 jsonData.bannerfile = bannerFileData
-            }
+            // if(bannerfile) {
+            //      const bannerFileData = await readFileAsBase64(bannerfile);
+            //      jsonData.bannerfile = bannerFileData
+            // }
             // Send the request
             const response = await fetch(`${config.backEndBaseUrl}api/category/update/${uid}`, {
                 method: 'PUT',
@@ -169,20 +169,20 @@ function CategoryUpdateForm() {
         }
     };
 
-    const handleBannerFileChange = (e) => {
-        const selectedFile = e.target.files[0];
-        setBannerFile(selectedFile);
+    // const handleBannerFileChange = (e) => {
+    //     const selectedFile = e.target.files[0];
+    //     setBannerFile(selectedFile);
 
-        if (selectedFile) {
-            const fileReader = new FileReader();
-            fileReader.onloadend = () => {
-                setBannerPreview(fileReader.result);
-            };
-            fileReader.readAsDataURL(selectedFile);
-        } else {
-            setBannerPreview(null);
-        }
-    }
+    //     if (selectedFile) {
+    //         const fileReader = new FileReader();
+    //         fileReader.onloadend = () => {
+    //             setBannerPreview(fileReader.result);
+    //         };
+    //         fileReader.readAsDataURL(selectedFile);
+    //     } else {
+    //         setBannerPreview(null);
+    //     }
+    // }
 
     const handleIsActiveCheckboxChange = () => {
         setIsActive(isActive == 1 ? 0 : 1);
@@ -236,7 +236,7 @@ function CategoryUpdateForm() {
                     </fieldset>
 
 
-                    <fieldset>
+                    {/* <fieldset>
                         <div className="body-title">Upload Banner <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
@@ -255,7 +255,7 @@ function CategoryUpdateForm() {
                                 </label>
                             </div>
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
 
                     <fieldset className="name">

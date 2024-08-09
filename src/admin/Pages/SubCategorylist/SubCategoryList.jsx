@@ -26,6 +26,7 @@ function SubCategoryList() {
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
 	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+	const [parentName, setParentName] = useState('All')
 
 	const handleDelete = (uid) => {
 		confirmAlert({
@@ -96,6 +97,7 @@ function SubCategoryList() {
 					});
 				}
 			}
+			setParentName(uid ? categoryList[0].parent_name : 'All')
 			// console.log(categoryList);
 			setCategoryList(categoryList)
 			setSubCategoryCount(categoryList.length);
@@ -397,7 +399,7 @@ function SubCategoryList() {
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap gap20 mb-27">
 												<h3>
-													<span style={{ marginRight: 40 }}>All Sub-category Count : <b>{subCategoryCount}</b></span>
+													<span style={{ marginRight: 40 }}>{parentName} Sub-category Count : <b>{subCategoryCount}</b></span>
 												</h3>
 												<div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
 													<Link to={`/admin/sub-category/add${uid ? '/'+ uid : ''}`}>

@@ -194,7 +194,7 @@ function CategoryForm() {
 
 
                     <fieldset className="name">
-                        <div className="body-title">Category List Type: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Backgroung Image Pattern: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={listTypeMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenListType(!isOpenListType)}>
                                 <span>{selectedListType}</span>
