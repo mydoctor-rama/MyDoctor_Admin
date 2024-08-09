@@ -11,7 +11,6 @@ import SaveCard from "../../components/SaveCard/SaveCard";
 function Home() {
 
 
-
     return (
         <div className='homeCon'>
             <Navbar />

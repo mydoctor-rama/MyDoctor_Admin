@@ -86,13 +86,13 @@ function Navbar() {
 						<ul className="nav__list">
 							<li className="nav__item">
 								<NavLink to="/" className="nav__link">
-									<img src={home} className="nav_logo" alt='nav_logo'/>
+									<img src={home} className="nav_logo home_logo" alt='nav_logo'/>
 									<span>Home</span>
 								</NavLink>
 							</li>
 							<li className="nav__item">
 								<NavLink to="/notifications" className="nav__link">
-									<img src={notification} className="nav_logo"  alt='nav_logo'/>
+									<img src={notification} className="nav_logo notification_logo"  alt='nav_logo'/>
 									<div className='Notification'>
 										<span>Notification</span>
 									</div>

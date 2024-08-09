@@ -29,7 +29,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 .brand > span {
   font-size: 2.5rem;
@@ -37,7 +37,6 @@
   margin-left: 15px;
   color: var(--black-color);
 }
-
 
 .desktop_navbar .brand_logo {
   width: 50px;
@@ -50,10 +49,11 @@
   align-items: center;
   justify-content: center;
   margin: 0 10px;
+  cursor: pointer;
 }
 
 .nav__list .nav__item span {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   margin-left: 4.5rem;
   color: var(--black-color);
   font-size: 2rem;
@@ -83,7 +83,7 @@
 .contact_btn button {
   padding: 8px 12px;
   color: var(--red-color);
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   border: 1px solid var(--red-color);
   border-radius: 9px;
   font-size: 1.2rem;
@@ -114,13 +114,13 @@
 }
 
 .desktop_navbar .nav__item .nav__link.active {
-    color: #ff0000; 
-    text-decoration: underline !important; 
+  color: #ff0000;
+  text-decoration: underline !important;
 }
 
 /* Desktop navbar responsiveness  */
 @media (max-width: 768px) {
-  .desktop_navbar{
+  .desktop_navbar {
     display: none;
   }
 }
@@ -129,7 +129,37 @@
   .mob_only {
     display: none;
   }
+
+  .desktop_navbar {
+    height: 75px;
+    margin: 0 auto;
+  }
+
+  .brand > span {
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+
+  .desktop_navbar .nav__list {
+    padding-left: 0px;
+  }
+
+  .nav__list .nav__item span {
+    margin: 2rem;
+    font-size: 1.4rem;
+  }
+
+  .contact_btn button {
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .profile_img {
+    width: 45px;
+    height: 45px;
+  }
 }
+
 @media (max-width: 425px) {
   .nav__link span {
     font-size: 10px !important;
@@ -161,11 +191,13 @@
     right: 0;
     margin: 0 auto;
     padding: 8px 0;
+    box-shadow: 0 0 20px rgba(46, 46, 46, 0.147);
   }
   .nav__list {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 0px 15px;
   }
   .nav__link {
     color: var(--black-color);
@@ -181,6 +213,15 @@
     cursor: pointer;
   }
 
+  .home_logo {
+    width: 33px;
+  }
+  .notification_logo {
+    width: 40px;
+    height: 40px;
+    margin-bottom: -13px;
+  }
+
   .Notification .notify_num {
     top: -28px;
     right: 10px;
@@ -190,7 +231,7 @@
   }
 }
 @media (min-width: 768px) {
-  .mobile_navbar span{
+  .mobile_navbar span {
     display: none;
   }
 }
