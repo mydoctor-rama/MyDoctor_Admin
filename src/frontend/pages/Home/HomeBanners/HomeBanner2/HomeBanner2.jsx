@@ -1,9 +1,9 @@
 import React from 'react';
 import './HomeBanner2.css';
-import HomeBannerOne from "../../../components/Assets/Images/HomeBanner2.png";
-import HomeBannerTwo from "../../../components/Assets/Images/HomeBanner2_2.png";
-import HomeBannerThree from "../../../components/Assets/Images/HomeBanner2_3.png";
-import HomeBannerFour from "../../../components/Assets/Images/HomeBanner2_4.png";
+import HomeBannerOne from "../../../../components/Assets/Images/HomeBanner2.png";
+import HomeBannerTwo from "../../../../components/Assets/Images/HomeBanner2_2.png";
+import HomeBannerThree from "../../../../components/Assets/Images/HomeBanner2_3.png";
+import HomeBannerFour from "../../../../components/Assets/Images/HomeBanner2_4.png";
 
 const banners = [
     {

@@ -3,7 +3,7 @@ import "./HomeHeroBanner.css";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Carousel } from 'react-responsive-carousel';
 
-import Home_banner from "../../../components/Assets/Images/Home_banner.png";
+import Home_banner from "../../../../components/Assets/Images/Home_banner.png";
 
 
 const images = [
