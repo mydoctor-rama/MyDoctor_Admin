@@ -6,7 +6,7 @@ const EnquiryCard = ({ title }) => {
   return (
     <div className='enquiry-card'>
       <div className="card">
-        <h5>{title ? title : "Are u Looking for a AC Store"}</h5>
+        <h5>{title ? title : "Are u Looking for a AC Store?"}</h5>
         <form >
           <input className='input-area' type="text" placeholder='Enter your Name' />
           <input className='input-area' type="number" placeholder='Enter your Phone' />

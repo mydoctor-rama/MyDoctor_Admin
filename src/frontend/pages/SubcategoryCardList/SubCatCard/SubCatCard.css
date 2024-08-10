@@ -2,6 +2,7 @@
     width: auto;
     position: relative;
     border-radius: 20px;
+    box-shadow: 0 5px 5px rgba(148, 148, 148, 0.863);
 }
 .Sub-Cat-Card img{
     width: 100%;
@@ -12,9 +13,14 @@
     width: 90%;
     margin: 0 10px;
     position: absolute;
-    bottom: 10px;
+    bottom: 7px;
     border-radius: 20px;
     padding: 3px 8px;
     background: #6D6D6DB2;
     color: #fff;
+}
+.Sub-Cat-Card .detail .title{
+    margin-bottom: 0px;
+    text-align: center;
+    font-size: 18px;
 }

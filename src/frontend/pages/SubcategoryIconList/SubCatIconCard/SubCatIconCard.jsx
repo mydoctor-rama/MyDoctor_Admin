@@ -10,10 +10,10 @@ const SubCatIconCard = ({ image, name, sub_category }) => {
     <Link to={"/stores/view/:id"} className='Sub-Cat-Icon-Card'>
       <div className="box-left card-box">
         <img src={image} alt="" />
-        <p>{name}</p>
+        <p className='card-box-title'>{name}</p>
       </div>
       <div className="box-right card-box">
-        <p>{sub_category > 0 ? sub_category : ""}</p>
+        <p className='card-box-num'>{sub_category > 0 ? sub_category : ""}</p>
         <img src={arrow} alt="" />
       </div>
     </Link>

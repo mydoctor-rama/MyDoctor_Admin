@@ -14,7 +14,7 @@ const MobileHeader = ({ title }) => {
     <div className='mob_header'>
       <div className="header-left">
         <img onClick={() => goBack()} src={arrow_back} alt="" />
-        <h3>{title ? title : "Category"}</h3>
+        <h3 className='header-left-title'>{title ? title : "Category"}</h3>
       </div>
       <div className="header-right">
         <img src={share} alt="" />

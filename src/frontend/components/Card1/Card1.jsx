@@ -41,15 +41,15 @@ const Card1 = ({ image, id }) => {
         <div className="save-icon"><CiHeart/></div>
       </div>
       <div className="card-details">
-        <p><FaEye />624323 views</p>
+        <p className='bottom_dets'><FaEye />624323 views</p>
         <span></span>
-        <p>20 calls</p>
+        <p className='bottom_dets'>20 calls</p>
         <span></span>
-        <p>18 chats</p>
+        <p className='bottom_dets'>18 chats</p>
         <span></span>
-        <p>12 orders</p>
+        <p className='bottom_dets'>12 orders</p>
         <span></span>
-        <p>12 enquiry</p>
+        <p className='bottom_dets'>12 enquiry</p>
       </div>
     </div>
 
