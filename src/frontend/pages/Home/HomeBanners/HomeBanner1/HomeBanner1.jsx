@@ -1,6 +1,6 @@
 import React from 'react';
 import './HomeBanner1.css';
-import HomeBannerOne from "../../../components/Assets/Images/HomeBanner1.png";
+import HomeBannerOne from "../../../../components/Assets/Images/HomeBanner1.png";
 
 const banners = [
     {
