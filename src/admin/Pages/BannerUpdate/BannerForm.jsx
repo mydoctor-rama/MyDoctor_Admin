@@ -20,45 +20,53 @@ function BannerForm() {
     const positionMenuRef = useRef(null);
     const navigate = useNavigate();
     const { uid } = useParams();
+    const [isLoading, setIsLoading] = useState(false)
 
     const getBanner = async () => {
         try {
-			const response = await fetch(`${config.backEndBaseUrl}api/banner/${uid}`, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				method: 'GET',
-			});
+            const response = await fetch(`${config.backEndBaseUrl}api/banner/${uid}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
 
-			const result = await response.json();
-			if (!result.status) {
-				throw new Error(`Error: ${result.message}`);
-			} else {
-				setSelectedType(result.data.type)
+            const result = await response.json();
+            if (!result.status) {
+                throw new Error(`Error: ${result.message}`);
+            } else {
+                setSelectedType(result.data.type)
                 setSelectedBannerPos(result.data.position)
                 setIsActive(result.data.status)
                 setBannerTitle(result.data.title)
-			}
-		} catch (error) {
-			console.error('Fetching categories failed', error);
-		}
+            }
+        } catch (error) {
+            console.error('Fetching categories failed', error);
+        }
 
     }
 
 
     const updateBanner = async (event) => {
         event.preventDefault();
+        setIsLoading(true);
         if (bannerName === '') {
             toast.error('Please add a banner title', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (selectedType === 'Select Banner Types') {
             toast.error('Please select a banner type', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (selectedBannerPos === 'Select Banner Position') {
             toast.error('Please select a banner position', { position: 'top-center' });
-        }  else {
+            setIsLoading(false);
+            return;
+        } else {
 
             const bannerData = {
                 title: bannerName,
@@ -90,6 +98,8 @@ function BannerForm() {
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally {
+                setIsLoading(false);
             }
         }
     };
@@ -181,7 +191,7 @@ function BannerForm() {
                     </fieldset>
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10">Save</button>
+                        <button type="submit" className="tf-button w208 h10" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

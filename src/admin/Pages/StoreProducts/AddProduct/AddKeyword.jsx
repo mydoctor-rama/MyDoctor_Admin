@@ -7,6 +7,7 @@ import 'react-toastify/dist/ReactToastify.css';
 function AddKeyword() {
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
+    const [isLoading, setIsLoading] = useState(false)
 
     const getKeywords = async () =>{
 
@@ -38,6 +39,7 @@ function AddKeyword() {
     }, []);
 
     const addKeyword = async () => {
+        setIsLoading(true);
         try {
             let jsonData = {
                 keyword: keywordInput,
@@ -81,6 +83,8 @@ function AddKeyword() {
 
         } catch (error) {
             console.error('Error adding data:', error);
+        }finally {
+            setIsLoading(false);
         }
     };
 
@@ -124,7 +128,7 @@ function AddKeyword() {
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
                                 <input type="text" placeholder="Enter keyword" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
-                                <button type="button" className="add-more-btn btn-success" onClick={addKeyword}>Add</button>
+                                <button type="button" className="add-more-btn btn-success" onClick={addKeyword} disabled={isLoading}>{isLoading ? 'Saving...' : 'Add'}</button>
                             </div>
                             <div className="selected_categories">
                                 {keywords.map((keyword, index) => (

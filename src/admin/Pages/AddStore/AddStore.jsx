@@ -3,6 +3,7 @@ import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import StoreDetailsForm from './StoreDetailsForm';
+import './AddStore.css'
 
 const AddStore = () => {
   const { isSidebar } = useContext(AdminSidebarContext);

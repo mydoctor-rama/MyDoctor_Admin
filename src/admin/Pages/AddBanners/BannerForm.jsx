@@ -26,6 +26,7 @@ function BannerForm() {
     const TypeMenuRef = useRef(null);
     const positionMenuRef = useRef(null);
     const textPositionMenuRef = useRef(null);
+    const [isLoading, setIsLoading] = useState(false)
 
     const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
@@ -54,18 +55,29 @@ function BannerForm() {
 
     const addBanner = async (event) => {
         event.preventDefault();
+        setIsLoading(true);
+
         if (bannerName === '') {
             toast.error('Please add a banner title', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (selectedType === 'Select Banner Types') {
             toast.error('Please select a banner type', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (selectedBannerPos === 'Select Banner Position') {
             toast.error('Please select a banner position', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (images.length === 0) {
             toast.error('Please select banner images', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else {
             for (let i = 0; i < imageDetails.length; i++) {
                 if (!isValidURL(imageDetails[i].linkText)) {
                     toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                    setIsLoading(false);
                     return;
                 }
             }
@@ -112,6 +124,8 @@ function BannerForm() {
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally {
+                setIsLoading(false);
             }
         }
     };
@@ -322,7 +336,7 @@ function BannerForm() {
                     </fieldset>
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10">Save</button>
+                        <button type="submit" className="tf-button w208 h10"  disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

@@ -65,7 +65,7 @@ function StoreProducts() {
                     label: 'Yes',
                     onClick: async () => {
                         try {
-                            const response = await fetch(`${config.backEndBaseUrl}api/store/image/delete/${uid}`, {
+                            const response = await fetch(`${config.backEndBaseUrl}api/product/delete/${uid}`, {
                                 method: 'DELETE',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -139,7 +139,7 @@ function StoreProducts() {
             setStatus(!status);
             const newStatus = !status;
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store/image/update/status/${uid}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/product/update/status/${uid}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -315,9 +315,9 @@ function StoreProducts() {
                                 onClick={() => handleDelete(cell.row.original.uid)}>
                                 <FaRegTrashAlt />
                             </div>
-                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/update/${cell.row.original.uid}`}>
+                            {/* <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/update/${cell.row.original.uid}`}>
                                 <FaEdit />
-                            </Link>
+                            </Link> */}
                         </>
                     );
                 },

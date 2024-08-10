@@ -23,7 +23,8 @@ function CategoryForm() {
     const [selectedListTypeList, setSelectedListTypeList] = useState([]);
     const [isOpenListType, setIsOpenListType] = useState(false);
     const listTypeMenuRef = useRef(null);
-    // const IconMenuRef = useRef(null);
+    const [isLoading, setIsLoading] = useState(false)
+
     const navigate = useNavigate();
 
     useOutsideClickListener(listTypeMenuRef, () => {
@@ -32,7 +33,7 @@ function CategoryForm() {
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
-
+        setIsLoading(true);
 
         try {
             let fileData = ''
@@ -58,10 +59,14 @@ function CategoryForm() {
                 toast.error('please Upload a Category Icon', {
                     position: 'top-center',
                 });
+                setIsLoading(false);
+                return;
             } else if (categoryName == '') {
                 toast.error('please add Category Name', {
                     position: 'top-center',
                 });
+                setIsLoading(false);
+                return;
             }else if (selectedListType == 'Select Category List Type'){
                 toast.error('please add Category List Type', {
                     position: 'top-center',
@@ -96,6 +101,8 @@ function CategoryForm() {
 
         } catch (error) {
             console.error('Error adding data:', error);
+        }finally {
+            setIsLoading(false);
         }
     };
 
@@ -237,7 +244,7 @@ function CategoryForm() {
 
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10">Save</button>
+                        <button type="submit" className="tf-button w208 h10" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

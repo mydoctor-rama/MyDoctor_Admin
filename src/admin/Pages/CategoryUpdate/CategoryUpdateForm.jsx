@@ -30,6 +30,7 @@ function CategoryUpdateForm() {
     const [isOpenListType, setIsOpenListType] = useState(false);
     // const IconMenuRef = useRef(null);
     const navigate = useNavigate();
+    const [isLoading, setIsLoading] = useState(false)
 
     useOutsideClickListener(listTypeMenuRef, () => {
         setIsOpenListType(false);
@@ -81,9 +82,9 @@ function CategoryUpdateForm() {
 
     const updateCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
+        setIsLoading(true);
 
 
-        
         try {
             let jsonData = {
                 name: categoryName,
@@ -131,6 +132,8 @@ function CategoryUpdateForm() {
 
         } catch (error) {
             console.error('Error adding data:', error);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -297,7 +300,7 @@ function CategoryUpdateForm() {
                     </fieldset>
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10">Update</button>
+                        <button type="submit" className="tf-button w208 h10" disabled={isLoading}>{isLoading ? 'Saving...' : 'Update'}</button>
                     </div>
                 </form>
             </div>

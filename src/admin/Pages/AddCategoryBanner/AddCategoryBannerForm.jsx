@@ -20,6 +20,7 @@ function AddCategoryBannerForm() {
     const maxNumber = 69;
     const { uid } = useParams();
     const navigate = useNavigate();
+    const [isLoading, setIsLoading] = useState(false)
 
     const fetchCategories = async (status) => {
         let params = '';
@@ -73,18 +74,23 @@ function AddCategoryBannerForm() {
 
     const addGallery = async (e) => {
         e.preventDefault();
-
+        setIsLoading(true);
 
         if (images.length === 0) {
             toast.error('Please select Banner images', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (selectedCategory == '') {
             toast.error('please Select a Category', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else {
             for (let i = 0; i < imageDetails.length; i++) {
                 if (!isValidURL(imageDetails[i].linkText)) {
                     toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                    setIsLoading(false);
                     return;
                 }
             }
@@ -126,6 +132,8 @@ function AddCategoryBannerForm() {
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally {
+                setIsLoading(false);
             }
         }
     }
@@ -269,7 +277,7 @@ function AddCategoryBannerForm() {
                     </fieldset>
 
                     <div className="bot">
-                        <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                        <button className="tf-button w208 mx-auto" type="submit" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
 

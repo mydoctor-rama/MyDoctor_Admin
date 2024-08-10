@@ -14,6 +14,7 @@ function BannerForm() {
     const [prefetchedImage, setPrefetchedImage] = useState(null);
     const [bannerId, setBannerId] = useState('');
     const navigate = useNavigate();
+    const [isLoading, setIsLoading] = useState(false)
 
     const { uid } = useParams();
     const maxNumber = 69;
@@ -57,14 +58,24 @@ function BannerForm() {
 
     const updateBannerImage = async (event) => {
         event.preventDefault();
+        setIsLoading(true);
+
         if (bannerImageTitle === '') {
             toast.error('Please add a banner title', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (bannerImageLink === '') {
             toast.error('Please add a banner Link', { position: 'top-center' });
-        } else if(!isValidURL(bannerImageLink)){
+            setIsLoading(false);
+            return;
+        } else if (!isValidURL(bannerImageLink)) {
             toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else if (images.length === 0 && !prefetchedImage) {
             toast.error('Please select banner images', { position: 'top-center' });
+            setIsLoading(false);
+            return;
         } else {
 
             let base64String = ''
@@ -104,6 +115,8 @@ function BannerForm() {
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally {
+                setIsLoading(false);
             }
         }
     };
@@ -142,7 +155,7 @@ function BannerForm() {
                                     onChange={onChange}
                                     maxNumber={maxNumber}
                                     dataURLKey="data_url"
-                                    acceptType={["jpg","png","jpeg"]}
+                                    acceptType={["jpg", "png", "jpeg"]}
                                 >
                                     {({
                                         imageList,
@@ -192,7 +205,7 @@ function BannerForm() {
                     </fieldset>
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10">Save</button>
+                        <button type="submit" className="tf-button w208 h10" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

@@ -30,6 +30,7 @@ function CategoryForm() {
     const coverImageInputRef = useRef(null);
     const CategoryMenuRef = useRef(null);
     const { uid } = useParams();
+    const [isLoading, setIsLoading] = useState(false)
 
     const navigate = useNavigate();
 
@@ -38,7 +39,7 @@ function CategoryForm() {
 
     const addCategory = async (event) => {
         event.preventDefault(); // Prevent default form submission
-
+        setIsLoading(true);
         let jsonData;
         console.log(selectedCategoriesUid)
         try {
@@ -58,14 +59,20 @@ function CategoryForm() {
                 toast.error('please select a category', {
                     position: 'top-center',
                 });
+                setIsLoading(false);
+                return;
             } else if (categoryName == '') {
                 toast.error('please add category name', {
                     position: 'top-center',
                 });
+                setIsLoading(false);
+                return;
             } else if (fileData == '') {
                 toast.error('please Upload a Category Icon', {
                     position: 'top-center',
                 });
+                setIsLoading(false);
+                return;
             } else {
 
                 // Create JSON object with files as base64 strings
@@ -81,7 +88,7 @@ function CategoryForm() {
                     status: isActive
                 };
 
-               
+
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/category/add`, {
                     method: 'POST',
@@ -112,6 +119,8 @@ function CategoryForm() {
 
         } catch (error) {
             console.error('Error adding data:', error);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -385,7 +394,7 @@ function CategoryForm() {
 
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10">Save</button>
+                        <button type="submit" className="tf-button w208 h10" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>
