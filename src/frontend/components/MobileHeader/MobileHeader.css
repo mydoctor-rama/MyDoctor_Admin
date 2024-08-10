@@ -8,11 +8,11 @@
   left: 0;
   z-index: 99999;
   justify-content: space-between;
-  padding: 10px;
+  padding: 11px;
 }
 .mob_header img {
   cursor: pointer;
-  width: 2em;
+  width: 1.5em;
 }
 .header-left {
   display: flex;
@@ -23,7 +23,7 @@
   color: #fff;
   margin-left: 10px;
   font-weight: 700;
-  font-size: 1.5em;
+  font-size: 1.2em;
   margin-bottom: 0px;
 }
 

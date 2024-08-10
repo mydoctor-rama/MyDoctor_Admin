@@ -8,7 +8,7 @@ const SearchBar = () => {
   return (
     <div className='search-bar'>
         <img src={search_icon} alt="" />
-        <input type="text"  placeholder='Search Category'/>
+        <input type="text"  placeholder='Search here..'/>
     </div>
   )
 }
