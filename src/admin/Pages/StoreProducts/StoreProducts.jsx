@@ -89,12 +89,12 @@ function StoreProducts() {
     };
 
     const getProducts = async (status, dates) => {
-        let params = '?type=banner';
+        let params = '';
         if (status !== 'all') {
-            params += `&status=${status}`;
+            params += `?status=${status}`;
         }
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/images/${uid}${params}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/product/list/${uid}${params}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -266,23 +266,23 @@ function StoreProducts() {
                 header: 'Image',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={`${config.backEndBaseUrl}${cell.row.original.path}`} >
+                        <Link to={`${config.backEndBaseUrl}${cell.row.original.img_path}`} >
                             <img alt=''
                                 style={{ "height": "100px", "cursor": "pointer" }}
-                                src={`${config.backEndBaseUrl}${cell.row.original.path}`}
+                                src={`${config.backEndBaseUrl}${cell.row.original.img_path}`}
                             />
                         </Link>
                     );
                 },
             },
-            // {
-            //     accessorKey: 'cover_title',
-            //     header: 'Title',
-            // },
-            // {
-            //     accessorKey: 'type',
-            //     header: 'Type',
-            // },
+            {
+                accessorKey: 'name',
+                header: 'name',
+            },
+            {
+                accessorKey: 'stock_status',
+                header: 'stock',
+            },
             {
                 accessorKey: 'created_by',
                 header: 'Created By',

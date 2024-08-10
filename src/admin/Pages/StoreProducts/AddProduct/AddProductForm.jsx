@@ -7,6 +7,7 @@ import { AiOutlineClose } from "react-icons/ai";
 import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import { readFileAsBase64 } from '../../../../utils/fileHandle'
+import { useNavigate } from 'react-router-dom';
 
 
 function AddProductForm() {
@@ -32,6 +33,7 @@ function AddProductForm() {
     const [stockStatus, setStockStatus] = useState('inStock');
     const [cartAction, setCartAction] = useState('addToCart');
     const [isLoading, setIsLoading] = useState(false)
+    const navigate = useNavigate();
 
     const addProduct = async (event) => {
         event.preventDefault();
@@ -96,8 +98,8 @@ function AddProductForm() {
                     position: 'top-center',
                 });
                 // Uncomment these lines if you want to reset the form or navigate after success
-                // resetForm();
-                // navigate(`/admin/store/products/${uid}`);
+                resetForm();
+                navigate(`/admin/store/products/${uid}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);
