@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: center;
     width: auto;
-    margin-top: 50px;
+    margin-top: 60px;
 }
 
 .category{
@@ -12,4 +12,5 @@
     align-items: center;
     flex-wrap: wrap;
     width: 100vw;
+    margin-bottom: 30px;
 }
