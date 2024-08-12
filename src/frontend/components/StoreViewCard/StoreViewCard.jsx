@@ -1,5 +1,5 @@
 import React from 'react'
-import './Card1.css'
+import './StoreViewCard.css'
 import './mediaQuery.css'
 import { useNavigate } from 'react-router-dom';
 import { FaEye, FaStar } from 'react-icons/fa6';
@@ -8,7 +8,7 @@ import verified from "../Assets/Images/verified.png";
 import location from "../Assets/Images/location.png";
 
 
-const Card1 = ({ image, id }) => {
+const StoreViewCard = ({ image, id }) => {
   const navigate = useNavigate();
 
   const storeDetail = (id) => {
@@ -56,4 +56,4 @@ const Card1 = ({ image, id }) => {
   );
 }
 
-export default Card1
+export default StoreViewCard

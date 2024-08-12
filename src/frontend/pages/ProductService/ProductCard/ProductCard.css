@@ -1,7 +1,7 @@
 .product-card {
   display: flex;
   flex-direction: column;
-  background: #fff5f6;
+  background: #fff1f3;
   /* box-shadow: 0 3px 5px rgba(0, 0, 0, 0.746); */
   box-shadow: 0 3px 10px rgba(88, 88, 88, 0.134);
   margin: 20px 5px;
@@ -10,7 +10,7 @@
 .upper-box {
   display: flex;
   flex-direction: row;
-  gap: 10px;
+  gap: 11px;
   margin-bottom: 5px;
 }
 .image-box {
@@ -21,7 +21,7 @@
 .image-box img {
   height: 85%;
   width: 100%;
-  margin: 5px 5px 0 5px;
+  margin: 5px 5px 0 10px;
   border-radius: 20px;
   /* box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4); */
   box-shadow: 0 3px 5px rgba(167, 167, 167, 0.356);
@@ -30,13 +30,14 @@
   padding: 10px 0;
 }
 .product-details h5 {
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.2em;
 }
 
 .offer-price {
   color: red;
   font-weight: 900;
+  margin-bottom: 0px;
 }
 .offer-price span {
   font-size: 0.6em;
@@ -52,7 +53,7 @@
 .cart-options {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11.5px;
 }
 
 .cart-options button {
@@ -65,17 +66,17 @@
   font-weight: 700;
   cursor: pointer;
 }
-.cart-change {
+.product-card .cart-change {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.cart-change button {
+.product-card .cart-change .cart-quantity {
   background: #fff;
   z-index: 40;
-  border-radius: 30px;
-  width: 20px;
-  height: 20px;
+  border-radius: 50%;
+  width: 5px;
+  height: 13px;
   color: red;
   outline: none;
   border: 1px solid red;
@@ -85,7 +86,7 @@
 }
 .cart-change span {
   width: 30px;
-  height: 20px;
+  height: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,30 +101,36 @@
   font-weight: 400;
   color: #484848;
   margin-top: 3px;
+  font-size: 10px;
 }
 .enquired-icon {
   color: #005bec;
+  height: 16px;
+  width: 16px;
 }
 
 .lower-box-inner{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 5px 10px 5px;
+  padding: 0 8px 10px 8px;
+  margin-top: -5px;
 }
 .rows-action {
   display: flex;
   align-items: center;
   flex-direction: column;
 }
-.rows-action button {
+.lower-box-inner .rows-action button {
   background: #fff;
-  border: 1px solid #000;
-  color: #000;
+  border: 1px solid #797979;
+  color: #363636;
   padding: 3px 5px;
   font-weight: 700;
+  font-size: 13px;
   border-radius: 8px;
 }
-.rows-action p {
+.lower-box-inner .rows-action p {
   font-size: 0.7em;
+  margin-bottom: 0px;
 }

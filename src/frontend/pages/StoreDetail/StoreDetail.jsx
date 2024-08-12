@@ -13,7 +13,7 @@ import { CiShare2 } from 'react-icons/ci';
 import fb from '../../components/Assets/Images/fb.png';
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
 import { sub_category_data } from '../../../ftdSubCatData.js'
-import Card1 from '../../components/Card1/Card1.jsx';
+import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
 import location from "../../components/Assets/Images/location.png";
 
@@ -155,7 +155,7 @@ const StoreDetail = () => {
           </div>
           <div className="store-actions">
             <div className="details">
-              <p> <FaEye /> 40,000 views &#8226; 2000Days▼ </p>
+              <p className='views-num'> <FaEye /> 40,000 views &#8226; 2000Days▼ </p>
             </div>
             <div className="actions">
               <CiShare2 />
@@ -163,9 +163,9 @@ const StoreDetail = () => {
             </div>
           </div>
           <div className="store-detail-des">
-            <h2>Quantum Brize Store<MdVerifiedUser className='verified-icon' /> </h2>
+            <h2 className='store-name-title'>Quantum Brize Store<MdVerifiedUser className='verified-icon' /> </h2>
             <div className="description">
-              <p>Short Description of the store Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text View More ▼</p>
+              <p className='store-des'>Short Description of the store Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text View More ▼</p>
               <p className='location'><img src={location} alt="" className='icon-location' /> Hyderabad, India</p>
               <div className='ratings-comment'>
                 <div className="store-rating">
@@ -185,44 +185,44 @@ const StoreDetail = () => {
             </div>
             <div className="icons-action">
               <div className="cols">
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
               </div>
               <div className="cols">
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
@@ -286,7 +286,7 @@ const StoreDetail = () => {
               <span className={`left-side-blurry ${showLeftBlurrySimilarStores ? '' : 'db-none'}`}></span>
               <span className={`right-side-blurry ${showRightBlurrySimilarStores ? '' : 'db-none'}`}></span>
               {sub_category_data.map((e, i) => (
-                <Card1 key={i} image={image1} id={i} className="card-1" />
+                <StoreViewCard key={i} image={image1} id={i} className="card-1" />
               ))}
             </div>
             <div className="navigation-buttons">

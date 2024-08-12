@@ -35,9 +35,9 @@ const ProductCard = ({ image }) => {
           <div className="cart-options">
             <button>ADD TO CART</button>
             <div className="cart-change">
-              <button onClick={decrementQuantity}>-</button>
+              <button className='cart-quantity' onClick={decrementQuantity}>-</button>
               <span>{quantity}</span>
-              <button onClick={incrementQuantity}>+</button>
+              <button className='cart-quantity' onClick={incrementQuantity}>+</button>
             </div>
           </div>
           <h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>

@@ -4,7 +4,7 @@ import '../HomeSomeCategory/HomeSomeCategory.css';
 import { category_data } from '../../../../ftdSubCatData.js';
 import MobileHeader from '../../../components/MobileHeader/MobileHeader.jsx';
 import SearchBar from '../../../components/SearchBar/SearchBar.jsx';
-import CategoryCard from '../../../components/CategoryCard/CategoryCard.jsx';
+import CategoryRoundCard from '../../../components/CategoryRoundCard/CategoryRoundCard.jsx';
 
 const HomeAllCategory = () => {
 
@@ -14,7 +14,7 @@ const HomeAllCategory = () => {
             <SearchBar/>
             <div className="category-section">
                 {category_data.map((category, index) => (
-                    <CategoryCard key={index} image={category.image} name={category.name} tag={category.tag} />
+                    <CategoryRoundCard key={index} image={category.image} name={category.name} tag={category.tag} />
                 ))}
             </div>
         </div>
