@@ -127,11 +127,11 @@
     gap: 10px;
   }
 
-  .icons-action .cols .icon-box img {
+  .icons-action .cols .icon-box-social img {
     width: 55px;
   }
 
-  .icons-action .cols .icon-box p {
+  .icons-action .cols .icon-box-social p {
     font-size: 14px;
   }
 

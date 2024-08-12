@@ -155,7 +155,7 @@ const StoreDetail = () => {
           </div>
           <div className="store-actions">
             <div className="details">
-              <p> <FaEye /> 40,000 views &#8226; 2000Days▼ </p>
+              <p className='views-num'> <FaEye /> 40,000 views &#8226; 2000Days▼ </p>
             </div>
             <div className="actions">
               <CiShare2 />
@@ -163,9 +163,9 @@ const StoreDetail = () => {
             </div>
           </div>
           <div className="store-detail-des">
-            <h2>Quantum Brize Store<MdVerifiedUser className='verified-icon' /> </h2>
+            <h2 className='store-name-title'>Quantum Brize Store<MdVerifiedUser className='verified-icon' /> </h2>
             <div className="description">
-              <p>Short Description of the store Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text View More ▼</p>
+              <p className='store-des'>Short Description of the store Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text View More ▼</p>
               <p className='location'><img src={location} alt="" className='icon-location' /> Hyderabad, India</p>
               <div className='ratings-comment'>
                 <div className="store-rating">
@@ -185,44 +185,44 @@ const StoreDetail = () => {
             </div>
             <div className="icons-action">
               <div className="cols">
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
               </div>
               <div className="cols">
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
                 </div>
-                <div className="icon-box">
+                <div className="icon-box-social">
                   <span className="noti_num">15</span>
                   <img src={fb} alt="" />
                   <p>Facebook</p>
