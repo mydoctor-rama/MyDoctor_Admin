@@ -1,8 +1,8 @@
 import React from 'react'
-import './CategoryCard.css';
+import './CategoryRoundCard.css';
 
 
-function CategoryCard({ image, name, tag }) {
+function CategoryRoundCard({ image, name, tag }) {
   return (
       <>
           <div className="category">
@@ -16,4 +16,4 @@ function CategoryCard({ image, name, tag }) {
   )
 }
 
-export default CategoryCard
+export default CategoryRoundCard

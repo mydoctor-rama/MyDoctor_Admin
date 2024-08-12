@@ -5,7 +5,7 @@ import MobileHeader from '../../components/MobileHeader/MobileHeader'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import image1 from '../../components/Assets/Images/card1.png'
 import { sub_category_data } from '../../../ftdSubCatData.js'
-import Card1 from '../../components/Card1/Card1.jsx'
+import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx'
 import EnquiryCard from './EnquiryCard/EnquiryCard.jsx'
 
 
@@ -22,7 +22,7 @@ const StoresView = () => {
       <div className='sub-category'>
         {
           sub_category_data.map((e, i) => {
-            return (i === 4 ? <EnquiryCard /> : <Card1 image={image1} id={i} />)
+            return (i === 4 ? <EnquiryCard /> : <StoreViewCard image={image1} id={i} />)
           })
         }
       </div>
@@ -32,7 +32,7 @@ const StoresView = () => {
         <div className='card1-container'>
           {
             sub_category_data.map((e, i) => {
-              return (i !== 4 && <Card1 key={i} image={image1} id={i} />)
+              return (i !== 4 && <StoreViewCard key={i} image={image1} id={i} />)
             })
           }
         </div>

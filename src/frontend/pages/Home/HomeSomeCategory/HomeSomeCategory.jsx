@@ -5,7 +5,7 @@ import { category_data } from '../../../../ftdSubCatData.js';
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { MdOutlineDensitySmall } from "react-icons/md";
 import { useNavigate } from 'react-router-dom';
-import CategoryCard from '../../../components/CategoryCard/CategoryCard.jsx';
+import CategoryRoundCard from '../../../components/CategoryRoundCard/CategoryRoundCard.jsx';
 
 const HomeSomeCategory = () => {
     const [showMore, setShowMore] = useState(false);
@@ -22,7 +22,7 @@ const HomeSomeCategory = () => {
             <div className="category-section">
 
                 {visibleCategories.map((category, index) => (
-                    <CategoryCard key={index} image={category.image} name={category.name} tag={category.tag} />
+                    <CategoryRoundCard key={index} image={category.image} name={category.name} tag={category.tag} />
                 ))}
 
                 <div className='view-more-container'>
