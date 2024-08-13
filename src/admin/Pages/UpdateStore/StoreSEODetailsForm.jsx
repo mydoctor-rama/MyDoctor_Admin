@@ -1,66 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './UpdateStore.css';
-import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { AiOutlineClose } from "react-icons/ai";
+import { useParams } from 'react-router-dom';
 
 
 function StoreSEODetailsForm() {
-    const StoreMenuRef = useRef(null);
-
-    const [searchStore, setSearchStore] = useState('');
-    const [storeName, setStoreName] = useState('');
-    const [storeList, setStoreList] = useState([]);
-    const [selectedStore, setSelectedStore] = useState('')
-    const [isOpenStoreList, setIsOpenStoreList] = useState(false);
 
     const [metaTitle, setMetaTitle] = useState('');
     const [metaDescription, setMetaDescription] = useState('');
 
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
-
+    const {uid} = useParams();
     
 
-    // Store list sec.
-    const handleFilteredStoreList = (storeId, storeName) => {
-        setStoreName(storeName)
-        setSelectedStore(storeId)
-        setIsOpenStoreList(false);
-    };
-    const filteredStoreList = storeList.length > 0 ? storeList.filter(item =>
-        item.name.toLowerCase().includes(searchStore.toLowerCase())
-    ) : []
-
-    const fetchStore = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            setStoreList(result.data);
-
-        } catch (error) {
-            console.error('Error fetching categories:', error);
-        }
-    };
-
-
-    useEffect(() => {
-        fetchStore(1);
-    }, [])
-
-
+  
     const addKeyword = () => {
         let keywordExists = keywords.some(item => item === keywordInput);
         if (keywordExists) {
@@ -83,11 +40,7 @@ function StoreSEODetailsForm() {
         event.preventDefault();
 
         try {
-            if (selectedStore == '') {
-                toast.error('Please select a store', {
-                    position: 'top-center',
-                });
-            }else if(metaTitle == ''){
+            if(metaTitle == ''){
                 toast.error('Please Add meta title', {
                     position: 'top-center',
                 });
@@ -98,7 +51,7 @@ function StoreSEODetailsForm() {
                     keywords: keywords
                 }
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/metadata/${selectedStore}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/metadata/${uid}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -131,17 +84,13 @@ function StoreSEODetailsForm() {
     // ____
 
     const resetForm = () => {
-        setSelectedStore('');
-        setStoreName('');
+    
         setMetaTitle('');
         setMetaDescription('');
         setKeywords([])
     };
 
-    // custom hook
-    useOutsideClickListener(StoreMenuRef, () => {
-        setIsOpenStoreList(false);
-    });
+   
 
 
     return (
@@ -149,7 +98,7 @@ function StoreSEODetailsForm() {
             <div class="wg-box wg-box-container">
                 <form class="form-new-product form-style-1" onSubmit={handleSubmit}>
                     <ToastContainer />
-                    <fieldset className="name">
+                    {/* <fieldset className="name">
                         <div className="body-title">Choose Store: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={StoreMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenStoreList(!isOpenStoreList)}>
@@ -170,7 +119,7 @@ function StoreSEODetailsForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     <fieldset className="name">
                         <div className="body-title">Meta Title:</div>

@@ -6,7 +6,7 @@ import { config } from '../../../config';
 import { AiOutlineClose } from "react-icons/ai";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
@@ -32,6 +32,7 @@ function StoreDetailsForm() {
     const [storePin, setStorePin] = useState('');
     const [storeShortDesc, setStoreShortDesc] = useState('');
     const [storeLongDesc, setStoreLongDesc] = useState('');
+    const {uid} = useParams()
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -110,6 +111,28 @@ function StoreDetailsForm() {
             const result = await response.json();
             setCategoriesList(result.data); // Assuming response.data is the correct structure
             //console.log(result.data)
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    };
+
+    const fetchStore = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            console.log(result)
 
         } catch (error) {
             console.error('Error fetching categories:', error);
@@ -259,6 +282,9 @@ function StoreDetailsForm() {
     useEffect(() => {
         fetchCategories(1)
     }, []);
+    useEffect(()=>{
+        fetchStore(uid)
+    },[])
 
 
     // custom hooks

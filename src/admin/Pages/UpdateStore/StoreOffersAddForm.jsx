@@ -3,8 +3,8 @@ import './UpdateStore.css';
 import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
 import { ToastContainer, toast } from 'react-toastify';
 import { config } from '../../../config';
-import useOutsideClickListener from '../../customhook/useOutsideClickListener';
 import 'react-toastify/dist/ReactToastify.css';
+import { useParams } from 'react-router-dom';
 
 
 
@@ -12,54 +12,10 @@ import 'react-toastify/dist/ReactToastify.css';
 function StoreOffersAddForm() {
     const inputRef = useRef(null);
     const StoreMenuRef = useRef(null);
-
+    const {uid} = useParams();
 
     const [discountTitle, setDiscountTitle] = useState('');
     const [discountPercentage, setDiscountPercentage] = useState('');
-
-    const [searchStore, setSearchStore] = useState('');
-    const [storeName, setStoreName] = useState('');
-    const [storeList, setStoreList] = useState([]);
-    const [selectedStore, setSelectedStore] = useState('')
-    const [isOpenStoreList, setIsOpenStoreList] = useState(false);
-
-
-
-    const handleFilteredStoreList = (storeId, storeName) => {
-        setStoreName(storeName)
-        setSelectedStore(storeId)
-        setIsOpenStoreList(false);
-    };
-
-    const filteredStoreList = storeList.length > 0 ? storeList.filter(item =>
-        item.name.toLowerCase().includes(searchStore.toLowerCase())
-    ) : []
-
-    const fetchStore = async () => {
-
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            setStoreList(result.data);
-
-        } catch (error) {
-            console.error('Error fetching categories:', error);
-        }
-    };
-
-    useEffect(() => {
-        fetchStore(1);
-    }, [])
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -67,11 +23,7 @@ function StoreOffersAddForm() {
         try {
 
 
-            if (selectedStore == '') {
-                toast.error('Please select a store', {
-                    position: 'top-center',
-                });
-            } else if (discountTitle == '') {
+            if (discountTitle == '') {
                 toast.error('Please discount title', {
                     position: 'top-center',
                 });
@@ -86,7 +38,7 @@ function StoreOffersAddForm() {
                 }
 
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/offer/${selectedStore}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/offer/${uid}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -118,16 +70,11 @@ function StoreOffersAddForm() {
     };
 
     const resetForm = () => {
-        setSelectedStore('');
-        setStoreName('');
         setDiscountTitle('');
         setDiscountPercentage('');
     };
 
-    // custom hook
-    useOutsideClickListener(StoreMenuRef, () => {
-        setIsOpenStoreList(false);
-    })
+
     useArrowKeyDisable(inputRef);
 
 
@@ -136,28 +83,7 @@ function StoreOffersAddForm() {
             <div class="wg-box wg-box-container">
                 <form class="form-new-product form-style-1" onSubmit={handleSubmit}>
                     <ToastContainer />
-                    <fieldset className="name">
-                        <div className="body-title">Choose Store: <span className="tf-color-1">*</span></div>
-                        <div className="custom-select-container" ref={StoreMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenStoreList(!isOpenStoreList)}>
-                                <span>{storeName == '' ? 'Select Store ⮟' : storeName}</span>
-                            </div>
-                            {isOpenStoreList && (
-                                <div className="custom-dropdown-menu">
-                                    <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchStore} onChange={(e) => setSearchStore(e.target.value)} className="custom-search-input" />
-                                    </div>
-                                    <ul className="custom-dropdown-list">
-                                        {filteredStoreList.map((item) => (
-                                            <li key={item.uid} onClick={() => handleFilteredStoreList(item.uid, item.name)} className="custom-dropdown-item">
-                                                <span>{item.name}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
-                    </fieldset>
+                   
 
                     <fieldset class="name">
                         <div class="body-title">Discount Title:</div>
