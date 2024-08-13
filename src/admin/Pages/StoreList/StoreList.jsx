@@ -249,18 +249,18 @@ function StoreList() {
 
 	const columns = useMemo(
 		() => [
-			// {
-			// 	accessorKey: 'position',
-			// 	header: 'Position',
-			// 	Cell: ({ row, cell }) => (
-			// 		<EditableCell
-			// 			id={row.original.uid}
-			// 			initialValue={cell.getValue()}
-			// 			onSave={handleSave}
-			// 			page={row.original.page}
-			// 		/>
-			// 	),
-			// },
+			{
+				accessorKey: 'position',
+				header: 'Position',
+				Cell: ({ row, cell }) => (
+					<EditableCell
+						id={row.original.uid}
+						initialValue={cell.getValue()}
+						onSave={handleSave}
+						page={row.original.page}
+					/>
+				),
+			},
 			{
 				accessorKey: 'name',
 				header: 'Store',
