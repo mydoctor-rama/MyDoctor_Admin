@@ -166,15 +166,15 @@ function StoreDetailsForm() {
 
     const removeCategory = (name, uid) => {
         setSelectedSubCategories(selectedSubCategories.filter(entry => entry.uid !== uid))
-        setCategoriesList(prevCategories => [
+        setSubCategoriesList(prevCategories => [
             ...prevCategories,
             { name: name, uid: uid }
         ])
     }
 
-    // const filteredCategoriesList = categoriesList.length > 0 ? categoriesList.filter(item =>
-    //     item.name.toLowerCase().includes(searchCategories.toLowerCase())
-    // ) : []
+    const filteredCategoriesList = categoriesList.length > 0 ? categoriesList.filter(item =>
+        item.name.toLowerCase().includes(searchCategories.toLowerCase())
+    ) : []
     const filteredSubCategoriesList = subCategoriesList.length > 0 ? subCategoriesList.filter(item =>
         item.name.toLowerCase().includes(searchSubCategories.toLowerCase())
     ) : []
@@ -376,7 +376,7 @@ function StoreDetailsForm() {
                                         <input type="text" placeholder='search...' value={searchCategories} onChange={(e) => setSearchCategories(e.target.value)} className="custom-search-input" />
                                     </div>
                                     <ul className="custom-dropdown-list">
-                                        {categoriesList.map((item) => (
+                                        {filteredCategoriesList.map((item) => (
                                             <li key={item.uid} onClick={() => handleGetSubCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
                                                 <span>{item.name}</span>
                                             </li>

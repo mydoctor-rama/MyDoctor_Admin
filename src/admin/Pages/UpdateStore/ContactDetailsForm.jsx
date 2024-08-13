@@ -1,10 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './UpdateStore.css';
 import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 
 function ContactDetailsForm() {
@@ -22,7 +22,8 @@ function ContactDetailsForm() {
     const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
     const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
     const [others, setOthers] = useState([{ value: '', isEnabled: true, isNew: false }]);
-
+    const { uid } = useParams();
+    const [isLoading, setIsLoading] = useState(false)
 
     const navigate = useNavigate();
 
@@ -50,7 +51,7 @@ function ContactDetailsForm() {
 
     const submitContactData = async (event) => {
         event.preventDefault();
-
+        setIsLoading(true);
         const contactData = {
             whatsappNumbers: whatsappNumbers[0].value == '' ? [] : whatsappNumbers,
             phoneNumbers: phoneNumbers[0].value == '' ? [] : phoneNumbers,
@@ -66,7 +67,7 @@ function ContactDetailsForm() {
         // console.log(contactData)
         try {
 
-            const response = await fetch(`${config.backEndBaseUrl}api/..`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -87,27 +88,53 @@ function ContactDetailsForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
-                await resetForm();
                 navigate('/admin/store/list');
             }
         } catch (error) {
             console.error('Error adding data:', error);
-        };
+        } finally {
+            setIsLoading(false);
+        }
     };
 
+    const fetchStore = async (uid) => {
+        setIsLoading(true)
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
 
-    const resetForm = async () => {
-        setWhatsappNumbers([{ value: '', isEnabled: true }])
-        setPhoneNumbers([{ value: '', isEnabled: true }])
-        setGoogleMapLinks([{ value: '', isEnabled: true }])
-        setGmails([{ value: '', isEnabled: true }])
-        setYoutubeLinks([{ value: '', isEnabled: true }])
-        setFacebookLinks([{ value: '', isEnabled: true }])
-        setInstagramLinks([{ value: '', isEnabled: true }])
-        setTwitterLinks([{ value: '', isEnabled: true }])
-        setWebsiteLinks([{ value: '', isEnabled: true }])
-        setOthers([{ value: '', isEnabled: true }])
-    }
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                let store = result.data
+                if (store.details) {
+                    console.log(store.details)
+                }
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        } finally {
+            setIsLoading(false)
+        }
+    };
+
+    useEffect(() => {
+        fetchStore(uid)
+    }, [])
+
+
+
+
 
 
     // custom hooks
@@ -305,7 +332,7 @@ function ContactDetailsForm() {
                     <button type="button" className='Add-more' onClick={() => handleAddField(setOthers, others)}>+ Add more others</button>
 
                     <div className="bot mx-auto">
-                        <button type="submit" className="tf-button w208 h10 px-5">Save</button>
+                        <button type="submit" className="tf-button w208 h10 px-5" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

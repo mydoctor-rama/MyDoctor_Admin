@@ -13,18 +13,22 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
+    const subCategoryMenuRef = useRef(null);
+
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
     const inputRef3 = useRef(null);
 
     const [searchCategories, setSearchCategories] = useState('');
     const [isOpenCategoriesList, setIsOpenCategoriesList] = useState(false);
+    const [isOpenSubCategoriesList, setIsOpenSubCategoriesList] = useState(false);
+    const [searchSubCategories, setSearchSubCategories] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
+    const [subCategoriesList, setSubCategoriesList] = useState([]);
+    const [selectedSubCategories, setSelectedSubCategories] = useState([]);
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
-    // const [keywordInput, setKeywordInput] = useState('');
-    // const [keywords, setKeywords] = useState([]);
     const [storeState, setStoreState] = useState('');
     const [storeCity, setStoreCity] = useState('');
     const [storeArea, setStoreArea] = useState('');
@@ -32,7 +36,8 @@ function StoreDetailsForm() {
     const [storePin, setStorePin] = useState('');
     const [storeShortDesc, setStoreShortDesc] = useState('');
     const [storeLongDesc, setStoreLongDesc] = useState('');
-    const {uid} = useParams()
+    const [isLoading, setIsLoading] = useState(false)
+    const { uid } = useParams()
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -43,6 +48,23 @@ function StoreDetailsForm() {
         { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
     ]);
+
+    const updateDefaultArray = (defaultArray, dataArray) => {
+        return defaultArray.map(item => {
+            const matchedData = dataArray.find(data => data.day === item.day);
+
+            if (matchedData) {
+                return {
+                    ...item,
+                    fromTime: matchedData.from_time,
+                    toTime: matchedData.to_time,
+                    isEnabled: matchedData.status === 1,
+                };
+            }
+
+            return item;
+        });
+    };
 
     const navigate = useNavigate();
 
@@ -91,6 +113,15 @@ function StoreDetailsForm() {
         }
     };
 
+    const handleFilteredSubCategoriesList = (itemName, itemUid) => {
+        setSelectedSubCategories(prevSelectedCategories => [
+            ...prevSelectedCategories,
+            { name: itemName, uid: itemUid }
+        ]);
+        setSubCategoriesList(subCategoriesList.filter(entry => entry.uid !== itemUid))
+        setIsOpenSubCategoriesList(false);
+    };
+
     const fetchCategories = async (status) => {
         let params = '';
         if (status !== 'all') {
@@ -119,6 +150,7 @@ function StoreDetailsForm() {
     };
 
     const fetchStore = async (uid) => {
+        setIsLoading(true)
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
                 method: 'GET',
@@ -132,7 +164,56 @@ function StoreDetailsForm() {
             }
 
             const result = await response.json();
-            console.log(result)
+
+            if (result.status) {
+                let store = result.data
+                setStoreName(store.name)
+                setOwnerName(store.owner_name)
+                setStoreShortDesc(store.short_desc)
+                setStoreLongDesc(store.long_desc)
+                if (store.address) {
+                    setStoreState(store.address.state)
+                    setStoreCity(store.address.city)
+                    setStoreArea(store.address.area)
+                    setStoreNearBy(store.address.near_by)
+                    setStorePin(store.address.pincode)
+                }
+                if (store.time) {
+                    setStoreTiming(updateDefaultArray(storeTiming, store.time))
+                }
+                if (store.categories) {
+                    setSelectedSubCategories(store.categories)
+                }
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        } finally {
+            setIsLoading(false)
+        }
+    };
+
+    const fetchSubCategories = async (status, uid) => {
+        let params = '';
+        if (status !== 'all') {
+            params = `?status=${status}`;
+        }
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/sub-category/${uid}${params}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setSubCategoriesList(result.data); // Assuming response.data is the correct structure
+            //console.log(result.data)
 
         } catch (error) {
             console.error('Error fetching categories:', error);
@@ -140,6 +221,10 @@ function StoreDetailsForm() {
         }
     };
 
+    const handleGetSubCategoriesList = (itemName, itemUid) => {
+        fetchSubCategories(1, itemUid)
+        setIsOpenCategoriesList(false);
+    };
 
     const handleFilteredCategoriesList = (itemName, itemUid) => {
         setSelectedCategories(prevSelectedCategories => [
@@ -151,8 +236,8 @@ function StoreDetailsForm() {
     };
 
     const removeCategory = (name, uid) => {
-        setSelectedCategories(selectedCategories.filter(entry => entry.uid !== uid))
-        setCategoriesList(prevCategories => [
+        setSelectedSubCategories(selectedSubCategories.filter(entry => entry.uid !== uid))
+        setSubCategoriesList(prevCategories => [
             ...prevCategories,
             { name: name, uid: uid }
         ])
@@ -162,44 +247,66 @@ function StoreDetailsForm() {
         item.name.toLowerCase().includes(searchCategories.toLowerCase())
     ) : []
 
+    const filteredSubCategoriesList = subCategoriesList.length > 0 ? subCategoriesList.filter(item =>
+        item.name.toLowerCase().includes(searchSubCategories.toLowerCase())
+    ) : []
 
     const addStore = async (event) => {
         event.preventDefault();
-
+        // console.log(selectedCategories);
+        // console.log(categoriesList);
+        // return
+        setIsLoading(true)
         const timeValidate = validateStoreTiming();
 
         if (storeName == '') {
             toast.error('Store Name is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (ownerName == '') {
             toast.error('Owner Name is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (storeState == '') {
             toast.error('Store State is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (storeCity == '') {
             toast.error('Store City is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (storeArea == '') {
             toast.error('Store Area is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (storeNearBy == '') {
             toast.error('Store Near by is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (storePin == '') {
             toast.error('Store Pin is Required', {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else if (!timeValidate.valid) {
             toast.error(timeValidate.message, {
                 position: 'top-center',
             });
+            setIsLoading(false);
+            return;
         } else {
             const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
             const storeData = {
@@ -213,7 +320,7 @@ function StoreDetailsForm() {
                 storeTiming: filteredTime,
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
-                selectedCategories: selectedCategories,
+                selectedSubCategories: selectedSubCategories,
             };
             console.log(storeData)
             try {
@@ -239,11 +346,12 @@ function StoreDetailsForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
-                    await resetForm();
                     navigate('/admin/store/list');
                 }
             } catch (error) {
                 console.error('Error adding data:', error);
+            } finally {
+                setIsLoading(false);
             }
         }
 
@@ -253,43 +361,19 @@ function StoreDetailsForm() {
     }
 
 
-    const resetForm = async () => {
-        setSelectedCategories([])
-        setStoreName('')
-        setOwnerName('')
-        // setKeywords([])
-        // setKeywordInput('')
-        setStoreState('')
-        setStoreCity('')
-        setStoreArea('')
-        setStoreNearBy('')
-        storePin('')
-        setStoreShortDesc('')
-        setStoreLongDesc('')
-        setStoreTiming([
-            { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
-            { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
-            { day: 'Tuesday', fromTime: '', toTime: '', isEnabled: true },
-            { day: 'Wednesday', fromTime: '', toTime: '', isEnabled: true },
-            { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
-            { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
-            { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
-        ])
-        await fetchCategories(1)
-    }
-
-
+  
     useEffect(() => {
         fetchCategories(1)
-    }, []);
-    useEffect(()=>{
         fetchStore(uid)
-    },[])
-
+    }, []);
 
     // custom hooks
     useOutsideClickListener(CategoryMenuRef, () => {
         setIsOpenCategoriesList(false);
+    });
+
+    useOutsideClickListener(subCategoryMenuRef, () => {
+        setIsOpenSubCategoriesList(false);
     });
 
     useArrowKeyDisable(inputRef1);
@@ -314,7 +398,7 @@ function StoreDetailsForm() {
                         <input className="flex-grow" type="text" placeholder="Owner name" name="text" tabIndex="0" value={ownerName} onChange={(event) => setOwnerName(event.target.value)} />
                     </fieldset>
 
-                    <fieldset className="name">
+                    {/* <fieldset className="name">
                         <div className="body-title">Choose Category & Sub-Category : <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
@@ -345,25 +429,73 @@ function StoreDetailsForm() {
                                 ) : ''}
                             </div>
                         </div>
+                    </fieldset> */}
+
+                    <fieldset className="name">
+                        <div className="body-title">Select Category <span className="tf-color-1">*</span></div>
+                        <div className="custom-select-container" ref={CategoryMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
+                                <span>select Category</span>
+                            </div>
+                            {isOpenCategoriesList && (
+                                <div className="custom-dropdown-menu">
+                                    <div className="custom-search-input-wrapper">
+                                        <input type="text" placeholder='search...' value={searchCategories} onChange={(e) => setSearchCategories(e.target.value)} className="custom-search-input" />
+                                    </div>
+                                    <ul className="custom-dropdown-list">
+                                        {filteredCategoriesList.map((item) => (
+                                            <li key={item.uid} onClick={() => handleGetSubCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                                <span>{item.name}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                            {/* <div className="selected_categories">
+                                {selectedCategories.length > 0 ? (
+                                    selectedCategories.map((item) => (
+                                        <div key={item.itemUid} className='selectedCats'>
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose className='icon' onClick={() => removeCategory(item.name, item.uid)} />
+                                        </div>
+                                    ))
+                                ) : ''}
+                            </div> */}
+                        </div>
                     </fieldset>
 
-                    {/* <fieldset className="name">
-                        <div className="body-title">Set Keywords:</div>
-                        <div className="custom-select-container">
-                            <div className="keyword-input-container">
-                                <input type="text" placeholder="Enter keyword" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
-                                <button type="button" className="add-more-btn" onClick={addKeyword}> Add Keyword</button>
+                    <fieldset className="name">
+                        <div className="body-title">Select Sub Category <span className="tf-color-1">*</span></div>
+                        <div className="custom-select-container" ref={subCategoryMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenSubCategoriesList(!isOpenSubCategoriesList)}>
+                                <span>select Sub Category</span>
                             </div>
-                            <div className="selected_categories">
-                                {keywords.map((keyword, index) => (
-                                    <div key={index} className='selectedCats'>
-                                        <span>{keyword}</span>
-                                        <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword)} />
+                            {isOpenSubCategoriesList && (
+                                <div className="custom-dropdown-menu">
+                                    <div className="custom-search-input-wrapper">
+                                        <input type="text" placeholder='search...' value={searchSubCategories} onChange={(e) => setSearchSubCategories(e.target.value)} className="custom-search-input" />
                                     </div>
-                                ))}
+                                    <ul className="custom-dropdown-list">
+                                        {filteredSubCategoriesList.map((item) => (
+                                            <li key={item.uid} onClick={() => handleFilteredSubCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                                <span>{item.name}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                            <div className="selected_categories">
+                                {selectedSubCategories.length > 0 ? (
+                                    selectedSubCategories.map((item) => (
+                                        <div key={item.itemUid} className='selectedCats'>
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose className='icon' onClick={() => removeCategory(item.name, item.uid)} />
+                                        </div>
+                                    ))
+                                ) : ''}
                             </div>
                         </div>
-                    </fieldset> */}
+                    </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Store Address: </div>
@@ -399,6 +531,8 @@ function StoreDetailsForm() {
                         ))}
                     </fieldset>
 
+
+
                     <fieldset className="description ckEdit">
                         <div className="body-title mb-10">Short Description: </div>
                         <CKEditor
@@ -410,7 +544,7 @@ function StoreDetailsForm() {
                             }}
                             config={{
                                 placeholder: 'Short Description..',
-                                removePlugins: ['MediaEmbed'] 
+                                removePlugins: ['MediaEmbed']
                             }}
                         />
                     </fieldset>
@@ -432,7 +566,7 @@ function StoreDetailsForm() {
 
 
                     <div className="bot mx-auto">
-                        <button type="submit" className="tf-button w208 h10 px-5">Save</button>
+                        <button type="submit" className="tf-button w208 h10 px-5" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

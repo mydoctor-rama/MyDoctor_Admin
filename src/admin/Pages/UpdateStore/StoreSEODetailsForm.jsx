@@ -11,17 +11,56 @@ function StoreSEODetailsForm() {
 
     const [metaTitle, setMetaTitle] = useState('');
     const [metaDescription, setMetaDescription] = useState('');
-
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
-    const {uid} = useParams();
-    
+    const { uid } = useParams();
+    const [isLoading, setIsLoading] = useState(false)
 
-  
+    const fetchStore = async (uid) => {
+        setIsLoading(true)
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                let store = result.data
+                if (store.metaData) {
+                    setMetaTitle(store.metaData.meta_title)
+                    setMetaDescription(store.metaData.meta_desc)
+                    if(store.metaKeywords){
+                        setKeywords(store.metaKeywords.map(item => item.keyword));
+                    }
+                }
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        } finally {
+            setIsLoading(false)
+        }
+    };
+
+
+
     const addKeyword = () => {
         let keywordExists = keywords.some(item => item === keywordInput);
         if (keywordExists) {
             toast.error('Key Word Allreday exists', {
+                position: 'top-center',
+            });
+        } else if (keywordInput == '') {
+            toast.error('Input is Empty', {
                 position: 'top-center',
             });
         } else if (keywordInput.trim() !== '') {
@@ -38,12 +77,15 @@ function StoreSEODetailsForm() {
     // Form Submit sec.
     const handleSubmit = async (event) => {
         event.preventDefault();
+        setIsLoading(true)
 
         try {
-            if(metaTitle == ''){
+            if (metaTitle == '') {
                 toast.error('Please Add meta title', {
                     position: 'top-center',
                 });
+                setIsLoading(false);
+                return;
             } else {
                 let jsonData = {
                     metaTitle: metaTitle,
@@ -72,25 +114,22 @@ function StoreSEODetailsForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
-                    resetForm();
-
                 }
             }
 
         } catch (error) {
             console.error('Error adding data:', error);
+        } finally {
+            setIsLoading(false);
         }
     };
     // ____
 
-    const resetForm = () => {
-    
-        setMetaTitle('');
-        setMetaDescription('');
-        setKeywords([])
-    };
+    useEffect(()=>{
+        fetchStore(uid)
+    },[])
 
-   
+
 
 
     return (
@@ -150,7 +189,7 @@ function StoreSEODetailsForm() {
                     </fieldset>
 
                     <div className="bot">
-                        <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                        <button className="tf-button w208 mx-auto" type="submit" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>
