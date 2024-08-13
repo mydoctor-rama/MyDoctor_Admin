@@ -9,7 +9,8 @@ const NotiCard = ({image, title, time}) => {
         </div>
         <div className="text rows">
             <h4>{title}</h4>
-            <p>Subtitle {title}</p>
+            {/* <p>Subtitle {title }</p> */}
+            <p>Subtitle {`Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptas` }</p>
         </div>
         <div className="rows"><p className='time'>{time} days ago</p></div>
     </div>

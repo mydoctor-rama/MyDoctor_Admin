@@ -10,24 +10,35 @@
 }
 .profile-card{
     width: 100%;
-    background: #F4C095;
+    /* background: #F4C095; */
+    background: linear-gradient( #f3b787, #ffffff);
+    box-shadow: 0px 5px 13px rgb(234, 234, 234);
     border-radius: 20px;
-    padding: 30px 20px;
+    padding: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 30px;
 }
-.profile-pic img{
-    width: 5em;
-    height: 5em;
-    border-radius: 50px;
-    object-fit: cover;
-    object-position: center;
 
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    box-shadow: 0px 0px 10px rgb(130, 130, 130);
+    border-radius: 50%;
+    border: 4px solid white;
+    overflow: hidden;
 }
-.details p{
+
+.profile-pic img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.details .pf-detail{
     font-size: 0.8em;
     font-weight: 700;
+    margin-bottom: 0px;
 }
 .details h5{
     font-size: 0.8em;
@@ -40,6 +51,9 @@
     align-items: center;
     justify-content: space-between;
 }
+.title p{
+    margin-bottom: 0px;
+}
 .title span{
     background: #e6e6e6;
     border-radius: 50px;
@@ -48,6 +62,7 @@
     padding: 3px;
     color: #ccc;
 }
+
 .search-list{
     display: flex;
     flex-direction: row;
@@ -55,8 +70,9 @@
     align-items: center;
     justify-content: space-evenly;
 }
+
 .searched-box{
-    background: #F4C095;
+    background: #fcddc3;
     border-radius: 14px;
     display: flex;
     align-items: start;
@@ -73,15 +89,29 @@
 }
 .searched-box p{
     font-size: 0.8em;
+    margin-bottom: 0px;
+    font-weight: 600;
 }
 .list-profile{
     display: flex;
     align-items: center;
     justify-content: start;
-    gap: 10px;
+    gap: 15px;
+    padding: 5px;
+}
+.list-profile-shadow{
+    background: linear-gradient(to left, #ffffff, #eaeaea);
+    border: 10px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: all 1s ease;
+    cursor: pointer;
+}
+.list-profile-shadow:hover{
+    background: linear-gradient(to left, #cbcbcb, #ffffff);
 }
 .my-order-history{
-    margin-top: 20px;
+    margin-top: 30px;
     margin-bottom: 10px;
     border-top: 2px solid #000;
     border-bottom: 2px solid #1d1d1d;
@@ -91,8 +121,8 @@
     margin: 5px 0;
     background: #ef8989;
     padding: 5px;
-    width: 2em;
-    height: 2em;
+    width: 1.5em;
+    height: 1.5em;
     color: #fff;
     border-radius: 50%;
 }
@@ -101,7 +131,19 @@
     color: #fff;
     background: #0471ff;
     padding: 5px;
-    width: 2em;
-    height: 2em;
+    width: 1.5em;
+    height: 1.5em;
     border-radius: 50%;
+}
+
+.my-order-history p{
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 0px;
+}
+
+.list-profile-wrapper .list-profile p{
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 0px;
 }

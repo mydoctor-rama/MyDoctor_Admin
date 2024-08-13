@@ -22,7 +22,7 @@ const StoreDetail = lazy(() => import('./frontend/pages/StoreDetail/StoreDetail'
 const ProductService = lazy(() => import('./frontend/pages/ProductService/ProductService'))
 const OrderHistory = lazy(() => import('./frontend/pages/OrderHistory/OrderHistory'))
 const Notification = lazy(() => import('./frontend/pages/Notification/Notification'))
-const Profile = lazy(() => import('./frontend/pages/Profile/Profile'))
+const UserProfile = lazy(() => import('./frontend/pages/UserProfile/UserProfile'))
 
 
 // Lazy loaded components for admin
@@ -167,7 +167,7 @@ function App() {
 				},
 				{
 					path: '/profile',
-					element: <Profile />,
+					element: <UserProfile />,
 				},
 			],
 		},

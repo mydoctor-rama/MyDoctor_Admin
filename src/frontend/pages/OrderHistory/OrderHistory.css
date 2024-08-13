@@ -9,32 +9,62 @@
     align-items: center;
     justify-content: space-between;
 }
+.flex-boxes h4{
+    padding-left: 14px;
+}
+.flex-boxes p{
+    padding-right: 14px;
+}
 
 .orders-list {
-    padding: 10px;
+    padding: 13px;
 }
 
+.date-box {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed rgb(148, 148, 148);
+}
 .date-box p {
     font-size: 0.8em;
-    color: rgb(45, 45, 45);
+    margin-bottom: 8px;
+    color: rgb(117, 117, 117);
+    font-weight: 600;
+    padding-left: 5px;
 }
 
-.detail-box h4 {
-    color: rgb(95, 95, 95);
+.date-box .details {
+    text-decoration: underline;
+    color: rgb(117, 117, 117);
+    font-weight: 600;
+    padding-right: 0px;
+}
+
+.detail-box {
+    margin-bottom: 15px;
+}
+
+.detail-box .order-id {
+    padding-left: 5px;
+    font-size: 17px;
+    color: rgb(117, 117, 117);
+    font-weight: 600;
+    margin-top: 10px;
 }
 
 .order-card {
     display: flex;
     align-items: start;
     justify-content: space-between;
-    padding: 10px;
-    gap: 10px;
     margin: 0 8px;
+    padding-bottom: 5px;
 }
 
 .order-card img {
     width: 3em;
-    margin-right: 15px; /* Add spacing between images */
+    height: 2.5em;
+    margin-right: 15px; 
+    object-fit: cover;
 }
 
 .text {
@@ -43,11 +73,19 @@
 
 .text h4 {
     color: rgb(95, 95, 95);
+    margin-bottom: 0px;
+    font-size: 16px;
+    font-weight: 800;
 }
 
 .text p {
     line-height: 20px;
     font-size: 0.9em;
+    color: rgb(117, 117, 117);
+    font-weight: 600;
+}
+.text .quantity {
+    padding-left: 0px;
 }
 
 .time {
