@@ -23,8 +23,8 @@ const OrderHistory = () => {
                             return <div className="date-box">
                                 <p className='buy-date'>10/2/2024</p>
                                 <div className="detail-box flex-boxes ">
-                                    <h4>#XXYXYZ</h4>
-                                    <p>Details <span><IoIosArrowForward /></span> </p>
+                                    <h4 className='order-id'>#XXYXYZ</h4>
+                                    <p className='details'>Details <span><IoIosArrowForward /></span> </p>
                                 </div>
                                 <div className='order-card'>
                                     <div className="rows">
@@ -32,7 +32,7 @@ const OrderHistory = () => {
                                     </div>
                                     <div className="text rows">
                                         <h4>Air Force One</h4>
-                                        <p>Quantity:{e.sub_category} | $99</p>
+                                        <p className='quantity'>Quantity: {e.sub_category} | $99</p>
                                     </div>
                                 </div>
 
@@ -42,7 +42,7 @@ const OrderHistory = () => {
                                     </div>
                                     <div className="text rows">
                                         <h4>Air Force One</h4>
-                                        <p>Quantity:{e.sub_category} | $99</p>
+                                        <p className='quantity'>Quantity: {e.sub_category} | $99</p>
                                     </div>
                                 </div>
                             </div>
