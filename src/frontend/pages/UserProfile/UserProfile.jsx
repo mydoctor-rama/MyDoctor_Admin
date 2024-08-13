@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
-import './Profile.css';
+import './UserProfile.css';
 import './mediaQuery.css';
-import MobileHeader from '../../components/MobileHeader/MobileHeader';
+import MobileHeader from '../../components/MobileHeader/MobileHeader.jsx';
 import image from '../../components/Assets/Images/card2.png';
 import { sub_category_data } from '../../../ftdSubCatData.js';
 import { IoCartOutline } from 'react-icons/io5';
@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 import SaveCard from '../../components/SaveCard/SaveCard.jsx';
 
-const Profile = () => {
+const UserProfile = () => {
   const listRefHistory = useRef(null);
 
   const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
@@ -64,10 +64,10 @@ const Profile = () => {
 
       <div className='body-profile'>
         <div className='profile-card'>
-          <div className='detail'>
-            <p>Name = Adilabad</p>
-            <p>Phone = 12234124</p>
-            <p>Address = Hyderabad</p>
+          <div className='details'>
+            <p className='pf-detail'>Name = Adilabad</p>
+            <p className='pf-detail'>Phone = 12234124</p>
+            <p className='pf-detail'>Address = Hyderabad</p>
           </div>
           <div className='profile-pic'>
             <img src={image} alt='' />
@@ -105,40 +105,40 @@ const Profile = () => {
 
         <div onClick={() => goTo('/order-history')} className='my-order-history list-profile'>
           <IoCartOutline className='icon' />
-          <h4>
+          <p>
             My Order History {'>>'}
-          </h4>
+          </p>
         </div>
         <div className='list-profile-wrapper'>
-          <div className='list-profile'>
+          <div className='list-profile  list-profile-shadow'>
             <IoCartOutline className='icon' />
-            <h4>
+            <p>
               List My Business {'>>'}
-            </h4>
+            </p>
           </div>
-          <div className='list-profile'>
+          <div className='list-profile list-profile-shadow'>
             <IoCartOutline className='icon' />
-            <h4>
+            <p>
               Customer Service {'>>'}
-            </h4>
+            </p>
           </div>
-          <div className='list-profile'>
+          <div className='list-profile list-profile-shadow'>
             <IoCartOutline className='icon' />
-            <h4>
+            <p>
               Share the App {'>>'}
-            </h4>
+            </p>
           </div>
-          <div className='list-profile'>
+          <div className='list-profile list-profile-shadow'>
             <IoCartOutline className='icon' />
-            <h4>
+            <p>
               Rate Us {'>>'}
-            </h4>
+            </p>
           </div>
-          <div className='list-profile'>
+          <div className='list-profile list-profile-shadow'>
             <IoCartOutline className='icon' />
-            <h4>
+            <p>
               About Us {'>>'}
-            </h4>
+            </p>
           </div>
         </div>
       </div>
@@ -146,4 +146,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default UserProfile;
