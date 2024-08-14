@@ -62,7 +62,7 @@ function Navbar() {
 							</li>
 
 							<li className="nav__item">
-								<NavLink to="/sub-category/list/:id" className="nav__link">
+								<NavLink to="/all-categories" className="nav__link">
 									<span className='desktop_only'>Category</span>
 								</NavLink>
 							</li>

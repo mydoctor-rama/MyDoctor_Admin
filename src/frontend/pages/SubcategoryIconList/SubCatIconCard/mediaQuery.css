@@ -31,7 +31,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: start;
     width: 100%;
     height: 120px;
     position: relative;
@@ -39,24 +39,31 @@
   }
 
   .box-left img {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-bottom: 10px;
   }
-
+  
   .box-left p {
-    position: absolute;
-    bottom: 10px;
-    width: 100%;
     text-align: center;
+    margin-left: 0px;
   }
+  .box-left .card-box-title {
+    margin-left: 0px;
+}
 
   .box-right {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 10px 0;
+    justify-content: space-between;
+    width: 65%;
+    background:linear-gradient(#ffe8e8 , #fff8f8);
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 7px;
+    cursor: pointer;
   }
 
   .box-right p {
