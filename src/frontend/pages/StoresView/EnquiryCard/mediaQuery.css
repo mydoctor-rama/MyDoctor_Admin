@@ -2,6 +2,7 @@
 @media (min-width: 768px) {
   .enquiry-card {
     width: 95%;
+    margin-top: 85px;
   }
   .enquiry-card .card {
     margin: 0 15px;

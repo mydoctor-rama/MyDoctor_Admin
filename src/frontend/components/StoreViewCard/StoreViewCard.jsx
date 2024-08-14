@@ -38,7 +38,9 @@ const StoreViewCard = ({ image, id }) => {
           </div>
           <button onClick={() => storeDetail(id)} className="view-details-btn">View Details</button>
         </div>
-        <div className="save-icon"><CiHeart/></div>
+        <div className="save-icon"><CiHeart /></div>
+        <div className="card-style1"></div>
+        <div className="card-style2"></div>
       </div>
       <div className="card-details">
         <p className='bottom_dets'><FaEye />624323 views</p>

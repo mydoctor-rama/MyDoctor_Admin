@@ -1,13 +1,12 @@
 /* desktop screen */
 @media (min-width: 768px) {
-  .card-3 {
+  .card-1 {
     background-color: #fefefe;
     border: 1px solid lightgray;
-    box-shadow: none;
     margin-left: 35px;
     margin-bottom: 35px;
     padding: 0px;
-    width: 90%;
+    width: 85%;
     box-shadow: 0 3px 10px rgba(88, 88, 88, 0.134);
   }
 
@@ -15,7 +14,9 @@
     padding: 0px;
     margin-bottom: 15px;
     height: 200px;
-    background-color: #fefefe;
+    background: linear-gradient(to bottom, #fffafa, #fff);
+    position: relative;
+    z-index: 1;
   }
   .store-image {
     flex-basis: 35%;
@@ -26,16 +27,16 @@
   }
 
   .store-infos {
-    margin: auto 0 auto 0;
+    margin: 15px 0 auto 0;
     padding-left: 8px;
   }
 
   .store-name {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
   }
 
   .store-location {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
   }
 
   .view-details-btn {
@@ -44,11 +45,38 @@
     font-size: 1rem;
   }
 
-  .card-details {
+  .card-1  .card-details {
     height: 25px;
     padding: 0 8px;
     background-color: #f8f8f8;
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
+    margin-top: 28px;
   }
+
+  .card-style1, .card-style2{
+    position: absolute;
+    height: 210px;
+    width: 210px;
+    top: -85px;
+    right: -85px;
+    background: linear-gradient(to bottom, #ffd9d9, #fff);
+    filter: drop-shadow(1px 1px 10px rgb(236, 236, 236));
+    z-index: -2;
+    border-radius: 50%;
+  }
+  .card-style2{
+    height: 162px;
+    width: 162px;
+    top: -65px;
+    right: -65px;
+    z-index: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-style1{
+    display: none;
+  }
+  
 }
