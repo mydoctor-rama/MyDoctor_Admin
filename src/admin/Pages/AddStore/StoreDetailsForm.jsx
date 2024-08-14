@@ -24,6 +24,7 @@ function StoreDetailsForm() {
     const [categoriesList, setCategoriesList] = useState([]);
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [selectedSubCategories, setSelectedSubCategories] = useState([]);
+    const [selectedCategoryName, setSelectedCategoryName] = useState('Select Category');
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
@@ -153,6 +154,7 @@ function StoreDetailsForm() {
     const handleGetSubCategoriesList = (itemName, itemUid) => {
         fetchSubCategories(1,itemUid)
         setIsOpenCategoriesList(false);
+        setSelectedCategoryName(itemName)
     };
 
     const handleFilteredSubCategoriesList = (itemName, itemUid) => {
@@ -368,7 +370,7 @@ function StoreDetailsForm() {
                         <div className="body-title">Select Category <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
-                                <span>select Category</span>
+                                <span>{selectedCategoryName}</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">

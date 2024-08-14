@@ -266,6 +266,14 @@ function StoreList() {
 				header: 'Store',
 			},
 			{
+				accessorKey: 'updated_at',
+				header: 'Last Updated',
+			},
+			{
+				accessorKey: 'status_updated_at',
+				header: 'Last Active / Deactive on',
+			},
+			{
 				accessorKey: 'owner_name',
 				header: 'Owner',
 			},
@@ -280,7 +288,7 @@ function StoreList() {
 					return (
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/images/${cell.row.original.uid}`}>
-								View Images
+								View
 							</Link>
 						</>
 					);
@@ -288,19 +296,17 @@ function StoreList() {
 			},
 			{
 				accessorKey: 'uid',
-				header: 'Products',
+				header: 'Store Products / Services',
 				Cell: ({ cell }) => {
 					return (
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
-								View Products
+								View 
 							</Link>
 						</>
 					);
 				}
 			},
-			
-			
 			{
 				accessorKey: 'status',
 				header: 'Status',

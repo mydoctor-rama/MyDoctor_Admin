@@ -6,27 +6,51 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate, useParams } from 'react-router-dom';
 
-
 function ContactDetailsForm() {
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
     const inputRef3 = useRef(null);
 
-    const [whatsappNumbers, setWhatsappNumbers] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [phoneNumbers, setPhoneNumbers] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [googleMapLinks, setGoogleMapLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [gmails, setGmails] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [youtubeLinks, setYoutubeLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [facebookLinks, setFacebookLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [instagramLinks, setInstagramLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [twitterLinks, setTwitterLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [websiteLinks, setWebsiteLinks] = useState([{ value: '', isEnabled: true, isNew: false }]);
-    const [others, setOthers] = useState([{ value: '', isEnabled: true, isNew: false }]);
+    const [whatsappNumbers, setWhatsappNumbers] = useState([]);
+    const [phoneNumbers, setPhoneNumbers] = useState([]);
+    const [googleMapLinks, setGoogleMapLinks] = useState([]);
+    const [gmails, setGmails] = useState([]);
+    const [youtubeLinks, setYoutubeLinks] = useState([]);
+    const [facebookLinks, setFacebookLinks] = useState([]);
+    const [instagramLinks, setInstagramLinks] = useState([]);
+    const [twitterLinks, setTwitterLinks] = useState([]);
+    const [websiteLinks, setWebsiteLinks] = useState([]);
+    const [others, setOthers] = useState([]);
     const { uid } = useParams();
-    const [isLoading, setIsLoading] = useState(false)
-
+    const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
 
+    const mapDetailsToState = (details) => {
+        const map = {
+            whatsapp: setWhatsappNumbers,
+            phone: setPhoneNumbers,
+            google_map: setGoogleMapLinks,
+            gmail: setGmails,
+            youtube: setYoutubeLinks,
+            facebook: setFacebookLinks,
+            instagram: setInstagramLinks,
+            twitter: setTwitterLinks,
+            website: setWebsiteLinks,
+            others: setOthers
+        };
+
+        details.forEach(detail => {
+            const setState = map[detail.type];
+            if (setState) {
+                setState(prev => [...prev, { value: detail.value, isEnabled: detail.status === 1, isNew: false }]);
+            }
+        });
+
+        // Ensure at least one field exists for each type if no data is present
+        Object.values(map).forEach(setState => {
+            setState(prev => prev.length === 0 ? [{ value: '', isEnabled: true, isNew: true }] : prev);
+        });
+    };
 
     const handleAddField = (setField, field) => {
         setField([...field, { value: '', isEnabled: true, isNew: true }]);
@@ -48,26 +72,25 @@ function ContactDetailsForm() {
         setField(newField);
     };
 
-
     const submitContactData = async (event) => {
         event.preventDefault();
         setIsLoading(true);
-        const contactData = {
-            whatsappNumbers: whatsappNumbers[0].value == '' ? [] : whatsappNumbers,
-            phoneNumbers: phoneNumbers[0].value == '' ? [] : phoneNumbers,
-            googleMapLinks: googleMapLinks[0].value == '' ? [] : googleMapLinks,
-            gmails: gmails[0].value == '' ? [] : gmails,
-            youtubeLinks: youtubeLinks[0].value == '' ? [] : youtubeLinks,
-            facebookLinks: facebookLinks[0].value == '' ? [] : facebookLinks,
-            instagramLinks: instagramLinks[0].value == '' ? [] : instagramLinks,
-            twitterLinks: twitterLinks[0].value == '' ? [] : twitterLinks,
-            websiteLinks: websiteLinks[0].value == '' ? [] : websiteLinks,
-            others: others[0].value == '' ? [] : others,
-        };
-        // console.log(contactData)
-        try {
 
-            const response = await fetch(`${config.backEndBaseUrl}api/`, {
+        const contactData = {
+            whatsappNumbers: whatsappNumbers.filter(item => item.value !== ''),
+            phoneNumbers: phoneNumbers.filter(item => item.value !== ''),
+            googleMapLinks: googleMapLinks.filter(item => item.value !== ''),
+            gmails: gmails.filter(item => item.value !== ''),
+            youtubeLinks: youtubeLinks.filter(item => item.value !== ''),
+            facebookLinks: facebookLinks.filter(item => item.value !== ''),
+            instagramLinks: instagramLinks.filter(item => item.value !== ''),
+            twitterLinks: twitterLinks.filter(item => item.value !== ''),
+            websiteLinks: websiteLinks.filter(item => item.value !== ''),
+            others: others.filter(item => item.value !== ''),
+        };
+
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -98,7 +121,7 @@ function ContactDetailsForm() {
     };
 
     const fetchStore = async (uid) => {
-        setIsLoading(true)
+        setIsLoading(true);
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
                 method: 'GET',
@@ -112,61 +135,48 @@ function ContactDetailsForm() {
             }
 
             const result = await response.json();
-
-            if (result.status) {
-                let store = result.data
-                if (store.details) {
-                    console.log(store.details)
-                }
+            if (result.status && result.data.details) {
+                mapDetailsToState(result.data.details);
             }
 
         } catch (error) {
-            console.error('Error fetching categories:', error);
-            // Handle error state or display error message
+            console.error('Error fetching store details:', error);
         } finally {
-            setIsLoading(false)
+            setIsLoading(false);
         }
     };
 
     useEffect(() => {
-        fetchStore(uid)
-    }, [])
+        fetchStore(uid);
+    }, [uid]);
 
-
-
-
-
-
-    // custom hooks
+    // Custom hooks
     useArrowKeyDisable(inputRef1);
     useArrowKeyDisable(inputRef2);
     useArrowKeyDisable(inputRef3);
     // _______
-
 
     return (
         <>
             <div className="wg-box wg-box-container">
                 <ToastContainer />
                 <form className="form-new-product form-style-1" onSubmit={submitContactData}>
-
                     {whatsappNumbers.map((whatsapp, index) => (
                         <fieldset key={index}>
                             <div className="body-title">WhatsApp Number {index + 1}: </div>
                             {whatsapp.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setWhatsappNumbers, whatsappNumbers, index)}> X </button>
                             )}
-                            <input ref={inputRef1} className="flex-grow" type="number" placeholder="WhatsApp Number" name="text" tabIndex="0" value={whatsapp.value} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} />
+                            <input ref={inputRef1} className="flex-grow" type="number" placeholder="WhatsApp Number" value={whatsapp.value} onChange={(e) => handleFieldChange(setWhatsappNumbers, whatsappNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={whatsapp.isEnabled} onChange={() => handleFieldToggle(setWhatsappNumbers, whatsappNumbers, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{whatsapp.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setWhatsappNumbers, whatsappNumbers)}>+ Add more WhatsApp number</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWhatsappNumbers, whatsappNumbers)}>+ Add more WhatsApp number</button>
 
                     {phoneNumbers.map((phone, index) => (
                         <fieldset key={index}>
@@ -174,17 +184,16 @@ function ContactDetailsForm() {
                             {phone.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setPhoneNumbers, phoneNumbers, index)}> X </button>
                             )}
-                            <input ref={inputRef2} className="flex-grow" type="number" placeholder="Phone Number" name="text" tabIndex="0" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
+                            <input ref={inputRef2} className="flex-grow" type="number" placeholder="Phone Number" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers, phoneNumbers, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{phone.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setPhoneNumbers, phoneNumbers)}>+ Add more Phone number</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setPhoneNumbers, phoneNumbers)}>+ Add more Phone number</button>
 
                     {gmails.map((gmail, index) => (
                         <fieldset key={index}>
@@ -192,17 +201,16 @@ function ContactDetailsForm() {
                             {gmail.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setGmails, gmails, index)}> X </button>
                             )}
-                            <input className="flex-grow" type="email" placeholder="Gmail" name="text" tabIndex="0" value={gmail.value} onChange={(e) => handleFieldChange(setGmails, gmails, index, e.target.value)} />
+                            <input className="flex-grow" type="email" placeholder="Gmail" value={gmail.value} onChange={(e) => handleFieldChange(setGmails, gmails, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={gmail.isEnabled} onChange={() => handleFieldToggle(setGmails, gmails, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{gmail.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setGmails, gmails)}>+ Add more Gmail</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setGmails, gmails)}>+ Add more Gmail</button>
 
                     {youtubeLinks.map((youtube, index) => (
                         <fieldset key={index}>
@@ -210,71 +218,16 @@ function ContactDetailsForm() {
                             {youtube.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setYoutubeLinks, youtubeLinks, index)}> X </button>
                             )}
-                            <input className="flex-grow" type="text" placeholder="YouTube Link" name="text" tabIndex="0" value={youtube.value} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="YouTube Link" value={youtube.value} onChange={(e) => handleFieldChange(setYoutubeLinks, youtubeLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={youtube.isEnabled} onChange={() => handleFieldToggle(setYoutubeLinks, youtubeLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{youtube.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setYoutubeLinks, youtubeLinks)}>+ Add more YouTube link</button>
-
-                    {facebookLinks.map((facebook, index) => (
-                        <fieldset key={index}>
-                            <div className="body-title">Facebook Link {index + 1}: </div>
-                            {facebook.isNew && (
-                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setFacebookLinks, facebookLinks, index)}> X </button>
-                            )}
-                            <input className="flex-grow" type="text" placeholder="Facebook Link" name="text" tabIndex="0" value={facebook.value} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} />
-                            <div>
-                                <label className="switch">
-                                    <input type="checkbox" checked={facebook.isEnabled} onChange={() => handleFieldToggle(setFacebookLinks, facebookLinks, index)} />
-                                    <span className="slider round"></span>
-                                </label>
-                                {/* <span>{facebook.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
-                            </div>
-                        </fieldset>
-                    ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setFacebookLinks, facebookLinks)}>+ Add more Facebook link</button>
-
-                    {instagramLinks.map((instagram, index) => (
-                        <fieldset key={index}>
-                            <div className="body-title">Instagram Link {index + 1}: </div>
-                            {instagram.isNew && (
-                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setInstagramLinks, instagramLinks, index)}> X </button>
-                            )}
-                            <input className="flex-grow" type="text" placeholder="Instagram Link" name="text" tabIndex="0" value={instagram.value} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} />
-                            <div>
-                                <label className="switch">
-                                    <input type="checkbox" checked={instagram.isEnabled} onChange={() => handleFieldToggle(setInstagramLinks, instagramLinks, index)} />
-                                    <span className="slider round"></span>
-                                </label>
-                                {/* <span>{instagram.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
-                            </div>
-                        </fieldset>
-                    ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setInstagramLinks, instagramLinks)}>+ Add more Instagram link</button>
-
-                    {twitterLinks.map((twitter, index) => (
-                        <fieldset key={index}>
-                            <div className="body-title">X Link {index + 1}: </div>
-                            {twitter.isNew && (
-                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setTwitterLinks, twitterLinks, index)}> X </button>
-                            )}
-                            <input className="flex-grow" type="text" placeholder="X Link" name="text" tabIndex="0" value={twitter.value} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} />
-                            <div>
-                                <label className="switch">
-                                    <input type="checkbox" checked={twitter.isEnabled} onChange={() => handleFieldToggle(setTwitterLinks, twitterLinks, index)} />
-                                    <span className="slider round"></span>
-                                </label>
-                                {/* <span>{instagram.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
-                            </div>
-                        </fieldset>
-                    ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setTwitterLinks, twitterLinks)}>+ Add more X link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setYoutubeLinks, youtubeLinks)}>+ Add more YouTube link</button>
 
                     {googleMapLinks.map((googleMap, index) => (
                         <fieldset key={index}>
@@ -282,17 +235,67 @@ function ContactDetailsForm() {
                             {googleMap.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setGoogleMapLinks, googleMapLinks, index)}> X </button>
                             )}
-                            <input className="flex-grow" type="text" placeholder="Google Map Link" name="text" tabIndex="0" value={googleMap.value} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} />
+                            <input ref={inputRef3} className="flex-grow" type="text" placeholder="Google Map Link" value={googleMap.value} onChange={(e) => handleFieldChange(setGoogleMapLinks, googleMapLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={googleMap.isEnabled} onChange={() => handleFieldToggle(setGoogleMapLinks, googleMapLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{googleMap.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setGoogleMapLinks, googleMapLinks)}>+ Add more Google Map link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setGoogleMapLinks, googleMapLinks)}>+ Add more Google Map link</button>
+
+                    {facebookLinks.map((facebook, index) => (
+                        <fieldset key={index}>
+                            <div className="body-title">Facebook Link {index + 1}: </div>
+                            {facebook.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setFacebookLinks, facebookLinks, index)}> X </button>
+                            )}
+                            <input className="flex-grow" type="text" placeholder="Facebook Link" value={facebook.value} onChange={(e) => handleFieldChange(setFacebookLinks, facebookLinks, index, e.target.value)} />
+                            <div>
+                                <label className="switch">
+                                    <input type="checkbox" checked={facebook.isEnabled} onChange={() => handleFieldToggle(setFacebookLinks, facebookLinks, index)} />
+                                    <span className="slider round"></span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    ))}
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setFacebookLinks, facebookLinks)}>+ Add more Facebook link</button>
+
+                    {instagramLinks.map((instagram, index) => (
+                        <fieldset key={index}>
+                            <div className="body-title">Instagram Link {index + 1}: </div>
+                            {instagram.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setInstagramLinks, instagramLinks, index)}> X </button>
+                            )}
+                            <input className="flex-grow" type="text" placeholder="Instagram Link" value={instagram.value} onChange={(e) => handleFieldChange(setInstagramLinks, instagramLinks, index, e.target.value)} />
+                            <div>
+                                <label className="switch">
+                                    <input type="checkbox" checked={instagram.isEnabled} onChange={() => handleFieldToggle(setInstagramLinks, instagramLinks, index)} />
+                                    <span className="slider round"></span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    ))}
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setInstagramLinks, instagramLinks)}>+ Add more Instagram link</button>
+
+                    {twitterLinks.map((twitter, index) => (
+                        <fieldset key={index}>
+                            <div className="body-title">Twitter Link {index + 1}: </div>
+                            {twitter.isNew && (
+                                <button className='remove-field' type="button" onClick={() => handleRemoveField(setTwitterLinks, twitterLinks, index)}> X </button>
+                            )}
+                            <input className="flex-grow" type="text" placeholder="Twitter Link" value={twitter.value} onChange={(e) => handleFieldChange(setTwitterLinks, twitterLinks, index, e.target.value)} />
+                            <div>
+                                <label className="switch">
+                                    <input type="checkbox" checked={twitter.isEnabled} onChange={() => handleFieldToggle(setTwitterLinks, twitterLinks, index)} />
+                                    <span className="slider round"></span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    ))}
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setTwitterLinks, twitterLinks)}>+ Add more Twitter link</button>
 
                     {websiteLinks.map((website, index) => (
                         <fieldset key={index}>
@@ -300,37 +303,35 @@ function ContactDetailsForm() {
                             {website.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setWebsiteLinks, websiteLinks, index)}> X </button>
                             )}
-                            <input className="flex-grow" type="text" placeholder="Website Link" name="text" tabIndex="0" value={website.value} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} />
+                            <input className="flex-grow" type="text" placeholder="Website Link" value={website.value} onChange={(e) => handleFieldChange(setWebsiteLinks, websiteLinks, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={website.isEnabled} onChange={() => handleFieldToggle(setWebsiteLinks, websiteLinks, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{website.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>+ Add more Website link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>+ Add more Website link</button>
 
                     {others.map((other, index) => (
                         <fieldset key={index}>
-                            <div className="body-title">Others {index + 1}: </div>
+                            <div className="body-title">Other Link {index + 1}: </div>
                             {other.isNew && (
                                 <button className='remove-field' type="button" onClick={() => handleRemoveField(setOthers, others, index)}> X </button>
                             )}
-                            <input className="others-title-field" type="text" placeholder="Title / Label" name="text" tabIndex="0" value={others.value} onChange={(e) => handleFieldChange(setOthers, others, index, e.target.value)} />
-                            <input className="flex-grow" type="text" placeholder="Others" name="text" tabIndex="0" value='' />
+                            <input className="flex-grow" type="text" placeholder="Other Link" value={other.value} onChange={(e) => handleFieldChange(setOthers, others, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={other.isEnabled} onChange={() => handleFieldToggle(setOthers, others, index)} />
                                     <span className="slider round"></span>
                                 </label>
-                                {/* <span>{website.isEnabled ? 'Enabled' : 'Disabled'}</span> */}
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more' onClick={() => handleAddField(setOthers, others)}>+ Add more others</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setOthers, others)}>+ Add more Other link</button>
 
+                    
                     <div className="bot mx-auto">
                         <button type="submit" className="tf-button w208 h10 px-5" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>

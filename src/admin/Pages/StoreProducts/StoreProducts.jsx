@@ -316,9 +316,9 @@ function StoreProducts() {
                                 onClick={() => handleDelete(cell.row.original.uid)}>
                                 <FaRegTrashAlt />
                             </div>
-                            {/* <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/update/${cell.row.original.uid}`}>
+                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/product/update/${cell.row.original.uid}`}>
                                 <FaEdit />
-                            </Link> */}
+                            </Link>
                         </>
                     );
                 },

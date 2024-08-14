@@ -25,6 +25,7 @@ function StoreDetailsForm() {
     const [searchSubCategories, setSearchSubCategories] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
     const [selectedCategories, setSelectedCategories] = useState([]);
+    const [selectedCategoryName, setSelectedCategoryName] = useState('Select Category');
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [selectedSubCategories, setSelectedSubCategories] = useState([]);
     const [storeName, setStoreName] = useState('');
@@ -128,7 +129,7 @@ function StoreDetailsForm() {
             params = `?status=${status}`;
         }
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/category${params}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/parents${params}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -224,6 +225,7 @@ function StoreDetailsForm() {
     const handleGetSubCategoriesList = (itemName, itemUid) => {
         fetchSubCategories(1, itemUid)
         setIsOpenCategoriesList(false);
+        setSelectedCategoryName(itemName)
     };
 
     const handleFilteredCategoriesList = (itemName, itemUid) => {
@@ -432,10 +434,10 @@ function StoreDetailsForm() {
                     </fieldset> */}
 
                     <fieldset className="name">
-                        <div className="body-title">Select Category <span className="tf-color-1">*</span></div>
+                        <div className="body-title">select Category<span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
-                                <span>select Category</span>
+                                <span>{selectedCategoryName}</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
