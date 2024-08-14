@@ -22,6 +22,9 @@ const SubcategoryCardList = () => {
         </Link>
         <SearchBar />
         <div className="sub-category">
+          <div className="bg-style"></div>
+          <div className="bg-style2"></div>
+          <div className="bg-style3"></div>
           {sub_category_data.map((e, i) => {
             return <SubCatCard image={i % 3 === 0 ? image1 : image2} name={e.name} amount={e.sub_category} />
           })}

@@ -24,4 +24,13 @@
     font-size: 1.2em;
     color: #fff;
   }
+  .Sub-Cat-Card .detail {
+    width: 50%;
+    box-shadow: 0px 0px 10px rgb(32, 32, 32);
+  }
+
+  .Sub-Cat-Card .detail .title {
+    font-size: 16px;
+    font-weight: 600;
+  }
 }
