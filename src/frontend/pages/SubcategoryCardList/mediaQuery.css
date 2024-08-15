@@ -7,20 +7,25 @@
         margin-top: 30px;
     }
     .category-detail{
-        margin-top: 67px;
-        margin-bottom: 80px;
+        margin-top: 77px;
         position: relative;
-        background: linear-gradient(to bottom, #ffe1e1, #fff);   
+        background: linear-gradient(to bottom, #ffdcdc, #fff);  
+        overflow: hidden; 
+    }
+
+    .banner-1{
+        width: 100%;
+        height: auto;
+        margin-top: -0px;
     }
 
     .bg-style, .bg-style2, .bg-style3{
         position: absolute;
         left: 0px;
-        bottom: 0px;
+        top: 771px;
         background-color: gray;
-        /* background: linear-gradient(to left, #dbdbdb, #fff); */
-        background: linear-gradient(to left, #ffdfdf, #fff);
-        filter: drop-shadow(1px 1px 10px rgb(143, 143, 143));
+        background: linear-gradient(to bottom, #ffdada, #fff);
+        box-shadow: -5px -10px 10px rgba(135, 135, 135, 0.823);
         height: 1600px;
         width: 1340px;
         border-top-right-radius: 40px;
@@ -29,15 +34,17 @@
     }
 
     .bg-style2{
-        bottom: 230px;
+        background: linear-gradient(to bottom, #ffe6e6, #fff);
+        top: 998px;
         height: 1150px;
         width: 955px;
         z-index: -2;
     }
 
     .bg-style3{
-        bottom: 450px;
-        height: 700px;
+        background: linear-gradient(to bottom, #ffe5e5, #fff);
+        top: 1225px;
+        height: 690px;
         width: 570px;
         z-index: -1;
     }
