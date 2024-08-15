@@ -25,14 +25,14 @@ const StoreDetail = () => {
   const listRefGallery = useRef(null);
   const listRef = useRef(null);
 
-  const [showLeftBlurryProducts, setShowLeftBlurryProducts] = useState(false);
-  const [showRightBlurryProducts, setShowRightBlurryProducts] = useState(true);
+  // const [showLeftBlurryProducts, setShowLeftBlurryProducts] = useState(false);
+  // const [showRightBlurryProducts, setShowRightBlurryProducts] = useState(true);
 
-  const [showLeftBlurryGallery, setShowLeftBlurryGallery] = useState(false);
-  const [showRightBlurryGallery, setShowRightBlurryGallery] = useState(true);
+  // const [showLeftBlurryGallery, setShowLeftBlurryGallery] = useState(false);
+  // const [showRightBlurryGallery, setShowRightBlurryGallery] = useState(true);
 
-  const [showLeftBlurrySimilarStores, setShowLeftBlurrySimilarStores] = useState(false);
-  const [showRightBlurrySimilarStores, setShowRightBlurrySimilarStores] = useState(true);
+  // const [showLeftBlurrySimilarStores, setShowLeftBlurrySimilarStores] = useState(false);
+  // const [showRightBlurrySimilarStores, setShowRightBlurrySimilarStores] = useState(true);
 
   const toggleImage = () => {
     setShowImage(prevShowImage => !prevShowImage);
@@ -44,53 +44,54 @@ const StoreDetail = () => {
 
 
   // slider's bottom nav buttons and side blurry effect for desktop
-  useEffect(() => {
-    const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
-      if (ref.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = ref.current;
-        setShowLeftBlurry(scrollLeft > 0);
-        setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
-      }
-    };
+  // useEffect(() => {
+  //   const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
+  //     if (ref.current) {
+  //       const { scrollLeft, scrollWidth, clientWidth } = ref.current;
+  //       setShowLeftBlurry(scrollLeft > 0);
+  //       setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
+  //     }
+  //   };
 
-    const handleScrollProducts = () => handleScroll(listRefProducts, setShowLeftBlurryProducts, setShowRightBlurryProducts);
-    const handleScrollGallery = () => handleScroll(listRefGallery, setShowLeftBlurryGallery, setShowRightBlurryGallery);
-    const handleScrollSimilarStores = () => handleScroll(listRef, setShowLeftBlurrySimilarStores, setShowRightBlurrySimilarStores);
+  //   const handleScrollProducts = () => handleScroll(listRefProducts, setShowLeftBlurryProducts, setShowRightBlurryProducts);
+  //   const handleScrollGallery = () => handleScroll(listRefGallery, setShowLeftBlurryGallery, setShowRightBlurryGallery);
+  //   const handleScrollSimilarStores = () => handleScroll(listRef, setShowLeftBlurrySimilarStores, setShowRightBlurrySimilarStores);
+  //   const handleScrollSimilarStores = () => handleScroll(listRef);
 
-    const productsRefCurrent = listRefProducts.current;
-    const galleryRefCurrent = listRefGallery.current;
-    const similarStoresRefCurrent = listRef.current;
+  //   const productsRefCurrent = listRefProducts.current;
+  //   const galleryRefCurrent = listRefGallery.current;
+  //   const similarStoresRefCurrent = listRef.current;
 
-    if (productsRefCurrent) {
-      productsRefCurrent.addEventListener('scroll', handleScrollProducts);
-    }
+  //   if (productsRefCurrent) {
+  //     productsRefCurrent.addEventListener('scroll', handleScrollProducts);
+  //   }
 
-    if (galleryRefCurrent) {
-      galleryRefCurrent.addEventListener('scroll', handleScrollGallery);
-    }
+  //   if (galleryRefCurrent) {
+  //     galleryRefCurrent.addEventListener('scroll', handleScrollGallery);
+  //   }
 
-    if (similarStoresRefCurrent) {
-      similarStoresRefCurrent.addEventListener('scroll', handleScrollSimilarStores);
-    }
+  //   if (similarStoresRefCurrent) {
+  //     similarStoresRefCurrent.addEventListener('scroll', handleScrollSimilarStores);
+  //   }
 
-    handleScrollProducts();
-    handleScrollGallery();
-    handleScrollSimilarStores();
+  //   handleScrollProducts();
+  //   handleScrollGallery();
+  //   handleScrollSimilarStores();
 
-    return () => {
-      if (productsRefCurrent) {
-        productsRefCurrent.removeEventListener('scroll', handleScrollProducts);
-      }
+  //   return () => {
+  //     if (productsRefCurrent) {
+  //       productsRefCurrent.removeEventListener('scroll', handleScrollProducts);
+  //     }
 
-      if (galleryRefCurrent) {
-        galleryRefCurrent.removeEventListener('scroll', handleScrollGallery);
-      }
+  //     if (galleryRefCurrent) {
+  //       galleryRefCurrent.removeEventListener('scroll', handleScrollGallery);
+  //     }
 
-      if (similarStoresRefCurrent) {
-        similarStoresRefCurrent.removeEventListener('scroll', handleScrollSimilarStores);
-      }
-    };
-  }, []);
+  //     if (similarStoresRefCurrent) {
+  //       similarStoresRefCurrent.removeEventListener('scroll', handleScrollSimilarStores);
+  //     }
+  //   };
+  // }, []);
 
   const handleScrollProducts = (direction) => {
     if (direction === 'left') {
@@ -145,6 +146,7 @@ const StoreDetail = () => {
         <div className="desk-screen-size">
           <div className="head">
             <div className="head-detail">
+              <div className="bg-style"></div>
               <img src={image2} className='profile-pic' alt='profile_img' />
               <div className="name-detail">
                 <h4>Quantum Brize</h4>
@@ -240,8 +242,8 @@ const StoreDetail = () => {
             <p>Gallery (6)</p>
             <div className="gallery-box" ref={listRefGallery}>
               <div className="gallery-images">
-                <span className={`left-side-blurry ${showLeftBlurryGallery ? '' : 'db-none'}`}></span>
-                <span className={`right-side-blurry ${showRightBlurryGallery ? '' : 'db-none'}`}></span>
+                {/* <span className={`left-side-blurry ${showLeftBlurryGallery ? '' : 'db-none'}`}></span>
+                <span className={`right-side-blurry ${showRightBlurryGallery ? '' : 'db-none'}`}></span> */}
                 {sub_category_data.map((e, i) => (
                   <div key={i} onClick={() => toggleImage()} className="image-show">
                     <img src={image1} alt="" />
@@ -257,8 +259,8 @@ const StoreDetail = () => {
           <div className="product-list blurry-eff-sm-cards">
             <p>Products/Services(6)</p>
             <div className="products" ref={listRefProducts}>
-              <span className={`left-side-blurry ${showLeftBlurryProducts ? '' : 'db-none'}`}></span>
-              <span className={`right-side-blurry ${showRightBlurryProducts ? '' : 'db-none'}`}></span>
+              {/* <span className={`left-side-blurry ${showLeftBlurryProducts ? '' : 'db-none'}`}></span>
+              <span className={`right-side-blurry ${showRightBlurryProducts ? '' : 'db-none'}`}></span> */}
               {sub_category_data.map((e, i) => (
                 <Link key={i} to={`/product-service/${i}`} onClick={() => toggleImage()} className="product-item">
                   <img src={image1} alt="" />
@@ -283,8 +285,8 @@ const StoreDetail = () => {
           </div>
           <div className="similar-store blurry-eff-big-cards">
             <div className="list-stores" ref={listRef}>
-              <span className={`left-side-blurry ${showLeftBlurrySimilarStores ? '' : 'db-none'}`}></span>
-              <span className={`right-side-blurry ${showRightBlurrySimilarStores ? '' : 'db-none'}`}></span>
+              {/* <span className={`left-side-blurry ${showLeftBlurrySimilarStores ? '' : 'db-none'}`}></span>
+              <span className={`right-side-blurry ${showRightBlurrySimilarStores ? '' : 'db-none'}`}></span> */}
               {sub_category_data.map((e, i) => (
                 <StoreViewCard key={i} image={image1} id={i} className="card-1" />
               ))}

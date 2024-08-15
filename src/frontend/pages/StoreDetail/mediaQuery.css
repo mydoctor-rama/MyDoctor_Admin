@@ -2,6 +2,7 @@
   .store-detail {
     margin: 0 auto;
     margin-top: 70px;
+    background: linear-gradient(to bottom, #ffe3e3, #fff);
   }
 
   .slider {
@@ -20,10 +21,28 @@
 
   .store-info {
     padding: 20px;
+    position: relative;
+  }
+
+  .bg-style {
+    position: absolute;
+    top: 0px;
+    left: 130px;
+    width: 360px;
+    height: 150px;
+    background-color: rgb(209, 233, 240);
+    background: linear-gradient(to right, #def4ff, #ffdcdc);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    opacity: 0.7;
+  }
+
+  .gallery p {
+    font-weight: 600;
   }
 
   .desk-screen-size {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
   }
 
@@ -33,11 +52,23 @@
 
   .head-detail {
     margin: 0;
+    overflow: hidden;
   }
 
   .store-info .profile-pic {
     width: 6em;
     height: 6em;
+    border: 4px solid white;
+    z-index: 1;
+  }
+
+  .product-list p {
+    font-weight: 600;
+  }
+
+  .name-detail {
+    margin-left: 20px;
+    z-index: 1;
   }
 
   .name-detail h4 {
@@ -103,13 +134,17 @@
     font-size: 1em;
   }
 
-  .discount{
+  .discount {
     margin-top: -42px;
     margin-bottom: 45px;
   }
 
   .discount-box {
     padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background-color: #ffcdcd;
+    border: 1px solid #ffffff;
   }
 
   .discount-box p {
@@ -135,7 +170,6 @@
     font-size: 14px;
   }
 
-  
   .product-list .products {
     display: flex;
     overflow: hidden;
@@ -149,9 +183,14 @@
     width: 95%;
     margin: 10px auto 0 auto;
   }
-  
-  .gallery, .product-list{
+
+  .gallery,
+  .product-list {
     margin-bottom: 50px;
+  }
+
+  .opening-hours {
+    border-bottom-right-radius: 15px;
   }
 
   .similar-store {
@@ -159,6 +198,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+  }
+
+  .similar-store-wrap h4 {
+    font-weight: 600;
   }
 
   .similar-store-wrap .heading {
@@ -183,17 +226,25 @@
     width: 100px;
     height: 130px;
     z-index: 1;
-    background: linear-gradient(to right, rgb(255, 255, 255), rgba(255, 255, 255, 0));
+    background: linear-gradient(
+      to right,
+      rgb(255, 255, 255),
+      rgba(255, 255, 255, 0)
+    );
   }
-  
+
   .blurry-eff-sm-cards .right-side-blurry {
     position: absolute;
     right: 190px;
     width: 100px;
     height: 130px;
     z-index: 1;
-    background: linear-gradient(to left, rgb(255, 255, 255), rgba(255, 255, 255, 0));
-}
+    background: linear-gradient(
+      to left,
+      rgb(255, 255, 255),
+      rgba(255, 255, 255, 0)
+    );
+  }
 
   .blurry-eff-big-cards .left-side-blurry {
     position: absolute;
@@ -201,23 +252,31 @@
     width: 70px;
     height: 260px;
     z-index: 1;
-    background: linear-gradient(to right, rgb(255, 255, 255), rgba(255, 255, 255, 0));
-}
+    background: linear-gradient(
+      to right,
+      rgb(255, 255, 255),
+      rgba(255, 255, 255, 0)
+    );
+  }
 
-.blurry-eff-big-cards .right-side-blurry {
+  .blurry-eff-big-cards .right-side-blurry {
     position: absolute;
     right: 167px;
     width: 70px;
     height: 260px;
     z-index: 1;
-    background: linear-gradient(to left, rgb(255, 255, 255), rgba(255, 255, 255, 0));
-}
+    background: linear-gradient(
+      to left,
+      rgb(255, 255, 255),
+      rgba(255, 255, 255, 0)
+    );
+  }
 
-  
   .navigation-buttons {
     display: flex;
     justify-content: space-between;
-    width: 8%;
+    width: 10%;
+    margin: 0 auto;
   }
 
   .navigation-buttons .button {
@@ -231,13 +290,11 @@
     margin-top: 5px;
     cursor: pointer;
   }
-
 }
-
 
 /* mobile screen */
 @media (max-width: 767px) {
-  .similar-store .navigation-buttons {
+  .similar-store .navigation-buttons, .bg-style {
     display: none;
   }
 
@@ -249,7 +306,8 @@
     min-width: 400px;
   }
 
-  .right-side-blurry , .left-side-blurry{
-      display: none;
-    }
+  .right-side-blurry,
+  .left-side-blurry {
+    display: none;
+  }
 }
