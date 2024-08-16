@@ -41,8 +41,8 @@ function StoreOffersAddForm() {
                 }
 
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/offer/${uid}`, {
-                    method: 'POST',
+                const response = await fetch(`${config.backEndBaseUrl}api/store/offer/update/${uid}`, {
+                    method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },

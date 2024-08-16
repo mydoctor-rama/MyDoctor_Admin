@@ -53,6 +53,7 @@ function StoreSEODetailsForm() {
 
 
 
+
     const addKeyword = () => {
         let keywordExists = keywords.some(item => item === keywordInput);
         if (keywordExists) {
@@ -93,8 +94,8 @@ function StoreSEODetailsForm() {
                     keywords: keywords
                 }
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/metadata/${uid}`, {
-                    method: 'POST',
+                const response = await fetch(`${config.backEndBaseUrl}api/store/metadata/update/${uid}`, {
+                    method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
