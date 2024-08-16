@@ -21,8 +21,8 @@ function UpdateProductForm() {
     const [isOpenKeywordList, setIsOpenKeywordList] = useState(false);
     const [productName, setProductName] = useState('');
     const [file, setFile] = useState(null);
-    const [preview, setPreview] = useState(null);
-    const fileInputRef = useRef(null);
+    // const [preview, setPreview] = useState(null);
+    // const fileInputRef = useRef(null);
     const [price, setPrice] = useState('');
     const [discount, setDiscount] = useState('');
     const [sellingPrice, setSellingPrice] = useState('');
@@ -35,7 +35,35 @@ function UpdateProductForm() {
     const [isLoading, setIsLoading] = useState(false)
     const navigate = useNavigate();
 
-    const addProduct = async (event) => {
+
+
+    const fetchProduct = async (uid) => {
+
+        const response = await fetch(`${config.backEndBaseUrl}api/product/${uid}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (result.status) {
+            let product = result.data
+            setPrice(product.price)
+            setDiscount(product.discount)
+            setSellingPrice(product.selling_price)
+            setIsActive(product.status)
+            setStockStatus(product.stock_status)
+            setProductName(product.name)
+            setCartAction(product.cart_action)
+            setSelectedKeyword(product.keywords ? product.keywords :[])
+        }
+    }
+
+    const updateProduct = async (event) => {
         event.preventDefault();
         setIsLoading(true);
 
@@ -55,17 +83,17 @@ function UpdateProductForm() {
                 return;
             }
 
-            if (!fileData) {
-                toast.error('Please add Product Image', {
-                    position: 'top-center',
-                });
-                setIsLoading(false);
-                return;
-            }
+            // if (!fileData) {
+            //     toast.error('Please add Product Image', {
+            //         position: 'top-center',
+            //     });
+            //     setIsLoading(false);
+            //     return;
+            // }
 
             const productData = {
                 productName: productName,
-                productImage: fileData,
+                // productImage: fileData,
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
@@ -75,8 +103,8 @@ function UpdateProductForm() {
                 cartAction: cartAction,
             };
 
-            const response = await fetch(`${config.backEndBaseUrl}api/product/add/${uid}`, {
-                method: 'POST',
+            const response = await fetch(`${config.backEndBaseUrl}api/product/update/${uid}`, {
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -97,9 +125,6 @@ function UpdateProductForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
-                // Uncomment these lines if you want to reset the form or navigate after success
-                resetForm();
-                navigate(`/admin/store/products/${uid}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);
@@ -112,19 +137,6 @@ function UpdateProductForm() {
     };
 
 
-    const resetForm = async () => {
-        setProductName('')
-        setFile(null)
-        setPreview(null)
-        setPrice('')
-        setDiscount('')
-        setKeywordList([])
-        setSelectedKeyword([])
-        setIsActive(0)
-        setStockStatus('inStock')
-        setCartAction('addToCart')
-        getKeywords()
-    }
 
 
     const getKeywords = async () => {
@@ -183,41 +195,45 @@ function UpdateProductForm() {
         getKeywords()
     }, [])
 
+    useEffect(() => {
+        fetchProduct(uid)
+    }, [uid])
+
     const handleIsActiveCheckboxChange = () => {
         setIsActive(isActive == 1 ? 0 : 1);
     };
 
-    const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
-        setFile(selectedFile);
+    // const handleFileChange = (e) => {
+    //     const selectedFile = e.target.files[0];
+    //     setFile(selectedFile);
 
-        if (selectedFile) {
-            const fileReader = new FileReader();
-            fileReader.onloadend = () => {
-                setPreview(fileReader.result);
-            };
-            fileReader.readAsDataURL(selectedFile);
-        } else {
-            setPreview(null);
-        }
-    };
+    //     if (selectedFile) {
+    //         const fileReader = new FileReader();
+    //         fileReader.onloadend = () => {
+    //             setPreview(fileReader.result);
+    //         };
+    //         fileReader.readAsDataURL(selectedFile);
+    //     } else {
+    //         setPreview(null);
+    //     }
+    // };
 
     return (
         <>
 
             <div className="wg-box wg-box-container">
                 <ToastContainer />
-                <form className="form-new-product form-style-1" onSubmit={addProduct}>
+                <form className="form-new-product form-style-1" onSubmit={updateProduct}>
 
                     <fieldset>
                         <div className="body-title">Product/Service Name: <span class="tf-color-1">*</span> </div>
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e) => setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Select Keywords: </div>
+                        <div className="body-title">Select  Product & Service Category: </div>
                         <div className="custom-select-container" ref={KeywordsMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenKeywordList(!isOpenKeywordList)}>
-                                <span>Select keywords ⮟</span>
+                                <span>Select Product & Service Category ⮟</span>
                             </div>
                             {isOpenKeywordList && (
                                 <div className="custom-dropdown-menu">
@@ -264,7 +280,7 @@ function UpdateProductForm() {
                         <div className="body-title">Selling Price:</div>
                         <input ref={inputRef3} className="flex-grow" type="Number" placeholder="Selling Price" name="text" tabindex="0" value={sellingPrice} onChange={(e) => setSellingPrice(e.target.value)} aria-required="true" required="" />
                     </fieldset>
-
+{/* 
                     <fieldset>
                         <div className="body-title">Product Image: <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
@@ -284,7 +300,7 @@ function UpdateProductForm() {
                                 </label>
                             </div>
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     <fieldset>
                         <div className="body-title">Category Disable/Enable:</div>

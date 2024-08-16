@@ -295,13 +295,13 @@ function StoreList() {
 				}
 			},
 			{
-				accessorKey: 'uid',
+				accessorKey: 'product_count',
 				header: 'Store Products / Services',
 				Cell: ({ cell }) => {
 					return (
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
-								View 
+								View {cell.getValue()}
 							</Link>
 						</>
 					);

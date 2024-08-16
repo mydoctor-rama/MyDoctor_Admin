@@ -124,10 +124,10 @@ function AddKeyword() {
                 <form class="form-new-product form-style-1" >
 
                     <fieldset className="name">
-                        <div className="body-title">Set Keywords:</div>
+                        <div className="body-title">Set Product & Service Category:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
-                                <input type="text" placeholder="Enter keyword" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
+                                <input type="text" placeholder="Enter Product & Service Category" value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
                                 <button type="button" className="add-more-btn btn-success" onClick={addKeyword} disabled={isLoading}>{isLoading ? 'Saving...' : 'Add'}</button>
                             </div>
                             <div className="selected_categories">

@@ -26,7 +26,7 @@ function UpdateProduct() {
                                         <Tabs>
                                             <TabList>
                                                 <Tab>Update Product</Tab>
-                                                <Tab>Update Key Words</Tab>
+                                                <Tab>Update Product & Service Category </Tab>
 
                                             </TabList>
                                             <TabPanel>

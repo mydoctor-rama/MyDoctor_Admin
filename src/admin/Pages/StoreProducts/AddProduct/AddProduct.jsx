@@ -26,7 +26,7 @@ function AddProduct() {
                                         <Tabs>
                                             <TabList>
                                                 <Tab>Add Product</Tab>
-                                                <Tab>Add Key Words</Tab>
+                                                <Tab>Add Product & Service Category</Tab>
 
                                             </TabList>
                                             <TabPanel>

@@ -40,12 +40,12 @@ function AddProductForm() {
         setIsLoading(true);
 
         try {
-            let fileData = '';
+            // let fileData = '';
 
-            if (file) {
-                // Convert file to Base64 string and wait for the result
-                fileData = await readFileAsBase64(file);
-            }
+            // if (file) {
+            //     // Convert file to Base64 string and wait for the result
+            //     fileData = await readFileAsBase64(file);
+            // }
 
             if (!productName) {
                 toast.error('Please add Product Name', {
@@ -55,17 +55,17 @@ function AddProductForm() {
                 return;
             }
 
-            if (!fileData) {
-                toast.error('Please add Product Image', {
-                    position: 'top-center',
-                });
-                setIsLoading(false);
-                return;
-            }
+            // if (!fileData) {
+            //     toast.error('Please add Product Image', {
+            //         position: 'top-center',
+            //     });
+            //     setIsLoading(false);
+            //     return;
+            // }
 
             const productData = {
                 productName: productName,
-                productImage: fileData,
+                // productImage: fileData,
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
@@ -99,7 +99,7 @@ function AddProductForm() {
                 });
                 // Uncomment these lines if you want to reset the form or navigate after success
                 resetForm();
-                navigate(`/admin/store/products/${uid}`);
+                // navigate(`/admin/store/products/${uid}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);
@@ -214,10 +214,10 @@ function AddProductForm() {
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e) => setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Select Keywords: </div>
+                        <div className="body-title">Select Product & Service Category: </div>
                         <div className="custom-select-container" ref={KeywordsMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenKeywordList(!isOpenKeywordList)}>
-                                <span>Select keywords ⮟</span>
+                                <span>Select Product & Service Category ⮟</span>
                             </div>
                             {isOpenKeywordList && (
                                 <div className="custom-dropdown-menu">
@@ -265,7 +265,7 @@ function AddProductForm() {
                         <input ref={inputRef3} className="flex-grow" type="Number" placeholder="Selling Price" name="text" tabindex="0" value={sellingPrice} onChange={(e) => setSellingPrice(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
-                    <fieldset>
+                    {/* <fieldset>
                         <div className="body-title">Product Image: <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
@@ -284,7 +284,7 @@ function AddProductForm() {
                                 </label>
                             </div>
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     <fieldset>
                         <div className="body-title">Category Disable/Enable:</div>
