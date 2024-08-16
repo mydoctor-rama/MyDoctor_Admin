@@ -23,14 +23,14 @@
     padding: 3px;
     color: #ccc;
 }
-.search-list{
+.save-list{
     display: flex;
     flex-direction: row;
     overflow-x: scroll;
     align-items: center;
     justify-content: space-evenly;
 }
-.searched-box{
+.saved-box{
     background: #f9dac0;
     border-radius: 8px;
     display: flex;
@@ -41,11 +41,11 @@
     padding: 10px 15px;
     gap: 10px;
 }
-.searched-box img{
+.saved-box img{
     width: 2em;
     height: 2em;
     object-fit: cover;
 }
-.searched-box p{
+.saved-box p{
     font-size: 0.8em;
 }

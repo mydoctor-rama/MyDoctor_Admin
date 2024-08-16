@@ -12,8 +12,8 @@ import SaveCard from '../../components/SaveCard/SaveCard.jsx';
 const UserProfile = () => {
   const listRefHistory = useRef(null);
 
-  const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
-  const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
+  // const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
+  // const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
 
   const navigate = useNavigate();
   const goTo = (location) => {
@@ -21,31 +21,31 @@ const UserProfile = () => {
   };
 
   // slider's bottom nav buttons and side blurry effect for desktop
-  useEffect(() => {
-    const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
-      if (ref.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = ref.current;
-        setShowLeftBlurry(scrollLeft > 0);
-        setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
-      }
-    };
+  // useEffect(() => {
+  //   const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
+  //     if (ref.current) {
+  //       const { scrollLeft, scrollWidth, clientWidth } = ref.current;
+  //       setShowLeftBlurry(scrollLeft > 0);
+  //       setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
+  //     }
+  //   };
 
-    const handleScrollHistory = () => handleScroll(listRefHistory, setShowLeftBlurryHistory, setShowRightBlurryHistory);
+  //   const handleScrollHistory = () => handleScroll(listRefHistory, setShowLeftBlurryHistory, setShowRightBlurryHistory);
 
-    const historyRefCurrent = listRefHistory.current;
+  //   const historyRefCurrent = listRefHistory.current;
 
-    if (historyRefCurrent) {
-      historyRefCurrent.addEventListener('scroll', handleScrollHistory);
-    }
+  //   if (historyRefCurrent) {
+  //     historyRefCurrent.addEventListener('scroll', handleScrollHistory);
+  //   }
 
-    handleScrollHistory();
+  //   handleScrollHistory();
 
-    return () => {
-      if (historyRefCurrent) {
-        historyRefCurrent.removeEventListener('scroll', handleScrollHistory);
-      }
-    };
-  }, []);
+  //   return () => {
+  //     if (historyRefCurrent) {
+  //       historyRefCurrent.removeEventListener('scroll', handleScrollHistory);
+  //     }
+  //   };
+  // }, []);
 
   const handleScrollHistory = (direction) => {
     if (direction === 'left') {
@@ -82,8 +82,8 @@ const UserProfile = () => {
             </p>
           </div>
           <div className='search-list' ref={listRefHistory}>
-            {showLeftBlurryHistory && <span className='left-side-blurry'></span>}
-            {showRightBlurryHistory && <span className='right-side-blurry'></span>}
+            {/* {showLeftBlurryHistory && <span className='left-side-blurry'></span>}
+            {showRightBlurryHistory && <span className='right-side-blurry'></span>} */}
             {sub_category_data.map((e) => (
               <div className='searched-box' key={e.id}>
                 <img src={image} alt='' />
