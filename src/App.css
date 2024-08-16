@@ -70,3 +70,19 @@ input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
+
+/* Style the scrollbar track */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Style the track */
+::-webkit-scrollbar-track {
+  background: #fed9d9; 
+}
+
+/* Style the handle */
+::-webkit-scrollbar-thumb {
+  background: #ff8585; 
+  border-radius: 20px; 
+}

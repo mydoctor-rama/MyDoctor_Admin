@@ -3,7 +3,11 @@
   .sub-category-desktop-only {
     display: flex;
     flex-direction: row;
-    margin-top: 5px;
+    background: linear-gradient(to bottom, #fff8f8, #fff);
+  }
+  
+  .search{
+    background: linear-gradient(to bottom, #fff8f8, #fff8f8);
   }
 
   .card1-container {
