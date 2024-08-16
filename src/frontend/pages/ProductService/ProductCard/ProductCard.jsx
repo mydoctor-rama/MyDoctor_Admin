@@ -24,6 +24,9 @@ const ProductCard = ({ image }) => {
   return (
     <div className='product-card'>
       <div className="upper-box">
+      <div className="card-style1"></div>
+        <div className="card-style2"></div>
+        
         <div className="image-box">
           <img src={image} alt="" />
         </div>

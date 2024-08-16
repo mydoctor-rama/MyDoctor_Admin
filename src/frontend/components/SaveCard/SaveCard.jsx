@@ -10,34 +10,34 @@ import image from '../../components/Assets/Images/card2.png';
 function SaveCard({ name, details }) {
     const listRefSaved = useRef(null);
 
-    const [showLeftBlurrySaved, setShowLeftBlurrySaved] = useState(false);
-    const [showRightBlurrySaved, setShowRightBlurrySaved] = useState(true);
+    // const [showLeftBlurrySaved, setShowLeftBlurrySaved] = useState(false);
+    // const [showRightBlurrySaved, setShowRightBlurrySaved] = useState(true);
 
     // slider's bottom nav buttons and side blurry effect for desktop
-    useEffect(() => {
-        const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
-            if (ref.current) {
-                const { scrollLeft, scrollWidth, clientWidth } = ref.current;
-                setShowLeftBlurry(scrollLeft > 0);
-                setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
-            }
-        };
+    // useEffect(() => {
+    //     const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
+    //         if (ref.current) {
+    //             const { scrollLeft, scrollWidth, clientWidth } = ref.current;
+    //             setShowLeftBlurry(scrollLeft > 0);
+    //             setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
+    //         }
+    //     };
 
-        const handleScrollSaved = () => handleScroll(listRefSaved, setShowLeftBlurrySaved, setShowRightBlurrySaved);
+    //     const handleScrollSaved = () => handleScroll(listRefSaved, setShowLeftBlurrySaved, setShowRightBlurrySaved);
 
-        const savedRefCurrent = listRefSaved.current;
-        if (savedRefCurrent) {
-            savedRefCurrent.addEventListener('scroll', handleScrollSaved);
-        }
+    //     const savedRefCurrent = listRefSaved.current;
+    //     if (savedRefCurrent) {
+    //         savedRefCurrent.addEventListener('scroll', handleScrollSaved);
+    //     }
 
-        handleScrollSaved();
+    //     handleScrollSaved();
 
-        return () => {
-            if (savedRefCurrent) {
-                savedRefCurrent.removeEventListener('scroll', handleScrollSaved);
-            }
-        };
-    }, []);
+    //     return () => {
+    //         if (savedRefCurrent) {
+    //             savedRefCurrent.removeEventListener('scroll', handleScrollSaved);
+    //         }
+    //     };
+    // }, []);
 
     const handleScrollSaved = (direction) => {
         if (direction === 'left') {
@@ -50,20 +50,20 @@ function SaveCard({ name, details }) {
 
     return (
         <>
-            <div className='saved search-history'>
+            <div className='saved save-history'>
                 <div className='title'>
                     <p>Saved (6)</p>
                     <p className='see-more'>
                         see more <span>{'>'}</span>
                     </p>
                 </div>
-                <div className='search-list' ref={listRefSaved}>
-                    {showLeftBlurrySaved && <span className='left-side-blurry'></span>}
-                    {showRightBlurrySaved && <span className='right-side-blurry'></span>}
+                <div className='save-list' ref={listRefSaved}>
+                    {/* {showLeftBlurrySaved && <span className='left-side-blurry'></span>}
+                    {showRightBlurrySaved && <span className='right-side-blurry'></span>} */}
                     {sub_category_data.map((e) => (
-                        <div className='searched-box' key={e.id}>
+                        <div className='saved-box' key={e.id}>
                             <img src={image} alt='' />
-                            <div className='details'>
+                            <div className='details pf-dts'>
                                 <h5>{name}</h5>
                                 <p>{details}</p>
                             </div>

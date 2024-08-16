@@ -3,6 +3,8 @@
   .product-service{
     margin-top: 70px;
     margin-bottom: 30px;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #fff8f8, #fff);
   }
 
   .product-header{
@@ -11,23 +13,26 @@
 
   .store-title {
     padding: 20px 0;
+    margin-left: 40px;
     gap: 20px;
   }
   .store-title img {
     width: 3em;
   }
-  .store-title h3 {
+  .product-service .store-title h3 {
     font-size: 1.5em;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .product-types-btn {
     gap: 15px;
+    margin-left: 40px;
+    margin-top: 10px;
   }
-  .product-types-btn button {
+  .product-service .product-types-btn button {
     cursor: pointer;
-    font-size: 14px;
-    padding: 13px 23px;
+    font-size: 16px;
+    padding: 7px 23px;
   }
   .product-types-btn .btn-on:hover {
     background: white;
@@ -56,26 +61,32 @@
     flex: 1;
     margin: 20px;
     align-self: flex-start;
-    position: sticky !important;
+    position: sticky;
   }
 
   .star-icon {
     cursor: pointer;
   }
 
-  .notification-admin {
-    width: 100%;
+  .product-service .notification-admin {
+    width: 67%;
     background-color: #ccc;
     display: flex;
+    border-radius: 8px;
     align-items: center;
-    padding: 15px 15px;
+    padding: 20px 15px;
     position: relative;
     margin-bottom: 15px;
+    margin-top: 20px;
   }
+
+  .product-service .body-product-service {
+    margin-top: 0px;
+}
 
   .product-service .product-header,
   .body-product-service {
-    padding: 20px;
+    display: none;
   }
 
   .product-service-lists {
