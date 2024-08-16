@@ -78,19 +78,17 @@ function StoreDetailsForm() {
         let hasValidDay = false;
 
         for (const entry of storeTiming) {
-            if (entry.isEnabled) {
-                if (entry.fromTime && entry.toTime) {
-                    if (!validateTimeFormat(entry.fromTime) || !validateTimeFormat(entry.toTime)) {
-                        return { valid: false, message: `Invalid time format for ${entry.day}` };
-                    }
-                    if (entry.fromTime >= entry.toTime) {
-                        return { valid: false, message: `From time should be earlier than to time for ${entry.day}` };
-                    }
-                    hasValidDay = true;
+
+            if (entry.fromTime && entry.toTime) {
+                if (!validateTimeFormat(entry.fromTime) || !validateTimeFormat(entry.toTime)) {
+                    return { valid: false, message: `Invalid time format for ${entry.day}` };
                 }
-            } else {
-                return { valid: false, message: 'At least one day must have valid timings And Enabled' };
+                if (entry.fromTime >= entry.toTime) {
+                    return { valid: false, message: `From time should be earlier than to time for ${entry.day}` };
+                }
+                hasValidDay = true;
             }
+
         }
 
         if (!hasValidDay) {
@@ -253,7 +251,7 @@ function StoreDetailsForm() {
         item.name.toLowerCase().includes(searchSubCategories.toLowerCase())
     ) : []
 
-    const addStore = async (event) => {
+    const updateStore = async (event) => {
         event.preventDefault();
         // console.log(selectedCategories);
         // console.log(categoriesList);
@@ -327,8 +325,8 @@ function StoreDetailsForm() {
             console.log(storeData)
             try {
 
-                const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
-                    method: 'POST',
+                const response = await fetch(`${config.backEndBaseUrl}api/store/update/${uid}`, {
+                    method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                     },
@@ -348,7 +346,7 @@ function StoreDetailsForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
-                    navigate('/admin/store/list');
+                    // navigate('/admin/store/list');
                 }
             } catch (error) {
                 console.error('Error adding data:', error);
@@ -363,7 +361,7 @@ function StoreDetailsForm() {
     }
 
 
-  
+
     useEffect(() => {
         fetchCategories(1)
         fetchStore(uid)
@@ -388,7 +386,7 @@ function StoreDetailsForm() {
         <>
             <div className="wg-box wg-box-container">
                 <ToastContainer />
-                <form className="form-new-product form-style-1" onSubmit={addStore}>
+                <form className="form-new-product form-style-1" onSubmit={updateStore}>
 
                     <fieldset className="name">
                         <div className="body-title">Store/Business name: <span className="tf-color-1">*</span></div>
