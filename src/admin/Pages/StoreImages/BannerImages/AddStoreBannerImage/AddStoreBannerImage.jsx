@@ -14,40 +14,64 @@ import { AdminSidebarContext } from '../../../../../context/adminSidebarContext'
 function AddStoreBannerImage() {
 
     const [images, setImages] = useState([]);
-    const { uid } = useParams()
-
+    const [imageDetails, setImageDetails] = useState([]);
     const maxNumber = 69;
+    const { uid } = useParams()
     const navigate = useNavigate();
 
+    const handleDetailChange = (index, field, value) => {
+        const newImageDetails = [...imageDetails];
+        newImageDetails[index][field] = value;
+        setImageDetails(newImageDetails);
+    };
 
+    const addPlaceholderImage = () => {
+        const newImages = [...images, { data_url: '' }];
+        setImages(newImages);
 
-
-
-    const onChange = (imageList) => {
-        setImages(imageList);
+        const newImageDetails = [...imageDetails, { title: '', linkText: '' }];
+        setImageDetails(newImageDetails);
     };
 
 
+    const onChange = (imageList, addUpdateIndex) => {
+        setImages(imageList);
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
+    };
+
+    const isValidURL = (string) => {
+        const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
+        return (res !== null);
+    };
 
     const addBanner = async (e) => {
         e.preventDefault();
-
+    
 
         if (images.length === 0) {
             toast.error('Please select banner images', { position: 'top-center' });
         } else {
-            const imgArr = await Promise.all(images.map(async (img) => {
-                const base64String = await readFileAsBase64(img.file);
-                return base64String;
-            }));
-
-            const bannerData = {
-                images: imgArr.map((img, index) => ({
-                    base64: img,
-                }))
-            };
-
+            
             try {
+                for (let i = 0; i < imageDetails.length; i++) {
+                    if (!isValidURL(imageDetails[i].linkText)) {
+                        toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                        return
+                    }
+                }
+                const imgArr = await Promise.all(images.map(async (img) => {
+                    const base64String = img.file ? await readFileAsBase64(img.file) : ''
+                    return base64String
+                }));
+    
+                const bannerData = {
+                    images: imgArr.map((img, index) => ({
+                        base64: img,
+                        title: imageDetails[index].title,
+                        linkText: imageDetails[index].linkText
+                    }))
+                };
+    
                 const response = await fetch(`${config.backEndBaseUrl}api/store/banner/add/${uid}`, {
                     method: 'POST',
                     headers: {
@@ -110,6 +134,7 @@ function AddStoreBannerImage() {
                                                                     imageList,
                                                                     onImageUpload,
                                                                     onImageRemoveAll,
+                                                                    onImageUpdate,
                                                                     onImageRemove,
                                                                     isDragging,
                                                                     dragProps
@@ -127,6 +152,14 @@ function AddStoreBannerImage() {
                                                                         &nbsp;
                                                                         <button
                                                                             type='button'
+                                                                            className='btn btn-lg btn-success p-4 m-4'
+                                                                            onClick={addPlaceholderImage}
+                                                                        >
+                                                                            Add Title and Link Only
+                                                                        </button>
+                                                                        &nbsp;
+                                                                        <button
+                                                                            type='button'
                                                                             style={imageList.length === 0 ? { display: 'none' } : {}}
                                                                             className='btn btn-lg btn-danger p-4 m-2'
                                                                             onClick={onImageRemoveAll}
@@ -138,18 +171,40 @@ function AddStoreBannerImage() {
                                                                                 <div key={index} className="image-item">
                                                                                     <img src={image.data_url} alt="" width="100" />
                                                                                     <div className="image-item__btn-wrapper">
-                                                                                        <h4 align="left">image : {index + 1}</h4>
+                                                                                        <h4 align="left">Position : {index + 1}</h4>
+                                                                                        <div>
+                                                                                            <input
+                                                                                                className='banner-img-input'
+                                                                                                type="text"
+                                                                                                placeholder={`Image ${index + 1} Title`}
+                                                                                                value={imageDetails[index]?.title || ''}
+                                                                                                onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
+                                                                                            />
+                                                                                            <input
+                                                                                                className='banner-img-input'
+                                                                                                type="text"
+                                                                                                placeholder={`Image ${index + 1} Link`}
+                                                                                                value={imageDetails[index]?.linkText || ''}
+                                                                                                onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                                            />
+                                                                                        </div>
                                                                                         <div className='btn_con'>
+                                                                                            <button
+                                                                                                type='button'
+                                                                                                className='btn btn-lg btn-secondary p-2 m-1'
+                                                                                                onClick={() => onImageUpdate(index)}
+                                                                                            >
+                                                                                                Change Image
+                                                                                            </button>
                                                                                             <button
                                                                                                 type='button'
                                                                                                 className='btn btn-lg btn-danger p-2 m-1'
                                                                                                 onClick={() => onImageRemove(index)}
                                                                                             >
-                                                                                                Remove
+                                                                                                Delete Image
                                                                                             </button>
                                                                                         </div>
                                                                                     </div>
-
                                                                                 </div>
                                                                             ))}
                                                                         </div>

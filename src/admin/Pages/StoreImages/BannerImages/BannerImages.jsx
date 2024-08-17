@@ -271,14 +271,21 @@ function BannerImages() {
                     );
                 },
             },
-            // {
-            //     accessorKey: 'cover_title',
-            //     header: 'Title',
-            // },
-            // {
-            //     accessorKey: 'type',
-            //     header: 'Type',
-            // },
+            {
+                accessorKey: 'title',
+                header: 'Title',
+            },
+            {
+                accessorKey: 'link',
+                header: 'Link',
+                Cell: ({ cell }) => {
+                    return (
+                        <Link to={`${cell.row.original.link}`} style={{'cursor': 'pointer'}}>
+                            {cell.row.original.link}
+                        </Link>
+                    );
+                },
+            },
             {
                 accessorKey: 'created_by',
                 header: 'Created By',
@@ -311,9 +318,9 @@ function BannerImages() {
                                 onClick={() => handleDelete(cell.row.original.uid)}>
                                 <FaRegTrashAlt />
                             </div>
-                            {/* <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/banner/update/${cell.row.original.uid}`}>
+                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/store/image/update/${cell.row.original.uid}`}>
                                 <FaEdit />
-                            </Link> */}
+                            </Link>
                         </>
                     );
                 },

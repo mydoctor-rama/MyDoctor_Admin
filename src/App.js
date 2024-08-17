@@ -58,6 +58,7 @@ const AddLogo = lazy(() => import('./admin/Pages/StoreImages/LogoImage/AddLogo/A
 const StoreProducts = lazy(() =>import('./admin/Pages/StoreProducts/StoreProducts'))
 const AddProduct = lazy(()=> import('./admin/Pages/StoreProducts/AddProduct/AddProduct'))
 const UpdateProduct = lazy(()=> import('./admin/Pages/StoreProducts/UpdateProduct/UpdateProduct'))
+const UpdateStoreImage = lazy(() => import('./admin/Pages/StoreImages/UpdateStoreImage/UpdateStoreImage'))
 
 function App() {
 	useEffect(() => {
@@ -236,6 +237,10 @@ function App() {
 				{
 					path: '/admin/product/update/:uid/',
 					element: <UpdateProduct />,
+				},
+				{
+					path: '/admin/store/image/update/:uid/',
+					element: <UpdateStoreImage />,
 				},
 				{
 					path: '/admin/banner/update/:uid',
