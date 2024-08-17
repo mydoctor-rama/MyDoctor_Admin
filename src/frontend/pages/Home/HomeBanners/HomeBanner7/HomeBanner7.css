@@ -15,9 +15,14 @@
     margin-bottom: 18px;
 }
 
-.Home-banner7 img{
+.Home-banner7 {
     width: 100%;
     height: 210px;
+}
+
+.Home-banner7 img{
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 10px;
 }

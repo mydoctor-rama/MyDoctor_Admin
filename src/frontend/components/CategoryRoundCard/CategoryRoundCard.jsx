@@ -1,5 +1,6 @@
 import React from 'react'
 import './CategoryRoundCard.css';
+import './mediaQuery.css';
 
 
 function CategoryRoundCard({ image, name, tag }) {

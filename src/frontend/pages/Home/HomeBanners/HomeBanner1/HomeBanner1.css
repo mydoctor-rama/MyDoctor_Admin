@@ -18,6 +18,7 @@
 .home-banner-inner {
     width: 100%;
     overflow-x: scroll;
+    scrollbar-width: none;
     white-space: nowrap;
 }
 

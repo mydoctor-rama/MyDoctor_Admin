@@ -1,5 +1,6 @@
 import React from 'react';
 import "./HomeBanner3Rectangle.css"
+import "./mediaQuery.css"
 import rectangle_banner3 from "../../../../components/Assets/Images/rectangle_banner3.png";
 
 

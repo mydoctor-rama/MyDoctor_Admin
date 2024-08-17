@@ -1,6 +1,7 @@
 // src/App.js
 import React, { useState } from 'react';
 import './HomeSomeCategory.css';
+import "./mediaQuery.css";
 import { category_data } from '../../../../ftdSubCatData.js';
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { MdOutlineDensitySmall } from "react-icons/md";
