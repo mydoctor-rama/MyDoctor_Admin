@@ -218,11 +218,12 @@ function GallaryImages() {
             });
         } else {
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/banner/update/rank/${id}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/image/update/rank/${id}`, {
                     method: 'PUT',
                     body: JSON.stringify({
                         rank: value,
-                        page: page
+                        store_id: uid,
+                        type: 'gallery'
                     }),
                     headers: {
                         'Content-Type': 'application/json',
@@ -247,18 +248,18 @@ function GallaryImages() {
 
     const columns = useMemo(
         () => [
-            // {
-            //     accessorKey: 'position',
-            //     header: 'Position',
-            //     Cell: ({ row, cell }) => (
-            //         <EditableCell
-            //             id={row.original.uid}
-            //             initialValue={cell.getValue()}
-            //             onSave={handleSave}
-            //             page={row.original.page}
-            //         />
-            //     ),
-            // },
+            {
+                accessorKey: 'position',
+                header: 'Position',
+                Cell: ({ row, cell }) => (
+                    <EditableCell
+                        id={row.original.uid}
+                        initialValue={cell.getValue()}
+                        onSave={handleSave}
+                        page={row.original.page}
+                    />
+                ),
+            },
             {
                 accessorKey: 'path',
                 header: 'Image',
