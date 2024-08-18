@@ -216,11 +216,14 @@ function BannerImages() {
             });
         } else {
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/banner/update/rank/${id}`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/image/update/rank/${id}`, {
                     method: 'PUT',
                     body: JSON.stringify({
                         rank: value,
-                        page: page
+                        page: page,
+                        type: 'banner',
+                        store_id: uid,
+
                     }),
                     headers: {
                         'Content-Type': 'application/json',
@@ -245,18 +248,18 @@ function BannerImages() {
 
     const columns = useMemo(
         () => [
-            // {
-            //     accessorKey: 'position',
-            //     header: 'Position',
-            //     Cell: ({ row, cell }) => (
-            //         <EditableCell
-            //             id={row.original.uid}
-            //             initialValue={cell.getValue()}
-            //             onSave={handleSave}
-            //             page={row.original.page}
-            //         />
-            //     ),
-            // },
+            {
+                accessorKey: 'position',
+                header: 'Position',
+                Cell: ({ row, cell }) => (
+                    <EditableCell
+                        id={row.original.uid}
+                        initialValue={cell.getValue()}
+                        onSave={handleSave}
+                        page={row.original.page}
+                    />
+                ),
+            },
             {
                 accessorKey: 'path',
                 header: 'Image',
@@ -280,7 +283,7 @@ function BannerImages() {
                 header: 'Link',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={`${cell.row.original.link}`} style={{'cursor': 'pointer'}}>
+                        <Link to={`${cell.row.original.link}`} style={{ 'cursor': 'pointer' }}>
                             {cell.row.original.link}
                         </Link>
                     );

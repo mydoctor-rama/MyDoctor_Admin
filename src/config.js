@@ -1,4 +1,4 @@
-let env = 'prod'
+let env = 'dev'
 
 export const config = {
    frontEndBaseUrl : env === 'prod' ? 'http://185.199.53.116:3000/' : 'http://localhost:3000/',
