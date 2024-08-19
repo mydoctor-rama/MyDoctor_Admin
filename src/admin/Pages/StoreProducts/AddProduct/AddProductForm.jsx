@@ -23,9 +23,9 @@ function AddProductForm() {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const fileInputRef = useRef(null);
-    const [price, setPrice] = useState('');
-    const [discount, setDiscount] = useState('');
-    const [sellingPrice, setSellingPrice] = useState('');
+    const [price, setPrice] = useState(0);
+    const [discount, setDiscount] = useState(0);
+    const [sellingPrice, setSellingPrice] = useState(0);
     const [searchKeyword, setSearchKeyword] = useState('');
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
@@ -55,17 +55,10 @@ function AddProductForm() {
                 return;
             }
 
-            // if (!fileData) {
-            //     toast.error('Please add Product Image', {
-            //         position: 'top-center',
-            //     });
-            //     setIsLoading(false);
-            //     return;
-            // }
+          
 
             const productData = {
                 productName: productName,
-                // productImage: fileData,
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
@@ -99,7 +92,7 @@ function AddProductForm() {
                 });
                 // Uncomment these lines if you want to reset the form or navigate after success
                 resetForm();
-                // navigate(`/admin/store/products/${uid}`);
+                navigate(`/admin/store/products/${uid}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);
@@ -116,8 +109,9 @@ function AddProductForm() {
         setProductName('')
         setFile(null)
         setPreview(null)
-        setPrice('')
-        setDiscount('')
+        setPrice(0)
+        setDiscount(0)
+        setSellingPrice(0)
         setKeywordList([])
         setSelectedKeyword([])
         setIsActive(0)
@@ -251,19 +245,61 @@ function AddProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Price(MRP): </div>
-                        <input ref={inputRef1} className="flex-grow" type="Number" placeholder="MRP" name="text" tabindex="0" value={price} onChange={(e) => setPrice(e.target.value)} aria-required="true" required="" />
+                        <div className="body-title">Price (MRP):</div>
+                        <input
+                            ref={inputRef1}
+                            className="flex-grow"
+                            type="number"
+                            placeholder="MRP"
+                            name="text"
+                            tabIndex="0"
+                            value={price}
+                            onChange={(e) => {
+                                const newPrice = e.target.value;
+                                setPrice(newPrice);
+                                setSellingPrice(newPrice - (newPrice * discount / 100));
+                            }}
+                            aria-required="true"
+                            required
+                        />
                     </fieldset>
 
                     <fieldset>
                         <div className="body-title">Discount Amount:</div>
-                        <input ref={inputRef2} className="flex-grow" type="Number" placeholder="Discount in %" name="text" tabindex="0" value={discount} onChange={(e) => setDiscount(e.target.value)} aria-required="true" required="" />
+                        <input
+                            ref={inputRef2}
+                            className="flex-grow"
+                            type="number"
+                            placeholder="Discount in %"
+                            name="text"
+                            tabIndex="0"
+                            value={discount}
+                            onChange={(e) => {
+                                const newDiscount = e.target.value;
+                                setDiscount(newDiscount);
+                                setSellingPrice(price - (price * newDiscount / 100));
+                            }}
+                            aria-required="true"
+                            required
+                        />
                     </fieldset>
 
                     <fieldset>
                         <div className="body-title">Selling Price:</div>
-                        <input ref={inputRef3} className="flex-grow" type="Number" placeholder="Selling Price" name="text" tabindex="0" value={sellingPrice} onChange={(e) => setSellingPrice(e.target.value)} aria-required="true" required="" />
+                        <input
+                            readOnly
+                            ref={inputRef3}
+                            className="flex-grow"
+                            type="number"
+                            placeholder="Selling Price"
+                            name="text"
+                            tabIndex="0"
+                            value={sellingPrice}
+                            aria-required="true"
+                            required
+                        />
                     </fieldset>
+
 
                     {/* <fieldset>
                         <div className="body-title">Product Image: <span className="tf-color-1">*</span></div>

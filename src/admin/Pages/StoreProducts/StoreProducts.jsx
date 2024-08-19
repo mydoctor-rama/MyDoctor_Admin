@@ -263,18 +263,18 @@ function StoreProducts() {
                 ),
             },
             {
-                accessorKey: 'path',
-                header: 'Image',
-                Cell: ({ cell }) => {
-                    return (
-                        <Link to={`${config.backEndBaseUrl}${cell.row.original.img_path}`} >
-                            <img alt=''
-                                style={{ "height": "100px", "cursor": "pointer" }}
-                                src={`${config.backEndBaseUrl}${cell.row.original.img_path}`}
-                            />
-                        </Link>
-                    );
-                },
+                accessorKey: 'uid',
+                header: 'images',
+                // Cell: ({ cell }) => {
+                //     return (
+                //         // <Link to={`${config.backEndBaseUrl}${cell.row.original.img_path}`} >
+                //         //     <img alt=''
+                //         //         style={{ "height": "100px", "cursor": "pointer" }}
+                //         //         src={`${config.backEndBaseUrl}${cell.row.original.img_path}`}
+                //         //     />
+                //         // </Link>
+                //     );
+                // },
             },
             {
                 accessorKey: 'name',
