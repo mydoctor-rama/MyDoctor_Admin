@@ -269,7 +269,7 @@ function StoreProducts() {
                     return (
 
                         <Link className='actionBtn btn btn-lg btn-success' to={`/admin/product/images/${cell.row.original.uid}`}>
-                            View 
+                            View ({cell.row.original.banner_count})
                         </Link>
                     );
                 },

@@ -9,6 +9,8 @@ import StoreOffersAddForm from './StoreOffersAddForm';
 import StoreSEODetailsForm from './StoreSEODetailsForm';
 import AddFilterForm from './AddFilterForm'
 import ContactDetailsForm from './ContactDetailsForm';
+import DeliveryCharges from './DeliveryCharges'
+import GstCharges from './GstCharges'
 
 function UpdateStore() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -92,6 +94,16 @@ function UpdateStore() {
                                                     <i className="icon-search"></i>
                                                 </span> SEO Details
                                             </h3>
+                                            <h3 onClick={() => handleTabClick('Delivery_charges')} style={activeTab === 'Delivery_charges' ? activeTabStyle : inactiveTabStyle}>
+                                                <span className="icon">
+                                                    <i className="icon-search"></i>
+                                                </span> Delivery Charges
+                                            </h3>
+                                            <h3 onClick={() => handleTabClick('Gst_charges')} style={activeTab === 'Gst_charges' ? activeTabStyle : inactiveTabStyle}>
+                                                <span className="icon">
+                                                    <i className="icon-search"></i>
+                                                </span> GST Charges
+                                            </h3>
                                             {/* <h3 onClick={() => handleTabClick('Store_filters')} style={activeTab === 'Store_filters' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-filter"></i>
@@ -107,6 +119,8 @@ function UpdateStore() {
                                         {/* {activeTab === 'Store_products_add_Form' && <StoreProductsAddForm />} */}
                                         {activeTab === 'Store_offers_add_Form' && <StoreOffersAddForm />}
                                         {activeTab === 'Store_seo_details_Form' && <StoreSEODetailsForm />}
+                                        {activeTab === 'Delivery_charges' && <DeliveryCharges />}
+                                        {activeTab === 'Gst_charges' && <GstCharges />}
                                         {/* {activeTab === 'Store_filters' && <AddFilterForm />} */}
                                     </div>
 
