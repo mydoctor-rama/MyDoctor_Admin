@@ -255,7 +255,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWhatsappNumbers, whatsappNumbers)}>+ Add WhatsApp Number</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWhatsappNumbers, whatsappNumbers)}>Add WhatsApp Number +</button>
 
                     {phoneNumbers.map((phone, index) => (
                         <fieldset key={index}>
@@ -270,9 +270,10 @@ function ContactDetailsForm() {
                                     <span className="slider round"></span>
                                 </label>
                             </div>
+
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setPhoneNumbers, phoneNumbers)}>+ Add Phone Number</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setPhoneNumbers, phoneNumbers)}>Add Phone Number +</button>
 
                     {gmails.map((gmail, index) => (
                         <fieldset key={index}>
@@ -289,7 +290,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setGmails, gmails)}>+ Add Gmail</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setGmails, gmails)}>Add Gmail +</button>
 
                     {googleMapLinks.map((googleMapLink, index) => (
                         <fieldset key={index}>
@@ -306,7 +307,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setGoogleMapLinks, googleMapLinks)}>+ Add Google Map Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setGoogleMapLinks, googleMapLinks)}>Add Google Map Link +</button>
 
                     {youtubeLinks.map((youtubeLink, index) => (
                         <fieldset key={index}>
@@ -323,7 +324,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setYoutubeLinks, youtubeLinks)}>+ Add YouTube Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setYoutubeLinks, youtubeLinks)}>Add YouTube Link +</button>
 
                     {facebookLinks.map((facebookLink, index) => (
                         <fieldset key={index}>
@@ -340,7 +341,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setFacebookLinks, facebookLinks)}>+ Add Facebook Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setFacebookLinks, facebookLinks)}>Add Facebook Link +</button>
 
                     {instagramLinks.map((instagramLink, index) => (
                         <fieldset key={index}>
@@ -357,7 +358,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setInstagramLinks, instagramLinks)}>+ Add Instagram Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setInstagramLinks, instagramLinks)}>Add Instagram Link +</button>
 
                     {twitterLinks.map((twitterLink, index) => (
                         <fieldset key={index}>
@@ -374,7 +375,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setTwitterLinks, twitterLinks)}>+ Add Twitter Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setTwitterLinks, twitterLinks)}>Add Twitter Link +</button>
 
                     {websiteLinks.map((websiteLink, index) => (
                         <fieldset key={index}>
@@ -391,7 +392,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>+ Add Website Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>Add Website Link +</button>
 
                     {others.map((other, index) => (
                         <fieldset key={index}>
@@ -409,7 +410,7 @@ function ContactDetailsForm() {
                             </div>
                         </fieldset>
                     ))}
-                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setOthers, others, true)}>+ Add Other Link</button>
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setOthers, others, true)}>Add Other Link +</button>
 
                     <div className="bot">
                         <button className="tf-button w208 mx-auto" type="submit" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>

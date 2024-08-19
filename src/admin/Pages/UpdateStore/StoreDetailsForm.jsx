@@ -9,12 +9,13 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-
+import Modal from '../../components/Modal/Modal';
 
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
     const subCategoryMenuRef = useRef(null);
-
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
     const inputRef3 = useRef(null);
@@ -500,20 +501,18 @@ function StoreDetailsForm() {
                     <fieldset className="name">
                         <div className="body-title">Store Address: </div>
                         <div>
-                            <input className="flex-grow mb-3" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
-                            <input className="flex-grow" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
-                        </div>
-                        <div>
-                            <input className="flex-grow mb-3" type="text" placeholder="Area" name="text" tabIndex="0" value={storeArea} onChange={(e) => setStoreArea(e.target.value)} />
-                            <input className="flex-grow" type="text" placeholder="Near by" name="text" tabIndex="0" value={storeNearBy} onChange={(e) => setStoreNearBy(e.target.value)} />
-                        </div>
-                        <div>
-                            <input ref={inputRef3} className="flex-grow" type="number" placeholder="Pin" name="text" tabIndex="0" value={storePin} onChange={(e) => setStorePin(e.target.value)} />
+                            <input className="flex-grow mb-3 addr_inp" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
+                            <input className="flex-grow addr_inp" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
+                       
+                            <input className="flex-grow mb-3 addr_inp" type="text" placeholder="Area" name="text" tabIndex="0" value={storeArea} onChange={(e) => setStoreArea(e.target.value)} />
+                            <input className="flex-grow addr_inp" type="text" placeholder="Near by" name="text" tabIndex="0" value={storeNearBy} onChange={(e) => setStoreNearBy(e.target.value)} />
+                       
+                            <input ref={inputRef3} className="flex-grow addr_inp" type="number" placeholder="Pin" name="text" tabIndex="0" value={storePin} onChange={(e) => setStorePin(e.target.value)} />
                         </div>
 
                     </fieldset>
 
-                    <fieldset className="store-timing">
+                    {/* <fieldset className="store-timing">
                         <div className="body-title">Store Timing:</div>
                         {storeTiming.map((timing, index) => (
                             <div key={index} className="store-timing-day">
@@ -529,6 +528,43 @@ function StoreDetailsForm() {
                                 </div>
                             </div>
                         ))}
+                    </fieldset> */}
+
+                    <fieldset>
+                        <button className='Toggle_Btn' type="button" onClick={() => setIsModalOpen(true)}>
+                            Edit Store Timing
+                        </button>
+
+                        <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} setIsOpen={setIsModalOpen}>
+                            <div className='store-timing'>
+                                {storeTiming.map((timing, index) => (
+                                    <div key={index} className='days_con' >
+                                        <span className='days' >{timing.day}</span>
+                                        <div className='days_inp'>
+                                            <input
+                                                type="time"
+                                                value={timing.fromTime}
+                                                onChange={(e) =>
+                                                    handleStoreTimingChange(index, 'fromTime', e.target.value)
+                                                }
+                                            />
+                                            <div className='days_to'>to</div>
+                                            <input
+                                                type="time"
+                                                value={timing.toTime}
+                                                onChange={(e) =>
+                                                    handleStoreTimingChange(index, 'toTime', e.target.value)
+                                                }
+                                            />
+                                            <label className="switch">
+                                                <input type="checkbox" checked={timing.isEnabled} onChange={() => handleFieldToggle(setStoreTiming, storeTiming, index)} />
+                                                <span className="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </Modal>
                     </fieldset>
 
 

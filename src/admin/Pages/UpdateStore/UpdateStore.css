@@ -146,7 +146,7 @@
 
 .add-more-btn {
     background-color: #2196f3;
-  
+
     color: white;
     width: 100px;
     padding: 9px 10px;
@@ -183,13 +183,13 @@
 }
 
 .Add-more {
-    margin-left: 310px;
-    margin-top: -15px;
+    /* margin-left: 310px; */
+    /* margin-top: -15px; */
     padding: 15px;
-    width: 16%;
-    color: #00779e;
+    width: fit-content;
     font-weight: 400;
     font-size: 15px;
+    border-radius: 5px;
 }
 
 .others-title-field {
@@ -275,8 +275,91 @@
     box-sizing: border-box;
 }
 
+
+.ck.ck-reset.ck-editor.ck-rounded-corners{
+    width: inherit;
+}
+
+
+
+
+fieldset {
+    background-color: #f1f1f1;
+    padding: 15px;
+}
+
+fieldset input {
+    background-color: #ffff !important;
+    outline: 1px solid #198754 !important;
+}
+
+fieldset textarea {
+    background-color: #ffff !important;
+    outline: 1px solid #198754 !important;
+}
+
+fieldset .custom-selected-item {
+    background-color: #ffff !important;
+    outline: 1px solid #198754 !important;
+}
+
+.Toggle_Btn {
+    padding: 10px 20px;
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    width: fit-content !important;
+    margin: auto;
+}
+
+.Toggle_Btn:hover {
+    color: #fff;
+    /* Darker green on hover */
+}
+
+
+
+.store-timing .days {
+    font-size: 25px;
+}
+.store-timing{
+    min-width: 200px;
+}
+.days_con .days_to {
+    font-size: 15px;
+    width: 100% !important;
+    text-align: center;
+
+}
+
+.days_to {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.switch {
+    margin-top: 10px;
+}
+
+.days_con {
+    background-color: #f1f1f1;
+    padding: 20px;
+    /* margin-top: 10px; */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 10px;
+
+}
+.addr_inp{
+    margin-top:10px ;
+}
+
 @media (max-width: 720px) {
-    .tab-content{
+    .tab-content {
         display: block;
     }
 }

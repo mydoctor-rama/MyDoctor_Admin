@@ -86,3 +86,22 @@ input[type="number"]::-webkit-inner-spin-button {
   background: #ff8585; 
   border-radius: 20px; 
 }
+fieldset {
+  background-color: #f1f1f1;
+  padding: 15px !important;
+}
+
+fieldset input {
+  background-color: #ffff !important;
+  outline: 1px solid #198754 !important;
+}
+
+fieldset textarea {
+  background-color: #ffff !important;
+  outline: 1px solid #198754 !important;
+}
+
+fieldset .custom-selected-item {
+  background-color: #ffff !important;
+  outline: 1px solid #198754 !important;
+}
