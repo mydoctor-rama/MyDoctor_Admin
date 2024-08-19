@@ -8,7 +8,7 @@ import { config } from '../../../config';
 import { Link } from 'react-router-dom';
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
-import { toast,ToastContainer } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './StoreProducts.css'
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
@@ -265,16 +265,14 @@ function StoreProducts() {
             {
                 accessorKey: 'uid',
                 header: 'images',
-                // Cell: ({ cell }) => {
-                //     return (
-                //         // <Link to={`${config.backEndBaseUrl}${cell.row.original.img_path}`} >
-                //         //     <img alt=''
-                //         //         style={{ "height": "100px", "cursor": "pointer" }}
-                //         //         src={`${config.backEndBaseUrl}${cell.row.original.img_path}`}
-                //         //     />
-                //         // </Link>
-                //     );
-                // },
+                Cell: ({ cell }) => {
+                    return (
+
+                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/product/images/${cell.row.original.uid}`}>
+                            View 
+                        </Link>
+                    );
+                },
             },
             {
                 accessorKey: 'name',

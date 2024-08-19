@@ -265,23 +265,26 @@ function AddProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Discount Amount:</div>
-                        <input
-                            ref={inputRef2}
-                            className="flex-grow"
-                            type="number"
-                            placeholder="Discount in %"
-                            name="text"
-                            tabIndex="0"
-                            value={discount}
-                            onChange={(e) => {
-                                const newDiscount = e.target.value;
-                                setDiscount(newDiscount);
-                                setSellingPrice(price - (price * newDiscount / 100));
-                            }}
-                            aria-required="true"
-                            required
-                        />
+                        <div className="body-title">Discount Amount  ({price * discount / 100}):</div>
+                        <div style={{display: "flex",alignItems: "center",gap: "10px"}}>
+                            <input
+                                ref={inputRef2}
+                                className="flex-grow"
+                                type="number"
+                                placeholder="Discount in %"
+                                name="text"
+                                tabIndex="0"
+                                value={discount}
+                                onChange={(e) => {
+                                    const newDiscount = e.target.value;
+                                    setDiscount(newDiscount);
+                                    setSellingPrice(price - (price * newDiscount / 100));
+                                }}
+                                aria-required="true"
+                                required
+                            />
+                            <span style={{ fontSize: '40px' }}>%</span>
+                        </div>
                     </fieldset>
 
                     <fieldset>

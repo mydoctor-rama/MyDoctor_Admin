@@ -55,10 +55,13 @@ const AddCoverImage = lazy(() => import('./admin/Pages/StoreImages/CoverImages/A
 const AddStoreBannerImage = lazy(() => import('./admin/Pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImage'))
 const AddStoreGallaryImage = lazy(() => import('./admin/Pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImage'))
 const AddLogo = lazy(() => import('./admin/Pages/StoreImages/LogoImage/AddLogo/AddLogo'))
-const StoreProducts = lazy(() =>import('./admin/Pages/StoreProducts/StoreProducts'))
-const AddProduct = lazy(()=> import('./admin/Pages/StoreProducts/AddProduct/AddProduct'))
-const UpdateProduct = lazy(()=> import('./admin/Pages/StoreProducts/UpdateProduct/UpdateProduct'))
+const StoreProducts = lazy(() => import('./admin/Pages/StoreProducts/StoreProducts'))
+const AddProduct = lazy(() => import('./admin/Pages/StoreProducts/AddProduct/AddProduct'))
+const UpdateProduct = lazy(() => import('./admin/Pages/StoreProducts/UpdateProduct/UpdateProduct'))
 const UpdateStoreImage = lazy(() => import('./admin/Pages/StoreImages/UpdateStoreImage/UpdateStoreImage'))
+const ProductImages = lazy(() => import('./admin/Pages/StoreProducts/ProductImages/ProductImages'))
+const AddProductImage = lazy(() => import('./admin/Pages/StoreProducts/AddProductImage/AddProductImage'))
+const UpdateProductImage = lazy (()=>import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
 
 function App() {
 	useEffect(() => {
@@ -243,6 +246,18 @@ function App() {
 					element: <UpdateStoreImage />,
 				},
 				{
+					path: '/admin/product/images/:uid',
+					element: <ProductImages />,
+				},
+				{
+					path: '/admin/store/product/image/add/:uid',
+					element: <AddProductImage />,
+				},
+				{
+					path: '/admin/product/image/update/:uid',
+					element: <UpdateProductImage />,
+				},
+				{
 					path: '/admin/banner/update/:uid',
 					element: <BannerUpdate />,
 				},
@@ -268,11 +283,11 @@ function App() {
 				},
 				{
 					path: '/admin/store/product/add/:uid',
-					element: <AddProduct/>
+					element: <AddProduct />
 				},
 				{
 					path: '/admin/store/products/:uid',
-					element: <StoreProducts/>
+					element: <StoreProducts />
 				},
 				{
 					path: '/admin/store/cover/add/:uid',

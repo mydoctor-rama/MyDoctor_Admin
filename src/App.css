@@ -3,6 +3,7 @@
 input:checked+.slider {
   width: 60px;
 }
+
 .slider.round {
   width: 60px;
 
@@ -67,8 +68,8 @@ li {
 /* For Chrome, Safari, Edge, and Opera */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* Style the scrollbar track */
@@ -78,30 +79,39 @@ input[type="number"]::-webkit-inner-spin-button {
 
 /* Style the track */
 ::-webkit-scrollbar-track {
-  background: #fed9d9; 
+  background: #fed9d9;
 }
 
 /* Style the handle */
 ::-webkit-scrollbar-thumb {
-  background: #ff8585; 
-  border-radius: 20px; 
+  background: #ff8585;
+  border-radius: 20px;
 }
-fieldset {
+
+form fieldset {
   background-color: #f1f1f1;
   padding: 15px !important;
 }
 
-fieldset input {
+form fieldset input {
   background-color: #ffff !important;
   outline: 1px solid #198754 !important;
 }
 
-fieldset textarea {
+form fieldset textarea {
   background-color: #ffff !important;
   outline: 1px solid #198754 !important;
 }
 
-fieldset .custom-selected-item {
+form fieldset .custom-selected-item {
   background-color: #ffff !important;
   outline: 1px solid #198754 !important;
+}
+
+.radio-buttons input {
+  outline: none !important;
+}
+
+.radio-buttons {
+  flex-wrap: wrap !important;
 }

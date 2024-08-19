@@ -59,7 +59,7 @@ function UpdateProductForm() {
             setStockStatus(product.stock_status)
             setProductName(product.name)
             setCartAction(product.cart_action)
-            setSelectedKeyword(product.keywords ? product.keywords :[])
+            setSelectedKeyword(product.keywords ? product.keywords : [])
         }
     }
 
@@ -267,20 +267,64 @@ function UpdateProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Price(MRP): </div>
-                        <input ref={inputRef1} className="flex-grow" type="Number" placeholder="MRP" name="text" tabindex="0" value={price} onChange={(e) => setPrice(e.target.value)} aria-required="true" required="" />
+                        <div className="body-title">Price (MRP):</div>
+                        <input
+                            ref={inputRef1}
+                            className="flex-grow"
+                            type="number"
+                            placeholder="MRP"
+                            name="text"
+                            tabIndex="0"
+                            value={price}
+                            onChange={(e) => {
+                                const newPrice = e.target.value;
+                                setPrice(newPrice);
+                                setSellingPrice(newPrice - (newPrice * discount / 100));
+                            }}
+                            aria-required="true"
+                            required
+                        />
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Discount Amount:</div>
-                        <input ref={inputRef2} className="flex-grow" type="Number" placeholder="Discount in %" name="text" tabindex="0" value={discount} onChange={(e) => setDiscount(e.target.value)} aria-required="true" required="" />
+                        <div className="body-title">Discount Amount  ({price * discount / 100}):</div>
+                        <div style={{display: "flex",alignItems: "center",gap: "10px"}}>
+                            <input
+                                ref={inputRef2}
+                                className="flex-grow"
+                                type="number"
+                                placeholder="Discount in %"
+                                name="text"
+                                tabIndex="0"
+                                value={discount}
+                                onChange={(e) => {
+                                    const newDiscount = e.target.value;
+                                    setDiscount(newDiscount);
+                                    setSellingPrice(price - (price * newDiscount / 100));
+                                }}
+                                aria-required="true"
+                                required
+                            />
+                            <span style={{ fontSize: '40px' }}>%</span>
+                        </div>
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Selling Price:</div>
-                        <input ref={inputRef3} className="flex-grow" type="Number" placeholder="Selling Price" name="text" tabindex="0" value={sellingPrice} onChange={(e) => setSellingPrice(e.target.value)} aria-required="true" required="" />
+                        <div className="body-title">Selling Price: </div>
+                        <input
+                            readOnly
+                            ref={inputRef3}
+                            className="flex-grow"
+                            type="number"
+                            placeholder="Selling Price"
+                            name="text"
+                            tabIndex="0"
+                            value={sellingPrice}
+                            aria-required="true"
+                            required
+                        />  <div className="body-title"></div>
                     </fieldset>
-{/* 
+                    {/* 
                     <fieldset>
                         <div className="body-title">Product Image: <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">

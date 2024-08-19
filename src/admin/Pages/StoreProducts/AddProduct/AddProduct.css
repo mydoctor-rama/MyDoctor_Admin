@@ -46,6 +46,8 @@
     font-weight: 900;
 }
 
+
+
 .selectedCats .icon:active {
     transform: scale(0.8);
 }
