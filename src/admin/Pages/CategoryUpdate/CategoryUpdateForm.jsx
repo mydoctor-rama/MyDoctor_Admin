@@ -71,7 +71,7 @@ function CategoryUpdateForm() {
     }
 
     useEffect(() => {
-        setSelectedListTypeList(['List', 'cards'])
+        setSelectedListTypeList(['List', 'Bg_image'])
         fetchCategoryData(uid)
     }, []);
 

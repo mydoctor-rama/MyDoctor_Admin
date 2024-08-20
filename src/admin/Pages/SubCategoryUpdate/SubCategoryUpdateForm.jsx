@@ -281,7 +281,7 @@ function SubCategoryUpdateForm() {
                         </div>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Upload cover image <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Upload Bg image <span className="tf-color-1">*</span></div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
                                 <label className="uploadfile" htmlFor="coverFile">

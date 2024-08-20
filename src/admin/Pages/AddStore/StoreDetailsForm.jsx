@@ -38,7 +38,7 @@ function StoreDetailsForm() {
     const [storeShortDesc, setStoreShortDesc] = useState('');
     const [storeLongDesc, setStoreLongDesc] = useState('');
     const [isLoading, setIsLoading] = useState(false)
-
+    const [isVerified, SetIsVerified] = useState(0)
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -257,6 +257,7 @@ function StoreDetailsForm() {
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
                 selectedSubCategories: selectedSubCategories,
+                isVerified: isVerified
             };
             console.log(storeData)
             try {
@@ -513,7 +514,13 @@ function StoreDetailsForm() {
                             }}
                         />
                     </fieldset>
-
+                    <fieldset>
+                        <div className="body-title">Is Verified</div>
+                        <label className="switch">
+                            <input type="checkbox" checked={isVerified} onChange={()=>SetIsVerified(isVerified == 1 ? 0 : 1)} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
 
                     <div className="bot mx-auto">
                         <button type="submit" className="tf-button w208 h10 px-5" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>

@@ -107,7 +107,7 @@ function CategoryForm() {
     };
 
     useEffect(() => {
-        setSelectedListTypeList(['List', 'cards'])
+        setSelectedListTypeList(['List', 'Bg_image'])
     }, [])
 
 
@@ -201,7 +201,7 @@ function CategoryForm() {
 
 
                     <fieldset className="name">
-                        <div className="body-title">Backgroung Image Pattern: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Catrgory List Type: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={listTypeMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenListType(!isOpenListType)}>
                                 <span>{selectedListType}</span>

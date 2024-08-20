@@ -30,8 +30,8 @@ function SubCategoryUpdate() {
 										{/*  main-content-wrap  */}
 										<div class="main-content-wrap">
 											<div class="flex items-center flex-wrap justify-between gap20 mb-27">
-												<h3>Category information</h3>
-												<BreadCrumbs />
+												<h3>Sub Category information</h3>
+												{/* <BreadCrumbs /> */}
 											</div>
 											{/*  new-category  */}
 											<SubCategoryUpdateForm />

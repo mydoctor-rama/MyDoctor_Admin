@@ -15,7 +15,7 @@ function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
     const subCategoryMenuRef = useRef(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    
+
     const inputRef1 = useRef(null);
     const inputRef2 = useRef(null);
     const inputRef3 = useRef(null);
@@ -40,6 +40,8 @@ function StoreDetailsForm() {
     const [storeLongDesc, setStoreLongDesc] = useState('');
     const [isLoading, setIsLoading] = useState(false)
     const { uid } = useParams()
+    const [isVerified, SetIsVerified] = useState(0)
+
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -171,6 +173,7 @@ function StoreDetailsForm() {
                 setOwnerName(store.owner_name)
                 setStoreShortDesc(store.short_desc)
                 setStoreLongDesc(store.long_desc)
+                SetIsVerified(store.is_verified)
                 if (store.address) {
                     setStoreState(store.address.state)
                     setStoreCity(store.address.city)
@@ -322,6 +325,7 @@ function StoreDetailsForm() {
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
                 selectedSubCategories: selectedSubCategories,
+                isVerified: isVerified
             };
             console.log(storeData)
             try {
@@ -503,10 +507,10 @@ function StoreDetailsForm() {
                         <div>
                             <input className="flex-grow mb-3 addr_inp" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
                             <input className="flex-grow addr_inp" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
-                       
+
                             <input className="flex-grow mb-3 addr_inp" type="text" placeholder="Area" name="text" tabIndex="0" value={storeArea} onChange={(e) => setStoreArea(e.target.value)} />
                             <input className="flex-grow addr_inp" type="text" placeholder="Near by" name="text" tabIndex="0" value={storeNearBy} onChange={(e) => setStoreNearBy(e.target.value)} />
-                       
+
                             <input ref={inputRef3} className="flex-grow addr_inp" type="number" placeholder="Pin" name="text" tabIndex="0" value={storePin} onChange={(e) => setStorePin(e.target.value)} />
                         </div>
 
@@ -599,7 +603,13 @@ function StoreDetailsForm() {
                             }}
                         />
                     </fieldset>
-
+                    <fieldset>
+                        <div className="body-title">Is Verified</div>
+                        <label className="switch">
+                            <input type="checkbox" checked={isVerified} onChange={() => SetIsVerified(isVerified == 1 ? 0 : 1)} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
 
                     <div className="bot mx-auto">
                         <button type="submit" className="tf-button w208 h10 px-5" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
