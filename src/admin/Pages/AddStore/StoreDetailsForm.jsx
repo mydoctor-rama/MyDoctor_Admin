@@ -38,7 +38,8 @@ function StoreDetailsForm() {
     const [storeShortDesc, setStoreShortDesc] = useState('');
     const [storeLongDesc, setStoreLongDesc] = useState('');
     const [isLoading, setIsLoading] = useState(false)
-    const [isVerified, SetIsVerified] = useState(0)
+    const [isVerified, setIsVerified] = useState(0)
+    const [validityDate, setValidityDate] = useState('')
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -187,6 +188,9 @@ function StoreDetailsForm() {
         setIsLoading(true);
         const timeValidate = validateStoreTiming();
 
+        // console.log(validityDate)
+        // return
+
         if (storeName == '') {
             toast.error('Store Name is Required', {
                 position: 'top-center',
@@ -257,7 +261,8 @@ function StoreDetailsForm() {
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
                 selectedSubCategories: selectedSubCategories,
-                isVerified: isVerified
+                isVerified: isVerified,
+                validityDate: validityDate + " 00:00:00"
             };
             console.log(storeData)
             try {
@@ -514,10 +519,16 @@ function StoreDetailsForm() {
                             }}
                         />
                     </fieldset>
+
+                    <fieldset className="name">
+                        <div className="body-title">Validity Date:</div>
+                        <input className="flex-grow" type="date" placeholder="Validity Date" value={validityDate} onChange={(event) => setValidityDate(event.target.value)} />
+                    </fieldset>
+
                     <fieldset>
-                        <div className="body-title">Is Verified</div>
+                        <div className="body-title">Is Verified:</div>
                         <label className="switch">
-                            <input type="checkbox" checked={isVerified} onChange={()=>SetIsVerified(isVerified == 1 ? 0 : 1)} />
+                            <input type="checkbox" checked={isVerified} onChange={() => setIsVerified(isVerified == 1 ? 0 : 1)} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>

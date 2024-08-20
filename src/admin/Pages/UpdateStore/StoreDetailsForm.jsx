@@ -41,6 +41,7 @@ function StoreDetailsForm() {
     const [isLoading, setIsLoading] = useState(false)
     const { uid } = useParams()
     const [isVerified, SetIsVerified] = useState(0)
+    const [validityDate, setValidityDate] = useState('')
 
 
     const [storeTiming, setStoreTiming] = useState([
@@ -174,6 +175,15 @@ function StoreDetailsForm() {
                 setStoreShortDesc(store.short_desc)
                 setStoreLongDesc(store.long_desc)
                 SetIsVerified(store.is_verified)
+
+                const originalDate = store.valid_till;
+                const dateObject = new Date(originalDate);
+                const day = String(dateObject.getDate()).padStart(2, '0');
+                const month = String(dateObject.getMonth() + 1).padStart(2, '0');
+                const year = dateObject.getFullYear();
+                const formattedDate = `${year}-${month}-${day}`;
+                setValidityDate(formattedDate);
+
                 if (store.address) {
                     setStoreState(store.address.state)
                     setStoreCity(store.address.city)
@@ -262,6 +272,8 @@ function StoreDetailsForm() {
         // return
         setIsLoading(true)
         const timeValidate = validateStoreTiming();
+        // console.log(validityDate)
+        // return
 
         if (storeName == '') {
             toast.error('Store Name is Required', {
@@ -325,7 +337,8 @@ function StoreDetailsForm() {
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
                 selectedSubCategories: selectedSubCategories,
-                isVerified: isVerified
+                isVerified: isVerified,
+                validityDate: validityDate + ' 00:00:00'
             };
             console.log(storeData)
             try {
@@ -603,6 +616,17 @@ function StoreDetailsForm() {
                             }}
                         />
                     </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Validity Date:</div>
+                        <input
+                            className="flex-grow"
+                            type="date"
+                            placeholder="Validity Date"
+                            value={validityDate}
+                            onChange={(event) => setValidityDate(event.target.value)}
+                        />
+                    </fieldset>
+
                     <fieldset>
                         <div className="body-title">Is Verified</div>
                         <label className="switch">

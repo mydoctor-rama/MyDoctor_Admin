@@ -264,6 +264,11 @@ function StoreList() {
 			{
 				accessorKey: 'name',
 				header: 'Store',
+				index: 4,
+			},
+			{
+				accessorKey: 'owner_name',
+				header: 'Owner',
 			},
 			{
 				accessorKey: 'updated_at',
@@ -274,8 +279,32 @@ function StoreList() {
 				header: 'Last Active / Deactive on',
 			},
 			{
-				accessorKey: 'owner_name',
-				header: 'Owner',
+				accessorKey: 'valid_till',
+				header: 'Valid Till',
+				Cell: ({ cell }) => {
+					const validTillDate = new Date(cell.row.original.valid_till);
+					const currentDate = new Date();
+
+					// Calculate the difference in milliseconds
+					const differenceInTime = validTillDate.getTime() - currentDate.getTime();
+
+					// Calculate the difference in days
+					const remainingDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+
+					return (
+						<>
+							<span style={{ color: remainingDays > 0 ? '' : 'red' }}>
+								{remainingDays > 0 ? `${cell.row.original.valid_till}` : "Expired"}
+							</span>
+							<br />
+							<span style={{ color: remainingDays > 0 ? 'green' : 'red', fontWeight: '700' }}>
+								{remainingDays > 0 && `(${remainingDays} days left)`}
+							</span>
+
+						</>
+
+					);
+				}
 			},
 			{
 				accessorKey: 'created_at',
@@ -368,7 +397,7 @@ function StoreList() {
 												<h3>
 													<span style={{ marginRight: 40 }}>All Store Count : <b>{storesCount}</b></span>
 												</h3>
-												<div style={{ display: 'flex', alignItems: 'center', gap: '30px' , flexWrap: 'wrap'}}>
+												<div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
 													<Link to="/admin/store/add">
 														<button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
 															Add Stores
