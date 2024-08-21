@@ -72,21 +72,24 @@ input[type="number"]::-webkit-inner-spin-button {
   margin: 0;
 }
 
-/* Style the scrollbar track */
-::-webkit-scrollbar {
-  width: 8px;
+/* ::-webkit-scrollbar{
+	width: 10px;
 }
 
-/* Style the track */
-::-webkit-scrollbar-track {
-  background: #fed9d9;
+::-webkit-scrollbar-track-piece{
+	background-color: #FFF;
 }
 
-/* Style the handle */
-::-webkit-scrollbar-thumb {
-  background: #ff8585;
-  border-radius: 20px;
+::-webkit-scrollbar-thumb{
+	background-color: #CBCBCB;
+	outline: 2px solid #FFF;
+	outline-offset: -2px;
+	border: .1px solid #B7B7B7;
 }
+
+::-webkit-scrollbar-thumb:hover{
+	background-color: #909090;
+} */
 
 form fieldset {
   background-color: #f1f1f1;

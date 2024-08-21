@@ -23,9 +23,6 @@ function AddProductForm() {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const fileInputRef = useRef(null);
-    const [price, setPrice] = useState(0);
-    const [discount, setDiscount] = useState(0);
-    const [sellingPrice, setSellingPrice] = useState(0);
     const [searchKeyword, setSearchKeyword] = useState('');
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
@@ -33,6 +30,23 @@ function AddProductForm() {
     const [stockStatus, setStockStatus] = useState('inStock');
     const [cartAction, setCartAction] = useState('addToCart');
     const [isLoading, setIsLoading] = useState(false)
+
+    const [taxAmount, setTaxAmount] = useState(0);
+    const [taxTitle, setTaxTitle] = useState('');
+    const [taxPercent, setTaxPercent] = useState(0);
+    const [delAmount, setDelAmount] = useState(0);
+    const [delTitle, setDelTitle] = useState('');
+    const [price, setPrice] = useState(0);
+    const [discount, setDiscount] = useState(0);
+    const [sellingPrice, setSellingPrice] = useState(0);
+
+    useEffect(() => {
+        setTaxAmount((price * (taxPercent / 100)))
+    }, [price, taxPercent]);
+
+    useEffect(() => {
+        fetchStore()
+    }, []);
     const navigate = useNavigate();
 
     const addProduct = async (event) => {
@@ -55,14 +69,14 @@ function AddProductForm() {
                 return;
             }
 
-          
+
 
             const productData = {
                 productName: productName,
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
-                sellingPrice: sellingPrice,
+                sellingPrice: (parseInt(price)) - (price * discount / 100),
                 isActive: isActive,
                 stockStatus: stockStatus,
                 cartAction: cartAction,
@@ -103,6 +117,29 @@ function AddProductForm() {
             setIsLoading(false);
         }
     };
+
+    const fetchStore = async () => {
+        const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (result.status) {
+            let store = result.data
+            console.log(store)
+            setTaxPercent(store.gst_charge)
+            setTaxTitle(store.gst_title)
+            setDelAmount(store.delivery_charge)
+            setDelTitle(store.delivery_title)
+            setTaxAmount((price * (taxPercent / 100)))
+        }
+    }
 
 
     const resetForm = async () => {
@@ -255,9 +292,9 @@ function AddProductForm() {
                             tabIndex="0"
                             value={price}
                             onChange={(e) => {
-                                const newPrice = e.target.value;
+                                const newPrice = parseFloat(e.target.value);
                                 setPrice(newPrice);
-                                setSellingPrice(newPrice - (newPrice * discount / 100));
+
                             }}
                             aria-required="true"
                             required
@@ -266,7 +303,7 @@ function AddProductForm() {
 
                     <fieldset>
                         <div className="body-title">Discount Amount  ({price * discount / 100}):</div>
-                        <div style={{display: "flex",alignItems: "center",gap: "10px"}}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
                                 ref={inputRef2}
                                 className="flex-grow"
@@ -276,9 +313,9 @@ function AddProductForm() {
                                 tabIndex="0"
                                 value={discount}
                                 onChange={(e) => {
-                                    const newDiscount = e.target.value;
+                                    const newDiscount = parseFloat(e.target.value);
                                     setDiscount(newDiscount);
-                                    setSellingPrice(price - (price * newDiscount / 100));
+
                                 }}
                                 aria-required="true"
                                 required
@@ -288,7 +325,40 @@ function AddProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Selling Price:</div>
+                        <div className="body-title">Tax ({taxTitle}: {taxAmount}): </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                            <input
+                                readOnly
+                                className="flex-grow"
+                                type="number"
+                                placeholder="Tax"
+                                name="text"
+                                tabIndex="0"
+                                value={taxPercent}
+                                aria-required="true"
+                                required
+                            />
+                            <span style={{ fontSize: '40px' }}>%</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <div className="body-title">Delivery Charge ({delTitle}): </div>
+                        <input
+                            readOnly
+                            className="flex-grow"
+                            type="number"
+                            placeholder="Delivery Charge"
+                            name="text"
+                            tabIndex="0"
+                            value={delAmount}
+                            aria-required="true"
+                            required
+                        />
+                    </fieldset>
+
+                    <fieldset>
+                        <div className="body-title">Selling Price: </div>
                         <input
                             readOnly
                             ref={inputRef3}
@@ -297,7 +367,7 @@ function AddProductForm() {
                             placeholder="Selling Price"
                             name="text"
                             tabIndex="0"
-                            value={sellingPrice}
+                            value={(parseInt(price) + parseInt(delAmount) + parseInt(taxAmount)) - (price * discount / 100)}
                             aria-required="true"
                             required
                         />

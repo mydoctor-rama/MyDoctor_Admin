@@ -23,9 +23,6 @@ function UpdateProductForm() {
     const [file, setFile] = useState(null);
     // const [preview, setPreview] = useState(null);
     // const fileInputRef = useRef(null);
-    const [price, setPrice] = useState('');
-    const [discount, setDiscount] = useState('');
-    const [sellingPrice, setSellingPrice] = useState('');
     const [searchKeyword, setSearchKeyword] = useState('');
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
@@ -33,8 +30,21 @@ function UpdateProductForm() {
     const [stockStatus, setStockStatus] = useState('inStock');
     const [cartAction, setCartAction] = useState('addToCart');
     const [isLoading, setIsLoading] = useState(false)
-    const navigate = useNavigate();
 
+
+    const [taxAmount, setTaxAmount] = useState(0);
+    const [taxTitle, setTaxTitle] = useState('');
+    const [taxPercent, setTaxPercent] = useState(0);
+    const [delAmount, setDelAmount] = useState(0);
+    const [delTitle, setDelTitle] = useState('');
+    const [price, setPrice] = useState(0);
+    const [discount, setDiscount] = useState(0);
+    const [sellingPrice, setSellingPrice] = useState(0);
+
+    const navigate = useNavigate();
+    useEffect(() => {
+        setTaxAmount((price * (taxPercent / 100)))
+    }, [price, taxPercent]);
 
 
     const fetchProduct = async (uid) => {
@@ -52,16 +62,42 @@ function UpdateProductForm() {
         const result = await response.json();
         if (result.status) {
             let product = result.data
+            await fetchStore(product.store_id)
             setPrice(product.price)
             setDiscount(product.discount)
-            setSellingPrice(product.selling_price)
             setIsActive(product.status)
             setStockStatus(product.stock_status)
             setProductName(product.name)
             setCartAction(product.cart_action)
             setSelectedKeyword(product.keywords ? product.keywords : [])
+
+        }
+
+    }
+
+    const fetchStore = async (uid) => {
+        const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (result.status) {
+            let store = result.data
+            console.log(store)
+            setTaxPercent(store.gst_charge)
+            setTaxTitle(store.gst_title)
+            setDelAmount(store.delivery_charge)
+            setDelTitle(store.delivery_title)
+            setTaxAmount((price * (taxPercent / 100)))
         }
     }
+
 
     const updateProduct = async (event) => {
         event.preventDefault();
@@ -97,7 +133,7 @@ function UpdateProductForm() {
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
-                sellingPrice: sellingPrice,
+                sellingPrice: (parseInt(price)) - (price * discount / 100),
                 isActive: isActive,
                 stockStatus: stockStatus,
                 cartAction: cartAction,
@@ -277,9 +313,9 @@ function UpdateProductForm() {
                             tabIndex="0"
                             value={price}
                             onChange={(e) => {
-                                const newPrice = e.target.value;
+                                const newPrice = parseFloat(e.target.value);
                                 setPrice(newPrice);
-                                setSellingPrice(newPrice - (newPrice * discount / 100));
+                               
                             }}
                             aria-required="true"
                             required
@@ -288,7 +324,7 @@ function UpdateProductForm() {
 
                     <fieldset>
                         <div className="body-title">Discount Amount  ({price * discount / 100}):</div>
-                        <div style={{display: "flex",alignItems: "center",gap: "10px"}}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
                                 ref={inputRef2}
                                 className="flex-grow"
@@ -298,15 +334,48 @@ function UpdateProductForm() {
                                 tabIndex="0"
                                 value={discount}
                                 onChange={(e) => {
-                                    const newDiscount = e.target.value;
+                                    const newDiscount = parseFloat(e.target.value);
                                     setDiscount(newDiscount);
-                                    setSellingPrice(price - (price * newDiscount / 100));
+                                    
                                 }}
                                 aria-required="true"
                                 required
                             />
                             <span style={{ fontSize: '40px' }}>%</span>
                         </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <div className="body-title">Tax ({taxTitle}: {taxAmount}): </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                            <input
+                                readOnly
+                                className="flex-grow"
+                                type="number"
+                                placeholder="Tax"
+                                name="text"
+                                tabIndex="0"
+                                value={taxPercent}
+                                aria-required="true"
+                                required
+                            />
+                            <span style={{ fontSize: '40px' }}>%</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <div className="body-title">Delivery Charge ({delTitle}): </div>
+                        <input
+                            readOnly
+                            className="flex-grow"
+                            type="number"
+                            placeholder="Delivery Charge"
+                            name="text"
+                            tabIndex="0"
+                            value={delAmount}
+                            aria-required="true"
+                            required
+                        />
                     </fieldset>
 
                     <fieldset>
@@ -319,32 +388,13 @@ function UpdateProductForm() {
                             placeholder="Selling Price"
                             name="text"
                             tabIndex="0"
-                            value={sellingPrice}
+                            value={(parseInt(price) + parseInt(delAmount) + parseInt(taxAmount)) - (price * discount / 100)}
                             aria-required="true"
                             required
-                        />  <div className="body-title"></div>
+                        />
                     </fieldset>
-                    {/* 
-                    <fieldset>
-                        <div className="body-title">Product Image: <span className="tf-color-1">*</span></div>
-                        <div className="upload-image flex-grow">
-                            <div className="item up-load">
-                                <label className="uploadfile" htmlFor="myFile">
-                                    <span className="icon">
-                                        <i className="icon-upload-cloud"></i>
-                                    </span>
-                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
-                                    </span>
-                                    <input type="file" id="myFile" onChange={handleFileChange} ref={fileInputRef} />
-                                    {preview && (
-                                        <div className="image-preview">
-                                            <img src={preview} alt="Image_Preview" className='prvImg' />
-                                        </div>
-                                    )}
-                                </label>
-                            </div>
-                        </div>
-                    </fieldset> */}
+
+
 
                     <fieldset>
                         <div className="body-title">Category Disable/Enable:</div>
@@ -353,8 +403,6 @@ function UpdateProductForm() {
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
-
-
 
                     <fieldset>
                         <div className="body-title">Stock: </div>

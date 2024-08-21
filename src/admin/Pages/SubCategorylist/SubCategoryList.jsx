@@ -97,7 +97,9 @@ function SubCategoryList() {
 					});
 				}
 			}
-			setParentName(uid ? categoryList[0].parent_name : 'All')
+			if(categoryList[0]){
+				setParentName(uid ? categoryList[0].parent_name : 'All')
+			}
 			// console.log(categoryList);
 			setCategoryList(categoryList)
 			setSubCategoryCount(categoryList.length);
