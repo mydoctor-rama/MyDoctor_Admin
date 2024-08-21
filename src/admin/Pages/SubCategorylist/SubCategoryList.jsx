@@ -97,7 +97,7 @@ function SubCategoryList() {
 					});
 				}
 			}
-			if(categoryList[0]){
+			if (categoryList[0]) {
 				setParentName(uid ? categoryList[0].parent_name : 'All')
 			}
 			// console.log(categoryList);
@@ -279,21 +279,19 @@ function SubCategoryList() {
 				accessorKey: 'parent_name',
 				header: 'Category',
 				Cell: ({ cell }) => (
-					<Link to={`/admin/category/list/`} className='link' style={{ cursor: 'pointer' }}>
+					<Link to={`/admin/category/list/`} className='link' style={{ cursor: 'pointer' , "color": 'blue'}}>
 						{cell.getValue()}
 					</Link>
 				)
 			},
 			{
-				accessorKey: 'store_view',
-				header: 'Store View',
-				Cell: ({ cell }) => {
-					return (
-						<button className='btn btn-lg btn-success'>
-							View {cell.getValue()}
-						</button>
-					);
-				},
+				accessorKey: 'store',
+				header: 'Stores',
+				Cell: ({ cell }) => (
+					<Link className='btn btn-lg btn-success' to={`/admin/store/list?cid=${cell.row.original.uid}`}>
+                        View {cell.row.original.store_count}
+                    </Link>
+				),
 			},
 			{
 				accessorKey: 'status',
@@ -404,7 +402,7 @@ function SubCategoryList() {
 													<span style={{ marginRight: 40 }}>{parentName} Sub-category Count : <b>{subCategoryCount}</b></span>
 												</h3>
 												<div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
-													<Link to={`/admin/sub-category/add${uid ? '/'+ uid : ''}`}>
+													<Link to={`/admin/sub-category/add${uid ? '/' + uid : ''}`}>
 														<button className='btn btn-lg btn-success' style={{ padding: '10px 15px', fontSize: '14px' }}>
 															Add Sub Category
 														</button>

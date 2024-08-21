@@ -233,7 +233,11 @@ function CategoryList() {
             {
                 accessorKey: 'store',
                 header: 'Stores',
-                Cell: ({ cell }) => cell.getValue(),
+                Cell: ({ cell }) => (
+                    <Link className='btn btn-lg btn-success' to={`/admin/store/list?cid=${cell.row.original.uid}`}>
+                        View {cell.row.original.store_count}
+                    </Link>
+                ),
             },
             {
                 accessorKey: 'status',

@@ -29,6 +29,8 @@ function StoreDetailsForm() {
     const [selectedCategoryName, setSelectedCategoryName] = useState('Select Category');
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [selectedSubCategories, setSelectedSubCategories] = useState([]);
+
+
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
     const [storeState, setStoreState] = useState('');
@@ -114,15 +116,6 @@ function StoreDetailsForm() {
             newStoreTiming[index][field] = value;
             setStoreTiming(newStoreTiming);
         }
-    };
-
-    const handleFilteredSubCategoriesList = (itemName, itemUid) => {
-        setSelectedSubCategories(prevSelectedCategories => [
-            ...prevSelectedCategories,
-            { name: itemName, uid: itemUid }
-        ]);
-        setSubCategoriesList(subCategoriesList.filter(entry => entry.uid !== itemUid))
-        setIsOpenSubCategoriesList(false);
     };
 
     const fetchCategories = async (status) => {
@@ -234,36 +227,66 @@ function StoreDetailsForm() {
         }
     };
 
+    // Handle Category Selection
     const handleGetSubCategoriesList = (itemName, itemUid) => {
-        fetchSubCategories(1, itemUid)
+        fetchSubCategories(1, itemUid);
         setIsOpenCategoriesList(false);
-        setSelectedCategoryName(itemName)
+        // setSelectedCategoryName(itemName); // Set selected category name
     };
 
+    // Filter Categories after selection
     const handleFilteredCategoriesList = (itemName, itemUid) => {
-        setSelectedCategories(prevSelectedCategories => [
+        setSelectedSubCategories(prevSelectedCategories => [
             ...prevSelectedCategories,
-            { name: itemName, uid: itemUid }
+            { name: itemName, uid: itemUid, isSubCategory: false }
         ]);
-        setCategoriesList(categoriesList.filter(entry => entry.uid !== itemUid))
-        setIsOpenCategoriesList(false);
+        setCategoriesList(categoriesList.filter(entry => entry.uid !== itemUid)); // Filter out selected category
+        setIsOpenCategoriesList(false); // Close dropdown
     };
 
-    const removeCategory = (name, uid) => {
-        setSelectedSubCategories(selectedSubCategories.filter(entry => entry.uid !== uid))
-        setSubCategoriesList(prevCategories => [
-            ...prevCategories,
-            { name: name, uid: uid }
-        ])
-    }
+    // Filter Subcategories after selection
+    const handleFilteredSubCategoriesList = (itemName, itemUid) => {
+        setSelectedSubCategories(prevSelectedCategories => [
+            ...prevSelectedCategories,
+            { name: itemName, uid: itemUid, isSubCategory: true }
+        ]);
+        setSubCategoriesList(subCategoriesList.filter(entry => entry.uid !== itemUid)); // Filter out selected subcategory
+        setIsOpenSubCategoriesList(false); // Close dropdown
+    };
 
-    const filteredCategoriesList = categoriesList.length > 0 ? categoriesList.filter(item =>
-        item.name.toLowerCase().includes(searchCategories.toLowerCase())
-    ) : []
+    const removeCategory = (name, uid, isSubCategory = false) => {
+        // Remove the selected category or subcategory from the selected list
+        setSelectedSubCategories(prevSelectedSubCategories =>
+            prevSelectedSubCategories.filter(entry => entry.uid !== uid)
+        );
 
-    const filteredSubCategoriesList = subCategoriesList.length > 0 ? subCategoriesList.filter(item =>
-        item.name.toLowerCase().includes(searchSubCategories.toLowerCase())
-    ) : []
+        if (isSubCategory) {
+            // Add the removed subcategory back to the subCategoriesList
+            setSubCategoriesList(prevSubCategoriesList => {
+                if (!prevSubCategoriesList.some(entry => entry.uid === uid)) {
+                    return [...prevSubCategoriesList, { name, uid }];
+                }
+                return prevSubCategoriesList;
+            });
+        } else {
+            // Add the removed category back to the categoriesList
+            setCategoriesList(prevCategoriesList => {
+                if (!prevCategoriesList.some(entry => entry.uid === uid)) {
+                    return [...prevCategoriesList, { name, uid }];
+                }
+                return prevCategoriesList;
+            });
+        }
+    };
+
+    // Filtered Categories/Subcategories for Search
+    const filteredCategoriesList = categoriesList.length > 0
+        ? categoriesList.filter(item => item.name.toLowerCase().includes(searchCategories.toLowerCase()))
+        : [];
+
+    const filteredSubCategoriesList = subCategoriesList.length > 0
+        ? subCategoriesList.filter(item => item.name.toLowerCase().includes(searchSubCategories.toLowerCase()))
+        : [];
 
     const updateStore = async (event) => {
         event.preventDefault();
@@ -450,52 +473,71 @@ function StoreDetailsForm() {
                     </fieldset> */}
 
                     <fieldset className="name">
-                        <div className="body-title">select Category<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Select Category <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}>
+                            <div
+                                className="custom-selected-item"
+                                onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}
+                            >
                                 <span>{selectedCategoryName}</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchCategories} onChange={(e) => setSearchCategories(e.target.value)} className="custom-search-input" />
+                                        <input
+                                            type="text"
+                                            placeholder='search...'
+                                            value={searchCategories}
+                                            onChange={(e) => setSearchCategories(e.target.value)}
+                                            className="custom-search-input"
+                                        />
                                     </div>
                                     <ul className="custom-dropdown-list">
                                         {filteredCategoriesList.map((item) => (
-                                            <li key={item.uid} onClick={() => handleGetSubCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                            <li
+                                                key={item.uid}
+                                                onClick={() => {
+                                                    handleGetSubCategoriesList(item.name, item.uid);
+                                                    handleFilteredCategoriesList(item.name, item.uid);
+                                                }}
+                                                className="custom-dropdown-item"
+                                            >
                                                 <span>{item.name}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
                             )}
-                            {/* <div className="selected_categories">
-                                {selectedCategories.length > 0 ? (
-                                    selectedCategories.map((item) => (
-                                        <div key={item.itemUid} className='selectedCats'>
-                                            <span>{item.name}</span>
-                                            <AiOutlineClose className='icon' onClick={() => removeCategory(item.name, item.uid)} />
-                                        </div>
-                                    ))
-                                ) : ''}
-                            </div> */}
                         </div>
                     </fieldset>
 
                     <fieldset className="name">
                         <div className="body-title">Select Sub Category <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={subCategoryMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenSubCategoriesList(!isOpenSubCategoriesList)}>
-                                <span>select Sub Category</span>
+                            <div
+                                className="custom-selected-item"
+                                onClick={() => setIsOpenSubCategoriesList(!isOpenSubCategoriesList)}
+                            >
+                                <span>Select Sub Category</span>
                             </div>
                             {isOpenSubCategoriesList && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
-                                        <input type="text" placeholder='search...' value={searchSubCategories} onChange={(e) => setSearchSubCategories(e.target.value)} className="custom-search-input" />
+                                        <input
+                                            type="text"
+                                            placeholder='search...'
+                                            value={searchSubCategories}
+                                            onChange={(e) => setSearchSubCategories(e.target.value)}
+                                            className="custom-search-input"
+                                        />
                                     </div>
                                     <ul className="custom-dropdown-list">
                                         {filteredSubCategoriesList.map((item) => (
-                                            <li key={item.uid} onClick={() => handleFilteredSubCategoriesList(item.name, item.uid)} className="custom-dropdown-item">
+                                            <li
+                                                key={item.uid}
+                                                onClick={() => handleFilteredSubCategoriesList(item.name, item.uid)}
+                                                className="custom-dropdown-item"
+                                            >
                                                 <span>{item.name}</span>
                                             </li>
                                         ))}
@@ -503,14 +545,16 @@ function StoreDetailsForm() {
                                 </div>
                             )}
                             <div className="selected_categories">
-                                {selectedSubCategories.length > 0 ? (
-                                    selectedSubCategories.map((item) => (
-                                        <div key={item.itemUid} className='selectedCats'>
-                                            <span>{item.name}</span>
-                                            <AiOutlineClose className='icon' onClick={() => removeCategory(item.name, item.uid)} />
-                                        </div>
-                                    ))
-                                ) : ''}
+                                {selectedSubCategories.length > 0 && selectedSubCategories.map((item) => (
+                                    <div key={item.uid} className='selectedCats'>
+                                        <span>{item.name}</span>
+                                        {console.log(item)}
+                                        <AiOutlineClose
+                                            className='icon'
+                                            onClick={() => removeCategory(item.name, item.uid, item.isSubCategory)}
+                                        />
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </fieldset>

@@ -4,7 +4,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { config } from '../../../config';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert';
@@ -26,6 +26,8 @@ function StoreList() {
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
 	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+	const [searchParams] = useSearchParams();
+	const cid = searchParams.get('cid');
 
 	const handleDelete = (uid) => {
 		confirmAlert({
@@ -60,9 +62,13 @@ function StoreList() {
 	};
 
 	const getStores = async (status, dates) => {
+
 		let params = '';
-		if (status !== 'all') {
-			params = `?status=${status}`;
+		if (status && status !== 'all') {
+			params += `?status=${status}`;
+		}
+		if (cid) {
+			params += params ? `&cid=${cid}` : `?cid=${cid}`;
 		}
 
 		console.log(`${config.backEndBaseUrl}api/store${params}`)
@@ -90,7 +96,7 @@ function StoreList() {
 					});
 				}
 			}
-
+			console.log(storeList)
 			setStoresList(storeList);
 			setStoresCount(storeList.length);
 
@@ -251,14 +257,18 @@ function StoreList() {
 		() => [
 			{
 				accessorKey: 'position',
-				header: 'Position',
+				header: 'position',
 				Cell: ({ row, cell }) => (
-					<EditableCell
-						id={row.original.uid}
-						initialValue={cell.getValue()}
-						onSave={handleSave}
-						page={row.original.page}
-					/>
+					cid
+						?
+						<EditableCell
+							id={row.original.position}
+							initialValue={cell.getValue()}
+							onSave={handleSave}
+							category_id={cid}
+						/>
+						:
+						row.index + 1
 				),
 			},
 			{
@@ -269,6 +279,27 @@ function StoreList() {
 			{
 				accessorKey: 'owner_name',
 				header: 'Owner',
+			},
+			{
+				accessorKey: 'categories',
+				header: 'Categories',
+				Cell: ({ cell }) => {
+					const categories = cell.getValue();
+					if (Array.isArray(categories) && categories.length > 0) {
+						return (
+							<>
+								{categories.map((category, index) => (
+									<b key={category.uid}>
+										{category.name}
+										{index < categories.length - 1 && <br />}
+									</b>
+								))}
+							</>
+						);
+					} else {
+						return <span>No Categories</span>;
+					}
+				}
 			},
 			{
 				accessorKey: 'updated_at',
@@ -373,7 +404,7 @@ function StoreList() {
 
 	useEffect(() => {
 		getStores(selectedOption.value);
-	}, [selectedOption.value]);
+	}, [selectedOption.value, cid]);
 
 
 	const handleChange = (selectedOption) => {
