@@ -16,7 +16,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import './StoreList.css'
-
+import { BsWhatsapp } from "react-icons/bs";
+import { BsTelephone } from "react-icons/bs";
 function StoreList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [storesCount, setStoresCount] = useState(0);
@@ -29,7 +30,7 @@ function StoreList() {
 	const [searchParams] = useSearchParams();
 	const cid = searchParams.get('cid');
 
-	const handleDelete = (uid) => {
+	const handleDelete = (uid, pos, posId) => {
 		confirmAlert({
 			title: 'Confirm to delete',
 			message: 'Are you sure you want to delete this category?',
@@ -38,7 +39,7 @@ function StoreList() {
 					label: 'Yes',
 					onClick: async () => {
 						try {
-							const response = await fetch(`${config.backEndBaseUrl}api/store/delete/${uid}`, {
+							const response = await fetch(`${config.backEndBaseUrl}api/store/delete/${uid}?c_id=${cid}&pos=${pos}&pos_id=${posId}`, {
 								method: 'DELETE',
 								headers: {
 									'Content-Type': 'application/json',
@@ -202,7 +203,7 @@ function StoreList() {
 					method: 'PUT',
 					body: JSON.stringify({
 						rank: value,
-						page: page
+						category_id: cid
 					}),
 					headers: {
 						'Content-Type': 'application/json',
@@ -262,7 +263,7 @@ function StoreList() {
 					cid
 						?
 						<EditableCell
-							id={row.original.position}
+							id={row.original.posId}
 							initialValue={cell.getValue()}
 							onSave={handleSave}
 							category_id={cid}
@@ -273,12 +274,56 @@ function StoreList() {
 			},
 			{
 				accessorKey: 'name',
-				header: 'Store',
+				header: 'Store Name',
 				index: 4,
 			},
 			{
 				accessorKey: 'owner_name',
-				header: 'Owner',
+				header: 'Owner name',
+			},
+			{
+				accessorKey: 'details',
+				header: 'Contact',
+				Cell: ({ row }) => {
+					// Find the phone and WhatsApp details in the details array
+					const phoneDetail = row.original.details.find(detail => detail.type === 'phone');
+					const whatsappDetail = row.original.details.find(detail => detail.type === 'whatsapp');
+
+					// Extract the phone number and WhatsApp number if they exist
+					const phoneNumber = phoneDetail ? phoneDetail.value : null;
+					const whatsappNumber = whatsappDetail ? whatsappDetail.value : null;
+
+					return (
+						<div>
+							{phoneNumber && (
+								<a href={`tel:${phoneNumber}`} className="actionBtn btn btn-lg  btn-secondary" style={{ margin: '8px', padding: '10px' }}>
+									<BsTelephone style={{ fontSize: '20px', fontWeight: '700', }} />
+								</a>
+							)}
+							{whatsappNumber && (
+								<a href={`https://wa.me/${whatsappNumber}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }}>
+									<BsWhatsapp style={{ fontSize: '20px', fontWeight: '700', }} />
+								</a>
+							)}
+							{!phoneNumber && !whatsappNumber && (
+								<span>No Contact Info</span> // Fallback if neither is available
+							)}
+						</div>
+					);
+				}
+			},
+			{
+				accessorKey: 'address',
+				header: 'Address',
+				Cell: ({ row }) => {
+					const address = row.original.address;  // Access the address object
+
+					return (
+						<span>
+							{address.area}, {address.near_by}, {address.city}, {address.state} - {address.pincode}
+						</span>
+					);
+				}
 			},
 			{
 				accessorKey: 'categories',
@@ -289,10 +334,13 @@ function StoreList() {
 						return (
 							<>
 								{categories.map((category, index) => (
-									<b key={category.uid}>
+									<Link
+										key={category.uid}
+										to={`/admin/sub-category/list/${category.parent_id ? category.parent_id : category.uid}`}
+										style={{ color: 'blue', cursor: 'pointer' }}>
 										{category.name}
 										{index < categories.length - 1 && <br />}
-									</b>
+									</Link>
 								))}
 							</>
 						);
@@ -302,12 +350,51 @@ function StoreList() {
 				}
 			},
 			{
-				accessorKey: 'updated_at',
-				header: 'Last Updated',
+				accessorKey: 'uid',
+				header: 'Store Images',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/images/${cell.row.original.uid}`}>
+								View
+							</Link>
+						</>
+					);
+				}
+			},
+			{
+				accessorKey: 'product_count',
+				header: 'Store Products / Services',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
+								View {cell.getValue()}
+							</Link>
+						</>
+					);
+				}
+			},
+			{
+				accessorKey: 'created_at',
+				header: 'Created On',
 			},
 			{
 				accessorKey: 'status_updated_at',
 				header: 'Last Active / Deactive on',
+			},
+			{
+				accessorKey: 'status',
+				header: 'Status',
+				Cell: ({ cell }) => {
+					return (
+						<ToggleButton
+							uid={cell.row.original.uid}
+							initialStatus={cell.getValue() === 1}
+							onUpdate={() => { getStores(selectedOption.value) }} // Refresh data after status update
+						/>
+					);
+				},
 			},
 			{
 				accessorKey: 'valid_till',
@@ -338,57 +425,29 @@ function StoreList() {
 				}
 			},
 			{
-				accessorKey: 'created_at',
-				header: 'Created On',
-			},
-			{
-				accessorKey: 'uid',
-				header: 'Store Images',
-				Cell: ({ cell }) => {
+				accessorKey: 'amount_paid',
+				header: 'Amount Paid',
+				Cell: ({ row, cell }) => {
 					return (
 						<>
-							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/images/${cell.row.original.uid}`}>
-								View
-							</Link>
+							<span>{row.original.amount_paid}</span>
 						</>
-					);
-				}
-			},
-			{
-				accessorKey: 'product_count',
-				header: 'Store Products / Services',
-				Cell: ({ cell }) => {
-					return (
-						<>
-							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
-								View {cell.getValue()}
-							</Link>
-						</>
-					);
-				}
-			},
-			{
-				accessorKey: 'status',
-				header: 'Status',
-				Cell: ({ cell }) => {
-					return (
-						<ToggleButton
-							uid={cell.row.original.uid}
-							initialStatus={cell.getValue() === 1}
-							onUpdate={() => { getStores(selectedOption.value) }} // Refresh data after status update
-						/>
 					);
 				},
 			},
 			{
+				accessorKey: 'updated_at',
+				header: 'Last Updated',
+			},
+			{
 				accessorKey: 'uid',
 				header: 'Action',
-				Cell: ({ cell }) => {
+				Cell: ({ row, cell }) => {
 					return (
 						<>
 							<div
 								className='actionBtn btn btn-lg btn-danger m-2'
-								onClick={() => handleDelete(cell.row.original.uid)}>
+								onClick={() => handleDelete(cell.row.original.uid, row.original.position, row.original.posId)}>
 								<FaRegTrashAlt />
 							</div>
 							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/store/update/${cell.row.original.uid}`}>

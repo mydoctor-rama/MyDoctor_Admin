@@ -107,7 +107,7 @@ function CategoryForm() {
     };
 
     useEffect(() => {
-        setSelectedListTypeList(['List', 'Bg_image'])
+        setSelectedListTypeList(['List_type', 'Bg_image_type'])
     }, [])
 
 

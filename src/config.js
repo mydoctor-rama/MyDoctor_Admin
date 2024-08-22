@@ -1,6 +1,6 @@
-let env = 'prod'
+let env = 'dev'
 
 export const config = {
-   frontEndBaseUrl : env === 'prod' ? 'http://185.199.53.116:3000/' : 'http://localhost:3000/',
-   backEndBaseUrl : env === 'prod' ? 'http://185.199.53.116:5000/' : 'http://localhost:5000/'
+   frontEndBaseUrl : env === 'prod' ? 'https://www.adilabadapp.com/' : 'http://localhost:3000/',
+   backEndBaseUrl : env === 'prod' ? 'https://www.adilabadapp.com/backend/' : 'http://localhost:5000/'
 }
