@@ -1,4 +1,4 @@
-let env = 'dev'
+let env = 'prod'
 
 export const config = {
    frontEndBaseUrl : env === 'prod' ? 'https://www.adilabadapp.com/' : 'http://localhost:3000/',
