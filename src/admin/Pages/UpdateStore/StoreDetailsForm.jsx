@@ -29,6 +29,7 @@ function StoreDetailsForm() {
     const [selectedCategoryName, setSelectedCategoryName] = useState('Select Category');
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [selectedSubCategories, setSelectedSubCategories] = useState([]);
+    const [amountPaid, setAmountPaid] = useState(0)
 
 
     const [storeName, setStoreName] = useState('');
@@ -168,7 +169,7 @@ function StoreDetailsForm() {
                 setStoreShortDesc(store.short_desc)
                 setStoreLongDesc(store.long_desc)
                 SetIsVerified(store.is_verified)
-
+                setAmountPaid(store.amount_paid)
                 const originalDate = store.valid_till;
                 const dateObject = new Date(originalDate);
                 const day = String(dateObject.getDate()).padStart(2, '0');
@@ -236,31 +237,41 @@ function StoreDetailsForm() {
 
     // Filter Categories after selection
     const handleFilteredCategoriesList = (itemName, itemUid) => {
-        setSelectedSubCategories(prevSelectedCategories => [
-            ...prevSelectedCategories,
-            { name: itemName, uid: itemUid, isSubCategory: false }
-        ]);
-        setCategoriesList(categoriesList.filter(entry => entry.uid !== itemUid)); // Filter out selected category
+        setSelectedSubCategories(prevSelectedCategories => {
+            // Check if the item is already selected
+            if (prevSelectedCategories.some(category => category.uid === itemUid && category.type === 'category')) {
+                return prevSelectedCategories; // Do not add duplicate category
+            }
+            return [
+                ...prevSelectedCategories,
+                { name: itemName, uid: itemUid, type: 'category' } // Using 'category' as the type
+            ];
+        });
         setIsOpenCategoriesList(false); // Close dropdown
     };
 
     // Filter Subcategories after selection
     const handleFilteredSubCategoriesList = (itemName, itemUid) => {
-        setSelectedSubCategories(prevSelectedCategories => [
-            ...prevSelectedCategories,
-            { name: itemName, uid: itemUid, isSubCategory: true }
-        ]);
-        setSubCategoriesList(subCategoriesList.filter(entry => entry.uid !== itemUid)); // Filter out selected subcategory
+        setSelectedSubCategories(prevSelectedCategories => {
+            // Check if the item is already selected
+            if (prevSelectedCategories.some(subCategory => subCategory.uid === itemUid && subCategory.type === 'subcategory')) {
+                return prevSelectedCategories; // Do not add duplicate subcategory
+            }
+            return [
+                ...prevSelectedCategories,
+                { name: itemName, uid: itemUid, type: 'subcategory' } // Using 'subcategory' as the type
+            ];
+        });
         setIsOpenSubCategoriesList(false); // Close dropdown
     };
 
-    const removeCategory = (name, uid, isSubCategory = false) => {
+    const removeCategory = (name, uid, type) => {
         // Remove the selected category or subcategory from the selected list
         setSelectedSubCategories(prevSelectedSubCategories =>
             prevSelectedSubCategories.filter(entry => entry.uid !== uid)
         );
 
-        if (isSubCategory) {
+        if (type === 'subcategory') {
             // Add the removed subcategory back to the subCategoriesList
             setSubCategoriesList(prevSubCategoriesList => {
                 if (!prevSubCategoriesList.some(entry => entry.uid === uid)) {
@@ -268,7 +279,7 @@ function StoreDetailsForm() {
                 }
                 return prevSubCategoriesList;
             });
-        } else {
+        } else if (type === 'category') {
             // Add the removed category back to the categoriesList
             setCategoriesList(prevCategoriesList => {
                 if (!prevCategoriesList.some(entry => entry.uid === uid)) {
@@ -287,6 +298,8 @@ function StoreDetailsForm() {
     const filteredSubCategoriesList = subCategoriesList.length > 0
         ? subCategoriesList.filter(item => item.name.toLowerCase().includes(searchSubCategories.toLowerCase()))
         : [];
+
+
 
     const updateStore = async (event) => {
         event.preventDefault();
@@ -361,7 +374,8 @@ function StoreDetailsForm() {
                 storeLongDesc: storeLongDesc,
                 selectedSubCategories: selectedSubCategories,
                 isVerified: isVerified,
-                validityDate: validityDate + ' 00:00:00'
+                validityDate: validityDate + ' 00:00:00',
+                amountPaid: amountPaid
             };
             console.log(storeData)
             try {
@@ -479,14 +493,14 @@ function StoreDetailsForm() {
                                 className="custom-selected-item"
                                 onClick={() => setIsOpenCategoriesList(!isOpenCategoriesList)}
                             >
-                                <span>{selectedCategoryName}</span>
+                                <span>{selectedCategoryName || "Select Category"}</span>
                             </div>
                             {isOpenCategoriesList && (
                                 <div className="custom-dropdown-menu">
                                     <div className="custom-search-input-wrapper">
                                         <input
                                             type="text"
-                                            placeholder='search...'
+                                            placeholder="search..."
                                             value={searchCategories}
                                             onChange={(e) => setSearchCategories(e.target.value)}
                                             className="custom-search-input"
@@ -497,8 +511,8 @@ function StoreDetailsForm() {
                                             <li
                                                 key={item.uid}
                                                 onClick={() => {
-                                                    handleGetSubCategoriesList(item.name, item.uid);
                                                     handleFilteredCategoriesList(item.name, item.uid);
+                                                    handleGetSubCategoriesList(item.name, item.uid);
                                                 }}
                                                 className="custom-dropdown-item"
                                             >
@@ -508,11 +522,24 @@ function StoreDetailsForm() {
                                     </ul>
                                 </div>
                             )}
+                            <div className="selected_categories">
+                                {selectedSubCategories
+                                    .filter(item => item.type === 'category')
+                                    .map((item) => (
+                                        <div key={item.uid} className="selectedCats">
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose
+                                                className="icon"
+                                                onClick={() => removeCategory(item.name, item.uid, item.type)}
+                                            />
+                                        </div>
+                                    ))}
+                            </div>
                         </div>
                     </fieldset>
 
                     <fieldset className="name">
-                        <div className="body-title">Select Sub Category <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Select Sub Category </div>
                         <div className="custom-select-container" ref={subCategoryMenuRef}>
                             <div
                                 className="custom-selected-item"
@@ -525,7 +552,7 @@ function StoreDetailsForm() {
                                     <div className="custom-search-input-wrapper">
                                         <input
                                             type="text"
-                                            placeholder='search...'
+                                            placeholder="search..."
                                             value={searchSubCategories}
                                             onChange={(e) => setSearchSubCategories(e.target.value)}
                                             className="custom-search-input"
@@ -545,20 +572,20 @@ function StoreDetailsForm() {
                                 </div>
                             )}
                             <div className="selected_categories">
-                                {selectedSubCategories.length > 0 && selectedSubCategories.map((item) => (
-                                    <div key={item.uid} className='selectedCats'>
-                                        <span>{item.name}</span>
-                                        {console.log(item)}
-                                        <AiOutlineClose
-                                            className='icon'
-                                            onClick={() => removeCategory(item.name, item.uid, item.isSubCategory)}
-                                        />
-                                    </div>
-                                ))}
+                                {selectedSubCategories
+                                    .filter(item => item.type === 'subcategory')
+                                    .map((item) => (
+                                        <div key={item.uid} className="selectedCats">
+                                            <span>{item.name}</span>
+                                            <AiOutlineClose
+                                                className="icon"
+                                                onClick={() => removeCategory(item.name, item.uid, item.type)}
+                                            />
+                                        </div>
+                                    ))}
                             </div>
                         </div>
                     </fieldset>
-
                     <fieldset className="name">
                         <div className="body-title">Store Address: </div>
                         <div>
@@ -678,6 +705,12 @@ function StoreDetailsForm() {
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
+
+                    <fieldset className="name">
+                        <div className="body-title">Amount Paid: </div>
+                        <input className="flex-grow" type="number" placeholder="Amount Paid" name="text" tabIndex="0" value={amountPaid} onChange={(event) => setAmountPaid(event.target.value)} />
+                    </fieldset>
+
 
                     <div className="bot mx-auto">
                         <button type="submit" className="tf-button w208 h10 px-5" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
