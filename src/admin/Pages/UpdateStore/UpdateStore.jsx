@@ -72,7 +72,7 @@ function UpdateStore() {
                                             <h3 onClick={() => handleTabClick('contact_details')} style={activeTab === 'contact_details' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-phone"></i>
-                                                </span> Contact Details
+                                                </span> Contact & Social Media Details
                                             </h3>
                                             {/* <h3 onClick={() => handleTabClick('Store_photos_add_Form')} style={activeTab === 'Store_photos_add_Form' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">

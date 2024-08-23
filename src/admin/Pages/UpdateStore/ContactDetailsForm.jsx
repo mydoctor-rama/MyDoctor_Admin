@@ -20,6 +20,7 @@ function ContactDetailsForm() {
     const [instagramLinks, setInstagramLinks] = useState([]);
     const [twitterLinks, setTwitterLinks] = useState([]);
     const [websiteLinks, setWebsiteLinks] = useState([]);
+    const [upiLinks, setUpiLinks] = useState([]);
     const [others, setOthers] = useState([]);
     const { uid } = useParams();
     const [isLoading, setIsLoading] = useState(false);
@@ -94,6 +95,7 @@ function ContactDetailsForm() {
             twitterLinks: twitterLinks.filter(item => item.value !== ''),
             websiteLinks: websiteLinks.filter(item => item.value !== ''),
             others: others.filter(item => item.title !== '' && item.value !== ''),
+            upiLinks: upiLinks.filter(item => item.value !== '')
         };
 
         // console.log(contactData)
@@ -139,15 +141,15 @@ function ContactDetailsForm() {
                     'Content-Type': 'application/json',
                 },
             });
-
+    
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-
+    
             const result = await response.json();
             if (result.status && result.data.details) {
                 const details = result.data.details;
-
+    
                 // Initialize state for each type
                 const whatsapp = [];
                 const phone = [];
@@ -159,7 +161,8 @@ function ContactDetailsForm() {
                 const twitter = [];
                 const website = [];
                 const others = [];
-
+                const upi = []; // Initialize UPI links array
+    
                 // Map details to the corresponding state
                 details.forEach((detail) => {
                     const contactObject = {
@@ -167,7 +170,7 @@ function ContactDetailsForm() {
                         isEnabled: detail.status === 1,
                         isNew: false,
                     };
-
+    
                     switch (detail.type) {
                         case 'whatsapp':
                             whatsapp.push(contactObject);
@@ -204,11 +207,14 @@ function ContactDetailsForm() {
                                 isNew: false,
                             });
                             break;
+                        case 'upi': // Handle UPI links
+                            upi.push(contactObject);
+                            break;
                         default:
                             break;
                     }
                 });
-
+    
                 // Set state with the mapped data
                 setWhatsappNumbers(whatsapp.length ? whatsapp : [{ value: '', isEnabled: true, isNew: true }]);
                 setPhoneNumbers(phone.length ? phone : [{ value: '', isEnabled: true, isNew: true }]);
@@ -220,6 +226,7 @@ function ContactDetailsForm() {
                 setTwitterLinks(twitter.length ? twitter : [{ value: '', isEnabled: true, isNew: true }]);
                 setWebsiteLinks(website.length ? website : [{ value: '', isEnabled: true, isNew: true }]);
                 setOthers(others.length ? others : [{ title: '', value: '', isEnabled: true, isNew: true }]);
+                setUpiLinks(upi.length ? upi : [{ value: '', isEnabled: true, isNew: true }]); // Set UPI links state
             }
         } catch (error) {
             console.error('Error fetching store details:', error);
@@ -227,6 +234,7 @@ function ContactDetailsForm() {
             setIsLoading(false);
         }
     };
+    
     useEffect(() => {
         fetchStore(uid);
     }, [uid]);
@@ -393,6 +401,22 @@ function ContactDetailsForm() {
                         </fieldset>
                     ))}
                     <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setWebsiteLinks, websiteLinks)}>Add Website Link +</button>
+                    {upiLinks.map((upiLink, index) => (
+                        <fieldset key={index}>
+                            <div className="body-title">UPI Link {index + 1}: </div>
+
+                            <button className='remove-field' type="button" onClick={() => handleRemoveField(setUpiLinks, upiLinks, index)}> X </button>
+
+                            <input className="flex-grow" type="text" placeholder="UPI Link" value={upiLink.value} onChange={(e) => handleFieldChange(setUpiLinks, upiLinks, index, e.target.value)} />
+                            <div>
+                                <label className="switch">
+                                    <input type="checkbox" checked={upiLink.isEnabled} onChange={() => handleFieldToggle(setUpiLinks, upiLinks, index)} />
+                                    <span className="slider round"></span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    ))}
+                    <button type="button" className='Add-more bg-success text-light' onClick={() => handleAddField(setUpiLinks, upiLinks)}>Add UPI Link +</button>
 
                     {others.map((other, index) => (
                         <fieldset key={index}>
