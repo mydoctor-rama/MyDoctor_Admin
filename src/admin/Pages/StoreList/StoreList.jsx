@@ -29,6 +29,7 @@ function StoreList() {
 	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 	const [searchParams] = useSearchParams();
 	const cid = searchParams.get('cid');
+	const [categoryName , setCategoryName] = useState('All')
 
 	const handleDelete = (uid, pos, posId) => {
 		confirmAlert({
@@ -97,7 +98,10 @@ function StoreList() {
 					});
 				}
 			}
-			console.log(storeList)
+			if(result.categoryData){
+				setCategoryName(result.categoryData.name)
+			}
+			// console.log(storeList)
 			setStoresList(storeList);
 			setStoresCount(storeList.length);
 
@@ -328,26 +332,42 @@ function StoreList() {
 			{
 				accessorKey: 'categories',
 				header: 'Categories',
-				Cell: ({ cell }) => {
-					const categories = cell.getValue();
-					if (Array.isArray(categories) && categories.length > 0) {
-						return (
-							<>
-								{categories.map((category, index) => (
-									<Link
-										key={category.uid}
-										to={`/admin/sub-category/list/${category.parent_id ? category.parent_id : category.uid}`}
-										style={{ color: 'blue', cursor: 'pointer' }}>
-										{category.name}
-										{index < categories.length - 1 && <br />}
-									</Link>
-								))}
-							</>
-						);
-					} else {
-						return <span>No Categories</span>;
-					}
-				}
+				Cell: ({row, cell }) => {
+					const categories = row.original.categories.filter(category => category.type === 'category');
+					return (
+						<>
+							{categories.map((category, index) => (
+								<Link
+									key={category.uid}
+									to={`/admin/sub-category/list/${category.uid}`}
+									style={{ color: 'blue', cursor: 'pointer' }}>
+									{category.name}
+									{index < categories.length - 1 && <br />}
+								</Link>
+							))}
+						</>
+					);
+				},
+			},
+			{
+				accessorKey: 'uid',
+				header: 'Sub Categories',
+				Cell: ({ row,cell }) => {
+					const subcategories = row.original.categories.filter(category => category.type === 'subcategory');
+					return (
+						<>
+							{subcategories.map((subcategory, index) => (
+								<Link
+									key={subcategory.uid}
+									to={`/admin/sub-category/list/${subcategory.parent_id}`}
+									style={{ color: 'blue', cursor: 'pointer' }}>
+									{subcategory.name}
+									{index < subcategories.length - 1 && <br />}
+								</Link>
+							))}
+						</>
+					);
+				},
 			},
 			{
 				accessorKey: 'uid',
@@ -485,7 +505,7 @@ function StoreList() {
 										<div className="main-content-wrap">
 											<div className="flex items-center flex-wrap gap20 mb-27">
 												<h3>
-													<span style={{ marginRight: 40 }}>All Store Count : <b>{storesCount}</b></span>
+													<span style={{ marginRight: 40 }}>{categoryName} Store Count : <b>{storesCount}</b></span>
 												</h3>
 												<div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
 													<Link to="/admin/store/add">
