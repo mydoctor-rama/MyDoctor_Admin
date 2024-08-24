@@ -55,7 +55,7 @@ function AddCategoryBannerForm() {
 
     const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
-        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '', youtubeLink: '' })));
     };
     const handlefilteredCategoryList = (storeId, storeName) => {
         setIsOpenCategoryList(false);
@@ -70,7 +70,10 @@ function AddCategoryBannerForm() {
     const filteredCategoriesList = CategoriesList.length > 0 ? CategoriesList.filter(item =>
         item.name.toLowerCase().includes(searchCategory.toLowerCase())
     ) : []
-
+    const isValidYouTubeURL = (string) => {
+        const youtubePattern = /^(https?:\/\/)?(www\.youtube\.com|youtu\.be)\/.+$/;
+        return youtubePattern.test(string);
+    };
 
     const addGallery = async (e) => {
         e.preventDefault();
@@ -88,12 +91,18 @@ function AddCategoryBannerForm() {
             return;
         } else {
             for (let i = 0; i < imageDetails.length; i++) {
-                if (!isValidURL(imageDetails[i].linkText)) {
+                if (imageDetails[i].linkText && !isValidURL(imageDetails[i].linkText)) {
                     toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
                     setIsLoading(false);
                     return;
                 }
+                if (imageDetails[i].youtubeLink && !isValidYouTubeURL(imageDetails[i].youtubeLink)) {
+                    toast.error(`Image ${i + 1}: Please enter a valid YouTube URL`, { position: 'top-center' });
+                    setIsLoading(false);
+                    return;
+                }
             }
+
 
             const imgArr = await Promise.all(images.map(async (img) => {
                 const base64String = await readFileAsBase64(img.file);
@@ -104,7 +113,8 @@ function AddCategoryBannerForm() {
                 images: imgArr.map((img, index) => ({
                     base64: img,
                     title: imageDetails[index].title,
-                    linkText: imageDetails[index].linkText
+                    linkText: imageDetails[index].linkText,
+                    youtubeLink: imageDetails[index].youtubeLink
                 }))
             };
 
@@ -201,8 +211,8 @@ function AddCategoryBannerForm() {
                                     {({
                                         imageList,
                                         onImageUpload,
-                                        onImageUpdate,
                                         onImageRemoveAll,
+                                        onImageUpdate,
                                         onImageRemove,
                                         isDragging,
                                         dragProps
@@ -215,7 +225,7 @@ function AddCategoryBannerForm() {
                                                 {...dragProps}
                                                 className='btn btn-lg btn-success p-4 m-4'
                                             >
-                                                Select Gallery Images
+                                                Select banners
                                             </button>
                                             &nbsp;
                                             <button
@@ -236,16 +246,23 @@ function AddCategoryBannerForm() {
                                                                 <input
                                                                     className='banner-img-input'
                                                                     type="text"
-                                                                    placeholder={`Image ${index + 1} Title`}
+                                                                    placeholder={`Banner ${index + 1} Title`}
                                                                     value={imageDetails[index]?.title || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
                                                                 />
                                                                 <input
                                                                     className='banner-img-input'
                                                                     type="text"
-                                                                    placeholder={`Image ${index + 1} Link`}
+                                                                    placeholder={`Banner ${index + 1} Link`}
                                                                     value={imageDetails[index]?.linkText || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                />
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} YouTube Link`}
+                                                                    value={imageDetails[index]?.youtubeLink || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'youtubeLink', e.target.value)}
                                                                 />
                                                             </div>
                                                             <div className='btn_con'>

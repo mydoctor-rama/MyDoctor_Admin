@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 function BannerForm() {
     const [bannerImageTitle, setBannerImageTitle] = useState('');
     const [bannerImageLink, setBannerImageLink] = useState('');
+    const [bannerYoutubeLink, setBannerYoutubeLink] = useState('');
     const [images, setImages] = useState([]);
     const [prefetchedImage, setPrefetchedImage] = useState(null);
     const [bannerId, setBannerId] = useState('');
@@ -44,6 +45,7 @@ function BannerForm() {
                 setBannerId(result.data.banner_id)
                 setBannerImageTitle(result.data.title);
                 setBannerImageLink(result.data.link);
+                setBannerYoutubeLink(result.data.youtube_link);
                 setPrefetchedImage(result.data.path);
             }
         } catch (error) {
@@ -51,28 +53,12 @@ function BannerForm() {
         }
     };
 
-    const isValidURL = (string) => {
-        const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
-        return (res !== null);
-    };
+
 
     const updateBannerImage = async (event) => {
         event.preventDefault();
         setIsLoading(true);
-
-        if (bannerImageTitle === '') {
-            toast.error('Please add a banner title', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (bannerImageLink === '') {
-            toast.error('Please add a banner Link', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (!isValidURL(bannerImageLink)) {
-            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (images.length === 0 && !prefetchedImage) {
+        if (images.length === 0 && !prefetchedImage) {
             toast.error('Please select banner images', { position: 'top-center' });
             setIsLoading(false);
             return;
@@ -87,6 +73,7 @@ function BannerForm() {
             const bannerData = {
                 title: bannerImageTitle,
                 link: bannerImageLink,
+                youtube_link: bannerYoutubeLink,
                 image: images.length > 0 ? { file: base64String } : { path: prefetchedImage },
             };
 
@@ -129,6 +116,10 @@ function BannerForm() {
         setBannerImageLink(event.target.value);
     };
 
+    const youtubeLinkChange = (event) => {
+        setBannerYoutubeLink(event.target.value);
+    }
+
     useEffect(() => {
         getBannerImageDetails();
     }, []);
@@ -139,12 +130,16 @@ function BannerForm() {
             <div className="wg-box">
                 <form className="form-new-product form-style-1" onSubmit={updateBannerImage}>
                     <fieldset className="name">
-                        <div className="body-title">Banner Image Title<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Banner Image Title</div>
                         <input className="flex-grow" type="text" placeholder="Banner Image Title" value={bannerImageTitle} onChange={titleChange} />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Banner Image Link<span className="tf-color-1">*</span></div>
+                        <div className="body-title">Banner Image Link</div>
                         <input className="flex-grow" type="text" placeholder="Banner Image Link" value={bannerImageLink} onChange={LinkChange} />
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Youtube Link</div>
+                        <input className="flex-grow" type="text" placeholder="Banner Image Link" value={bannerYoutubeLink} onChange={youtubeLinkChange} />
                     </fieldset>
                     <fieldset>
                         <div className="body-title">Banner Image<span className="tf-color-1">*</span></div>

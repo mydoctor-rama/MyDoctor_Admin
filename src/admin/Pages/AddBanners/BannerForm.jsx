@@ -30,7 +30,7 @@ function BannerForm() {
 
     const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
-        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '', youtubeLink: '' })));
     };
 
     const resetForm = () => {
@@ -53,9 +53,14 @@ function BannerForm() {
         return (res !== null);
     };
 
+    const isValidYouTubeURL = (string) => {
+        const youtubePattern = /^(https?:\/\/)?(www\.youtube\.com|youtu\.be)\/.+$/;
+        return youtubePattern.test(string);
+    };
+
     const addBanner = async (event) => {
         event.preventDefault();
-        setIsLoading(true);
+        // setIsLoading(true);
 
         if (bannerName === '') {
             toast.error('Please add a banner title', { position: 'top-center' });
@@ -75,13 +80,20 @@ function BannerForm() {
             return;
         } else {
             for (let i = 0; i < imageDetails.length; i++) {
-                if (!isValidURL(imageDetails[i].linkText)) {
+                if (imageDetails[i].linkText && !isValidURL(imageDetails[i].linkText)) {
                     toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                    setIsLoading(false);
+                    return;
+                }
+                if (imageDetails[i].youtubeLink && !isValidYouTubeURL(imageDetails[i].youtubeLink)) {
+                    toast.error(`Image ${i + 1}: Please enter a valid YouTube URL`, { position: 'top-center' });
                     setIsLoading(false);
                     return;
                 }
             }
 
+            // toast.info('hmm', { position: 'top-center' });
+            // return;
             const imgArr = await Promise.all(images.map(async (img) => {
                 const base64String = await readFileAsBase64(img.file);
                 return base64String;
@@ -96,7 +108,8 @@ function BannerForm() {
                 images: imgArr.map((img, index) => ({
                     base64: img,
                     title: imageDetails[index].title,
-                    linkText: imageDetails[index].linkText
+                    linkText: imageDetails[index].linkText,
+                    youtubeLink: imageDetails[index].youtubeLink,
                 }))
             };
 
@@ -232,16 +245,23 @@ function BannerForm() {
                                                                 <input
                                                                     className='banner-img-input'
                                                                     type="text"
-                                                                    placeholder={`Image ${index + 1} Title`}
+                                                                    placeholder={`Banner ${index + 1} Title`}
                                                                     value={imageDetails[index]?.title || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'title', e.target.value)}
                                                                 />
                                                                 <input
                                                                     className='banner-img-input'
                                                                     type="text"
-                                                                    placeholder={`Image ${index + 1} Link`}
+                                                                    placeholder={`Banner ${index + 1} Link`}
                                                                     value={imageDetails[index]?.linkText || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                />
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} YouTube Link`}
+                                                                    value={imageDetails[index]?.youtubeLink || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'youtubeLink', e.target.value)}
                                                                 />
                                                             </div>
                                                             <div className='btn_con'>
@@ -261,6 +281,7 @@ function BannerForm() {
                                                                 </button>
                                                             </div>
                                                         </div>
+
                                                     </div>
                                                 ))}
                                             </div>
@@ -336,7 +357,7 @@ function BannerForm() {
                     </fieldset>
                     <div className="bot">
                         <div></div>
-                        <button type="submit" className="tf-button w208 h10"  disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
+                        <button type="submit" className="tf-button w208 h10" disabled={isLoading}>{isLoading ? 'Saving...' : 'Save'}</button>
                     </div>
                 </form>
             </div>

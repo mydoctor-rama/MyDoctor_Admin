@@ -97,7 +97,7 @@
     border: 1px solid lightgray;
     padding: 10px;
     border-radius: 10px;
-    width: 200px;
+    width: 250px;
 }
 .banner-img-input{
     border: 1px solid lightgrey !important;
@@ -105,7 +105,7 @@
 }
 
 .image-item img{
-    width: 200px;
+    width: 250px;
 }
 
 .btn_con{

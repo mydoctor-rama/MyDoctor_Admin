@@ -18,12 +18,17 @@ function BannerForm() {
 
     const onChange = (imageList, addUpdateIndex) => {
         setImages(imageList);
-        setImageDetails(imageList.map(() => ({ title: '', linkText: '' })));
+        setImageDetails(imageList.map(() => ({ title: '', linkText: '', youtubeLink: '' })));
     };
 
     const isValidURL = (string) => {
         const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
         return (res !== null);
+    };
+
+    const isValidYouTubeURL = (string) => {
+        const youtubePattern = /^(https?:\/\/)?(www\.youtube\.com|youtu\.be)\/.+$/;
+        return youtubePattern.test(string);
     };
 
     const resetForm = () => {
@@ -46,8 +51,13 @@ function BannerForm() {
             return;
         } else {
             for (let i = 0; i < imageDetails.length; i++) {
-                if (!isValidURL(imageDetails[i].linkText)) {
+                if (imageDetails[i].linkText && !isValidURL(imageDetails[i].linkText)) {
                     toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                    setIsLoading(false);
+                    return;
+                }
+                if (imageDetails[i].youtubeLink && !isValidYouTubeURL(imageDetails[i].youtubeLink)) {
+                    toast.error(`Image ${i + 1}: Please enter a valid YouTube URL`, { position: 'top-center' });
                     setIsLoading(false);
                     return;
                 }
@@ -62,7 +72,8 @@ function BannerForm() {
                 images: imgArr.map((img, index) => ({
                     base64: img,
                     title: imageDetails[index].title,
-                    linkText: imageDetails[index].linkText
+                    linkText: imageDetails[index].linkText,
+                    youtubeLink: imageDetails[index].youtubeLink,
                 }))
             };
 
@@ -165,6 +176,13 @@ function BannerForm() {
                                                                     placeholder={`Banner ${index + 1} Link`}
                                                                     value={imageDetails[index]?.linkText || ''}
                                                                     onChange={(e) => handleDetailChange(index, 'linkText', e.target.value)}
+                                                                />
+                                                                <input
+                                                                    className='banner-img-input'
+                                                                    type="text"
+                                                                    placeholder={`Banner ${index + 1} YouTube Link`}
+                                                                    value={imageDetails[index]?.youtubeLink || ''}
+                                                                    onChange={(e) => handleDetailChange(index, 'youtubeLink', e.target.value)}
                                                                 />
                                                             </div>
                                                             <div className='btn_con'>

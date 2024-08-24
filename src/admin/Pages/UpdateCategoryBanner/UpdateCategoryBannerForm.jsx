@@ -18,6 +18,7 @@ function UpdateCategoryBannerForm() {
     const [CategoriesList, setCategoriesList] = useState([]);
     const [title, setTitle] = useState('');
     const [link, setLink] = useState('');
+    const [youtubeLink, setYoutubeLink] = useState('');
     const { uid } = useParams();
     const navigate = useNavigate();
     const [file, setFile] = useState(null);
@@ -42,8 +43,9 @@ function UpdateCategoryBannerForm() {
                 setTitle(banner.title)
                 setLink(banner.url)
                 setSelectedCategory(banner.category_id)
+                setYoutubeLink(banner.youtube_link)
                 setPreview(banner.banner_path ? `${config.backEndBaseUrl}${banner.banner_path}` : null)
-                console.log(banner)
+                // console.log(banner)
             } else {
                 console.log(result)
             }
@@ -107,13 +109,12 @@ function UpdateCategoryBannerForm() {
             toast.error('please Select a Category', {
                 position: 'top-center',
             });
-        } else if (!isValidURL(link)) {
-            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
         } else {
             const bannerData = {
                 title: title,
                 link: link,
-                category: selectedCategory
+                category: selectedCategory,
+                youtubeLink: youtubeLink
             };
             if (file) {
                 const fileData = await readFileAsBase64(file);
@@ -212,11 +213,15 @@ function UpdateCategoryBannerForm() {
 
                     <fieldset className="name">
                         <div className="body-title">Title </div>
-                        <input className="flex-grow" type="text" placeholder="Meta Description" value={title} onChange={(e) => setTitle(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
                     </fieldset>
                     <fieldset className="name">
                         <div className="body-title">Link </div>
-                        <input className="flex-grow" type="text" placeholder="Meta Description" value={link} onChange={(e) => setLink(e.target.value)} />
+                        <input className="flex-grow" type="text" placeholder="Link" value={link} onChange={(e) => setLink(e.target.value)} />
+                    </fieldset>
+                    <fieldset className="name">
+                        <div className="body-title">Youtube Link </div>
+                        <input className="flex-grow" type="text" placeholder="Youtube Link" value={youtubeLink} onChange={(e) => setYoutubeLink(e.target.value)} />
                     </fieldset>
 
                     <fieldset>

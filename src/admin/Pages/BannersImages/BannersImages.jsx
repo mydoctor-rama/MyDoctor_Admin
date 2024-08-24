@@ -251,8 +251,19 @@ const BannersImages = () => {
                 header: 'Link',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={cell.row.original.link} style={{'cursor':'pointer'}}>
+                        <Link to={cell.row.original.link} style={{'cursor':'pointer', color: 'blue'}}>
                             {cell.row.original.link}
+                        </Link>
+                    );
+                },
+            },
+            {
+                accessorKey: 'youtube_link',
+                header: 'Youtube',
+                Cell: ({ cell }) => {
+                    return (
+                        <Link to={cell.row.original.youtube_link} style={{'cursor':'pointer', color: 'blue'}}>
+                            {cell.row.original.youtube_link}
                         </Link>
                     );
                 },
