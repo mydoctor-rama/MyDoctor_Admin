@@ -28,6 +28,7 @@ function StoreProducts() {
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const { uid } = useParams();
+    const [storeName, setStoreName] = useState('')
 
     const handleDateChange = (newStartDate, newEndDate) => {
         // console.log(newStartDate, newEndDate);
@@ -117,7 +118,9 @@ function StoreProducts() {
                     });
                 }
             }
-
+            if (result.storeData) {
+                setStoreName(result.storeData.name)
+            }
             console.log(covers)
             setProductList(covers);
             setProductCount(covers.length);
@@ -264,7 +267,7 @@ function StoreProducts() {
             },
             {
                 accessorKey: 'uid',
-                header: 'images',
+                header: 'Images',
                 Cell: ({ cell }) => {
                     return (
 
@@ -276,7 +279,18 @@ function StoreProducts() {
             },
             {
                 accessorKey: 'name',
-                header: 'name',
+                header: 'Name',
+            },
+            {
+                accessorKey: 'storename',
+                header: 'Store Name',
+                Cell: ({ row, cell }) => {
+                    return (
+                        <Link style={{color:'blue' ,cursor: 'pointer'}} to={`/admin/store/list`}>
+                            {storeName} 
+                        </Link>
+                    )
+                }
             },
             {
                 accessorKey: 'stock_status',
@@ -352,7 +366,7 @@ function StoreProducts() {
                                         <div className="main-content-wrap">
                                             <div className="flex items-center flex-wrap gap20 mb-27">
                                                 <h3>
-                                                    <span style={{ marginRight: 40 }}>All Products Count : <b>{productCount}</b></span>
+                                                    <span style={{ marginRight: 40 }}>{storeName} Products Count : <b>{productCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                                                     <Link to={`/admin/store/product/add/${uid}`}>

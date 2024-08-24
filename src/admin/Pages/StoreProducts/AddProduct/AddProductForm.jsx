@@ -8,7 +8,8 @@ import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import { readFileAsBase64 } from '../../../../utils/fileHandle'
 import { useNavigate } from 'react-router-dom';
-
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 function AddProductForm() {
     const { uid } = useParams();
@@ -20,9 +21,9 @@ function AddProductForm() {
     const inputRef3 = useRef(null);
     const [isOpenKeywordList, setIsOpenKeywordList] = useState(false);
     const [productName, setProductName] = useState('');
-    const [file, setFile] = useState(null);
-    const [preview, setPreview] = useState(null);
-    const fileInputRef = useRef(null);
+    // const [file, setFile] = useState(null);
+    // const [preview, setPreview] = useState(null);
+    // const fileInputRef = useRef(null);
     const [searchKeyword, setSearchKeyword] = useState('');
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
@@ -32,21 +33,43 @@ function AddProductForm() {
     const [isLoading, setIsLoading] = useState(false)
 
     const [taxAmount, setTaxAmount] = useState(0);
-    const [taxTitle, setTaxTitle] = useState('');
+    // const [taxTitle, setTaxTitle] = useState('');
     const [taxPercent, setTaxPercent] = useState(0);
     const [delAmount, setDelAmount] = useState(0);
-    const [delTitle, setDelTitle] = useState('');
+    // const [delTitle, setDelTitle] = useState('');
     const [price, setPrice] = useState(0);
     const [discount, setDiscount] = useState(0);
     const [sellingPrice, setSellingPrice] = useState(0);
+    const [storeShortDesc, setStoreShortDesc] = useState('');
+    const numericPrice = parseFloat(price) || 0;
+    const numericDiscount = parseFloat(discount) || 0;
+    const numericTaxPercent = parseFloat(taxPercent) || 0;
+    const numericDelAmount = parseFloat(delAmount) || 0;
+
 
     useEffect(() => {
-        setTaxAmount((price * (taxPercent / 100)))
-    }, [price, taxPercent]);
+        const numericPrice = parseFloat(price) || 0;
+        const numericDiscount = parseFloat(discount) || 0;
+        const numericTaxPercent = parseFloat(taxPercent) || 0;
+        const numericDelAmount = parseFloat(delAmount) || 0;
 
-    useEffect(() => {
-        fetchStore()
-    }, []);
+        // Calculate the discounted price
+        const discountedPrice = numericPrice - (numericPrice * numericDiscount / 100);
+
+        // Calculate the tax based on the discounted price
+        const calculatedTaxAmount = discountedPrice * (numericTaxPercent / 100);
+
+        // Set the tax amount state
+        setTaxAmount(calculatedTaxAmount);
+
+        // Calculate the final selling price
+        const finalSellingPrice = discountedPrice + numericDelAmount + calculatedTaxAmount;
+
+        // Set the selling price state
+        setSellingPrice(finalSellingPrice);
+
+    }, [price, discount, taxPercent, delAmount]);
+    
     const navigate = useNavigate();
 
     const addProduct = async (event) => {
@@ -76,10 +99,12 @@ function AddProductForm() {
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
-                sellingPrice: (parseInt(price)) - (price * discount / 100),
+                sellingPrice: sellingPrice,
+                gst: taxPercent,
                 isActive: isActive,
                 stockStatus: stockStatus,
                 cartAction: cartAction,
+                storeShortDesc: storeShortDesc
             };
 
             const response = await fetch(`${config.backEndBaseUrl}api/product/add/${uid}`, {
@@ -118,34 +143,34 @@ function AddProductForm() {
         }
     };
 
-    const fetchStore = async () => {
-        const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
+    // const fetchStore = async () => {
+    //     const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+    //         method: 'GET',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //     });
+    //     if (!response.ok) {
+    //         throw new Error(`HTTP error! status: ${response.status}`);
+    //     }
 
-        const result = await response.json();
-        if (result.status) {
-            let store = result.data
-            console.log(store)
-            setTaxPercent(store.gst_charge)
-            setTaxTitle(store.gst_title)
-            setDelAmount(store.delivery_charge)
-            setDelTitle(store.delivery_title)
-            setTaxAmount((price * (taxPercent / 100)))
-        }
-    }
+    //     const result = await response.json();
+    //     if (result.status) {
+    //         let store = result.data
+    //         console.log(store)
+    //         setTaxPercent(store.gst_charge)
+    //         setTaxTitle(store.gst_title)
+    //         setDelAmount(store.delivery_charge)
+    //         setDelTitle(store.delivery_title)
+    //         setTaxAmount((price * (taxPercent / 100)))
+    //     }
+    // }
 
 
     const resetForm = async () => {
         setProductName('')
-        setFile(null)
-        setPreview(null)
+        // setFile(null)
+        // setPreview(null)
         setPrice(0)
         setDiscount(0)
         setSellingPrice(0)
@@ -218,20 +243,20 @@ function AddProductForm() {
         setIsActive(isActive == 1 ? 0 : 1);
     };
 
-    const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
-        setFile(selectedFile);
+    // const handleFileChange = (e) => {
+    //     const selectedFile = e.target.files[0];
+    //     setFile(selectedFile);
 
-        if (selectedFile) {
-            const fileReader = new FileReader();
-            fileReader.onloadend = () => {
-                setPreview(fileReader.result);
-            };
-            fileReader.readAsDataURL(selectedFile);
-        } else {
-            setPreview(null);
-        }
-    };
+    //     if (selectedFile) {
+    //         const fileReader = new FileReader();
+    //         fileReader.onloadend = () => {
+    //             setPreview(fileReader.result);
+    //         };
+    //         fileReader.readAsDataURL(selectedFile);
+    //     } else {
+    //         setPreview(null);
+    //     }
+    // };
 
     return (
         <>
@@ -302,7 +327,7 @@ function AddProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Discount Amount  ({price * discount / 100}):</div>
+                        <div className="body-title">Discount Amount ({numericPrice * numericDiscount / 100}):</div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
                                 ref={inputRef2}
@@ -315,7 +340,6 @@ function AddProductForm() {
                                 onChange={(e) => {
                                     const newDiscount = parseFloat(e.target.value);
                                     setDiscount(newDiscount);
-
                                 }}
                                 aria-required="true"
                                 required
@@ -325,36 +349,24 @@ function AddProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Tax ({taxTitle}: {taxAmount}): </div>
+                        <div className="body-title">Tax ({parseInt(taxAmount)}): </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
-                                readOnly
                                 className="flex-grow"
                                 type="number"
                                 placeholder="Tax"
                                 name="text"
                                 tabIndex="0"
                                 value={taxPercent}
+                                onChange={(e) => {
+                                    const newTaxPercent = parseFloat(e.target.value);
+                                    setTaxPercent(newTaxPercent);
+                                }}
                                 aria-required="true"
                                 required
                             />
                             <span style={{ fontSize: '40px' }}>%</span>
                         </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <div className="body-title">Delivery Charge ({delTitle}): </div>
-                        <input
-                            readOnly
-                            className="flex-grow"
-                            type="number"
-                            placeholder="Delivery Charge"
-                            name="text"
-                            tabIndex="0"
-                            value={delAmount}
-                            aria-required="true"
-                            required
-                        />
                     </fieldset>
 
                     <fieldset>
@@ -367,36 +379,33 @@ function AddProductForm() {
                             placeholder="Selling Price"
                             name="text"
                             tabIndex="0"
-                            value={(parseInt(price) + parseInt(delAmount) + parseInt(taxAmount)) - (price * discount / 100)}
+                            value={sellingPrice}
                             aria-required="true"
                             required
                         />
                     </fieldset>
 
 
-                    {/* <fieldset>
-                        <div className="body-title">Product Image: <span className="tf-color-1">*</span></div>
-                        <div className="upload-image flex-grow">
-                            <div className="item up-load">
-                                <label className="uploadfile" htmlFor="myFile">
-                                    <span className="icon">
-                                        <i className="icon-upload-cloud"></i>
-                                    </span>
-                                    <span className="body-text">Drop your images here or select <span className="tf-color">click to browse</span>
-                                    </span>
-                                    <input type="file" id="myFile" onChange={handleFileChange} ref={fileInputRef} />
-                                    {preview && (
-                                        <div className="image-preview">
-                                            <img src={preview} alt="Image_Preview" className='prvImg' />
-                                        </div>
-                                    )}
-                                </label>
-                            </div>
-                        </div>
-                    </fieldset> */}
+
+
+                    <fieldset className="description ckEdit">
+                        <div className="body-title mb-10">Short Description: </div>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={storeShortDesc}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setStoreShortDesc(data);
+                            }}
+                            config={{
+                                placeholder: 'Short Description..',
+                                removePlugins: ['MediaEmbed']
+                            }}
+                        />
+                    </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Category Disable/Enable:</div>
+                        <div className="body-title">Product Disable/Enable:</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>

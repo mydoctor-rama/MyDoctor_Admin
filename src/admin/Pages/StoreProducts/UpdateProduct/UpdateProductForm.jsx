@@ -8,7 +8,8 @@ import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import { readFileAsBase64 } from '../../../../utils/fileHandle'
 import { useNavigate } from 'react-router-dom';
-
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 function UpdateProductForm() {
     const { uid } = useParams();
@@ -33,18 +34,42 @@ function UpdateProductForm() {
 
 
     const [taxAmount, setTaxAmount] = useState(0);
-    const [taxTitle, setTaxTitle] = useState('');
+    // const [taxTitle, setTaxTitle] = useState('');
     const [taxPercent, setTaxPercent] = useState(0);
     const [delAmount, setDelAmount] = useState(0);
-    const [delTitle, setDelTitle] = useState('');
+    // const [delTitle, setDelTitle] = useState('');
     const [price, setPrice] = useState(0);
     const [discount, setDiscount] = useState(0);
     const [sellingPrice, setSellingPrice] = useState(0);
+    const [storeShortDesc, setStoreShortDesc] = useState('');
+    const numericPrice = parseFloat(price) || 0;
+    const numericDiscount = parseFloat(discount) || 0;
+    const numericTaxPercent = parseFloat(taxPercent) || 0;
+    const numericDelAmount = parseFloat(delAmount) || 0;
 
     const navigate = useNavigate();
     useEffect(() => {
-        setTaxAmount((price * (taxPercent / 100)))
-    }, [price, taxPercent]);
+        const numericPrice = parseFloat(price) || 0;
+        const numericDiscount = parseFloat(discount) || 0;
+        const numericTaxPercent = parseFloat(taxPercent) || 0;
+        const numericDelAmount = parseFloat(delAmount) || 0;
+
+        // Calculate the discounted price
+        const discountedPrice = numericPrice - (numericPrice * numericDiscount / 100);
+
+        // Calculate the tax based on the discounted price
+        const calculatedTaxAmount = discountedPrice * (numericTaxPercent / 100);
+
+        // Set the tax amount state
+        setTaxAmount(calculatedTaxAmount);
+
+        // Calculate the final selling price
+        const finalSellingPrice = discountedPrice + numericDelAmount + calculatedTaxAmount;
+
+        // Set the selling price state
+        setSellingPrice(finalSellingPrice);
+
+    }, [price, discount, taxPercent, delAmount]);
 
 
     const fetchProduct = async (uid) => {
@@ -62,7 +87,7 @@ function UpdateProductForm() {
         const result = await response.json();
         if (result.status) {
             let product = result.data
-            await fetchStore(product.store_id)
+            // await fetchStore(product.store_id)
             setPrice(product.price)
             setDiscount(product.discount)
             setIsActive(product.status)
@@ -70,33 +95,34 @@ function UpdateProductForm() {
             setProductName(product.name)
             setCartAction(product.cart_action)
             setSelectedKeyword(product.keywords ? product.keywords : [])
-
+            setTaxPercent(product.gst)
+            setStoreShortDesc(product.short_desc)
         }
 
     }
 
-    const fetchStore = async (uid) => {
-        const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        });
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
+    // const fetchStore = async (uid) => {
+    //     const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+    //         method: 'GET',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //     });
+    //     if (!response.ok) {
+    //         throw new Error(`HTTP error! status: ${response.status}`);
+    //     }
 
-        const result = await response.json();
-        if (result.status) {
-            let store = result.data
-            console.log(store)
-            setTaxPercent(store.gst_charge)
-            setTaxTitle(store.gst_title)
-            setDelAmount(store.delivery_charge)
-            setDelTitle(store.delivery_title)
-            setTaxAmount((price * (taxPercent / 100)))
-        }
-    }
+    //     const result = await response.json();
+    //     if (result.status) {
+    //         let store = result.data
+    //         console.log(store)
+    //         setTaxPercent(store.gst_charge)
+    //         setTaxTitle(store.gst_title)
+    //         setDelAmount(store.delivery_charge)
+    //         setDelTitle(store.delivery_title)
+    //         setTaxAmount((price * (taxPercent / 100)))
+    //     }
+    // }    
 
 
     const updateProduct = async (event) => {
@@ -129,14 +155,15 @@ function UpdateProductForm() {
 
             const productData = {
                 productName: productName,
-                // productImage: fileData,
                 keyWords: selectedKeyword,
                 price: price,
                 discount: discount,
-                sellingPrice: (parseInt(price)) - (price * discount / 100),
+                sellingPrice: sellingPrice,
+                gst: taxPercent,
                 isActive: isActive,
                 stockStatus: stockStatus,
                 cartAction: cartAction,
+                storeShortDesc: storeShortDesc
             };
 
             const response = await fetch(`${config.backEndBaseUrl}api/product/update/${uid}`, {
@@ -315,7 +342,7 @@ function UpdateProductForm() {
                             onChange={(e) => {
                                 const newPrice = parseFloat(e.target.value);
                                 setPrice(newPrice);
-                               
+
                             }}
                             aria-required="true"
                             required
@@ -323,7 +350,7 @@ function UpdateProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Discount Amount  ({price * discount / 100}):</div>
+                        <div className="body-title">Discount Amount ({numericPrice * numericDiscount / 100}):</div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
                                 ref={inputRef2}
@@ -336,7 +363,6 @@ function UpdateProductForm() {
                                 onChange={(e) => {
                                     const newDiscount = parseFloat(e.target.value);
                                     setDiscount(newDiscount);
-                                    
                                 }}
                                 aria-required="true"
                                 required
@@ -346,36 +372,24 @@ function UpdateProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Tax ({taxTitle}: {taxAmount}): </div>
+                        <div className="body-title">Tax ({parseInt(taxAmount)}): </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
-                                readOnly
                                 className="flex-grow"
                                 type="number"
                                 placeholder="Tax"
                                 name="text"
                                 tabIndex="0"
                                 value={taxPercent}
+                                onChange={(e) => {
+                                    const newTaxPercent = parseFloat(e.target.value);
+                                    setTaxPercent(newTaxPercent);
+                                }}
                                 aria-required="true"
                                 required
                             />
                             <span style={{ fontSize: '40px' }}>%</span>
                         </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <div className="body-title">Delivery Charge ({delTitle}): </div>
-                        <input
-                            readOnly
-                            className="flex-grow"
-                            type="number"
-                            placeholder="Delivery Charge"
-                            name="text"
-                            tabIndex="0"
-                            value={delAmount}
-                            aria-required="true"
-                            required
-                        />
                     </fieldset>
 
                     <fieldset>
@@ -388,16 +402,31 @@ function UpdateProductForm() {
                             placeholder="Selling Price"
                             name="text"
                             tabIndex="0"
-                            value={(parseInt(price) + parseInt(delAmount) + parseInt(taxAmount)) - (price * discount / 100)}
+                            value={sellingPrice}
                             aria-required="true"
                             required
                         />
                     </fieldset>
 
+                    <fieldset className="description ckEdit">
+                        <div className="body-title mb-10">Short Description: </div>
+                        <CKEditor
+                            editor={ClassicEditor}
+                            data={storeShortDesc}
+                            onChange={(event, editor) => {
+                                const data = editor.getData();
+                                setStoreShortDesc(data);
+                            }}
+                            config={{
+                                placeholder: 'Short Description..',
+                                removePlugins: ['MediaEmbed']
+                            }}
+                        />
+                    </fieldset>
 
 
                     <fieldset>
-                        <div className="body-title">Category Disable/Enable:</div>
+                        <div className="body-title">Product Disable/Enable:</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>

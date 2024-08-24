@@ -66,14 +66,15 @@ function StoreList() {
 	const getStores = async (status, dates) => {
 
 		let params = '';
-		if (status && status !== 'all') {
+		if (status !== 'all') {
 			params += `?status=${status}`;
 		}
 		if (cid) {
 			params += params ? `&cid=${cid}` : `?cid=${cid}`;
 		}
 
-		console.log(`${config.backEndBaseUrl}api/store${params}`)
+		// console.log(`${config.backEndBaseUrl}api/store${params}`)
+		// return;
 
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/store${params}`, {
@@ -410,7 +411,7 @@ function StoreList() {
 					return (
 						<ToggleButton
 							uid={cell.row.original.uid}
-							initialStatus={cell.getValue() === 1}
+							initialStatus={cell.getValue() === 1 ? 1 : 0}
 							onUpdate={() => { getStores(selectedOption.value) }} // Refresh data after status update
 						/>
 					);
