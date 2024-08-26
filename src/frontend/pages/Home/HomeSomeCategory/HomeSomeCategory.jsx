@@ -2,17 +2,24 @@
 import React, { useState } from 'react';
 import './HomeSomeCategory.css';
 import "./mediaQuery.css";
-import { category_data } from '../../../../ftdSubCatData.js';
+// import { category_data } from '../../../../ftdSubCatData.js';
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { MdOutlineDensitySmall } from "react-icons/md";
 import { useNavigate } from 'react-router-dom';
 import CategoryRoundCard from '../../../components/CategoryRoundCard/CategoryRoundCard.jsx';
 
-const HomeSomeCategory = () => {
+const HomeSomeCategory = ({ category }) => {
+    const truncateText = (text, maxLength) => {
+        if (text.length > maxLength) {
+            return text.slice(0, maxLength) + '...';
+        }
+        return text;
+    };
+
     const [showMore, setShowMore] = useState(false);
     const navigate = useNavigate();
 
-    const visibleCategories = showMore ? category_data.slice(0, 23) : category_data.slice(0, 15);
+    const visibleCategories = showMore ? category.slice(0, 23) : category.slice(0, 15);
 
     const seeAll = () => {
         navigate('/all-categories');
@@ -23,7 +30,7 @@ const HomeSomeCategory = () => {
             <div className="category-section">
 
                 {visibleCategories.map((category, index) => (
-                    <CategoryRoundCard key={index} image={category.image} name={category.name} tag={category.tag} />
+                    <CategoryRoundCard key={index} image={category.image} name={truncateText(category.name,5)} tag={category.tag} />
                 ))}
 
                 <div className='view-more-container'>

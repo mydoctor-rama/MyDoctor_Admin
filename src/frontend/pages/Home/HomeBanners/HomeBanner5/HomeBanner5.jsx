@@ -1,95 +1,13 @@
 import React, { useRef } from 'react';
 import './HomeBanner5.css';
 import './mediaQuery.css';
-
-import HomeBannerOne from "../../../../components/Assets/Images/Banner5_1.jpeg";
-import HomeBannerTwo from "../../../../components/Assets/Images/Banner5_2.jpeg";
-import HomeBannerThree from "../../../../components/Assets/Images/Banner5_3.jpeg";
-import HomeBannerFour from "../../../../components/Assets/Images/Banner5_4.jpeg";
-
+import { config } from '../../../../../config';
+import Spinner from 'react-bootstrap/Spinner';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 
 
-const banners = [
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1",
-        title: "Ac service and repair"
-    },
-    {
-        src: HomeBannerTwo,
-        alt: "Banner 2",
-        title: "Pest control"
-    },
-    {
-        src: HomeBannerThree,
-        alt: "Banner 3",
-        title: "Packages & Services"
-    },
-    {
-        src: HomeBannerFour,
-        alt: "Banner 3",
-        title: "Deep Cleaning"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1",
-        title: "Engineering"
-    },
-    {
-        src: HomeBannerThree,
-        alt: "Banner 3",
-        title: "Services"
-    },
-    {
-        src: HomeBannerFour,
-        alt: "Banner 3",
-        title: "Deep Cleaning"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1",
-        title: "Engineering"
-    },
-    {
-        src: HomeBannerThree,
-        alt: "Banner 3",
-        title: "Services"
-    },
-    {
-        src: HomeBannerFour,
-        alt: "Banner 3",
-        title: "Deep Cleaning"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1",
-        title: "Engineering"
-    },
-    {
-        src: HomeBannerThree,
-        alt: "Banner 3",
-        title: "Services"
-    },
-    {
-        src: HomeBannerFour,
-        alt: "Banner 3",
-        title: "Deep Cleaning"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1",
-        title: "Engineering"
-    },
-    {
-        src: HomeBannerThree,
-        alt: "Banner 3",
-        title: "Services"
-    },
-];
 
-
-const HomeBanner5 = () => {
+const HomeBanner5 = ({ banner }) => {
     // title words limit
     const LimitBannerTitle = (title, wordLimit) => {
         const words = title.split(' ');
@@ -118,12 +36,21 @@ const HomeBanner5 = () => {
             </div>
             <div className="home-banner5-inner" ref={listRef}>
                 <div className="home-banner5">
-                    {banners.map(banner => (
-                        <div key={banner.id} className="banner5-item">
-                            <img src={banner.src} alt={banner.alt} />
-                            <div className='banner-title'>{LimitBannerTitle(banner.title, 5)}</div>
-                        </div>
-                    ))}
+                    {
+                        banner.banners && banner.banners.length > 0 ? (
+                            banner.banners.map((image, index) => (
+                                <div key={image.id} className="banner5-item" onClick={() => image.link ? window.open(image.link) : null}>
+                                    <img src={config.backEndBaseUrl + image.path} alt={image.title || "Banner Image"} />
+                                    <div className='banner-title'>{image.title}</div>
+                                </div>
+                            ))
+                        ) : (
+                            <div className='Home-banner spinner' key={1}>
+                                <Spinner animation="border" />
+                            </div>
+                        )
+                    }
+
                 </div>
             </div>
             <div className='navigation-buttons'>

@@ -1,10 +1,17 @@
 .homeCon {
-  margin: 70px 10px;
+	margin: 70px 0px;
+}
+
+.spinnerCon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 20px;
 }
 
 @media (min-width: 769px) {
-  .homeCon {
-    margin: 70px 0px;
-    background: linear-gradient(to bottom, #fff9f9, #fff);
-  }
+	.homeCon {
+		margin: 70px 0px;
+		background: linear-gradient(to bottom, #fff9f9, #fff);
+	}
 }

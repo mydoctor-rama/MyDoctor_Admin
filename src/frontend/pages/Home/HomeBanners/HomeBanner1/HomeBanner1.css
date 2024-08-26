@@ -21,7 +21,9 @@
     scrollbar-width: none;
     white-space: nowrap;
 }
-
+.home-banner-container{
+    padding: 0px 10px 0px 10px;
+}
 .home-banner {
     display: flex;
 }

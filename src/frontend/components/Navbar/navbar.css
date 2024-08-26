@@ -160,12 +160,7 @@
   }
 }
 
-@media (max-width: 425px) {
-  .nav__link span {
-    font-size: 10px !important;
-    font-weight: 600;
-  }
-}
+
 
 @media (max-width: 1024px) {
   .brand {
@@ -182,6 +177,11 @@
 
 /* =====Mobile Navbar css with responsive===== */
 @media screen and (max-width: 768px) {
+  .nav__link span {
+    font-size: 10px !important;
+    font-weight: 600;
+  }
+
   .nav__menu {
     position: fixed;
     bottom: 0;

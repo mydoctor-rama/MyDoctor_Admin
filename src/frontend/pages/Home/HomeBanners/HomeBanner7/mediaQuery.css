@@ -1,5 +1,6 @@
 /* Media query for desktop screens */
 
+
 @media (min-width: 768px) {
     .home-banner7-container{
         margin-top: 40px;

@@ -13,3 +13,12 @@
     width: 100%;
     height: auto;
 }
+.Home-banner{
+    height: fit-content;
+    min-height: 200px;
+}
+.Home-banner.spinner{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

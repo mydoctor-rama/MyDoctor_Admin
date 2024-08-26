@@ -40,7 +40,7 @@ function BannerForm() {
                 throw new Error(`Error: ${result.message}`);
             } else {
                 setSelectedType(result.data.type)
-                setSelectedBannerPos(result.data.position)
+                setSelectedBannerPos(result.data.page)
                 setIsActive(result.data.status)
                 setBannerTitle(result.data.title)
             }
@@ -113,7 +113,7 @@ function BannerForm() {
     };
 
     useEffect(() => {
-        setTypesList(["cover", "card", "carousel", "slider"]);
+        setTypesList(["main banner","cover", "card","card (small)", "carousel", "slider"]);
         setBannerPosList(["home"]);
         getBanner()
     }, []);

@@ -1,54 +1,15 @@
 import React, { useRef } from 'react';
 import './HomeBanner1.css';
 import './mediaQuery.css';
-import HomeBannerOne from "../../../../components/Assets/Images/HomeBanner1.png";
-
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
+import { config } from '../../../../../config';
+import Spinner from 'react-bootstrap/Spinner';
 
-const banners = [
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 2"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 3"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 3"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 3"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 1"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 2"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 3"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 3"
-    },
-    {
-        src: HomeBannerOne,
-        alt: "Banner 3"
-    },
-];
 
-const HomeBanner1 = () => {
+
+const HomeBanner1 = ({ banner }) => {
+
+    // console.log(banner)
 
     const listRef = useRef(null);
 
@@ -63,18 +24,25 @@ const HomeBanner1 = () => {
     return (
         <div className="home-banner-container">
             <div className='title'>
-                <p>Title</p>
-                <p className='see-more'>
-                    See all <span>{'>'}</span>
+                <p>{banner.title || 'Banner'}</p>
+                <p className='see-more'>See all <span>{'>'}</span>
                 </p>
             </div>
             <div className="home-banner-inner" ref={listRef}>
                 <div className="home-banner" >
-                    {banners.map(banner => (
-                        <div key={banner.id} className="banner-item">
-                            <img src={banner.src} alt={banner.alt} />
-                        </div>
-                    ))}
+                    {
+                        banner.banners && banner.banners.length > 0 ? (
+                            banner.banners.map((image, index) => (
+                                <div key={image.id} className="banner-item" onClick={() => image.link ? window.open(image.link) : null}>
+                                    <img src={config.backEndBaseUrl + image.path} alt={image.title || "Banner Image"} />
+                                </div>
+                            ))
+                        ) : (
+                            <div className='Home-banner spinner' key={1}>
+                                <Spinner animation="border" />
+                            </div>
+                        )
+                    }
                 </div>
 
             </div>
