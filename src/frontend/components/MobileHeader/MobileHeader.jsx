@@ -6,21 +6,21 @@ import { useNavigate } from 'react-router-dom';
 
 const MobileHeader = ({ title }) => {
 
-  const navigate = useNavigate();
-  const goBack = () => {
-    navigate(-1);
-  }
-  return (
-    <div className='mob_header'>
-      <div className="header-left">
-        <img onClick={() => goBack()} src={arrow_back} alt="" />
-        <h3 className='header-left-title'>{title ? title : "Category"}</h3>
-      </div>
-      <div className="header-right">
-        <img src={share} alt="" />
-      </div>
-    </div>
-  )
+	const navigate = useNavigate();
+	const goBack = () => {
+		navigate(-1);
+	}
+	return (
+		<div className='mob_header'>
+			<div className="header-left">
+				<img onClick={() => goBack()} src={arrow_back} alt="" />
+				<h3 className='header-left-title'>{title ? title : "Category"}</h3>
+			</div>
+			<div className="header-right">
+				<img src={share} alt="" />
+			</div>
+		</div>
+	)
 }
 
 export default MobileHeader

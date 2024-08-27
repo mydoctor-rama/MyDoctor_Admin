@@ -1,48 +1,98 @@
-import React from 'react'
-import './StoresView.css'
-import './mediaQuery.css'
-import MobileHeader from '../../components/MobileHeader/MobileHeader'
-import SearchBar from '../../components/SearchBar/SearchBar'
-import image1 from '../../components/Assets/Images/card1.png'
-import { sub_category_data } from '../../../ftdSubCatData.js'
-import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx'
-import EnquiryCard from './EnquiryCard/EnquiryCard.jsx'
-
-
+import React, { useEffect, useState } from 'react';
+import './StoresView.css';
+import './mediaQuery.css';
+import MobileHeader from '../../components/MobileHeader/MobileHeader';
+import SearchBar from '../../components/SearchBar/SearchBar';
+import { config } from '../../../config.js';
+import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
+import EnquiryCard from './EnquiryCard/EnquiryCard.jsx';
+import Spinner from 'react-bootstrap/Spinner';
+import { useParams } from 'react-router-dom';
 
 const StoresView = () => {
+	const { id } = useParams();
+	const [storeList, setStoreList] = useState([]);
+	const [loadingStores, setLoadingStores] = useState(true);
+	const [error, setError] = useState(null);
 
+	const fetchStores = async (uid) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store?cid=${uid}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
 
-  return (
-    <>
-      <MobileHeader title={"SubCategory"} />
-      <div className='search'>
-        <SearchBar />
-      </div>
-      <div className='sub-category'>
-        {
-          sub_category_data.map((e, i) => {
-            return (i === 4 ? <EnquiryCard /> : <StoreViewCard image={image1} id={i} />)
-          })
-        }
-      </div>
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				let stores = result.data;
+				setStoreList(stores);
+			} else {
+				setStoreList([]);
+			}
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+			setError('Failed to load stores. Please try again later.');
+		} finally {
+			setLoadingStores(false);
+		}
+	};
 
-      {/*modify sub-category for desktop screen layout*/}
-      <div className='sub-category-desktop-only'>
-        <div className='card1-container'>
-          {
-            sub_category_data.map((e, i) => {
-              return (i !== 4 && <StoreViewCard key={i} image={image1} id={i} />)
-            })
-          }
-        </div>
-        <div className='enquiry-card-container'>
-          <EnquiryCard />
-        </div>
-      </div>
-      
-    </>
-  )
-}
+	useEffect(() => {
+		fetchStores(id);
+	}, [id]);
 
-export default StoresView
+	return (
+		<>
+			<MobileHeader title={"SubCategory"} />
+			{loadingStores ? (
+				<div className='loading-container'>
+					<Spinner animation="border" />
+				</div>
+			) : error ? (
+				<div className='error-container'>
+					<p>{error}</p>
+				</div>
+			) : storeList.length == 0 ? (
+				<div className='no-data-container'>
+					<p>No stores found.</p>
+				</div>
+			) : (
+				<>
+					<div className='search'>
+						<SearchBar />
+					</div>
+					<div className='sub-category'>
+						{storeList.slice(0, 3).map((store, i) => (
+							<StoreViewCard store={store} key={i} />
+						))}
+						<EnquiryCard />
+						{storeList.slice(3).map((store, i) => (
+							<StoreViewCard store={store} key={i + 3} />
+						))}
+					</div>
+					{/* Modify sub-category for desktop screen layout */}
+					<div className='sub-category-desktop-only'>
+						<div className='card1-container'>
+							{storeList.slice(0, 3).map((store, i) => (
+								<StoreViewCard store={store} key={i} />
+							))}
+							{storeList.slice(3).map((store, i) => (
+								<StoreViewCard store={store} key={i + 3} />
+							))}
+						</div>
+						<div className='enquiry-card-container'>
+							<EnquiryCard />
+						</div>
+					</div>
+				</>
+			)}
+		</>
+	);
+};
+
+export default StoresView;

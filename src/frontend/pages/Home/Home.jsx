@@ -2,12 +2,10 @@ import "./home.css";
 import { config } from "../../../config";
 import Navbar from "../../components/Navbar/Navbar";
 import HomeMobHeader from "./HomeMobHeader/HomeMobHeader";
-
 import HomeBannerHero from './HomeBanners/HomeBannerHero/HomeHeroBanner';
 import SearchBar from "../../components/SearchBar/SearchBar";
 import HomeSomeCategory from "./HomeSomeCategory/HomeSomeCategory";
 import SaveCard from "../../components/SaveCard/SaveCard";
-
 import HomeBanner1 from "./HomeBanners/HomeBanner1/HomeBanner1";
 import HomeBanner2 from "./HomeBanners/HomeBanner2/HomeBanner2";
 import HomeBanner3Rectangle from "./HomeBanners/HomeBanner3Rectangle/HomeBanner3Rectangle";
@@ -18,13 +16,12 @@ import HomeBanner7 from "./HomeBanners/HomeBanner7/HomeBanner7";
 import { useEffect, useState } from "react";
 import Spinner from 'react-bootstrap/Spinner';
 
-
-
-
 function Home() {
-    let [allBannerList, setAllBannerList] = useState([])
-    let [allCategoryList, setAllCategoryList] = useState([])
-    let [heroBannerList, setHeroBannerList] = useState([])
+    const [allBannerList, setAllBannerList] = useState([]);
+    const [allCategoryList, setAllCategoryList] = useState([]);
+    const [heroBannerList, setHeroBannerList] = useState([]);
+    const [loadingBanners, setLoadingBanners] = useState(true);
+    const [loadingCategories, setLoadingCategories] = useState(true);
 
     const fetchBanners = async () => {
         try {
@@ -40,21 +37,18 @@ function Home() {
             }
             const result = await response.json();
             if (result.status) {
-                let banners = result.data
-                console.log(banners)
-                setAllBannerList(banners)
-                setHeroBannerList(banners.find(item => item.type === 'main banner')?.banners || [])
-                // console.log(heroBannerList)
+                let banners = result.data;
+                setAllBannerList(banners);
+                setHeroBannerList(banners.find(item => item.type === 'main banner')?.banners || []);
             }
         } catch (error) {
             console.error('Fetching banners failed', error);
+        } finally {
+            setLoadingBanners(false);
         }
-    }
-
+    };
 
     const fetchCategories = async () => {
-
-
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/category/parents?status=1`, {
                 headers: {
@@ -68,24 +62,18 @@ function Home() {
             }
 
             const result = await response.json();
-            let categoryList = result.data;
-            setAllCategoryList(categoryList)
-            // console.log(categoryList)
-
-
+            setAllCategoryList(result.data);
         } catch (error) {
             console.error('Fetching categories failed', error);
+        } finally {
+            setLoadingCategories(false);
         }
-
-    }
+    };
 
     useEffect(() => {
         fetchBanners();
         fetchCategories();
-    }, [])
-
-
-
+    }, []);
 
     return (
         <div className='homeCon'>
@@ -93,46 +81,49 @@ function Home() {
             <HomeMobHeader />
             <HomeBannerHero bannerData={heroBannerList} />
             <SearchBar />
-            <HomeSomeCategory category={allCategoryList} />
+
+            {loadingCategories ? (
+                <div className="spinnerCon">
+                    <Spinner animation="border" />
+                </div>
+            ) : (
+                allCategoryList.length > 0 ? (
+                    <HomeSomeCategory category={allCategoryList} />
+                ) : (
+                    <p>No categories found.</p>
+                )
+            )}
+
             <SaveCard name={'Store Name'} details={'Other Detail'} />
 
-            {
-                allBannerList && allBannerList.length > 0 ? allBannerList.map((banner, index) => {
-                    if (banner.type === 'slider') {
-                        return <HomeBanner1 banner={banner} key={index} />;
+            {loadingBanners ? (
+                <div className="spinnerCon">
+                    <Spinner animation="border" />
+                </div>
+            ) : (
+                allBannerList.length > 0 ? allBannerList.map((banner, index) => {
+                    switch (banner.type) {
+                        case 'slider':
+                            return <HomeBanner1 banner={banner} key={index} />;
+                        case 'card':
+                            return <HomeBanner2 banner={banner} key={index} />;
+                        case 'cover':
+                            return <HomeBanner3Rectangle banner={banner} key={index} />;
+                        case 'card (small)':
+                            return banner.text_position === 'bottom' ?
+                                <HomeBanner4 banner={banner} key={index} /> :
+                                <HomeBanner5 banner={banner} key={index} />;
+                        case 'carousel':
+                            return <HomeBanner7 banner={banner} key={index} />;
+                        default:
+                            return null;
                     }
-                    if (banner.type === 'card') {
-                        return <HomeBanner2 banner={banner} key={index} />;
-                    }
-                    if (banner.type === 'cover') {
-                        return <HomeBanner3Rectangle banner={banner} key={index} />;
-                    }
-                    if (banner.type === 'card (small)') {
-                        if (banner.text_position == 'bottom') {
-                            return <HomeBanner4 banner={banner} key={index} />;
-                        }
-                        return <HomeBanner5 banner={banner} key={index} />;
-
-                    }
-                    if (banner.type === 'carousel') {
-                        return <HomeBanner7 banner={banner} key={index} />;
-                    }
-
-                    return null;
-                }) : <div className="spinnerCon"><Spinner animation="border" /></div>
-            }
-
-            {/*<HomeBanner1 />  
-            <HomeBanner2 />
-            <HomeBanner3Rectangle />
-            <HomeBanner4 />
-            <HomeBanner5 />
-            <HomeBanner6 />
-            <HomeBanner7 /> */}
-
-
+                }) : (
+                    <p>No banners found.</p>
+                )
+            )}
         </div>
-    )
+    );
 }
 
-export default Home
+export default Home;

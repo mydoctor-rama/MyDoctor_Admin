@@ -16,8 +16,8 @@ const HomeHeroBanner = ({ bannerData }) => {
                             <img src={config.backEndBaseUrl + image.path} alt={image.alt || "Banner Image"} />
                         </div>
                     )) : (
-                        <div className='Home-banner spinner' key={1}>
-                            <Spinner animation="border" />
+                        <div className='Home-banner'>
+                            <img src={config.backEndBaseUrl + config.placeHolderImage} alt="Placeholder" className='img' />
                         </div>
                     )
                 }

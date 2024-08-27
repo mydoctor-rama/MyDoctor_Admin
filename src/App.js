@@ -142,7 +142,7 @@ function App() {
 					element: <HomeAllCategory />,
 				},
 				{
-					path: '/sub-category/list/:id',
+					path: '/sub-categories/list/:id',
 					element: <SubcategoryIconList />,
 				},
 				{

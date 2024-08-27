@@ -17,8 +17,10 @@
     gap: 5px;
 }
 .box-left img{
-    width: 2.5em;
-    height: 2.5em;
+    border-radius: 50%;
+    object-fit: cover;
+    width: 60px;
+    height: 60px;
 }
 .box-left{
     gap: 10px;
@@ -35,4 +37,5 @@
     flex: 1;
     color: #000;
     margin-bottom: 0px;
+    margin-top: 0px;
 }

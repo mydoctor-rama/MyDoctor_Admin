@@ -1,37 +1,115 @@
-import React from 'react'
-import './SubcategoryCardList.css'
-import './mediaQuery.css'
-import MobileHeader from '../../components/MobileHeader/MobileHeader'
-import banner_image from '../../components/Assets/Images/banner1.png'
-import SearchBar from '../../components/SearchBar/SearchBar'
-import SubCatCard from './SubCatCard/SubCatCard.jsx'
-import image1 from '../../components/Assets/Images/card1.png'
-import image2 from '../../components/Assets/Images/card2.png'
-import { sub_category_data } from '../../../ftdSubCatData.js'
-import { Link } from 'react-router-dom'
-
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Carousel } from 'react-responsive-carousel';
+import Spinner from 'react-bootstrap/Spinner';
+import MobileHeader from '../../components/MobileHeader/MobileHeader';
+import SearchBar from '../../components/SearchBar/SearchBar';
+import SubCatCard from './SubCatCard/SubCatCard';
+import { config } from '../../../config';
+import "react-responsive-carousel/lib/styles/carousel.min.css";
+import './SubcategoryCardList.css';
+import './mediaQuery.css';
 
 const SubcategoryCardList = () => {
-  return (
-    <>
-      <MobileHeader title={"Category Detail"} />
+    const [allCategoryList, setAllCategoryList] = useState([]);
+    const [categoryBanner, setCategoryBanner] = useState([]);
+    const [loadingCategories, setLoadingCategories] = useState(true);
+    const [loadingBanner, setLoadingBanner] = useState(true);
+    const { id } = useParams();
 
-      <div className='category-detail'>
-        <Link className='banner-1'>
-          <img src={banner_image} alt="" />
-        </Link>
-        <SearchBar />
-        <div className="sub-category">
-          <div className="bg-style"></div>
-          <div className="bg-style2"></div>
-          <div className="bg-style3"></div>
-          {sub_category_data.map((e, i) => {
-            return <SubCatCard image={i % 3 === 0 ? image1 : image2} name={e.name} amount={e.sub_category} />
-          })}
-        </div>
-      </div>
-    </>
-  )
-}
+    const fetchCategories = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/sub-category/${uid}?status=1`, {
+                headers: { 'Content-Type': 'application/json' },
+                method: 'GET',
+            });
 
-export default SubcategoryCardList
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setAllCategoryList(result.data);
+        } catch (error) {
+            console.error('Fetching categories failed', error);
+        } finally {
+            setLoadingCategories(false);
+        }
+    };
+
+    const fetchCategoryById = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/${uid}`, {
+                headers: { 'Content-Type': 'application/json' },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setCategoryBanner(result.data.banners);
+        } catch (error) {
+            console.error('Fetching banners failed', error);
+        } finally {
+            setLoadingBanner(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchCategories(id);
+        fetchCategoryById(id);
+    }, [id]);
+
+    return (
+        <>
+            <MobileHeader title="Category Detail" />
+            <div className='category-detail'>
+                {loadingBanner ? (
+                    <div className='spinner-container'>
+                        <Spinner animation="border" />
+                    </div>
+                ) : (
+                    <Carousel infiniteLoop={true} showThumbs={false} showArrows={false} showStatus={false}>
+                        {categoryBanner.length > 0 ? (
+                            categoryBanner.map((banner, index) => (
+                                <div
+                                    className='Home-banner'
+                                    key={index}
+                                    onClick={() => banner.url ? window.open(banner.url) : null}
+                                >
+                                    <img
+                                        src={banner.banner_path ? config.backEndBaseUrl + banner.banner_path : config.backEndBaseUrl + config.placeHolderImage}
+                                        alt={banner.banner_path || "Banner Image"}
+                                        className='img'
+                                    />
+                                </div>
+                            ))
+                        ) : (
+                            <div className='Home-banner'>
+                                <img src={config.backEndBaseUrl + config.placeHolderImage} alt="Placeholder" className='img' />
+                            </div>
+                        )}
+                    </Carousel>
+                )}
+                <SearchBar />
+                <div className={`sub-category ${loadingCategories ? 'loadingCat' : ''}`}>
+                    {loadingCategories ? (
+                        <div className='spinner-container'>
+                            <Spinner animation="border" />
+                        </div>
+                    ) : allCategoryList.length > 0 ? (
+                        allCategoryList.map((category, index) => (
+                            <SubCatCard category={category} key={index} />
+                        ))
+                    ) : (
+                        <p className='no-subcategories'>No Sub categories Found.</p>
+                    )}
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default SubcategoryCardList;

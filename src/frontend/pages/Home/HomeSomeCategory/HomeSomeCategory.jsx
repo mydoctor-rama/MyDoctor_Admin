@@ -9,12 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import CategoryRoundCard from '../../../components/CategoryRoundCard/CategoryRoundCard.jsx';
 
 const HomeSomeCategory = ({ category }) => {
-    const truncateText = (text, maxLength) => {
-        if (text.length > maxLength) {
-            return text.slice(0, maxLength) + '...';
-        }
-        return text;
-    };
+    
 
     const [showMore, setShowMore] = useState(false);
     const navigate = useNavigate();
@@ -30,7 +25,7 @@ const HomeSomeCategory = ({ category }) => {
             <div className="category-section">
 
                 {visibleCategories.map((category, index) => (
-                    <CategoryRoundCard key={index} image={category.image} name={truncateText(category.name,5)} tag={category.tag} />
+                    <CategoryRoundCard key={index} category={category}/>
                 ))}
 
                 <div className='view-more-container'>
