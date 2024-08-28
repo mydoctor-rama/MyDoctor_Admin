@@ -3,11 +3,11 @@
   flex-direction: column;
   background-color: #fff;
   border-radius: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0px 8px rgba(0, 0, 0, 0.1);
   margin: 5px;
   padding: 10px;
   width: 100%;
-  height: 270px;
+  height: fit-content;
   position: relative;
 }
 .card-1 .card-details {
@@ -30,14 +30,14 @@
   flex-direction: row;
   overflow: hidden;
   width: 100%;
-  height: 270px;
+  height: fit-content;
   font-family: 'Poppins';
   background-color: #fff0f1;
   border-radius: 20px;
   position: relative;
 }
 .store-image {
-  flex-basis: 50%;
+  flex-basis: 40%;
   margin: 10px 0;
   position: relative;
 }
@@ -49,6 +49,7 @@
 }
 
 .store-infos {
+  flex-basis: 60%;
   padding: 15px;
   padding-top: 0px;
   padding-bottom: 0px;
@@ -67,7 +68,7 @@
   align-items: center;
   justify-content: left;
   color: #e74c3c;
-  font-size: 0.75em;
+  font-size: 10px;
   font-weight: 700;
   margin-bottom: 10px;
 }
