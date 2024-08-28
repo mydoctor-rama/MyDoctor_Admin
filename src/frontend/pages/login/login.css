@@ -21,12 +21,20 @@
 }
 
 .login-right {
-
   height: 100vh;
-
   flex-grow: 1;
+}
 
+.login-center p {
+  font-size: 20px !important;
+}
 
+.login-center h2 {
+  font-size: 35px !important;
+}
+
+.label{
+  font-size: 12px !important;
 }
 
 .login-right-container {
@@ -55,11 +63,12 @@
 }
 
 .login-logo img {
-  width: 50px;
+  width: 150px;
 }
 
 .login-center h2 {
   font-size: 3.5rem;
+  margin-bottom: 40px;
 }
 
 .login-center {
@@ -172,7 +181,7 @@ form button[type='submit'] {
 
 .login-bottom-p {
   text-align: center;
-  font-size: 1.5rem;
+  font-size: 20px;
   padding-bottom: 40px;
 }
 

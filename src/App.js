@@ -61,7 +61,8 @@ const UpdateProduct = lazy(() => import('./admin/Pages/StoreProducts/UpdateProdu
 const UpdateStoreImage = lazy(() => import('./admin/Pages/StoreImages/UpdateStoreImage/UpdateStoreImage'))
 const ProductImages = lazy(() => import('./admin/Pages/StoreProducts/ProductImages/ProductImages'))
 const AddProductImage = lazy(() => import('./admin/Pages/StoreProducts/AddProductImage/AddProductImage'))
-const UpdateProductImage = lazy (()=>import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
+const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
+const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
 
 function App() {
 	useEffect(() => {
@@ -79,6 +80,7 @@ function App() {
 		}
 		return <Navigate to="/login" />;
 	};
+
 
 	const LayoutFrontEnd = () => {
 		const location = useLocation();
@@ -127,11 +129,7 @@ function App() {
 		// ----frontendRoutes-----
 		{
 			path: '/',
-			element: (
-				<ProtectedRouteFrontend>
-					<LayoutFrontEnd />
-				</ProtectedRouteFrontend>
-			),
+			element: (<LayoutFrontEnd />),
 			children: [
 				{
 					path: '/',
@@ -151,27 +149,51 @@ function App() {
 				},
 				{
 					path: '/stores/view/:id',
-					element: <StoresView />,
+					element: (
+						<ProtectedRouteFrontend>
+							<StoresView />
+						</ProtectedRouteFrontend>
+					),
 				},
 				{
 					path: '/store/details/:id',
-					element: <StoreDetail />,
+					element: (
+						<ProtectedRouteFrontend>
+							<StoreDetail />
+						</ProtectedRouteFrontend>
+					),
 				},
 				{
 					path: '/product/service/:id',
-					element: <ProductService />,
+					element: (
+						<ProtectedRouteFrontend>
+							<ProductService />
+						</ProtectedRouteFrontend>
+					),
 				},
 				{
 					path: '/order/history',
-					element: <OrderHistory />,
+					element: (
+						<ProtectedRouteFrontend>
+							<OrderHistory />
+						</ProtectedRouteFrontend>
+					),
 				},
 				{
 					path: '/notifications',
-					element: <Notification />,
+					element: (
+						<ProtectedRouteFrontend>
+							<Notification />
+						</ProtectedRouteFrontend>
+					),
 				},
 				{
 					path: '/profile',
-					element: <UserProfile />,
+					element: (
+						<ProtectedRouteFrontend>
+							<UserProfile />
+						</ProtectedRouteFrontend>
+					),
 				},
 			],
 		},
@@ -188,6 +210,14 @@ function App() {
 			element: (
 				<Suspense fallback={<Loading />}>
 					<Signup />
+				</Suspense>
+			),
+		},
+		{
+			path: '/verify-otp',
+			element: (
+				<Suspense fallback={<Loading />}>
+					<OtpVerification />
 				</Suspense>
 			),
 		},

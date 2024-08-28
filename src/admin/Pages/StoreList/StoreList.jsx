@@ -488,7 +488,7 @@ function StoreList() {
 
 
 	const handleChange = (selectedOption) => {
-		setSelectedOption(selectedOption); // set selectedOption directly, no need for selectedOption.value
+		setSelectedOption(selectedOption);
 		getStores(selectedOption.value)
 	};
 
@@ -569,7 +569,6 @@ function StoreList() {
 					</div>
 				</div>
 			</div>
-
 		</>
 	)
 }

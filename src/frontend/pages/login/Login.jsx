@@ -23,36 +23,35 @@ const Login = () => {
 	const handleSubmit = async (e) => {
 		e.preventDefault()
 		try {
-			// const response = await fetch(`${url.dev.backEnd}api/user/log-in`, {
-			// 	method: "POST",
-			// 	headers: {
-			// 		"Content-Type": "application/json",
-			// 	},
-			// 	body: JSON.stringify({
-			// 		"email": userData.email,
-			// 		"password": userData.password
-			// 	})
-			// })
-			// const json = await response.json()
-			// console.log(userData)
+			const response = await fetch(`${config.backEndBaseUrl}api/user/log-in`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					"email": userData.email,
+					"password": userData.password
+				})
+			})
+			const json = await response.json()
+			// console.log(json)
+			if (json.status) {
+				let user = json.data.user
+				let token = json.token
 
-
-
-			let json = { success: false }
-			if (userData.email == 'user@gmail.com' && userData.password == '123456') {
-				json = { success: true, userId: '1', authToken: 'qwerty' }
-			}
-			if (json.success) {
-				localStorage.setItem('userAuthToken', json.authToken);
-				localStorage.setItem('userId', json.userId);
-				console.log('Login successful:', config); // Debug log
+				localStorage.setItem('userAuthToken', token);
+				localStorage.setItem('user', JSON.stringify(user));
 				window.location.href = '/';
+				console.log(JSON.parse(localStorage.getItem('user')))
+
 			} else {
 				console.log('Login failed:', json.message); // Debug log
 				toast.error('Wrong Email or Password', {
 					position: 'top-center',
 				});
 			}
+
+
 		} catch (err) {
 			console.log(err)
 		}
@@ -75,7 +74,7 @@ const Login = () => {
 						</div>
 						<div className="login-center">
 							<h2>Welcome back!</h2>
-							<p>Please enter your details</p>
+							{/* <p>Please enter your details</p> */}
 							<form onSubmit={handleSubmit}>
 								<input type="text" placeholder="Email" required name="email" value={userData.email} onChange={onChange} />
 								<div className="pass-input-div">
@@ -87,11 +86,11 @@ const Login = () => {
 								<div className="login-center-options">
 									<div className="remember-div">
 										<input type="checkbox" id="remember-checkbox" />
-										<label htmlFor="remember-checkbox">
+										<label htmlFor="remember-checkbox" className="label">
 											Remember Me
 										</label>
 									</div>
-									<Link href="/" className="forgot-pass-link">
+									<Link href="/" className="forgot-pass-link label">
 										Forgot password?
 									</Link>
 								</div>
@@ -102,7 +101,7 @@ const Login = () => {
 						</div>
 
 						<p className="login-bottom-p">
-							Don't have an account? <Link className="login-bottom-btn" to="/signup">Signup</Link>
+							Don't have an account ? <Link className="login-bottom-btn" to="/signup">Signup</Link>
 						</p>
 					</div>
 				</div>
