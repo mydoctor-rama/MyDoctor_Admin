@@ -8,6 +8,8 @@
     padding: 0px;
     width: 85%;
     box-shadow: 0 3px 10px rgba(88, 88, 88, 0.134);
+    height: 400px;
+    max-width: 700px;
   }
 
   .store-card {
@@ -17,7 +19,9 @@
     background: linear-gradient(to bottom, #fffafa, #fff);
     position: relative;
     z-index: 1;
+    height: inherit;
   }
+
   .store-image {
     flex-basis: 35%;
     height: 90%;
@@ -43,18 +47,20 @@
     padding: 5px 15px;
     margin-top: 5px;
     font-size: 1rem;
+    max-width: 250px;
   }
 
-  .card-1  .card-details {
-    height: 25px;
+  .card-1 .card-details {
+    height: 100px;
     padding: 0 8px;
-    background-color: #f8f8f8;
+    background-color: #ffdede;
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
-    margin-top: 28px;
   }
 
-  .card-style1, .card-style2{
+
+  .card-style1,
+  .card-style2 {
     position: absolute;
     height: 210px;
     width: 210px;
@@ -65,7 +71,8 @@
     z-index: -2;
     border-radius: 50%;
   }
-  .card-style2{
+
+  .card-style2 {
     height: 162px;
     width: 162px;
     top: -65px;
@@ -74,9 +81,11 @@
   }
 }
 
+
+
 @media (max-width: 768px) {
-  .card-style1{
+  .card-style1 {
     display: none;
   }
-  
+
 }

@@ -48,7 +48,7 @@ const StoresView = () => {
 
 	return (
 		<>
-			<MobileHeader title={"SubCategory"} />
+			<MobileHeader title={"Store List"} />
 			{loadingStores ? (
 				<div className='loading-container'>
 					<Spinner animation="border" />

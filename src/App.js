@@ -94,7 +94,7 @@ function App() {
 					{/* <Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} /> */}
 					<FrontendNavbar />
 					<Outlet />
-					<FrontendFooter />
+					{/* <FrontendFooter /> */}
 				</Suspense>
 			</>
 		);
@@ -133,7 +133,12 @@ function App() {
 			children: [
 				{
 					path: '/',
-					element: <Home />,
+					element: (
+						<>
+							<Home />
+							<FrontendFooter />
+						</>
+					),
 				},
 				{
 					path: '/all-categories',

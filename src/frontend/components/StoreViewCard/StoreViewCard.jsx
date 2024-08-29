@@ -18,6 +18,8 @@ const StoreViewCard = ({ store }) => {
 
 	let covers = store.images.cover || []
 
+	
+
 	return (
 		<div className="card-1">
 			<div className="store-card">
@@ -49,7 +51,13 @@ const StoreViewCard = ({ store }) => {
 						<span className="rating-comments">6 Comments</span>
 					</div>
 					<div className="store-offers">
-						<span className="offer-discount">✅ Discount offer</span>
+						{
+							store.offer ? (
+								<span className="offer-discount">
+									✅ {store.offer.title} <span className="discount">{store.offer.discount}%</span>
+								</span>
+							) : ''
+						}
 						<span className="offer-products">🛒 {store.product_count} Products Available</span>
 					</div>
 					<button onClick={() => storeDetail(store.uid)} className="view-details-btn">View Details</button>
@@ -57,6 +65,7 @@ const StoreViewCard = ({ store }) => {
 				<div className="save-icon"><CiHeart /></div>
 				<div className="card-style1"></div>
 				<div className="card-style2"></div>
+				
 			</div>
 			<div className="card-details">
 				<p className='bottom_dets'><FaEye />624323 views</p>

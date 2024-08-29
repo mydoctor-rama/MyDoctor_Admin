@@ -18,6 +18,8 @@ import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
 import location from "../../components/Assets/Images/location.png";
 import { useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
+import Spinner from 'react-bootstrap/Spinner';
+import MobileHeader from '../../components/MobileHeader/MobileHeader';
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -30,6 +32,13 @@ const StoreDetail = () => {
 	const [store, setStore] = useState([]);
 	const [loadingStores, setLoadingStores] = useState(true);
 	const [error, setError] = useState(null);
+	const [banners, setBanners] = useState([])
+	const [logo, setLogo] = useState([])
+	const [gallery, setGallery] = useState([])
+	const [products, setProducts] = useState([])
+	const [offer, setOffers] = useState(null)
+	const [address, setAddress] = useState(null)
+	const [details, setDetails] = useState(null)
 
 	const fetchStore = async (uid) => {
 		try {
@@ -46,7 +55,15 @@ const StoreDetail = () => {
 			const result = await response.json();
 			if (result.status) {
 				let store = result.data;
+				let images = store.images
 				setStore(store);
+				setDetails(store.details)
+				setAddress(store.address)
+				setOffers(store.offer)
+				setProducts(store.products)
+				setBanners(images.banner)
+				setLogo(images.logo)
+				setGallery(images.gallery)
 			} else {
 				setStore([]);
 			}
@@ -60,7 +77,7 @@ const StoreDetail = () => {
 
 	useEffect(() => {
 		fetchStore(id);
-	}, [id]);	
+	}, [id]);
 
 
 	const toggleImage = () => {
@@ -94,29 +111,59 @@ const StoreDetail = () => {
 			listRef.current.scrollBy({ left: 300, behavior: 'smooth' });
 		}
 	};
-	// _________end
+	const handleShare = async () => {
+		if (navigator.share) {
+			try {
+				await navigator.share({
+					title: 'Adilabad store',
+					text: 'Shop Now',
+					url: `/store/details/${id}`,
+				});
+				// console.log('Content shared successfully');
+			} catch (error) {
+				console.error('Error sharing:', error);
+			}
+		} else {
+			alert('Cannot Share .');
+		}
+	};
 
 	const settings = {
 		dots: true,
-		infinite: true,
+		infinite: banners && banners.length > 1, // Disable infinite loop if there's only one slide
 		speed: 500,
 		slidesToShow: 1,
-		slidesToScroll: 1
+		slidesToScroll: 1,
 	};
+
+
+	if (loadingStores) {
+		return (
+			<>
+				<MobileHeader title={"Store"} />
+				<div className='loading-container'>
+					<Spinner animation="border" />
+				</div>;
+			</>
+		)
+	}
+
 
 	return (
 		<div className='store-detail'>
 			<div className="slider">
 				<Slider {...settings}>
-					<div className="image">
-						<img src={image1} alt="banner_img" />
-					</div>
-					<div className="image">
-						<img src={image2} alt="banner_img" />
-					</div>
-					<div className="image">
-						<img src={image1} alt="banner_img" />
-					</div>
+					{
+						banners && banners.length > 0 ? banners.map((item, index) => (
+							<div className="image">
+								<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+							</div>
+						)) :
+							<div className="image">
+								<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+							</div>
+					}
+
 				</Slider>
 				<IoMdArrowBack onClick={() => goBack()} className='arrow' />
 			</div>
@@ -125,9 +172,9 @@ const StoreDetail = () => {
 					<div className="head">
 						<div className="head-detail">
 							<div className="bg-style"></div>
-							<img src={image2} className='profile-pic' alt='profile_img' />
+							<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
 							<div className="name-detail">
-								<h4>Quantum Brize</h4>
+								<h4>{store.name}</h4>
 								<p>3000 Followers</p>
 							</div>
 						</div>
@@ -135,79 +182,96 @@ const StoreDetail = () => {
 					</div>
 					<div className="store-actions">
 						<div className="details">
-							<p className='views-num'> <FaEye /> 40,000 views &#8226; 2000Days▼ </p>
+							<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days▼ </p>
 						</div>
 						<div className="actions">
-							<CiShare2 />
+							<CiShare2 onClick={handleShare} />
 							<FaHeart className='heart' />
 						</div>
 					</div>
 					<div className="store-detail-des">
-						<h2 className='store-name-title'>Quantum Brize Store<MdVerifiedUser className='verified-icon' /> </h2>
+						<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
 						<div className="description">
-							<p className='store-des'>Short Description of the store Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text View More ▼</p>
-							<p className='location'><img src={location} alt="" className='icon-location' /> Hyderabad, India</p>
-							<div className='ratings-comment'>
-								<div className="store-rating">
-									<span className="rating-score">4.9 <FaStar /> </span>
-									<span className="rating-comments">6 Comments ▼</span>
-								</div>
-							</div>
-							<div className="enquiries">
-								<button>Send Enquiry</button>
-								<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
-							</div>
-							<div className="discount">
-								<div className="discount-box">
-									<p>✅ Discount offer up to <span>20%</span></p>
-								</div>
-							</div>
+							<div className='store-des' dangerouslySetInnerHTML={{ __html: store.short_desc }}></div>
+							<p className='location'>
+								<img src={location} alt="" className='icon-location' />
+								{address ? `${address.city}, ${address.state}` : null}
+							</p>
+							{
+								offer && offer.title && offer.discount ? (
+									<div className="discount">
+										<div className="discount-box">
+											<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+										</div>
+									</div>
+								) : null
+							}
+
 						</div>
+
+						<div className='ratings-comment'>
+							<div className="store-rating">
+								<span className="rating-score">4.9 <FaStar /> </span>
+								<span className="rating-comments">6 Comments ▼</span>
+							</div>
+
+						</div>
+						<div className="enquiries">
+							<button>Send Enquiry</button>
+							<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+						</div>
+
 						<div className="icons-action">
-							<div className="cols">
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-							</div>
-							<div className="cols">
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-								<div className="icon-box-social">
-									<span className="noti_num">15</span>
-									<img src={fb} alt="" />
-									<p>Facebook</p>
-								</div>
-							</div>
+							{
+								details.map((item, index) => {
+									let img = ''
+									switch (item.type) {
+										case 'facebook':
+											img = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShE432V2K8x-pkqSVX_dWQQ0rMTEYlYVYjYg&s';
+											break;
+										case 'twitter':
+											img = 'https://toppng.com/uploads/preview/twitter-x-new-logo-round-icon-png-11692480241tdbz6jparr.webp';
+											break;
+										case 'instagram':
+											img = 'https://cdn4.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-instagram-new-circle-512.png';
+											break;
+										case 'website':
+											img = 'https://icons.veryicon.com/png/o/miscellaneous/smart-icon-library/internet-61.png';
+											break;
+										case 'upi':
+											img = 'https://cdn.iconscout.com/icon/free/png-256/free-upi-logo-icon-download-in-svg-png-gif-file-formats--unified-payments-interface-payment-money-transfer-logos-icons-1747946.png?f=webp&w=256';
+											break;
+										case 'mail':
+											img = 'https://www.freeiconspng.com/uploads/email-icon--circle-iconset--martz90-8.png';
+											break;
+										case 'youtube':
+											img = 'https://www.pngitem.com/pimgs/m/11-114700_youtube-red-circle-youtube-circle-icon-png-transparent.png';
+											break;
+										case 'map':
+											img = 'https://cdn-icons-png.flaticon.com/512/235/235861.png';
+											break;
+										case 'phone':
+											img = 'https://cdn-icons-png.freepik.com/512/5585/5585856.png';
+											break;
+										case 'whatsapp':
+											img = 'https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png';
+											break;
+										case 'others':
+											img = 'https://cdn-icons-png.flaticon.com/512/341/341077.png';
+											break;
+
+										default:
+											img = '';
+									}
+									return (
+										<Link className="icon-box-social" key={index} to={`${item.value}`}>
+											{/* <span className="noti_num">15</span> */}
+											<img src={img} alt="" />
+											<p>{item.title}</p>
+										</Link>
+									)
+								})
+							}
 						</div>
 					</div>
 					<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
@@ -217,16 +281,18 @@ const StoreDetail = () => {
 						<img src={image1} alt="" />
 					</div>
 					<div className="gallery blurry-eff-sm-cards">
-						<p>Gallery (6)</p>
+						<p>Gallery ({gallery ? gallery.length : 0})</p>
 						<div className="gallery-box" ref={listRefGallery}>
 							<div className="gallery-images">
-								{/* <span className={`left-side-blurry ${showLeftBlurryGallery ? '' : 'db-none'}`}></span>
-                <span className={`right-side-blurry ${showRightBlurryGallery ? '' : 'db-none'}`}></span> */}
-								{sub_category_data.map((e, i) => (
-									<div key={i} onClick={() => toggleImage()} className="image-show">
-										<img src={image1} alt="" />
-									</div>
-								))}
+								{
+									gallery && gallery.length > 0 ?
+										gallery.map((item, index) => (
+											<div key={index} onClick={() => toggleImage()} className="image-show">
+												<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+											</div>
+										)) :
+										null
+								}
 							</div>
 						</div>
 						<div className="navigation-buttons">
@@ -235,14 +301,20 @@ const StoreDetail = () => {
 						</div>
 					</div>
 					<div className="product-list blurry-eff-sm-cards">
-						<p>Products/Services(6)</p>
+						<p>Products/Services ({products ? products.length : 0})</p>
 						<div className="products" ref={listRefProducts}>
-							{sub_category_data.map((e, i) => (
-								<Link key={i} to={`/product-service/${i}`} onClick={() => toggleImage()} className="product-item">
-									<img src={image1} alt="" />
-									<p>$ 250.00 (5% OFF)</p>
-								</Link>
-							))}
+							{
+								products && products.length > 0 ?
+									products.map((item, index) => (
+										<Link key={index} to={`/product-service/${item.uid}`} onClick={() => toggleImage()} className="product-item">
+											<img
+												src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
+												alt="" />
+											<p>₹ {item.price} ({item.discount}% OFF)</p>
+										</Link>
+									)) :
+									null
+							}
 						</div>
 						<div className="navigation-buttons">
 							<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
@@ -251,7 +323,7 @@ const StoreDetail = () => {
 					</div>
 					<div className="opening-hours">
 						<h5>Mon - Sun open 24 Hours ▼</h5>
-						<p>Short Description of the store Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text View More ▼</p>
+						<div dangerouslySetInnerHTML={{ __html: store.long_desc }}></div>
 					</div>
 				</div>
 				<div className="similar-store-wrap">
@@ -265,6 +337,18 @@ const StoreDetail = () => {
 								<StoreViewCard key={i} image={image1} id={i} className="card-1" />
 							))}
 						</div> */}
+						{
+							products && products.length > 0 ?
+								products.map((item, index) => (
+									<Link key={index} to={`/product-service/${item.uid}`} onClick={() => toggleImage()} className="product-item">
+										<img
+											src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
+											alt="" />
+										<p>₹ {item.price} ({item.discount}% OFF)</p>
+									</Link>
+								)) :
+								null
+						}
 						<div className="navigation-buttons">
 							<button className="button" onClick={() => handleScroll('left')}><HiArrowNarrowLeft /></button>
 							<button className="button" onClick={() => handleScroll('right')}>< HiArrowNarrowRight /></button>
@@ -272,7 +356,7 @@ const StoreDetail = () => {
 					</div>
 				</div>
 			</div>
-		</div>
+		</div >
 	);
 };
 
