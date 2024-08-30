@@ -37,12 +37,12 @@ const Login = () => {
 			// console.log(json)
 			if (json.status) {
 				let user = json.data.user
-				let token = json.token
+				let token = json.data.token
 
 				localStorage.setItem('userAuthToken', token);
 				localStorage.setItem('user', JSON.stringify(user));
 				window.location.href = '/';
-				console.log(JSON.parse(localStorage.getItem('user')))
+				// console.log(JSON.parse(localStorage.getItem('user')))
 
 			} else {
 				console.log('Login failed:', json.message); // Debug log

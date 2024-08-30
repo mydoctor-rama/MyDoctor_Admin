@@ -9,6 +9,7 @@
   left: 0;
   z-index: 99999;
   padding: 10px;
+ 
 }
 .product-service .product-header .icons {
   cursor: pointer;
@@ -142,8 +143,9 @@
   font-weight: 700;
 }
 .review {
-  margin: 10px auto 10px auto;
-  padding: 25px 60px 25px 60px;
+  margin: 10px 15px 10px 15px;
+  padding: 25px 40px 25px 40px;
+  width: -webkit-fill-available;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -162,10 +164,11 @@
 .star-icon {
   margin: 10px;
   font-size: 2em;
-  color: #fff;
+  color: #fff !important;
 }
 .product-service-lists {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
+  padding-bottom: 80px;
 }

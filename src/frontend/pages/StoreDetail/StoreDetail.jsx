@@ -6,14 +6,10 @@ import { IoMdArrowBack } from "react-icons/io";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import image1 from '../../components/Assets/Images/card1.png';
-import image2 from '../../components/Assets/Images/card2.png';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaEye, FaHeart, FaStar } from 'react-icons/fa6';
 import { CiShare2 } from 'react-icons/ci';
-import fb from '../../components/Assets/Images/fb.png';
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
-import { sub_category_data } from '../../../ftdSubCatData.js'
-import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
 import location from "../../components/Assets/Images/location.png";
 import { useParams } from 'react-router-dom';
@@ -39,6 +35,7 @@ const StoreDetail = () => {
 	const [offer, setOffers] = useState(null)
 	const [address, setAddress] = useState(null)
 	const [details, setDetails] = useState(null)
+	const [time, setTime] = useState(null)
 
 	const fetchStore = async (uid) => {
 		try {
@@ -58,6 +55,7 @@ const StoreDetail = () => {
 				let images = store.images
 				setStore(store);
 				setDetails(store.details)
+				setTime(store.time)
 				setAddress(store.address)
 				setOffers(store.offer)
 				setProducts(store.products)
@@ -78,7 +76,13 @@ const StoreDetail = () => {
 	useEffect(() => {
 		fetchStore(id);
 	}, [id]);
-
+	const convertTo12HourFormat = (time) => {
+		let [hours, minutes] = time.split(':');
+		hours = parseInt(hours);
+		const ampm = hours >= 12 ? 'PM' : 'AM';
+		hours = hours % 12 || 12; // Convert to 12-hour format
+		return `${hours}:${minutes} ${ampm}`;
+	};
 
 	const toggleImage = () => {
 		setShowImage(prevShowImage => !prevShowImage);
@@ -136,6 +140,11 @@ const StoreDetail = () => {
 		slidesToScroll: 1,
 	};
 
+	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+	const toggleDropdown = () => {
+		setIsDropdownOpen(!isDropdownOpen);
+	};
 
 	if (loadingStores) {
 		return (
@@ -306,7 +315,8 @@ const StoreDetail = () => {
 							{
 								products && products.length > 0 ?
 									products.map((item, index) => (
-										<Link key={index} to={`/product-service/${item.uid}`} onClick={() => toggleImage()} className="product-item">
+										<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
+											<span className='product_name'>{item.name}</span>
 											<img
 												src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
 												alt="" />
@@ -322,7 +332,21 @@ const StoreDetail = () => {
 						</div>
 					</div>
 					<div className="opening-hours">
-						<h5>Mon - Sun open 24 Hours ▼</h5>
+						<h5 onClick={toggleDropdown}>
+							Store Timimg {isDropdownOpen ? '▲' : '▼'}
+						</h5>
+						{isDropdownOpen && (
+							<ul className="opening-hours-list">
+								{
+									time && time.length > 0 ? time.map((item, index) => (
+										<li key={index}>
+											<strong>{item.day} : </strong>
+											<span><b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b></span>
+										</li>
+									)): null
+								}
+							</ul>
+						)}
 						<div dangerouslySetInnerHTML={{ __html: store.long_desc }}></div>
 					</div>
 				</div>
