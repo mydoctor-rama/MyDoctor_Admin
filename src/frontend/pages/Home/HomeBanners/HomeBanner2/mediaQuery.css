@@ -22,13 +22,12 @@
 
   .banner2-item img {
     width: 100%;
-    box-shadow: 0 0 5px rgb(119, 119, 119);
+    box-shadow: 0 0 5px rgba(119, 119, 119, 0.404);
   }
 
   .banner2-item .banner-title {
     width: 250px;
-    /* box-shadow: -5px 0 2px rgb(181, 181, 181); */
-
+    box-shadow: 0px 3px 5px rgba(181, 181, 181, 0.238);
   }
 
   .see-more {

@@ -32,14 +32,14 @@ const HomeSomeCategory = ({ category }) => {
                     <button className="view-more-btn" onClick={() => setShowMore(!showMore)}>
                         {showMore ? <IoIosArrowUp className='arrow-head' /> : <IoIosArrowDown className='arrow-head' />}
                     </button>
-                    <div className="category-label">{showMore ? 'View Less' : 'View More'}</div>
+                    <div className="category-label cats-view">{showMore ? 'View Less' : 'View More'}</div>
                 </div>
                 {showMore && (
                     <div className='view-more-container'>
                         <button className="view-more-btn" onClick={seeAll}>
                             <MdOutlineDensitySmall className='arrow-head' />
                         </button>
-                        <div className="category-label">See All</div>
+                        <div className="category-label cats-view-all">See All</div>
                     </div>
                 )}
             </div>

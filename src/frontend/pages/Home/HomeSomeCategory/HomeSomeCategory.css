@@ -35,6 +35,10 @@
   align-items: center;
   justify-content: center;
 }
+.cats-view, .cats-view-all{
+  margin-bottom: -10px;
+}
+
 .view-more-btn {
   width: 60px;
   height: 60px;
