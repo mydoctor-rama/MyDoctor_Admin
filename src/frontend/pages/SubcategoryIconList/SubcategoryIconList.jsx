@@ -11,6 +11,8 @@ import './mediaQuery.css';
 const SubcategoryIconList = () => {
     let [allCategoryList, setAllCategoryList] = useState([]);
     let [loading, setLoading] = useState(true);
+    const [filteredSubCategories, setFilteredSubCategories] = useState([]);
+    const [searchSubCategory, setSearchSubCategory] = useState("");
     let { id } = useParams();
 
     const fetchCategories = async (uid) => {
@@ -28,6 +30,7 @@ const SubcategoryIconList = () => {
 
             const result = await response.json();
             setAllCategoryList(result.data);
+            setFilteredSubCategories(result.data);
         } catch (error) {
             console.error('Fetching categories failed', error);
         } finally {
@@ -38,20 +41,27 @@ const SubcategoryIconList = () => {
     useEffect(() => {
         fetchCategories(id);
     }, [id]);
+       
+    // filter search category name from category list
+    useEffect(() => {
+        const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchSubCategory.toLowerCase()));
+        setFilteredSubCategories(filterCat);
+    }, [searchSubCategory, allCategoryList]);
+
 
     return (
         <>
             <MobileHeader title="SubCategory" />
             <div className='search'>
-                <SearchBar />
+            <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
             </div>
             <div className='category'>
                 {loading ? (
                     <div className='spinner-container'>
                         <Spinner animation="border" />
                     </div>
-                ) : allCategoryList && allCategoryList.length > 0 ? (
-                    allCategoryList.map((category, index) => (
+                ) : filteredSubCategories && filteredSubCategories.length > 0 ? (
+                    filteredSubCategories.map((category, index) => (
                         <SubCatIconCard category={category} key={index} />
                     ))
                 ) : (
