@@ -16,6 +16,8 @@ import { useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
 import Spinner from 'react-bootstrap/Spinner';
 import MobileHeader from '../../components/MobileHeader/MobileHeader';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -36,6 +38,27 @@ const StoreDetail = () => {
 	const [address, setAddress] = useState(null)
 	const [details, setDetails] = useState(null)
 	const [time, setTime] = useState(null)
+	const [followedStores, setFollowedStores] = useState([])
+	const [isFollowed, setIsFollowed] = useState(false);
+	const [followingCount, setFollowingCount] = useState(0)
+	const [comments, setComments] = useState([])
+	const [avgComment, setAvgComment] = useState(0)
+
+	let user = JSON.parse(localStorage.getItem('user'));
+
+	const iconMapping = {
+		facebook: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShE432V2K8x-pkqSVX_dWQQ0rMTEYlYVYjYg&s',
+		twitter: 'https://toppng.com/uploads/preview/twitter-x-new-logo-round-icon-png-11692480241tdbz6jparr.webp',
+		instagram: 'https://cdn4.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-instagram-new-circle-512.png',
+		website: 'https://icons.veryicon.com/png/o/miscellaneous/smart-icon-library/internet-61.png',
+		upi: 'https://cdn.iconscout.com/icon/free/png-256/free-upi-logo-icon-download-in-svg-png-gif-file-formats--unified-payments-interface-payment-money-transfer-logos-icons-1747946.png?f=webp&w=256',
+		mail: 'https://www.freeiconspng.com/uploads/email-icon--circle-iconset--martz90-8.png',
+		youtube: 'https://www.pngitem.com/pimgs/m/11-114700_youtube-red-circle-youtube-circle-icon-png-transparent.png',
+		map: 'https://cdn-icons-png.flaticon.com/512/235/235861.png',
+		phone: 'https://cdn-icons-png.freepik.com/512/5585/5585856.png',
+		whatsapp: 'https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png',
+		others: 'https://cdn-icons-png.flaticon.com/512/341/341077.png',
+	};
 
 	const fetchStore = async (uid) => {
 		try {
@@ -62,6 +85,11 @@ const StoreDetail = () => {
 				setBanners(images.banner)
 				setLogo(images.logo)
 				setGallery(images.gallery)
+				setFollowingCount(store.following_count)
+				setComments(store.comments)
+				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
+				let averageRating = store.comments != null ? (totalRatings / store.comments.length).toFixed(1) : 0;
+				setAvgComment(averageRating)
 			} else {
 				setStore([]);
 			}
@@ -73,9 +101,6 @@ const StoreDetail = () => {
 		}
 	};
 
-	useEffect(() => {
-		fetchStore(id);
-	}, [id]);
 	const convertTo12HourFormat = (time) => {
 		let [hours, minutes] = time.split(':');
 		hours = parseInt(hours);
@@ -146,6 +171,90 @@ const StoreDetail = () => {
 		setIsDropdownOpen(!isDropdownOpen);
 	};
 
+	const fetchUserFollowedStores = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/followes/${user.uid}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				let stores = result.data;
+				setFollowedStores(stores)
+
+			} else {
+				setFollowedStores([]);
+			}
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+			setError('Failed to load stores. Please try again later.');
+		}
+	}
+	useEffect(() => {
+		fetchStore(id);
+	}, [id]);
+
+	useEffect(() => {
+		async function fetchData() {
+			await fetchUserFollowedStores();  // Ensure this is async and sets followedStores correctly
+		}
+		fetchData();
+	}, []);
+
+	useEffect(() => {
+		if (followedStores.length > 0) {
+			setIsFollowed(followedStores.includes(id));
+		} else {
+			setIsFollowed(false);
+		}
+	}, [followedStores, id]);
+
+
+	const handleStoreFollowing = async (store_id, user_id) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/follow/${store_id}`, {
+				method: 'put',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify({ userId: user_id }),
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+
+			if (result.status) {
+				setIsFollowed(prevIsFollowed => !prevIsFollowed);
+				if (isFollowed) {
+					setFollowingCount(prevfollowingCount => prevfollowingCount - 1)
+				} else {
+					setFollowingCount(prevfollowingCount => prevfollowingCount + 1)
+
+				}
+			} else {
+				toast.error('Failed to save store. Please try again.', {
+					position: 'top-center',
+					duration: 5000,
+				});
+			}
+		} catch (error) {
+			console.error('Error saving store:', error);
+			toast.error('An error occurred while saving the store.', {
+				position: 'top-center',
+				duration: 5000,
+			});
+		}
+	};
+
 	if (loadingStores) {
 		return (
 			<>
@@ -164,7 +273,7 @@ const StoreDetail = () => {
 				<Slider {...settings}>
 					{
 						banners && banners.length > 0 ? banners.map((item, index) => (
-							<div className="image">
+							<div className="image" key={index}>
 								<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
 							</div>
 						)) :
@@ -184,18 +293,20 @@ const StoreDetail = () => {
 							<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
 							<div className="name-detail">
 								<h4>{store.name}</h4>
-								<p>3000 Followers</p>
+								<p>{followingCount} Followers</p>
 							</div>
 						</div>
-						<button className='follow-btn'>Follow</button>
+						<button className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
+							{isFollowed ? 'Following' : 'Follow +'}
+						</button>
 					</div>
 					<div className="store-actions">
 						<div className="details">
-							<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days▼ </p>
+							<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days </p>
 						</div>
 						<div className="actions">
 							<CiShare2 onClick={handleShare} />
-							<FaHeart className='heart' />
+							{/* <FaHeart className='heart' /> */}
 						</div>
 					</div>
 					<div className="store-detail-des">
@@ -220,8 +331,8 @@ const StoreDetail = () => {
 
 						<div className='ratings-comment'>
 							<div className="store-rating">
-								<span className="rating-score">4.9 <FaStar /> </span>
-								<span className="rating-comments">6 Comments ▼</span>
+								<span className="rating-score">{avgComment} <FaStar /> </span>
+								<span className="rating-comments">{comments != null ? comments.length : 0} Comments</span>
 							</div>
 
 						</div>
@@ -233,52 +344,28 @@ const StoreDetail = () => {
 						<div className="icons-action">
 							{
 								details.map((item, index) => {
-									let img = ''
+									let link = item.value; // Default link
 									switch (item.type) {
-										case 'facebook':
-											img = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShE432V2K8x-pkqSVX_dWQQ0rMTEYlYVYjYg&s';
-											break;
-										case 'twitter':
-											img = 'https://toppng.com/uploads/preview/twitter-x-new-logo-round-icon-png-11692480241tdbz6jparr.webp';
-											break;
-										case 'instagram':
-											img = 'https://cdn4.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-instagram-new-circle-512.png';
-											break;
-										case 'website':
-											img = 'https://icons.veryicon.com/png/o/miscellaneous/smart-icon-library/internet-61.png';
-											break;
-										case 'upi':
-											img = 'https://cdn.iconscout.com/icon/free/png-256/free-upi-logo-icon-download-in-svg-png-gif-file-formats--unified-payments-interface-payment-money-transfer-logos-icons-1747946.png?f=webp&w=256';
+										case 'phone':
+											link = `tel:${item.value}`; // Dial phone number
 											break;
 										case 'mail':
-											img = 'https://www.freeiconspng.com/uploads/email-icon--circle-iconset--martz90-8.png';
-											break;
-										case 'youtube':
-											img = 'https://www.pngitem.com/pimgs/m/11-114700_youtube-red-circle-youtube-circle-icon-png-transparent.png';
-											break;
-										case 'map':
-											img = 'https://cdn-icons-png.flaticon.com/512/235/235861.png';
-											break;
-										case 'phone':
-											img = 'https://cdn-icons-png.freepik.com/512/5585/5585856.png';
+											link = `mailto:${item.value}`; // Open email client
 											break;
 										case 'whatsapp':
-											img = 'https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png';
+											link = `https://wa.me/${item.value}`; // Open WhatsApp chat
 											break;
-										case 'others':
-											img = 'https://cdn-icons-png.flaticon.com/512/341/341077.png';
-											break;
-
+										// Add more cases if needed
 										default:
-											img = '';
+											link = item.value; // For other types
 									}
+									const imgSrc = iconMapping[item.type] || ''; // Default to empty string if type not found
 									return (
-										<Link className="icon-box-social" key={index} to={`${item.value}`}>
-											{/* <span className="noti_num">15</span> */}
-											<img src={img} alt="" />
+										<a className="icon-box-social" key={index} href={link} target="_blank" rel="noopener noreferrer">
+											<img src={imgSrc} alt={item.title} />
 											<p>{item.title}</p>
-										</Link>
-									)
+										</a>
+									);
 								})
 							}
 						</div>
@@ -290,7 +377,9 @@ const StoreDetail = () => {
 						<img src={image1} alt="" />
 					</div>
 					<div className="gallery blurry-eff-sm-cards">
-						<p>Gallery ({gallery ? gallery.length : 0})</p>
+						{
+							gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
+						}
 						<div className="gallery-box" ref={listRefGallery}>
 							<div className="gallery-images">
 								{
@@ -310,7 +399,10 @@ const StoreDetail = () => {
 						</div>
 					</div>
 					<div className="product-list blurry-eff-sm-cards">
-						<p>Products/Services ({products ? products.length : 0})</p>
+						{
+							products && products.length > 0 ?
+								<p>Products/Services ({products ? products.length : 0})</p> : ''
+						}
 						<div className="products" ref={listRefProducts}>
 							{
 								products && products.length > 0 ?
@@ -332,9 +424,14 @@ const StoreDetail = () => {
 						</div>
 					</div>
 					<div className="opening-hours">
-						<h5 onClick={toggleDropdown}>
-							Store Timimg {isDropdownOpen ? '▲' : '▼'}
-						</h5>
+						{
+							time && time.length > 0 ?
+								<h5 onClick={toggleDropdown}>
+									Store Timimg {isDropdownOpen ? '▲' : '▼'}
+								</h5> : ''
+						}
+
+
 						{isDropdownOpen && (
 							<ul className="opening-hours-list">
 								{
@@ -343,7 +440,7 @@ const StoreDetail = () => {
 											<strong>{item.day} : </strong>
 											<span><b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b></span>
 										</li>
-									)): null
+									)) : null
 								}
 							</ul>
 						)}
@@ -351,10 +448,17 @@ const StoreDetail = () => {
 					</div>
 				</div>
 				<div className="similar-store-wrap">
-					<div className="heading">
-						<h4>Similar Store (56)</h4>
-						<p className='see-all'>See all {'>'}</p>
-					</div>
+					{
+						products && products.length ?
+							<div className="heading">
+
+								<h4>Similar Store ({products && products.length ? products.length : 0})</h4>
+								<p className='see-all'>See all {'>'}</p>
+							</div>
+
+							: ''
+					}
+
 					<div className="similar-store blurry-eff-big-cards">
 						{/* <div className="list-stores" ref={listRef}>
 							{sub_category_data.map((e, i) => (

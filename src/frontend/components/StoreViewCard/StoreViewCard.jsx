@@ -80,12 +80,12 @@ const StoreViewCard = ({ store, saved }) => {
                         }
                         alt="Store"
                     />
-                    {store.is_verified && (
+                    {store.is_verified ? (
                         <div className="store-verified">
                             <img src={verified} alt="" className='icon-shield' />
                             <span>Verified</span>
                         </div>
-                    )}
+                    ):''}
                 </div>
                 <div className="store-infos">
                     <h2 className="store-name">{store.name}</h2>

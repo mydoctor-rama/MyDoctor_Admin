@@ -18,7 +18,7 @@ const StoresView = () => {
 	const [error, setError] = useState(null);
 	const user = JSON.parse(localStorage.getItem('user'))
 	const [savedStores, setSavedStores] = useState([])
-
+	
 	const fetchUserSavedStores = async () => {
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/${user.uid}`, {
