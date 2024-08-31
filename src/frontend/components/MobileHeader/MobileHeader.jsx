@@ -2,18 +2,17 @@ import React from 'react'
 import './MobileHeader.css'
 import arrow_back from '../Assets/Images/arrow_back.png';
 import share from '../Assets/Images/share.png'
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-const MobileHeader = ({ title }) => {
+const MobileHeader = ({ title , link = '/'}) => {
 
-	const navigate = useNavigate();
-	const goBack = () => {
-		navigate(-1);
-	}
+
 	return (
 		<div className='mob_header'>
 			<div className="header-left">
-				<img onClick={() => goBack()} src={arrow_back} alt="" />
+				<Link to={link}>
+					<img src={arrow_back} alt="" />
+				</Link>
 				<h3 className='header-left-title'>{title ? title : "Category"}</h3>
 			</div>
 			<div className="header-right">

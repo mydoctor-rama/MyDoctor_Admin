@@ -16,6 +16,33 @@ const StoresView = () => {
 	const [filteredStore, setFilteredStore] = useState([]);
     const [searchStore, setSearchStore] = useState("");
 	const [error, setError] = useState(null);
+	const user = JSON.parse(localStorage.getItem('user'))
+	const [savedStores, setSavedStores] = useState([])
+
+	const fetchUserSavedStores = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/${user.uid}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				let stores = result.data;
+				setSavedStores(stores)
+			} else {
+				setSavedStores([]);
+			}
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+			setError('Failed to load stores. Please try again later.');
+		}
+	}
 
 	const fetchStores = async (uid) => {
 		try {
@@ -47,6 +74,7 @@ const StoresView = () => {
 
 	useEffect(() => {
 		fetchStores(id);
+		fetchUserSavedStores()
 	}, [id]);
 
 	
@@ -79,21 +107,21 @@ const StoresView = () => {
 					</div>
 					<div className='sub-category'>
 						{filteredStore.slice(0, 3).map((store, i) => (
-							<StoreViewCard store={store} key={i} />
+							<StoreViewCard store={store} key={i} saved={savedStores}/>
 						))}
 						<EnquiryCard />
 						{filteredStore.slice(3).map((store, i) => (
-							<StoreViewCard store={store} key={i + 3} />
+							<StoreViewCard store={store} key={i + 3} saved={savedStores}/>
 						))}
 					</div>
 					{/* Modify sub-category for desktop screen layout */}
 					<div className='sub-category-desktop-only'>
 						<div className='card1-container'>
 							{filteredStore.slice(0, 3).map((store, i) => (
-								<StoreViewCard store={store} key={i} />
+								<StoreViewCard store={store} key={i} saved={savedStores}/>
 							))}
 							{filteredStore.slice(3).map((store, i) => (
-								<StoreViewCard store={store} key={i + 3} />
+								<StoreViewCard store={store} key={i + 3} saved={savedStores}/>
 							))}
 						</div>
 						<div className='enquiry-card-container'>
