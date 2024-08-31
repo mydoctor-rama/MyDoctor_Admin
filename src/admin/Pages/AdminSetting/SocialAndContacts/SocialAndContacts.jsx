@@ -5,7 +5,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 
-function AboutUsForm() {
+function SocialAndContacts() {
 
   const inputRef1 = useRef(null);
   const inputRef2 = useRef(null);
@@ -127,4 +127,4 @@ function AboutUsForm() {
   );
 }
 
-export default AboutUsForm;
+export default SocialAndContacts;
