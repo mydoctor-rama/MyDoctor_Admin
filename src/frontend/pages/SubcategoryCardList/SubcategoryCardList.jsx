@@ -15,6 +15,8 @@ const SubcategoryCardList = () => {
     const [categoryBanner, setCategoryBanner] = useState([]);
     const [loadingCategories, setLoadingCategories] = useState(true);
     const [loadingBanner, setLoadingBanner] = useState(true);
+    const [filteredSubCategories, setFilteredSubCategories] = useState([]);
+    const [searchSubCategory, setSearchSubCategory] = useState("");
     const { id } = useParams();
 
     const fetchCategories = async (uid) => {
@@ -30,6 +32,7 @@ const SubcategoryCardList = () => {
 
             const result = await response.json();
             setAllCategoryList(result.data);
+            setFilteredSubCategories(result.data);
         } catch (error) {
             console.error('Fetching categories failed', error);
         } finally {
@@ -62,6 +65,14 @@ const SubcategoryCardList = () => {
         fetchCategoryById(id);
     }, [id]);
 
+    
+    // filter search category name from category list
+    useEffect(() => {
+        const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchSubCategory.toLowerCase()));
+        setFilteredSubCategories(filterCat);
+    }, [searchSubCategory, allCategoryList]);
+
+
     return (
         <>
             <MobileHeader title="Category Detail" />
@@ -93,14 +104,15 @@ const SubcategoryCardList = () => {
                         )}
                     </Carousel>
                 )}
-                <SearchBar />
+                <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
+
                 <div className={`sub-category ${loadingCategories ? 'loadingCat' : ''}`}>
                     {loadingCategories ? (
                         <div className='spinner-container'>
                             <Spinner animation="border" />
                         </div>
-                    ) : allCategoryList.length > 0 ? (
-                        allCategoryList.map((category, index) => (
+                    ) : filteredSubCategories.length > 0 ? (
+                        filteredSubCategories.map((category, index) => (
                             <SubCatCard category={category} key={index} />
                         ))
                     ) : (

@@ -22,6 +22,8 @@ function Home() {
     const [heroBannerList, setHeroBannerList] = useState([]);
     const [loadingBanners, setLoadingBanners] = useState(true);
     const [loadingCategories, setLoadingCategories] = useState(true);
+    const [filteredCategories, setFilteredCategories] = useState([]);
+    const [searchCategory, setSearchCategory] = useState("");
 
     const fetchBanners = async () => {
         try {
@@ -63,6 +65,7 @@ function Home() {
 
             const result = await response.json();
             setAllCategoryList(result.data);
+            setFilteredCategories(result.data);
         } catch (error) {
             console.error('Fetching categories failed', error);
         } finally {
@@ -75,20 +78,26 @@ function Home() {
         fetchCategories();
     }, []);
 
+    // filter search category name from category list
+    useEffect(() => {
+        const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchCategory.toLowerCase()));
+        setFilteredCategories(filterCat);
+    }, [searchCategory, allCategoryList]);
+
     return (
         <div className='homeCon'>
             <Navbar />
             <HomeMobHeader />
             <HomeBannerHero bannerData={heroBannerList} />
-            <SearchBar />
+            <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
 
             {loadingCategories ? (
                 <div className="spinnerCon">
                     <Spinner animation="border" />
                 </div>
             ) : (
-                allCategoryList.length > 0 ? (
-                    <HomeSomeCategory category={allCategoryList} />
+                filteredCategories.length > 0 ? (
+                    <HomeSomeCategory category={filteredCategories} />
                 ) : (
                     <p>No categories found.</p>
                 )

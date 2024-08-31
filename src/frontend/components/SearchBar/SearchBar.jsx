@@ -4,11 +4,13 @@ import './SearchBar.css'
 import './mediaQuery.css'
 
 
-const SearchBar = () => {
+const SearchBar = ({searchItem,setSearchItem}) => {
+
+
   return (
     <div className='search-bar'>
-        <img src={search_icon} alt="" />
-        <input type="text"  placeholder='Search here..'/>
+        <img src={search_icon} alt="search_icon"/>
+      <input type="text" placeholder='Search here..' value={searchItem} onChange={(e) => setSearchItem(e.target.value)}/> 
     </div>
   )
 }

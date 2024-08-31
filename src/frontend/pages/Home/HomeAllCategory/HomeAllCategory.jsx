@@ -9,6 +9,8 @@ import { config } from '../../../../config.js';
 const HomeAllCategory = () => {
     let [allCategoryList, setAllCategoryList] = useState([]);
     let [loading, setLoading] = useState(true);
+    const [filterCategories, setFilterCategories] = useState([]);
+    const [searchCategory, setSearchCategory] = useState('');
 
     const fetchCategories = async () => {
         try {
@@ -25,6 +27,7 @@ const HomeAllCategory = () => {
 
             const result = await response.json();
             setAllCategoryList(result.data);
+            setFilterCategories(result.data);
         } catch (error) {
             console.error('Fetching categories failed', error);
         } finally {
@@ -36,17 +39,23 @@ const HomeAllCategory = () => {
         fetchCategories();
     }, []);
 
+    // filter search category name from category list
+    useEffect(() => {
+        const filter = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchCategory.toLowerCase()));
+        setFilterCategories(filter);
+    }, [searchCategory, allCategoryList]);
+
     return (
         <div className="category-container" style={{ marginTop: '45px' }}>
             <MobileHeader title={'Categories'} />
-            <SearchBar />
+            <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
             {loading ? (
                 <div className="spinnerCon">
                     <Spinner animation="border" />
                 </div>
-            ) : allCategoryList.length > 0 ? (
+            ) : filterCategories.length > 0 ? (
                 <div className="category-section">
-                    {allCategoryList.map((category, index) => (
+                    {filterCategories.map((category, index) => (
                         <CategoryRoundCard key={index} category={category} />
                     ))}
                 </div>

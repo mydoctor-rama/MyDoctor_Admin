@@ -13,6 +13,8 @@ const StoresView = () => {
 	const { id } = useParams();
 	const [storeList, setStoreList] = useState([]);
 	const [loadingStores, setLoadingStores] = useState(true);
+	const [filteredStore, setFilteredStore] = useState([]);
+    const [searchStore, setSearchStore] = useState("");
 	const [error, setError] = useState(null);
 
 	const fetchStores = async (uid) => {
@@ -31,6 +33,7 @@ const StoresView = () => {
 			if (result.status) {
 				let stores = result.data;
 				setStoreList(stores);
+				setFilteredStore(result.data);
 			} else {
 				setStoreList([]);
 			}
@@ -45,6 +48,14 @@ const StoresView = () => {
 	useEffect(() => {
 		fetchStores(id);
 	}, [id]);
+
+	
+    // filter search category name from category list
+    useEffect(() => {
+        const filterCat = storeList.filter(cat => cat.name.toLowerCase().includes(searchStore.toLowerCase()));
+        setFilteredStore(filterCat);
+    }, [searchStore, storeList]);
+
 
 	return (
 		<>
@@ -64,24 +75,24 @@ const StoresView = () => {
 			) : (
 				<>
 					<div className='search'>
-						<SearchBar />
+					<SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
 					</div>
 					<div className='sub-category'>
-						{storeList.slice(0, 3).map((store, i) => (
+						{filteredStore.slice(0, 3).map((store, i) => (
 							<StoreViewCard store={store} key={i} />
 						))}
 						<EnquiryCard />
-						{storeList.slice(3).map((store, i) => (
+						{filteredStore.slice(3).map((store, i) => (
 							<StoreViewCard store={store} key={i + 3} />
 						))}
 					</div>
 					{/* Modify sub-category for desktop screen layout */}
 					<div className='sub-category-desktop-only'>
 						<div className='card1-container'>
-							{storeList.slice(0, 3).map((store, i) => (
+							{filteredStore.slice(0, 3).map((store, i) => (
 								<StoreViewCard store={store} key={i} />
 							))}
-							{storeList.slice(3).map((store, i) => (
+							{filteredStore.slice(3).map((store, i) => (
 								<StoreViewCard store={store} key={i + 3} />
 							))}
 						</div>
