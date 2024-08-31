@@ -7,7 +7,8 @@ import order from '../Assets/Images/order.png'
 import profile from '../Assets/Images/profile.png'
 import brand_logo from '../Assets/Images/brand_logo.png'
 import profile_img from '../Assets/Images/profile_img.png'
-
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 function Navbar() {
@@ -43,13 +44,13 @@ function Navbar() {
 						<ul className="nav__list">
 							<li className="nav__item">
 								<NavLink to="/" className="nav__link">
-									<img src={home} className="nav_logo" alt='nav_logo'/>
+									<img src={home} className="nav_logo" alt='nav_logo' />
 									<span>Home</span>
 								</NavLink>
 							</li>
 							<li className="nav__item">
 								<NavLink to="/notifications" className="nav__link">
-									<img src={notification} className="nav_logo"  alt='nav_logo'/>
+									<img src={notification} className="nav_logo" alt='nav_logo' />
 									<div className='Notification'>
 										<span>Notification</span>
 									</div>
@@ -86,13 +87,13 @@ function Navbar() {
 						<ul className="nav__list">
 							<li className="nav__item">
 								<NavLink to="/" className="nav__link">
-									<img src={home} className="nav_logo home_logo" alt='nav_logo'/>
+									<img src={home} className="nav_logo home_logo" alt='nav_logo' />
 									<span>Home</span>
 								</NavLink>
 							</li>
 							<li className="nav__item">
 								<NavLink to="/notifications" className="nav__link">
-									<img src={notification} className="nav_logo notification_logo"  alt='nav_logo'/>
+									<img src={notification} className="nav_logo notification_logo" alt='nav_logo' />
 									<div className='Notification'>
 										<span>Notification</span>
 									</div>
@@ -100,14 +101,14 @@ function Navbar() {
 							</li>
 							<li className="nav__item">
 								<NavLink to="/order/history" className="nav__link">
-									<img src={ order} className="nav_logo"  alt='nav_logo'/>
+									<img src={order} className="nav_logo" alt='nav_logo' />
 									<span className="mob_only">My Orders</span>
 								</NavLink>
 							</li>
 
 							<li className="nav__item">
 								<NavLink to="/profile" className="nav__link">
-									<img src={profile} className="nav_logo"  alt='nav_logo'/>
+									<img src={profile} className="nav_logo" alt='nav_logo' />
 									<span className="mob_only">My Profile</span>
 								</NavLink>
 							</li>

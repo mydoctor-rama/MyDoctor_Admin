@@ -397,6 +397,19 @@ function StoreList() {
 				}
 			},
 			{
+				accessorKey: 'uid',
+				header: 'Comments',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/comments/${cell.row.original.uid}`}>
+								View
+							</Link>
+						</>
+					);
+				}
+			},
+			{
 				accessorKey: 'created_at',
 				header: 'Created On',
 			},

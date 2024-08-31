@@ -63,6 +63,8 @@ const ProductImages = lazy(() => import('./admin/Pages/StoreProducts/ProductImag
 const AddProductImage = lazy(() => import('./admin/Pages/StoreProducts/AddProductImage/AddProductImage'))
 const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
+const StoreComments = lazy(()=> import('./admin/Pages/StoreComments/StoreComments'))
+
 
 function App() {
 	useEffect(() => {
@@ -267,6 +269,10 @@ function App() {
 				{
 					path: '/admin/banner/image/add/:uid',
 					element: <AddBannerIamge />,
+				},
+				{
+					path: '/admin/store/comments/:uid',
+					element: <StoreComments />
 				},
 				{
 					path: '/admin/banner/image/update/:uid/',

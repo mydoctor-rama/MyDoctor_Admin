@@ -112,3 +112,11 @@
     padding-bottom: 10px;
     border-bottom: 1px solid gray;
 }
+
+.cross_con{
+    text-align: end;
+    margin-bottom: 20px;
+    color: red;
+    font-size: 20px;
+    font-weight: 700;
+}

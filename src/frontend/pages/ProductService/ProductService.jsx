@@ -23,33 +23,43 @@ const ProductService = () => {
     const [error, setError] = useState(null);
     const [store, setStore] = useState()
     const [showComments, setShowComments] = useState(false)
+    const [commentList, setCommentList] = useState([])
+    const [avgRating, setAvgRating] = useState(0)
+    const [commentCount, setCommentCount] = useState(0)
+    const handleToggleComments = () => {
+        setShowComments(prevState => !prevState);
+    };
 
-    const cmts = [
-        {
-            "name": "John Doe",
-            "date": "30 Aug 2024",
-            "rating": Math.floor(Math.random() * 6),
-            "text": "Fantastic store! The product quality is top-notch, and the staff is incredibly friendly and helpful. I highly recommend shopping here."
-        },
-        {
-            "name": "John Doe",
-            "date": "30 Aug 2024",
-            "rating": Math.floor(Math.random() * 6),
-            "text": "Fantastic store! The product quality is top-notch, and the staff is incredibly friendly and helpful. I highly recommend shopping here."
-        },
-        {
-            "name": "John Doe",
-            "date": "30 Aug 2024",
-            "rating": Math.floor(Math.random() * 6),
-            "text": "Fantastic store! The product quality is top-notch, and the staff is incredibly friendly and helpful. I highly recommend shopping here."
-        },
-        {
-            "name": "John Doe",
-            "date": "30 Aug 2024",
-            "rating": Math.floor(Math.random() * 6),
-            "text": "Fantastic store! The product quality is top-notch, and the staff is incredibly friendly and helpful. I highly recommend shopping here."
+    const getStoresComments = async (id) => {
+
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/comments/${id}?status=1`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            let commentList = result.data
+            const totalRatings = commentList.reduce((sum, comment) => sum + comment.rating, 0);
+            const averageRating = (totalRatings / commentList.length).toFixed(1);
+            setCommentCount(commentList.length)
+            setAvgRating(averageRating)
+            setCommentList(commentList)
+        } catch (error) {
+            console.error('Fetching banners failed', error);
         }
-    ]
+    };
+
+    useEffect(() => {
+        getStoresComments(id)
+    }, [id])
+
 
     const fetchStore = async (uid) => {
         try {
@@ -130,7 +140,7 @@ const ProductService = () => {
                     </div>
                 </div>
                 <div className="product-service-lists">
-                    <div className="review"  onClick={() => setShowComments(!showComments)}>
+                    <div className="review" onClick={() => setShowComments(!showComments)}>
                         <div className="text">Your Feedback Matters</div>
                         <div className="stars" >
                             <FaStar className='star-icon' />
@@ -140,8 +150,8 @@ const ProductService = () => {
                             <FaStar className='star-icon' />
                         </div>
                         <div className="store-rating">
-                            <span className="rating-score">4.9 <FaStar /></span>
-                            <span className="rating-comments">6 Comments</span>
+                            <span className="rating-score">{avgRating} <FaStar /></span>
+                            <span className="rating-comments">{commentCount} reviews</span>
                         </div>
                     </div>
 
@@ -163,7 +173,7 @@ const ProductService = () => {
                             )) : null
                         }
                     </div>
-                    <div className="review" style={{ position: 'sticky' }} key={4}>
+                    <div className="review" style={{ position: 'sticky' }} key={4} onClick={() => setShowComments(!showComments)}>
                         <div className="text">Your Feedback Matters</div>
                         <div className="stars">
                             <FaStar className='star-icon' />
@@ -173,14 +183,14 @@ const ProductService = () => {
                             <FaStar className='star-icon' />
                         </div>
                         <div className="store-rating">
-                            <span className="rating-score">4.9 <FaStar /></span>
-                            <span className="rating-comments">6 Comments</span>
+                            <span className="rating-score">{avgRating} <FaStar /></span>
+                            <span className="rating-comments">{commentCount} reviews</span>
                         </div>
                     </div>
 
                 </div>
             </div>
-            <Comments isShown={showComments} comments={cmts}/>
+            <Comments rating={avgRating} isShown={showComments} comments={commentList} onClose={handleToggleComments} />
         </>
     );
 };
