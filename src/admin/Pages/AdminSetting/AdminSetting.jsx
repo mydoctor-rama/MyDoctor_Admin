@@ -1,14 +1,16 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import AccountForm from './AdminAccount/AccountForm';
 import SocialAndContacts from './SocialAndContacts/SocialAndContacts';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import AboutUsAndSEO from './AboutUsAndSEO/AboutUsAndSEO';
+import { config } from '../../../config';
 
 function AdminSetting() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [activeTab, setActiveTab] = useState('account_setting');
+    const [userData, setUserData] = useState(null)
 
     const handleTabClick = (tab) => {
         setActiveTab(tab);
@@ -31,6 +33,40 @@ function AdminSetting() {
     const inactiveTabStyle = {
         ...tabStyle,
     };
+
+    let uid = '8bf0589fef541a20'
+
+    const fetchAdmin = async (uid) => {
+		try {
+			
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${uid}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setUserData(result.data)
+			} else {
+				console.log('internal server error')
+			}
+
+		} catch (error) {
+			console.error('Error update data:', error);
+		}
+	}
+
+    useEffect(()=>{
+        fetchAdmin(uid)
+    },[uid])
+
 
     return (
         <>
@@ -56,7 +92,7 @@ function AdminSetting() {
                                         </div>
                                         {/*main-content-wrap */}
 
-                                        {activeTab === 'account_setting' && <AccountForm />}
+                                        {activeTab === 'account_setting' && <AccountForm user={userData}/>}
                                         {activeTab === 'contacts_&_social_media' && <SocialAndContacts />}
                                         {activeTab === 'about_us' && <AboutUsAndSEO />}
                                     </div>
