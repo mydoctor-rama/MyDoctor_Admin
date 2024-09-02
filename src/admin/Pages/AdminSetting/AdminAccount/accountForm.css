@@ -51,3 +51,24 @@
 .from_btn{
     width: 20% !important;
 }
+
+/* About us & seo */
+.address-title{
+    max-width: 140px !important;
+}
+
+.address-input{
+    width: 97% !important;
+}
+
+.keyword-wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    width: 925px;
+}
+
+.keywords-title{
+    max-width: 140px !important;
+}
