@@ -4,3 +4,7 @@
 .dropdown-menu li{
     cursor: pointer;
 }
+.userImage{
+    height: 100%;
+    object-fit: cover;
+}

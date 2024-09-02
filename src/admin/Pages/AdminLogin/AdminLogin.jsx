@@ -21,29 +21,29 @@ const Login = () => {
 	const handleSubmit = async (e) => {
 		e.preventDefault()
 		try {
-			// const response = await fetch(`${url.dev.backEnd}api/user/log-in`, {
-			// 	method: "POST",
-			// 	headers: {
-			// 		"Content-Type": "application/json",
-			// 	},
-			// 	body: JSON.stringify({
-			// 		"email": userData.email,
-			// 		"password": userData.password
-			// 	})
-			// })
-			// const json = await response.json()
-			// console.log(userData)
+			const response = await fetch(`${config.backEndBaseUrl}api/user/log-in`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					"email": userData.email,
+					"password": userData.password,
+					"type": 'admin'
+				})
+			})
+			const json = await response.json()
+			
 
 
-
-			let json = { success: false }
-			if (userData.email == 'admin@gmail.com' && userData.password == '123456') {
-				json = { success: true, userId: '1', authToken: 'qwerty' }
-			}
-			if (json.success) {
-				localStorage.setItem('adminAuthToken', json.authToken);
-				localStorage.setItem('adminUserId', json.userId);
-				console.log('Login successful:', config); // Debug log
+			// let json = { success: false }
+			// if (userData.email == 'admin@gmail.com' && userData.password == '123456') {
+			// 	json = { success: true, userId: '1', authToken: 'qwerty' }
+			// }
+			if (json.status) {
+				localStorage.setItem('adminAuthToken', json.data.token);
+				localStorage.setItem('adminUserId', json.data.user.uid);
+				//console.log('Login successful:', config); // Debug log
 				//navigate('/')
 				window.location.href = '/admin';
 			} else {

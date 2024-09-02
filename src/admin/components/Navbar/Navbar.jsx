@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { config } from '../../../config';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
@@ -7,28 +7,65 @@ import './Navbar.css'
 
 function Header() {
 	const navigate = useNavigate();
-    const { frontEndBaseUrl } = config;
-    const { toggle, isSidebar } = useContext(AdminSidebarContext);
-    const handleLogout = () => {
-        localStorage.removeItem('adminUserId')
-        localStorage.removeItem('adminAuthToken')
-        window.location.href = '/admin';
-    }
+	const [userData, setUserData] = useState(null)
+	const { frontEndBaseUrl } = config;
+	const { toggle, isSidebar } = useContext(AdminSidebarContext);
+	const [logo, setLogo] = useState('')
+	const [userImage, setUserImage] = useState('')
+	const handleLogout = () => {
+		localStorage.removeItem('adminUserId')
+		localStorage.removeItem('adminAuthToken')
+		window.location.href = '/admin';
+	}
+
+	let uid = localStorage.getItem('adminUserId')
+	const fetchAdmin = async (uid) => {
+		try {
+
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${uid}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setUserData(result.data)
+				setLogo(result.data.seoDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoDetails.logo || '')
+				setUserImage(result.data.profile_image == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.profile_image || '')
+			} else {
+				console.log('internal server error')
+			}
+
+		} catch (error) {
+			console.error('Error update data:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchAdmin(uid)
+	}, [uid])
 
 
-    return (
-        <>
-            {/* header-dashboard */}
-            <div className="header-dashboard" style={{width: isSidebar ? 'calc(100% - 280px)' : '100%'}}>
-                <div className="wrap">
-                    <div className="header-left">
-                        <Link to="/admin/home" style={{display: isSidebar ? 'none' : 'block'}}>
-                            <img className="" id="logo_header_mobile" alt="logo_header" src={`${frontEndBaseUrl}adminAssets/images/logo.png`}  />
-                        </Link>
-                        <div className="button-show-hide" style={{display: isSidebar ? 'none' : 'block'}} onClick={toggle}>
-                            <i className="icon-menu-left"></i>
-                        </div>
-                        {/* <form className="form-search flex-grow">
+	return (
+		<>
+			{/* header-dashboard */}
+			<div className="header-dashboard" style={{ width: isSidebar ? 'calc(100% - 280px)' : '100%' }}>
+				<div className="wrap">
+					<div className="header-left">
+						<Link to="/admin/home" style={{ display: isSidebar ? 'none' : 'block' }}>
+							<img className="" id="logo_header_mobile" alt="logo_header" src={`${logo}`} />
+						</Link>
+						<div className="button-show-hide" style={{ display: isSidebar ? 'none' : 'block' }} onClick={toggle}>
+							<i className="icon-menu-left"></i>
+						</div>
+						{/* <form className="form-search flex-grow">
                             <fieldset className="name">
                                 <input type="text" placeholder="Search here..." className="show-search" name="name" tabIndex="2" value="" aria-required="true" required="" />
                             </fieldset>
@@ -147,9 +184,9 @@ function Header() {
                                 </ul>
                             </div>
                         </form> */}
-                    </div>
-                    <div className="header-grid">
-                        {/* <div className="header-item country">
+					</div>
+					<div className="header-grid">
+						{/* <div className="header-item country">
                             <select className="image-select no-text">
                                 <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/3.png`}>IND</option>
                                 <option data-thumbnail={`${frontEndBaseUrl}adminAssets/images/country/1.png`}>ENG</option>
@@ -236,29 +273,29 @@ function Header() {
                             </div>
                         </div> */}
 
-                        <div className="popup-wrap user type-header">
-                            <div className="dropdown">
-                                <button className="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <span className="header-user wg-user">
-                                        <span className="image">
-                                            <img src={`${frontEndBaseUrl}adminAssets/images/avatar/user-1.png`} alt="avatar_img" />
-                                        </span>
-                                        <span className="flex flex-column">
-                                            <span className="body-title mb-2">Quantum Brize</span>
-                                            <span className="text-tiny">Admin</span>
-                                        </span>
-                                    </span>
-                                </button>
-                                <ul className="dropdown-menu dropdown-menu-end has-content" aria-labelledby="dropdownMenuButton3" >
-                                    <li>
-                                        <Link to="setting" className="user-item">
-                                            <div className="icon">
-                                                <i className="icon-user"></i>
-                                            </div>
-                                            <div className="body-title-2">Setting</div>
-                                        </Link>
-                                    </li>
-                                    {/* <li>
+						<div className="popup-wrap user type-header">
+							<div className="dropdown">
+								<button className="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton3" data-bs-toggle="dropdown" aria-expanded="false">
+									<span className="header-user wg-user">
+										<span className="image">
+											<img src={`${userImage}`} class="userImage" alt="avatar_img" />
+										</span>
+										<span className="flex flex-column">
+											<span className="body-title mb-2">Quantum Brize</span>
+											<span className="text-tiny">Admin</span>
+										</span>
+									</span>
+								</button>
+								<ul className="dropdown-menu dropdown-menu-end has-content" aria-labelledby="dropdownMenuButton3" >
+									<li>
+										<Link to="setting" className="user-item">
+											<div className="icon">
+												<i className="icon-user"></i>
+											</div>
+											<div className="body-title-2">Setting</div>
+										</Link>
+									</li>
+									{/* <li>
                                         <Link to="setting.html" className="user-item">
                                             <div className="icon">
                                                 <i className="icon-settings"></i>
@@ -274,24 +311,24 @@ function Header() {
                                             <div className="body-title-2">Support</div>
                                         </Link>
                                     </li> */}
-                                    <li>
-                                        <Link to="" className="user-item" onClick={()=>handleLogout()}>
-                                            <div className="icon">
-                                                <i className="icon-log-out"></i>
-                                            </div>
-                                            <div className="body-title-2">Log out</div>
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
+									<li>
+										<Link to="" className="user-item" onClick={() => handleLogout()}>
+											<div className="icon">
+												<i className="icon-log-out"></i>
+											</div>
+											<div className="body-title-2">Log out</div>
+										</Link>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-        </>
-    )
+
+		</>
+	)
 }
 
 export default Header

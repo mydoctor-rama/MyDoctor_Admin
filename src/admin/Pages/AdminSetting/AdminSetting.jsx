@@ -34,7 +34,7 @@ function AdminSetting() {
         ...tabStyle,
     };
 
-    let uid = '8bf0589fef541a20'
+    let uid = localStorage.getItem('adminUserId')
 
     const fetchAdmin = async (uid) => {
 		try {
@@ -93,8 +93,8 @@ function AdminSetting() {
                                         {/*main-content-wrap */}
 
                                         {activeTab === 'account_setting' && <AccountForm user={userData}/>}
-                                        {activeTab === 'contacts_&_social_media' && <SocialAndContacts />}
-                                        {activeTab === 'about_us' && <AboutUsAndSEO />}
+                                        {activeTab === 'contacts_&_social_media' && <SocialAndContacts user={userData}/>}
+                                        {activeTab === 'about_us' && <AboutUsAndSEO user={userData}/>}
                                     </div>
                                     {/*/main-content-wrap */}
                                 </div>

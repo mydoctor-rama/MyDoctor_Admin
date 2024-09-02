@@ -30,7 +30,8 @@ const Login = () => {
 				},
 				body: JSON.stringify({
 					"email": userData.email,
-					"password": userData.password
+					"password": userData.password,
+					"type": 'user'
 				})
 			})
 			const json = await response.json()
