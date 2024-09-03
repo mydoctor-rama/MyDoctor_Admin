@@ -28,6 +28,8 @@ function ProductImages() {
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const { uid } = useParams();
+    const [productName, setProductName] = useState('')
+    const [productStoreUid, setProducStoretUid] = useState('')
 
     const handleDateChange = (newStartDate, newEndDate) => {
         // console.log(newStartDate, newEndDate);
@@ -55,6 +57,39 @@ function ProductImages() {
         setEndDate(null)
         getProducts(selectedOption.value);
     }
+
+    const fetchProduct = async (uid) => {
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/product/${uid}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			
+            
+
+			if(result.status){
+                setProductName(result.data.name)
+                setProducStoretUid(result.data.store_id)
+
+            }
+		} catch (error) {
+			console.error('Fetching banners failed', error);
+		}
+    }   
+
+    useEffect(()=>{
+        fetchProduct(uid);
+    },[uid])
+
 
     const handleDelete = (uid) => {
         confirmAlert({
@@ -361,7 +396,7 @@ function ProductImages() {
                                         <div className="main-content-wrap">
                                             <div className="flex items-center flex-wrap gap20 mb-27">
                                                 <h3>
-                                                    <span style={{ marginRight: 40 }}>All Images Count : <b>{productCount}</b></span>
+                                                    <span style={{ marginRight: 40 }}><Link to={`/admin/store/products/${productStoreUid}`} style={{color: 'blue', cursor: 'pointer'}}>{productName}</Link> Images Count : <b>{productCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                                                     <Link to={`/admin/store/product/image/add/${uid}`}>

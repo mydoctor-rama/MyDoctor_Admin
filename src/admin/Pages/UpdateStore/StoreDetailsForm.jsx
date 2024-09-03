@@ -171,11 +171,17 @@ function StoreDetailsForm() {
                 SetIsVerified(store.is_verified)
                 setAmountPaid(store.amount_paid)
                 const originalDate = store.valid_till;
-                const dateObject = new Date(originalDate);
-                const day = String(dateObject.getDate()).padStart(2, '0');
-                const month = String(dateObject.getMonth() + 1).padStart(2, '0');
-                const year = dateObject.getFullYear();
-                const formattedDate = `${year}-${month}-${day}`;
+
+                let formattedDate;
+                if (originalDate === null) {
+                    formattedDate = '0000-00-00'; // Preserve the original value
+                } else {
+                    const dateObject = new Date(originalDate);
+                    const day = String(dateObject.getDate()).padStart(2, '0');
+                    const month = String(dateObject.getMonth() + 1).padStart(2, '0');
+                    const year = dateObject.getFullYear();
+                    formattedDate = `${year}-${month}-${day}`;
+                }
                 setValidityDate(formattedDate);
 
                 if (store.address) {
@@ -353,12 +359,6 @@ function StoreDetailsForm() {
             });
             setIsLoading(false);
             return;
-        } else if (!timeValidate.valid) {
-            toast.error(timeValidate.message, {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
         } else {
             const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
             const storeData = {
@@ -369,7 +369,7 @@ function StoreDetailsForm() {
                 storeArea: storeArea,
                 storeNearBy: storeNearBy,
                 storePin: storePin,
-                storeTiming: filteredTime,
+                storeTiming: filteredTime && filteredTime.length > 0 ? filteredTime : undefined,
                 storeShortDesc: storeShortDesc,
                 storeLongDesc: storeLongDesc,
                 selectedSubCategories: selectedSubCategories,
@@ -377,7 +377,7 @@ function StoreDetailsForm() {
                 validityDate: validityDate + ' 00:00:00',
                 amountPaid: amountPaid
             };
-            console.log(storeData)
+            // console.log(storeData)
             try {
 
                 const response = await fetch(`${config.backEndBaseUrl}api/store/update/${uid}`, {
@@ -629,21 +629,23 @@ function StoreDetailsForm() {
                                     <div key={index} className='days_con' >
                                         <span className='days' >{timing.day}</span>
                                         <div className='days_inp'>
-                                            <input
-                                                type="time"
-                                                value={timing.fromTime}
-                                                onChange={(e) =>
-                                                    handleStoreTimingChange(index, 'fromTime', e.target.value)
-                                                }
-                                            />
-                                            <div className='days_to'>to</div>
-                                            <input
-                                                type="time"
-                                                value={timing.toTime}
-                                                onChange={(e) =>
-                                                    handleStoreTimingChange(index, 'toTime', e.target.value)
-                                                }
-                                            />
+                                            <div className='days_con_bx'>
+                                                <input
+                                                    type="time"
+                                                    value={timing.fromTime}
+                                                    onChange={(e) =>
+                                                        handleStoreTimingChange(index, 'fromTime', e.target.value)
+                                                    }
+                                                />
+                                                <div className='days_to'>to</div>
+                                                <input
+                                                    type="time"
+                                                    value={timing.toTime}
+                                                    onChange={(e) =>
+                                                        handleStoreTimingChange(index, 'toTime', e.target.value)
+                                                    }
+                                                />
+                                            </div>
                                             <label className="switch">
                                                 <input type="checkbox" checked={timing.isEnabled} onChange={() => handleFieldToggle(setStoreTiming, storeTiming, index)} />
                                                 <span className="slider round"></span>

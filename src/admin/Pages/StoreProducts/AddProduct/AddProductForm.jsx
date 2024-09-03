@@ -28,8 +28,8 @@ function AddProductForm() {
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
     const [isActive, setIsActive] = useState(0);
-    const [stockStatus, setStockStatus] = useState('inStock');
-    const [cartAction, setCartAction] = useState('addToCart');
+    const [stockStatus, setStockStatus] = useState('');
+    const [cartAction, setCartAction] = useState('');
     const [isLoading, setIsLoading] = useState(false)
 
     const [taxAmount, setTaxAmount] = useState(0);
@@ -177,8 +177,8 @@ function AddProductForm() {
         setKeywordList([])
         setSelectedKeyword([])
         setIsActive(0)
-        setStockStatus('inStock')
-        setCartAction('addToCart')
+        setStockStatus('')
+        setCartAction('')
         getKeywords()
     }
 
@@ -270,10 +270,10 @@ function AddProductForm() {
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e) => setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Select Product & Service Category: </div>
+                        <div className="body-title">Select Category: </div>
                         <div className="custom-select-container" ref={KeywordsMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenKeywordList(!isOpenKeywordList)}>
-                                <span>Select Product & Service Category ⮟</span>
+                                <span>Select  Category ⮟</span>
                             </div>
                             {isOpenKeywordList && (
                                 <div className="custom-dropdown-menu">
@@ -424,7 +424,7 @@ function AddProductForm() {
                                     id="inStock"
                                     value="inStock"
                                     checked={stockStatus === 'inStock'}
-                                    onChange={(e) => setStockStatus(e.target.value)}
+                                    onClick={(e) => setStockStatus(e.target.value ? 'inStock' : '' )}
                                 />
                                 <label htmlFor="inStock">
                                     <span className="body-title-2">In Stock</span>
@@ -437,7 +437,7 @@ function AddProductForm() {
                                     id="outOfStock"
                                     value="outOfStock"
                                     checked={stockStatus === 'outOfStock'}
-                                    onChange={(e) => setStockStatus(e.target.value)}
+                                    onClick={(e) => setStockStatus(e.target.value ? 'outOfStock' : '' )}
                                 />
                                 <label htmlFor="outOfStock">
                                     <span className="body-title-2">Out of Stock</span>
@@ -456,7 +456,7 @@ function AddProductForm() {
                                     id="addToCart"
                                     value="addToCart"
                                     checked={cartAction === 'addToCart'}
-                                    onChange={(e) => setCartAction(e.target.value)}
+                                    onClick={(e) => setCartAction(e.target.checked ? 'addToCart' : '')}
                                 />
                                 <label htmlFor="addToCart">
                                     <span className="body-title-2">Add To Cart</span>
@@ -469,7 +469,7 @@ function AddProductForm() {
                                     id="orderNow"
                                     value="orderNow"
                                     checked={cartAction === 'orderNow'}
-                                    onChange={(e) => setCartAction(e.target.value)}
+                                    onClick={(e) => setCartAction(e.target.checked ? 'orderNow' : '')}
                                 />
                                 <label htmlFor="orderNow">
                                     <span className="body-title-2">Order Now</span>
@@ -482,7 +482,7 @@ function AddProductForm() {
                                     id="bookNow"
                                     value="bookNow"
                                     checked={cartAction === 'bookNow'}
-                                    onChange={(e) => setCartAction(e.target.value)}
+                                    onClick={(e) => setCartAction(e.target.checked ? 'bookNow' : '')}
                                 />
                                 <label htmlFor="bookNow">
                                     <span className="body-title-2">Book Now</span>

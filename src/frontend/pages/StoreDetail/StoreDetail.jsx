@@ -266,6 +266,31 @@ const StoreDetail = () => {
 		)
 	}
 
+	const sequenceOrder = [
+		'phone',       // Call
+		'whatsapp',    // WhatsApp
+		'location',    // Location
+		'upi',         // UPI Pay
+		'website',     // Website
+		'mail',        // Email
+		'youtube',     // YouTube
+		'instagram',   // Instagram
+		'facebook',    // Facebook
+		'twitter',     // X (formerly Twitter)
+		'other'        // Other Links
+	];
+
+	// Sort the details array based on the sequence order
+	const sortedDetails = [...details].sort((a, b) => {
+		const indexA = sequenceOrder.indexOf(a.type);
+		const indexB = sequenceOrder.indexOf(b.type);
+
+		// If type is not found in sequenceOrder, push to the end
+		const finalIndexA = indexA === -1 ? sequenceOrder.length : indexA;
+		const finalIndexB = indexB === -1 ? sequenceOrder.length : indexB;
+
+		return finalIndexA - finalIndexB;
+	});
 
 	return (
 		<div className='store-detail'>
@@ -343,7 +368,7 @@ const StoreDetail = () => {
 
 						<div className="icons-action">
 							{
-								details.map((item, index) => {
+								sortedDetails.map((item, index) => {
 									let link = item.value; // Default link
 									switch (item.type) {
 										case 'phone':

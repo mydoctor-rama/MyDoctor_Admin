@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
@@ -14,7 +14,8 @@ import CoverImages from './CoverImages/CoverImages'
 import BannerImages from './BannerImages/BannerImages';
 import GallaryImages from './GallaryImages/GallaryImages';
 import LogoImage from './LogoImage/LogoImage';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
+import { config } from '../../../config';
 
 function StoreImages() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -23,6 +24,41 @@ function StoreImages() {
     }
     const query = useQuery();
     const defaultTab = parseInt(query.get('tab')) || 0;
+    const {uid} = useParams();
+    const [category, setCategory] = useState(null)
+
+    const fetchCategory = async (uid) => {
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			
+            
+
+			if(result.status){
+                console.log(result.data)
+                setCategory(result.data)
+
+            }
+		} catch (error) {
+			console.error('Fetching banners failed', error);
+		}
+    }   
+
+    useEffect(()=>{
+        fetchCategory(uid);
+    },[uid])
+
 
     return (
         <>
@@ -43,16 +79,16 @@ function StoreImages() {
                                                 <Tab>Logo</Tab>
                                             </TabList>
                                             <TabPanel>
-                                                <CoverImages />
+                                                <CoverImages category={category}/>
                                             </TabPanel>
                                             <TabPanel>
-                                                <BannerImages />
+                                                <BannerImages category={category} />
                                             </TabPanel>
                                             <TabPanel>
-                                                <GallaryImages />
+                                                <GallaryImages category={category}/>
                                             </TabPanel>
                                             <TabPanel>
-                                                <LogoImage />
+                                                <LogoImage category={category}/>
                                             </TabPanel>
                                         </Tabs>
 

@@ -16,7 +16,7 @@ import CustomSelect from '../../../components/CustomSelect/CustomSelect.jsx';
 import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import { useParams } from 'react-router-dom';
 
-function LogoImage() {
+function LogoImage({ category }) {
     const [logoCount, setLogoCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [logoList, setLogoList] = useState([]);
@@ -24,6 +24,14 @@ function LogoImage() {
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const { uid } = useParams();
+    
+    
+    const [categoryName, setcategoryName] = useState('')
+    useEffect(() => {
+        if (category) {
+            setcategoryName(category.name || '');
+        }
+    }, [category]);
 
     const handleDateChange = (newStartDate, newEndDate) => {
         // console.log(newStartDate, newEndDate);
@@ -339,7 +347,7 @@ function LogoImage() {
             <div className="main-content-wrap">
                 <div className="flex items-center flex-wrap gap20 mb-27">
                     <h3>
-                        <span style={{ marginRight: 40 }}>All Logo Image Count : <b>{logoCount}</b></span>
+                        <span style={{ marginRight: 40 }}><Link to={'/admin/store/list'} style={{color: 'blue', cursor: 'pointer'}}>{categoryName}</Link> Logo Image Count : <b>{logoCount}</b></span>
                     </h3>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                         <Link to={`/admin/store/logo/add/${uid}`}>

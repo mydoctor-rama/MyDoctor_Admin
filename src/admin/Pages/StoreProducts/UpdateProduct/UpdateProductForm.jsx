@@ -34,6 +34,7 @@ function UpdateProductForm() {
 
 
     const [taxAmount, setTaxAmount] = useState(0);
+    const [storeId, setStoreId] = useState('');
     // const [taxTitle, setTaxTitle] = useState('');
     const [taxPercent, setTaxPercent] = useState(0);
     const [delAmount, setDelAmount] = useState(0);
@@ -97,6 +98,7 @@ function UpdateProductForm() {
             setSelectedKeyword(product.keywords ? product.keywords : [])
             setTaxPercent(product.gst)
             setStoreShortDesc(product.short_desc)
+            setStoreId(product.store_id)
         }
 
     }
@@ -188,6 +190,7 @@ function UpdateProductForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
+                navigate(`/admin/store/products/${storeId}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);
@@ -293,10 +296,10 @@ function UpdateProductForm() {
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e) => setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Select  Product & Service Category: </div>
+                        <div className="body-title">Select Category: </div>
                         <div className="custom-select-container" ref={KeywordsMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenKeywordList(!isOpenKeywordList)}>
-                                <span>Select Product & Service Category ⮟</span>
+                                <span>Select Category ⮟</span>
                             </div>
                             {isOpenKeywordList && (
                                 <div className="custom-dropdown-menu">

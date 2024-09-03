@@ -15,6 +15,33 @@
     flex-wrap: wrap;
 }
 
+.my-modal-content {
+    width: 100%;
+}
+
+.my-modal-content input {
+    height: 40px !important;
+    width: 40% !important;
+}
+
+.my-modal-content .days_con_bx {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (min-width: 767px) {
+    .my-modal-content .days_con_bx {
+        flex-direction: column;
+    }
+    .my-modal-content input {
+        width: 200px;
+    }
+}
+
+
+
+
 .selectedCats {
     padding: 7px;
     background: white;
@@ -275,7 +302,7 @@
 }
 
 @media (max-width: 720px) {
-    .tab-content{
+    .tab-content {
         display: block;
     }
 }
@@ -284,7 +311,7 @@
 
 
 
-.ck.ck-reset.ck-editor.ck-rounded-corners{
+.ck.ck-reset.ck-editor.ck-rounded-corners {
     width: inherit;
 }
 
@@ -331,11 +358,13 @@ fieldset .custom-selected-item {
 
 
 .store-timing .days {
-    font-size: 25px;
+    font-size: 20px;
 }
-.store-timing{
+
+.store-timing {
     min-width: 200px;
 }
+
 .days_con .days_to {
     font-size: 15px;
     width: 100% !important;
@@ -363,6 +392,6 @@ fieldset .custom-selected-item {
 
 }
 
-.addr_inp{
-    margin-top:10px ;
+.addr_inp {
+    margin-top: 10px;
 }

@@ -192,6 +192,34 @@
     border-radius: 5px;
 }
 
+.my-modal-content {
+    width: 100%;
+}
+
+.my-modal-content input {
+    height: 40px !important;
+    width: 40% !important;
+}
+
+.my-modal-content .days_con_bx {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (min-width: 767px) {
+    .my-modal-content .days_con_bx {
+        flex-direction: column;
+    }
+    .my-modal-content input {
+        width: 200px;
+    }
+}
+
+
+
+
+
 .others-title-field {
     max-width: 250px !important;
 }

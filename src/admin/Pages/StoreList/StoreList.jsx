@@ -29,7 +29,7 @@ function StoreList() {
 	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 	const [searchParams] = useSearchParams();
 	const cid = searchParams.get('cid');
-	const [categoryName , setCategoryName] = useState('All')
+	const [categoryName, setCategoryName] = useState('All')
 
 	const handleDelete = (uid, pos, posId) => {
 		confirmAlert({
@@ -99,7 +99,7 @@ function StoreList() {
 					});
 				}
 			}
-			if(result.categoryData){
+			if (result.categoryData) {
 				setCategoryName(result.categoryData.name)
 			}
 			// console.log(storeList)
@@ -333,11 +333,15 @@ function StoreList() {
 			{
 				accessorKey: 'categories',
 				header: 'Categories',
-				Cell: ({row, cell }) => {
-					const categories = row.original.categories.filter(category => category.type === 'category');
+				Cell: ({ row, cell }) => {
+					const categories = row.original.categories && row.original.categories.length > 0
+						?
+						row.original.categories.filter(category => category.type === 'category')
+						:
+						[];
 					return (
 						<>
-							{categories.map((category, index) => (
+							{categories && categories.length > 0 ? categories.map((category, index) => (
 								<Link
 									key={category.uid}
 									to={`/admin/sub-category/list/${category.uid}`}
@@ -345,7 +349,7 @@ function StoreList() {
 									{category.name}
 									{index < categories.length - 1 && <br />}
 								</Link>
-							))}
+							)) : ''}
 						</>
 					);
 				},
@@ -353,11 +357,15 @@ function StoreList() {
 			{
 				accessorKey: 'uid',
 				header: 'Sub Categories',
-				Cell: ({ row,cell }) => {
-					const subcategories = row.original.categories.filter(category => category.type === 'subcategory');
+				Cell: ({ row, cell }) => {
+					const subcategories = row.original.categories && row.original.categories.length > 0
+						?
+						row.original.categories.filter(category => category.type === 'subcategory')
+						:
+						[];
 					return (
 						<>
-							{subcategories.map((subcategory, index) => (
+							{subcategories && subcategories.length > 0 ? subcategories.map((subcategory, index) => (
 								<Link
 									key={subcategory.uid}
 									to={`/admin/sub-category/list/${subcategory.parent_id}`}
@@ -365,10 +373,23 @@ function StoreList() {
 									{subcategory.name}
 									{index < subcategories.length - 1 && <br />}
 								</Link>
-							))}
+							)) : ''}
 						</>
 					);
 				},
+			},
+			{
+				accessorKey: 'uid',
+				header: 'Store Products / Services',
+				Cell: ({ cell }) => {
+					return (
+						<>
+							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
+								View {cell.row.original.product_count}
+							</Link>
+						</>
+					);
+				}
 			},
 			{
 				accessorKey: 'uid',
@@ -378,19 +399,6 @@ function StoreList() {
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/images/${cell.row.original.uid}`}>
 								View
-							</Link>
-						</>
-					);
-				}
-			},
-			{
-				accessorKey: 'product_count',
-				header: 'Store Products / Services',
-				Cell: ({ cell }) => {
-					return (
-						<>
-							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
-								View {cell.getValue()}
 							</Link>
 						</>
 					);
@@ -434,30 +442,38 @@ function StoreList() {
 				accessorKey: 'valid_till',
 				header: 'Valid Till',
 				Cell: ({ cell }) => {
-					const validTillDate = new Date(cell.row.original.valid_till);
+					const validTillRaw = cell.row.original.valid_till;
+					// console.log(validTillRaw);
+			
+					// Check for null or invalid dates
+					if (!validTillRaw || validTillRaw === '0000-00-00 00:00:00') {
+						return 'Not set';
+					}
+			
+					const validTillDate = new Date(validTillRaw);
 					const currentDate = new Date();
-
+			
 					// Calculate the difference in milliseconds
 					const differenceInTime = validTillDate.getTime() - currentDate.getTime();
-
+			
 					// Calculate the difference in days
 					const remainingDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
-
+			
 					return (
 						<>
 							<span style={{ color: remainingDays > 0 ? '' : 'red' }}>
-								{remainingDays > 0 ? `${cell.row.original.valid_till}` : "Expired"}
+								{remainingDays > 0 ? `${validTillRaw}` : 'Expired'}
 							</span>
 							<br />
-							<span style={{ color: remainingDays > 0 ? 'green' : 'red', fontWeight: '700' }}>
-								{remainingDays > 0 && `(${remainingDays} days left)`}
-							</span>
-
+							{remainingDays > 0 && (
+								<span style={{ color: 'green', fontWeight: '700' }}>
+									({remainingDays} days left)
+								</span>
+							)}
 						</>
-
 					);
 				}
-			},
+			},			
 			{
 				accessorKey: 'amount_paid',
 				header: 'Amount Paid',

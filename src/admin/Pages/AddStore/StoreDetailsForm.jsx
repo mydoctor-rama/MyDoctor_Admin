@@ -228,124 +228,128 @@ function StoreDetailsForm() {
     const addStore = async (event) => {
         event.preventDefault();
         setIsLoading(true);
-        const timeValidate = validateStoreTiming();
-
-        // console.log(selectedSubCategories)
         // console.log(selectedSubCategories)
         // return
+        // Removed time validation since it's no longer mandatory
+        // const timeValidate = validateStoreTiming();
 
         if (storeName == '') {
             toast.error('Store Name is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
+        } else if (!filteredSubCategoriesList || subCategoriesList.length == 0) {
+            toast.error('Please Select a category', {
+                position: 'top-center',
+            });
+            setIsLoading(false);
+            return;
         } else if (ownerName == '') {
             toast.error('Owner Name is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
         } else if (storeState == '') {
             toast.error('Store State is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
         } else if (phoneNumber == '') {
-            toast.error('Phone NUmber is Required', {
+            toast.error('Phone Number is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
         } else if (storeCity == '') {
             toast.error('Store City is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
         } else if (storeArea == '') {
             toast.error('Store Area is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
         } else if (storeNearBy == '') {
             toast.error('Store Near by is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
+            return;
         } else if (storePin == '') {
             toast.error('Store Pin is Required', {
                 position: 'top-center',
             });
             setIsLoading(false);
-            return
-        } else if (!timeValidate.valid) {
-            toast.error(timeValidate.message, {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return
-        } else {
-            const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
-            const storeData = {
-                storeName: storeName,
-                ownerName: ownerName,
-                storeState: storeState,
-                phoneNumber: phoneNumber,
-                whatsApp: whatsApp,
-                storeCity: storeCity,
-                storeArea: storeArea,
-                storeNearBy: storeNearBy,
-                storePin: storePin,
-                storeTiming: filteredTime,
-                storeShortDesc: storeShortDesc,
-                storeLongDesc: storeLongDesc,
-                selectedSubCategories: selectedSubCategories,
-                isVerified: isVerified,
-                validityDate: validityDate + " 00:00:00",
-                amountPaid: amountPaid
-            };
-            console.log(storeData)
-            try {
-
-                const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(storeData),
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                if (!result.status) {
-                    toast.error(result.errors[0].msg, {
-                        position: 'top-center',
-                    });
-                } else {
-                    toast.success(result.message, {
-                        position: 'top-center',
-                    });
-                    navigate('/admin/store/list');
-                    await resetForm();
-                }
-            } catch (error) {
-                console.error('Error adding data:', error);
-            } finally {
-                setIsLoading(false);
-            }
+            return;
         }
 
 
 
+        // If storeTiming is not provided, it will default to an empty array
+        const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
+        const storeData = {
+            storeName: storeName,
+            ownerName: ownerName,
+            storeState: storeState,
+            phoneNumber: phoneNumber,
+            whatsApp: whatsApp,
+            storeCity: storeCity,
+            storeArea: storeArea,
+            storeNearBy: storeNearBy,
+            storePin: storePin,
+            storeTiming: filteredTime && filteredTime.length > 0 ? filteredTime : undefined, // Include only if not empty
+            storeShortDesc: storeShortDesc,
+            storeLongDesc: storeLongDesc,
+            selectedSubCategories: selectedSubCategories,
+            isVerified: isVerified,
+            validityDate: validityDate + " 00:00:00",
+            amountPaid: amountPaid
+        };
 
+        console.log(storeData);
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(storeData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.status) {
+                toast.error(result.errors[0].msg, {
+                    position: 'top-center',
+                });
+            } else {
+                toast.success(result.message, {
+                    position: 'top-center',
+                });
+                let categorystr = ''
+                if (selectedSubCategories && selectedSubCategories.length > 0) {
+                    categorystr = `?cid=${selectedSubCategories[0].uid}`
+                }
+
+                navigate(`/admin/store/list${categorystr}`);
+                await resetForm();
+            }
+        } catch (error) {
+            console.error('Error adding data:', error);
+        } finally {
+            setIsLoading(false);
+        }
     }
+
 
 
     const resetForm = async () => {
@@ -542,21 +546,23 @@ function StoreDetailsForm() {
                                     <div key={index} className='days_con' >
                                         <span className='days' >{timing.day}</span>
                                         <div className='days_inp'>
-                                            <input
-                                                type="time"
-                                                value={timing.fromTime}
-                                                onChange={(e) =>
-                                                    handleStoreTimingChange(index, 'fromTime', e.target.value)
-                                                }
-                                            />
-                                            <div className='days_to'>to</div>
-                                            <input
-                                                type="time"
-                                                value={timing.toTime}
-                                                onChange={(e) =>
-                                                    handleStoreTimingChange(index, 'toTime', e.target.value)
-                                                }
-                                            />
+                                            <div className='days_con_bx'>
+                                                <input
+                                                    type="time"
+                                                    value={timing.fromTime}
+                                                    onChange={(e) =>
+                                                        handleStoreTimingChange(index, 'fromTime', e.target.value)
+                                                    }
+                                                />
+                                                <div className='days_to'>to</div>
+                                                <input
+                                                    type="time"
+                                                    value={timing.toTime}
+                                                    onChange={(e) =>
+                                                        handleStoreTimingChange(index, 'toTime', e.target.value)
+                                                    }
+                                                />
+                                            </div>
                                             <label className="switch">
                                                 <input type="checkbox" checked={timing.isEnabled} onChange={() => handleFieldToggle(setStoreTiming, storeTiming, index)} />
                                                 <span className="slider round"></span>
