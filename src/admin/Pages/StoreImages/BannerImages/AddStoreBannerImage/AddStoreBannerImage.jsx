@@ -18,6 +18,7 @@ function AddStoreBannerImage() {
     const maxNumber = 69;
     const { uid } = useParams()
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false); // Add loading state
 
     const handleDetailChange = (index, field, value) => {
         const newImageDetails = [...imageDetails];
@@ -46,16 +47,19 @@ function AddStoreBannerImage() {
 
     const addBanner = async (e) => {
         e.preventDefault();
-    
+        setLoading(true); // Start loading
 
         if (images.length === 0) {
             toast.error('Please select banner images', { position: 'top-center' });
+            setLoading(false);
+            return
         } else {
-            
+
             try {
                 for (let i = 0; i < imageDetails.length; i++) {
                     if (!isValidURL(imageDetails[i].linkText)) {
                         toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                        setLoading(false);
                         return
                     }
                 }
@@ -63,7 +67,7 @@ function AddStoreBannerImage() {
                     const base64String = img.file ? await readFileAsBase64(img.file) : ''
                     return base64String
                 }));
-    
+
                 const bannerData = {
                     images: imgArr.map((img, index) => ({
                         base64: img,
@@ -71,7 +75,7 @@ function AddStoreBannerImage() {
                         linkText: imageDetails[index].linkText
                     }))
                 };
-    
+
                 const response = await fetch(`${config.backEndBaseUrl}api/store/banner/add/${uid}`, {
                     method: 'POST',
                     headers: {
@@ -82,6 +86,7 @@ function AddStoreBannerImage() {
 
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
+
                 }
 
                 const result = await response.json();
@@ -91,10 +96,14 @@ function AddStoreBannerImage() {
                     resetForm();
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
+                    setLoading(false);
+                    return
                 }
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally {
+                setLoading(false);
             }
         }
     }
@@ -216,7 +225,7 @@ function AddStoreBannerImage() {
                                                 </fieldset>
 
                                                 <div className="bot">
-                                                    <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                                                    <button className="tf-button w208 mx-auto" type="submit" disabled={loading}>{loading ? 'Saving...' : 'Save'}</button>
                                                 </div>
                                             </form>
                                         </div>

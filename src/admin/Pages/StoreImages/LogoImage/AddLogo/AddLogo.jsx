@@ -17,6 +17,7 @@ function AddLogo() {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const fileInputRef = useRef(null);
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
     const { uid } = useParams();
@@ -40,7 +41,7 @@ function AddLogo() {
 
     const addLogo = async (event) => {
         event.preventDefault(); // Prevent default form submission
-
+        setLoading(true); // Start loading
 
         try {
             let fileData = ''
@@ -59,6 +60,8 @@ function AddLogo() {
                 toast.error('please Upload a logo Image', {
                     position: 'top-center',
                 });
+                setLoading(false);
+                return
             } else {
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/store/logo/add/${uid}`, {
@@ -89,6 +92,8 @@ function AddLogo() {
 
         } catch (error) {
             console.error('Error adding data:', error);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -135,7 +140,7 @@ function AddLogo() {
                                                 </fieldset>
 
                                                 <div className="bot">
-                                                    <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                                                    <button className="tf-button w208 mx-auto" type="submit" disabled={loading}>{loading ? 'Saving...' : 'Save'}</button>
                                                 </div>
                                             </form>
                                         </div>

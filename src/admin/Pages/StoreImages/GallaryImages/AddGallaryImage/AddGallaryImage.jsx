@@ -17,7 +17,7 @@ function AddGallaryImage() {
     const maxNumber = 69;
     const { uid } = useParams()
     const navigate = useNavigate();
-
+    const [loading, setLoading] = useState(false);
 
 
     const handleDetailChange = (index, field, value) => {
@@ -45,27 +45,31 @@ function AddGallaryImage() {
 
     const addGallery = async (e) => {
         e.preventDefault();
+        setLoading(true); // Start loading
         if (images.length === 0) {
             toast.error('Please select gallery images', { position: 'top-center' });
+            setLoading(false);
+            return
         } else {
             for (let i = 0; i < imageDetails.length; i++) {
                 if (!isValidURL(imageDetails[i].linkText)) {
                     toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                    setLoading(false);
                     return
                 }
             }
-            
+
             try {
                 const imgArr = await Promise.all(images.map(async (img) => {
-                     const base64String = img.file ? await readFileAsBase64(img.file) : ''
+                    const base64String = img.file ? await readFileAsBase64(img.file) : ''
                     return base64String;
                 }));
-    
+
                 const galaryData = {
                     images: imgArr.map((img, index) => ({
                         base64: img,
                         title: imageDetails[index].title,
-                        linkText: imageDetails[index].linkText  
+                        linkText: imageDetails[index].linkText
                     }))
                 };
 
@@ -91,10 +95,12 @@ function AddGallaryImage() {
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally {
+                setLoading(false);
             }
         }
     }
-    
+
 
     const { isSidebar } = useContext(AdminSidebarContext);
 
@@ -209,7 +215,7 @@ function AddGallaryImage() {
                                                     </div>
                                                 </fieldset>
                                                 <div className="bot">
-                                                    <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                                                    <button className="tf-button w208 mx-auto" type="submit" disabled={loading}>{loading ? 'Saving...' : 'Save'}</button>
                                                 </div>
                                             </form>
 

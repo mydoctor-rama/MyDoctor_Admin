@@ -15,7 +15,7 @@ import { useParams } from 'react-router-dom';
 function AddCoverImage() {
     const { isSidebar } = useContext(AdminSidebarContext);
 
-
+    const [loading, setLoading] = useState(false); // Add loading state
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const fileInputRef = useRef(null);
@@ -23,14 +23,6 @@ function AddCoverImage() {
     const { uid } = useParams();
 
     const navigate = useNavigate();
-
-
-
-
-
-
-
-
 
     const handleFileChange = (e) => {
         const selectedFile = e.target.files[0];
@@ -49,7 +41,7 @@ function AddCoverImage() {
 
     const addCoverPhoto = async (event) => {
         event.preventDefault(); // Prevent default form submission
-
+        setLoading(true); // Start loading
 
         try {
             let fileData = ''
@@ -69,6 +61,8 @@ function AddCoverImage() {
                 toast.error('please Upload a Cover Image', {
                     position: 'top-center',
                 });
+                setLoading(false);
+                return
             } else {
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/store/cover/add/${uid}`, {
@@ -99,6 +93,8 @@ function AddCoverImage() {
 
         } catch (error) {
             console.error('Error adding data:', error);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -150,7 +146,7 @@ function AddCoverImage() {
                                                 </fieldset>
 
                                                 <div className="bot">
-                                                    <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                                                    <button className="tf-button w208 mx-auto" type="submit"  disabled={loading}>{loading? 'Saving...':'Save'}</button>
                                                 </div>
                                             </form>
                                         </div>

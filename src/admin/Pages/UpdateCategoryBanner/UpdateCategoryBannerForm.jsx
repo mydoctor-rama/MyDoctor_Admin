@@ -17,6 +17,7 @@ function UpdateCategoryBannerForm() {
     const [selectedCategory, setSelectedCategory] = useState('')
     const [CategoriesList, setCategoriesList] = useState([]);
     const [title, setTitle] = useState('');
+    const [loading, setLoading] = useState(false)
     const [link, setLink] = useState('');
     const [youtubeLink, setYoutubeLink] = useState('');
     const { uid } = useParams();
@@ -103,12 +104,14 @@ function UpdateCategoryBannerForm() {
 
     const updateBanner = async (e) => {
         e.preventDefault();
-
+        setLoading(true)
 
         if (selectedCategory == '') {
             toast.error('please Select a Category', {
                 position: 'top-center',
             });
+            setLoading(false)
+            return
         } else {
             const bannerData = {
                 title: title,
@@ -144,6 +147,8 @@ function UpdateCategoryBannerForm() {
             } catch (error) {
                 console.error('Error uploading banner:', error);
                 toast.error('Internal server error', { position: 'top-center' });
+            } finally{
+                setLoading(false)
             }
         }
     }
@@ -246,7 +251,7 @@ function UpdateCategoryBannerForm() {
                     </fieldset>
 
                     <div className="bot">
-                        <button className="tf-button w208 mx-auto" type="submit">Save</button>
+                        <button className="tf-button w208 mx-auto" type="submit" disabled={loading}>{loading ? 'Saveing....' : 'Save'}</button>
                     </div>
                 </form>
 
