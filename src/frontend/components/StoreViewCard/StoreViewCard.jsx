@@ -15,7 +15,7 @@ const StoreViewCard = ({ store, saved }) => {
     let user = JSON.parse(localStorage.getItem('user'));
 
     const storeDetail = (id) => {
-        navigate(`/store/details/${id}`);
+        navigate(`/store/${id}`);
     };
 
     let covers = store.images.cover || [];

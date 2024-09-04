@@ -146,7 +146,7 @@ const StoreDetail = () => {
 				await navigator.share({
 					title: 'Adilabad store',
 					text: 'Shop Now',
-					url: `/store/details/${id}`,
+					url: `/store/${id}`,
 				});
 				// console.log('Content shared successfully');
 			} catch (error) {
@@ -368,32 +368,39 @@ const StoreDetail = () => {
 
 						<div className="icons-action">
 							{
-								sortedDetails.map((item, index) => {
-									let link = item.value; // Default link
-									switch (item.type) {
-										case 'phone':
-											link = `tel:${item.value}`; // Dial phone number
-											break;
-										case 'mail':
-											link = `mailto:${item.value}`; // Open email client
-											break;
-										case 'whatsapp':
-											link = `https://wa.me/${item.value}`; // Open WhatsApp chat
-											break;
-										// Add more cases if needed
-										default:
-											link = item.value; // For other types
-									}
-									const imgSrc = iconMapping[item.type] || ''; // Default to empty string if type not found
-									return (
-										<a className="icon-box-social" key={index} href={link} target="_blank" rel="noopener noreferrer">
-											<img src={imgSrc} alt={item.title} />
-											<p>{item.title}</p>
-										</a>
-									);
-								})
+								sortedDetails
+									.filter(item => item.status !== 0) // Filter out items with status 0
+									.map((item, index) => {
+										let link = item.value; // Default link
+										switch (item.type) {
+											case 'phone':
+												link = `tel:${item.value}`; // Dial phone number
+												break;
+											case 'mail':
+												link = `mailto:${item.value}`; // Open email client
+												break;
+											case 'whatsapp':
+												const message = `Hello ${store.owner_name},
+I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.
+Looking forward to your response.
+
+Best regards.`;
+												link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`; // Open WhatsApp chat
+												break;
+											default:
+												link = item.value; // For other types
+										}
+										const imgSrc = iconMapping[item.type] || ''; // Default to empty string if type not found
+										return (
+											<a className="icon-box-social" key={index} href={link} target="_blank" rel="noopener noreferrer">
+												<img src={imgSrc} alt={item.title} />
+												<p>{item.title}</p>
+											</a>
+										);
+									})
 							}
 						</div>
+
 					</div>
 					<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
 						<div onClick={() => toggleImage()} className="header-image">

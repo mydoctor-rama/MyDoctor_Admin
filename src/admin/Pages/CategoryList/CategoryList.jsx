@@ -232,7 +232,7 @@ function CategoryList() {
             },
             {
                 accessorKey: 'store',
-                header: 'Stores',
+                header: `Stores (${categoryList.reduce((sum, category) => sum + category.store_count, 0)})`,
                 Cell: ({ cell }) => (
                     <Link className='btn btn-lg btn-success' to={`/admin/store/list?cid=${cell.row.original.uid}`}>
                         View {cell.row.original.store_count}

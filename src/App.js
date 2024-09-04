@@ -163,7 +163,7 @@ function App() {
 					),
 				},
 				{
-					path: '/store/details/:id',
+					path: '/store/:id',
 					element: (
 						<ProtectedRouteFrontend>
 							<StoreDetail />

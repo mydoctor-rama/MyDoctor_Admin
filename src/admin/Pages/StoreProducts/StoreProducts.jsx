@@ -301,6 +301,10 @@ function StoreProducts() {
                 header: 'Created By',
             },
             {
+                accessorKey: 'updated_at',
+                header: 'Last Updated',
+            },
+            {
                 accessorKey: 'created_at',
                 header: 'Created On',
             },
