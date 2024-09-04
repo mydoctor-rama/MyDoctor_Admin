@@ -14,3 +14,15 @@
 .data_table table td {
     font-size: 15px;
 }
+
+/* reactTable.css */
+
+.data_table {
+    /* Ensure text is selectable */
+    user-select: text;
+}
+
+.data_table * {
+    /* Ensure all child elements have selectable text */
+    user-select: text;
+}
