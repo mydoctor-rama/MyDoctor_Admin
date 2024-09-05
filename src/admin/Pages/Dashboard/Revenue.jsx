@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import "react-datepicker/dist/react-datepicker.css";
+import { Chart } from "react-google-charts";
 
 
 function Revenue() {
@@ -9,19 +10,6 @@ function Revenue() {
             <div className="wg-box">
                 <div className="flex items-center justify-between">
                     <h5>Cetagory Visits</h5>
-                    <div className="dropdown default">
-                        <button className="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span className="icon-more"><i className="icon-more-horizontal"></i></span>
-                        </button>
-                        <ul className="dropdown-menu dropdown-menu-end">
-                            <li>
-                                <Link to="javascript:void(0);">This Week</Link>
-                            </li>
-                            <li>
-                                <Link to="javascript:void(0);">Last Week</Link>
-                            </li>
-                        </ul>
-                    </div>
                 </div>
                 <div className="flex flex-wrap gap40">
                     <div>
@@ -55,7 +43,14 @@ function Revenue() {
                         </div>
                     </div>
                 </div>
-                <div id="line-chart-7"></div>
+                {/* chart */}
+                <Chart
+                    chartType="BarChart"
+                    data={[["Age", "Weight"], [4, 5.5], [8, 12]]}
+                    width="100%"
+                    height="250px"
+                    legendToggle
+                />
             </div>
         </>
     )

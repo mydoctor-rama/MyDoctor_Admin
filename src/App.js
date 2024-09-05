@@ -29,7 +29,7 @@ const UserProfile = lazy(() => import('./frontend/pages/UserProfile/UserProfile'
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
 const AdminNavbar = lazy(() => import('./admin/components/Navbar/Navbar'));
 const AdminFooter = lazy(() => import('./admin/components/Footer/Footer'));
-const AdminHome = lazy(() => import('./admin/Pages/AdminHome/AdminHome'));
+const Dashboard = lazy(() => import('./admin/Pages/Dashboard/Dashboard'));
 const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
 const AddStore = lazy(() => import('./admin/Pages/AddStore/AddStore'));
 const StoreList = lazy(() => import('./admin/Pages/StoreList/StoreList'));
@@ -240,7 +240,7 @@ function App() {
 			children: [
 				{
 					path: '/admin',
-					element: <AdminHome />,
+					element: <Dashboard />,
 				},
 				{
 					path: '/admin/store/add',
