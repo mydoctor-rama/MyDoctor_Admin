@@ -4,14 +4,16 @@ import useArrowKeyDisable from '../../customhook/useArrowKeyDisable';
 import { ToastContainer, toast } from 'react-toastify';
 import { config } from '../../../config';
 import 'react-toastify/dist/ReactToastify.css';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+
 
 
 
 
 function StoreOffersAddForm() {
     const inputRef = useRef(null);
-    const {uid} = useParams();
+    const { uid } = useParams();
+    const navigate = useNavigate();
 
     const [discountTitle, setDiscountTitle] = useState('');
     const [discountPercentage, setDiscountPercentage] = useState('');
@@ -20,7 +22,7 @@ function StoreOffersAddForm() {
     const handleSubmit = async (event) => {
         event.preventDefault();
         setIsLoading(true);
-       
+
         try {
             if (discountTitle == '') {
                 toast.error('Please discount title', {
@@ -62,12 +64,14 @@ function StoreOffersAddForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
+                    navigate('/admin/store/list');
+
                 }
             }
 
         } catch (error) {
             console.error('Error adding data:', error);
-        }finally {
+        } finally {
             setIsLoading(false);
         }
     };
@@ -89,7 +93,7 @@ function StoreOffersAddForm() {
 
             if (result.status) {
                 let store = result.data
-                if(store.offer){
+                if (store.offer) {
                     setDiscountTitle(store.offer.title)
                     setDiscountPercentage(store.offer.discount)
                 }
@@ -102,10 +106,10 @@ function StoreOffersAddForm() {
             setIsLoading(false)
         }
     };
-    
-    useEffect(()=>{
+
+    useEffect(() => {
         fetchStore(uid)
-    },[])
+    }, [])
 
 
     useArrowKeyDisable(inputRef);
@@ -116,7 +120,7 @@ function StoreOffersAddForm() {
             <div class="wg-box wg-box-container">
                 <form class="form-new-product form-style-1" onSubmit={handleSubmit}>
                     <ToastContainer />
-                   
+
 
                     <fieldset class="name">
                         <div class="body-title">Discount Title:</div>

@@ -29,7 +29,7 @@ const HomeBanner5 = ({ banner }) => {
     return (
         <div className="home-banner5-container">
             <div className='title'>
-                <p>Title</p>
+                <p>{banner.title}</p>
                 <p className='see-more'>
                     See all <span>{'>'}</span>
                 </p>

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import "./navbar.css";
 import { Link, NavLink } from 'react-router-dom';
-import home from '../Assets/Images/home.png'
-import notification from '../Assets/Images/notification.png'
-import order from '../Assets/Images/order.png'
-import profile from '../Assets/Images/profile.png'
+import home from '../Assets/icons/Home.svg'
+import notification from '../Assets/icons/Notification.svg'
+import order from '../Assets/icons/MyOrders.svg'
+import profile from '../Assets/icons/MyProfile.svg'
 import brand_logo from '../Assets/Images/brand_logo.png'
 import profile_img from '../Assets/Images/profile_img.png'
 import { ToastContainer, toast } from 'react-toastify';
@@ -87,16 +87,14 @@ function Navbar() {
 						<ul className="nav__list">
 							<li className="nav__item">
 								<NavLink to="/" className="nav__link">
-									<img src={home} className="nav_logo home_logo" alt='nav_logo' />
+									<img src={home} className="nav_logo" alt='nav_logo' />
 									<span>Home</span>
 								</NavLink>
 							</li>
 							<li className="nav__item">
 								<NavLink to="/notifications" className="nav__link">
 									<img src={notification} className="nav_logo notification_logo" alt='nav_logo' />
-									<div className='Notification'>
-										<span>Notification</span>
-									</div>
+									<span>Notification</span>
 								</NavLink>
 							</li>
 							<li className="nav__item">

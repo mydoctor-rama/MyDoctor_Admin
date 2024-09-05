@@ -3,11 +3,11 @@ import './UpdateStore.css';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { AiOutlineClose } from "react-icons/ai";
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 
 function GstCharges() {
+    const navigate = useNavigate();
 
     const [gstTitle, setGstTitle] = useState('');
     const [gstCharge, setGstCharge] = useState(0);
@@ -44,11 +44,6 @@ function GstCharges() {
         }
     };
 
-
-
-
-
-
     // Form Submit sec.
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -82,6 +77,7 @@ function GstCharges() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
+                navigate('/admin/store/list');
             }
 
 

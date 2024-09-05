@@ -53,12 +53,12 @@ function AddProductImage() {
         } else {
             
             try {
-                for (let i = 0; i < imageDetails.length; i++) {
-                    if (!isValidURL(imageDetails[i].linkText)) {
-                        toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
-                        return
-                    }
-                }
+                // for (let i = 0; i < imageDetails.length; i++) {
+                //     if (!isValidURL(imageDetails[i].linkText)) {
+                //         toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+                //         return
+                //     }
+                // }
                 const imgArr = await Promise.all(images.map(async (img) => {
                     const base64String = img.file ? await readFileAsBase64(img.file) : ''
                     return base64String

@@ -265,6 +265,8 @@ const StoreDetail = () => {
 			</>
 		)
 	}
+    // Call , WhatsApp, Location, UPI Pay, Website, Email, YouTube, Instagram, Facebook, X, Other Links.
+
 
 	const sequenceOrder = [
 		'phone',       // Call

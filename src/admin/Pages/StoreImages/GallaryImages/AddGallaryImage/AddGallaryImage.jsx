@@ -51,13 +51,13 @@ function AddGallaryImage() {
             setLoading(false);
             return
         } else {
-            for (let i = 0; i < imageDetails.length; i++) {
-                if (!isValidURL(imageDetails[i].linkText)) {
-                    toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
-                    setLoading(false);
-                    return
-                }
-            }
+            // for (let i = 0; i < imageDetails.length; i++) {
+            //     if (!isValidURL(imageDetails[i].linkText)) {
+            //         toast.error(`Image ${i + 1}: Please enter a valid URL for the link`, { position: 'top-center' });
+            //         setLoading(false);
+            //         return
+            //     }
+            // }
 
             try {
                 const imgArr = await Promise.all(images.map(async (img) => {

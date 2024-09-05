@@ -4,7 +4,7 @@ import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { AiOutlineClose } from "react-icons/ai";
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 
 function StoreSEODetailsForm() {
@@ -15,6 +15,7 @@ function StoreSEODetailsForm() {
     const [keywords, setKeywords] = useState([]);
     const { uid } = useParams();
     const [isLoading, setIsLoading] = useState(false)
+    const navigate = useNavigate();
 
     const fetchStore = async (uid) => {
         setIsLoading(true)
@@ -115,6 +116,8 @@ function StoreSEODetailsForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
+                    navigate('/admin/store/list');
+
                 }
             }
 

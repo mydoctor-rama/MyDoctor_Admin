@@ -14,7 +14,7 @@ const HomeBanner7 = ({ banner }) => {
     return (
         <div className="home-banner7-container">
             <div className='title'>
-                <p>Title</p>
+                <p>{banner.title}</p>
             </div>
             <div className="home-banner7-inner">
                 <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false}>

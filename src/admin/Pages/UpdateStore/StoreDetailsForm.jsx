@@ -401,7 +401,7 @@ function StoreDetailsForm() {
                     toast.success(result.message, {
                         position: 'top-center',
                     });
-                    // navigate('/admin/store/list');
+                    navigate('/admin/store/list');
                 }
             } catch (error) {
                 console.error('Error adding data:', error);

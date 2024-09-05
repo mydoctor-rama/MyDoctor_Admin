@@ -123,7 +123,7 @@ function ContactDetailsForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
-                // navigate('/admin/store/list');
+                navigate('/admin/store/list');
             }
         } catch (error) {
             console.error('Error adding data:', error);
@@ -244,7 +244,6 @@ function ContactDetailsForm() {
     useArrowKeyDisable(inputRef2);
     useArrowKeyDisable(inputRef3);
     // _______
-
     return (
         <>
             <div className="wg-box wg-box-container">
