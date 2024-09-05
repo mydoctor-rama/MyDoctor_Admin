@@ -80,7 +80,7 @@ function App() {
 		if (currentUser) {
 			return children;
 		}
-		return <Navigate to="/login" />;
+		return <Navigate to="/login" />;	
 	};
 
 

@@ -3,6 +3,7 @@
     flex-direction: column;
     align-items: center;
     margin-top: 55px;
+    padding-bottom: 55px;
 }
 .body-profile{
     width: 100%;
