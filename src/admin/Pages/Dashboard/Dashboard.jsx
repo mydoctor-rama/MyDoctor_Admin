@@ -1,14 +1,15 @@
 import React from 'react';
+import './Dashboard.css'
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-import TopDefaultCharts from '../AdminHome/TopDefaultCharts';
-import ProductOverview from '../AdminHome/ProductOverview';
-import Vendor from '../AdminHome/Vendor';
-import CustomerGrowth from '../AdminHome/CustomerGrowth';
-import Revenue from '../AdminHome/Revenue';
+import TopDefaultCharts from './TopDefaultCharts';
+import ProductOverview from './ProductOverview';
+import Vendor from './Vendor';
+import CustomerGrowth from './CustomerGrowth';
+import Revenue from './Revenue';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
-function AdminHome() {
+function Dashboard() {
   const { isSidebar } = useContext(AdminSidebarContext);
 
   return (
@@ -54,4 +55,4 @@ function AdminHome() {
   )
 }
 
-export default AdminHome
+export default Dashboard
