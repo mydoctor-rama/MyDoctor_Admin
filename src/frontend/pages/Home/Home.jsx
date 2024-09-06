@@ -84,6 +84,7 @@ function Home() {
         setFilteredCategories(filterCat);
     }, [searchCategory, allCategoryList]);
 
+   
     return (
         <div className='homeCon'>
             <Navbar />
@@ -91,17 +92,13 @@ function Home() {
             <HomeBannerHero bannerData={heroBannerList} />
             <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
 
-            {loadingCategories ? (
-                <div className="spinnerCon">
-                    <Spinner animation="border" />
-                </div>
-            ) : (
+            {
                 filteredCategories.length > 0 ? (
                     <HomeSomeCategory category={filteredCategories} />
                 ) : (
                     <p>No categories found.</p>
                 )
-            )}
+            }
 
             <SaveCard name={'Store Name'} details={'Other Detail'} />
 

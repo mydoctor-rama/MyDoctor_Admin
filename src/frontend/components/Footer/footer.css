@@ -20,7 +20,9 @@
   justify-content: space-between;
   text-align: start;
 }
-
+.social{
+  margin-top: 15px;
+}
 .brand_info {
   display: flex;
   align-items: start;

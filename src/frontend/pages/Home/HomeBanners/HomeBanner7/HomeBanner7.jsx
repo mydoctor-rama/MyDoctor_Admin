@@ -17,7 +17,7 @@ const HomeBanner7 = ({ banner }) => {
                 <p>{banner.title}</p>
             </div>
             <div className="home-banner7-inner">
-                <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false}>
+                <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false} autoPlay={true}>
                     {
                         banner && banner.banners.length > 0 ? banner.banners.map((image, index) => (
                             <div className='Home-banner7' key={index} onClick={() => image.link ? window.open(image.link) : null}>

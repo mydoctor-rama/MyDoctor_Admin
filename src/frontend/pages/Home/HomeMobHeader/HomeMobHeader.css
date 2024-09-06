@@ -58,13 +58,20 @@
   }
 }
 
+@media all and (min-width: 769px) {
+  .mob_header_container {
+    display: none;
+  }
+}
+
 @media all and (max-width: 376px) {
   .mob_header_container {
+    display: none;
     height: 58px;
     padding: 6px 0;
     background-color: #fff;
   }
-  
+
   .mob_header_wrapper {
     width: 90%;
     height: 40px;
@@ -89,10 +96,12 @@
     font-size: 1.8rem;
     font-weight: 600;
   }
+
   .icon {
     width: 1.8rem;
     height: 1.8rem;
   }
+
   .call_icon {
     width: 2.3rem;
     height: 2.3rem;

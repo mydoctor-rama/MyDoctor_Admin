@@ -5,12 +5,7 @@ import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 import { config } from '../../../../../config';
 import Spinner from 'react-bootstrap/Spinner';
 
-
-
 const HomeBanner1 = ({ banner }) => {
-
-    // console.log(banner)
-
     const listRef = useRef(null);
 
     const handleScroll = (direction) => {
@@ -21,20 +16,41 @@ const HomeBanner1 = ({ banner }) => {
         }
     };
 
+    const getYoutubeEmbedUrl = (youtubeLink) => {
+        const videoId = youtubeLink.split('v=')[1];
+        return `https://www.youtube.com/embed/${videoId}`;
+    };
+
     return (
         <div className="home-banner-container">
             <div className='title'>
                 <p>{banner.title || 'Banner'}</p>
-                <p className='see-more'>See all <span>{'>'}</span>
-                </p>
+                <p className='see-more'>See all <span>{'>'}</span></p>
             </div>
             <div className="home-banner-inner" ref={listRef}>
-                <div className="home-banner" >
+                <div className="home-banner">
                     {
                         banner.banners && banner.banners.length > 0 ? (
-                            banner.banners.map((image, index) => (
-                                <div key={image.id} className="banner-item" onClick={() => image.link ? window.open(image.link) : null}>
-                                    <img src={config.backEndBaseUrl + image.path} alt={image.title || "Banner Image"} />
+                            banner.banners.map((image) => (
+                                <div key={image.id} className="banner-item">
+                                    {
+                                        image.youtube_link ? (
+                                            <iframe
+                                                width="100%"
+                                                height="150"
+                                                src={getYoutubeEmbedUrl(image.youtube_link)}
+                                                title={image.title || "YouTube Video"}
+                                                frameBorder="0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                allowFullScreen
+                                            ></iframe>
+                                        ) : (
+                                            <img
+                                                src={config.backEndBaseUrl + image.path}
+                                                alt={image.title || "Banner Image"}
+                                            />
+                                        )
+                                    }
                                 </div>
                             ))
                         ) : (
@@ -44,7 +60,6 @@ const HomeBanner1 = ({ banner }) => {
                         )
                     }
                 </div>
-
             </div>
             <div className='navigation-buttons'>
                 <button className='button' onClick={() => handleScroll('left')}>
@@ -56,6 +71,6 @@ const HomeBanner1 = ({ banner }) => {
             </div>
         </div>
     );
-}
+};
 
 export default HomeBanner1;

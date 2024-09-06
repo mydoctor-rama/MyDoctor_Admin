@@ -1,41 +1,81 @@
 import React, { useEffect, useState } from 'react';
-import "./navbar.css";
+import './navbar.css';
 import { Link, NavLink } from 'react-router-dom';
-import home from '../Assets/icons/Home.svg'
-import notification from '../Assets/icons/Notification.svg'
-import order from '../Assets/icons/MyOrders.svg'
-import profile from '../Assets/icons/MyProfile.svg'
-import brand_logo from '../Assets/Images/brand_logo.png'
-import profile_img from '../Assets/Images/profile_img.png'
+import home from '../Assets/icons/Home.svg';
+import notification from '../Assets/icons/Notification.svg';
+import order from '../Assets/icons/MyOrders.svg';
+import profile from '../Assets/icons/MyProfile.svg';
+import profile_img from '../Assets/Images/profile_img.png';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
+import { config } from '../../../config';
+import Spinner from 'react-bootstrap/Spinner'; // Import Spinner for loading
 
 function Navbar() {
 	const [isScrolled, setIsScrolled] = useState(false);
+	const [logo, setLogo] = useState('');
+	const [title, setTitle] = useState('');
+	const [loading, setLoading] = useState(true); // Loading state for logo
+
+	const fetchSiteDetails = async (uid) => {
+		try {
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				const logoUrl = result.data.seoDetails.logo
+					? config.backEndBaseUrl + result.data.seoDetails.logo
+					: config.backEndBaseUrl + config.placeHolderImage;
+				setLogo(logoUrl);
+				setTitle(result.data.seoDetails.name);
+			} else {
+				console.log('Internal server error');
+			}
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		} finally {
+			setLoading(false); // Stop loading after fetching data
+		}
+	};
+
+	useEffect(() => {
+		fetchSiteDetails();
+	}, []);
 
 	useEffect(() => {
 		window.onscroll = () => {
-			setIsScrolled(window.scrollY === 0 ? false : true)
-		}
+			setIsScrolled(window.scrollY === 0 ? false : true);
+		};
 		return () => {
 			window.onscroll = null;
-		}
-
+		};
 	}, []);
-
-
 
 	return (
 		<>
-			<header className={`${'desktop_mobile_navbar'} ${isScrolled === true ? 'onScroll' : ''}`} id="desktop_mobile_navbar">
-				{/*DESKTOP NAVBAR*/}
+			<header className={`${'desktop_mobile_navbar'} ${isScrolled ? 'onScroll' : ''}`} id="desktop_mobile_navbar">
+				{/* DESKTOP NAVBAR */}
 				<nav className="desktop_navbar">
 					<div>
 						<Link to="/" className="brand_logo header_brand_logo">
 							<div className="brand">
-								<img src={brand_logo} className="brand_logo" alt="brand_logo" />
-								<span>Adilabad App</span>
+								{/* Conditional rendering based on loading state */}
+								{loading ? (
+									<img src={config.backEndBaseUrl + config.placeHolderImage} className="brand_logo" alt="brand_logo" />
+								) : (
+									<img src={logo} className="brand_logo" alt="brand_logo" />
+								)}
+								<span>{title}</span>
 							</div>
 						</Link>
 					</div>
@@ -61,7 +101,6 @@ function Navbar() {
 									<span className='desktop_only'>Store</span>
 								</NavLink>
 							</li>
-
 							<li className="nav__item">
 								<NavLink to="/all-categories" className="nav__link">
 									<span className='desktop_only'>Category</span>
@@ -81,7 +120,7 @@ function Navbar() {
 					</div>
 				</nav>
 
-				{/*MOBILE NAVBAR*/}
+				{/* MOBILE NAVBAR */}
 				<nav className="mobile_navbar">
 					<div className="nav__menu">
 						<ul className="nav__list">
@@ -103,7 +142,6 @@ function Navbar() {
 									<span className="mob_only">My Orders</span>
 								</NavLink>
 							</li>
-
 							<li className="nav__item">
 								<NavLink to="/profile" className="nav__link">
 									<img src={profile} className="nav_logo" alt='nav_logo' />
@@ -115,7 +153,7 @@ function Navbar() {
 				</nav>
 			</header>
 		</>
-	)
+	);
 }
 
-export default Navbar
+export default Navbar;

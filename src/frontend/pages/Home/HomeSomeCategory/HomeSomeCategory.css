@@ -10,7 +10,10 @@
   flex-wrap: wrap;
   justify-content: center;
 }
-
+.view-all-button-container{
+  width: 100%;
+  padding: 0px 20px 0px 20px;
+}
 .view-more-btn {
   width: 65px;
   height: 65px;
@@ -20,6 +23,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
+ 
+}
+.view-all-button{
+  width: -webkit-fill-available;
+  outline: 1px solid #f9dac0;
+  text-align: center;
+  padding: 5px 0px;
+  border-radius: 5px;
+  margin-top: 10px;
 }
 
 .category-label {

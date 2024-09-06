@@ -97,11 +97,7 @@ const SubcategoryCardList = () => {
                                     />
                                 </div>
                             ))
-                        ) : (
-                            <div className='Home-banner'>
-                                <img src={config.backEndBaseUrl + config.placeHolderImage} alt="Placeholder" className='img' />
-                            </div>
-                        )}
+                        ) : ''}
                     </Carousel>
                 )}
                 <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
