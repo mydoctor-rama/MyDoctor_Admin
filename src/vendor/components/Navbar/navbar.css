@@ -167,13 +167,6 @@
   .brand {
     width: 200px;
   }
-  /* .brand > span {
-    font-size: 2rem;
-    margin-left: 6px;
-  } */
-  /* .nav__list .nav__item span {
-    margin-left: 2rem;
-  } */
 }
 
 /* =====Mobile Navbar css with responsive===== */
@@ -186,7 +179,7 @@
   .nav__menu {
     position: fixed;
     bottom: 12px;
-    background-color:#e0e0e0;
+    background-color:#fffbe9;
     width: 90%;
     left: 0;
     right: 0;

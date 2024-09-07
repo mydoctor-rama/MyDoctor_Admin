@@ -68,6 +68,7 @@ const StoreComments = lazy(()=> import('./admin/Pages/StoreComments/StoreComment
 /// Lazy loaded components for vendor
 const VendorHome = lazy(() => import('./vendor/pages/Home/Home'));
 const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Notifications'));
+const CustomerCare = lazy(() => import('./vendor/pages/CustomerCare/CustomerCare'));
 const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
 const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
 
@@ -463,6 +464,14 @@ function App() {
 					element: (
 						<>
 							<VendorNotifications />
+						</>
+					),
+				},
+				{
+					path: '/vendor/customer-care',
+					element: (
+						<>
+							<CustomerCare />
 						</>
 					),
 				},
