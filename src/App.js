@@ -65,6 +65,13 @@ const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/Update
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
 const StoreComments = lazy(()=> import('./admin/Pages/StoreComments/StoreComments'))
 
+/// Lazy loaded components for vendor
+const VendorHome = lazy(() => import('./vendor/pages/Home/Home'));
+const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
+const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
+
+
+
 
 function App() {
 	useEffect(() => {
@@ -73,16 +80,18 @@ function App() {
 	}, []);
 	const [feedbackOn, setFeedbackOn] = useState(false);
 
-	let currentUser = localStorage.getItem('userAuthToken')
-	let currentAdmin = localStorage.getItem('adminAuthToken')
+	let currentUser = localStorage.getItem('userAuthToken');
+	let currentAdmin = localStorage.getItem('adminAuthToken');
+	// let currentVendor = localStorage.getItem('vendorAuthToken');
+	let currentVendor = true;
 
+	// Frontend layout start
 	const ProtectedRouteFrontend = ({ children }) => {
 		if (currentUser) {
 			return children;
 		}
 		return <Navigate to="/login" />;	
 	};
-
 
 	const LayoutFrontEnd = () => {
 		const location = useLocation();
@@ -101,8 +110,9 @@ function App() {
 			</>
 		);
 	};
+	// Frontend layout end
 
-
+	// Admin layout start
 	const ProtectedRouteAdmin = ({ children }) => {
 		if (currentAdmin) {
 			return children;
@@ -126,7 +136,36 @@ function App() {
 			</>
 		);
 	};
+	// Admin layout end
 
+	// Vendor layout start
+	const ProtectedRouteVendor = ({ children }) => {
+		if (currentVendor) {
+			return children;
+		}
+		return <Navigate to="/vendor/login" />;
+	};
+
+	const LayoutVendor = () => {
+		const location = useLocation();
+		useEffect(() => {
+			window.scrollTo(0, 0);
+		}, [location.pathname]);
+
+		return (
+			<>
+				<Suspense fallback={<Loading />}>
+					<VendorNavbar />
+					<Outlet />
+					<VendorFooter />
+				</Suspense>
+			</>
+		);
+	};
+	// Vendor layout end
+
+
+	// ----All Routes---
 	const router = createBrowserRouter([
 		// ----frontendRoutes-----
 		{
@@ -399,7 +438,44 @@ function App() {
 					<AdminLogin />
 				</Suspense>
 			),
-		}
+		},
+
+		// ------vendor routes--------
+		{
+			path: '/vendor',
+			element: (
+				<ProtectedRouteVendor>
+					<LayoutVendor />
+				</ProtectedRouteVendor>
+			),
+			children: [
+				{
+					path: '/vendor',
+					element: (
+						<>
+							<VendorHome />
+						</>
+					),
+				},
+				{
+					path: '/vendor/notifications',
+					element: (
+						<>
+							{/* <VendorNotifications /> */}
+						</>
+					),
+				},
+			],
+		},
+		{
+			path: '/vendor/login',
+			element: (
+				<Suspense fallback={<Loading />}>
+					{/* <VendorLogin /> */}
+				</Suspense>
+			),
+		},
+		
 	]);
 
 	return (
