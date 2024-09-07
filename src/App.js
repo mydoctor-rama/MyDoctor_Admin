@@ -221,7 +221,7 @@ function App() {
 			),
 		},
 		{
-			path: '/verify-otp',
+			path: '/verify-otp/:uid',
 			element: (
 				<Suspense fallback={<Loading />}>
 					<OtpVerification />

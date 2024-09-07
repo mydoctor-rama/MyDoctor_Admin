@@ -1,11 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import "./otpVerification.css";
-import { Link } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify'; // Import Toast for notifications
+import { config } from "../../../config"; // Assuming you have a config file for your API base URL
 
 function OtpVerification() {
     const length = 4;
     const [otp, setOtp] = useState(new Array(length).fill(""));
     const inputRefs = useRef([]);
+    const { uid } = useParams();
+    const navigate = useNavigate(); // Initialize useNavigate
 
     useEffect(() => {
         if (inputRefs.current[0]) {
@@ -44,21 +48,49 @@ function OtpVerification() {
         };
     };
 
-    const onComplete = (completeOtp) => {
+    const onComplete = async (completeOtp) => {
         console.log("OTP entered:", completeOtp);
-        // You can now trigger any action you need with the complete OTP
-        // Example: Call your API with the complete OTP
-        // apiCallToVerifyOtp(completeOtp);
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/otp/verify`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ otp: completeOtp, user_id: uid }), // Send the OTP in the request body
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                toast.success("OTP verified successfully!", {
+                    position: 'top-center',
+                });
+                // Delay for 1.5 seconds before redirecting
+                setTimeout(() => {
+                    navigate('/login'); // Redirect to the login page after a delay
+                }, 1500);
+            } else {
+                toast.error("OTP verification failed: " + result.message || "Unknown error", {
+                    position: 'top-center',
+                });
+            }
+
+        } catch (error) {
+            console.error("Error verifying OTP:", error);
+            toast.error("Error verifying OTP: " + error.message);
+        }
     };
 
     return (
         <>
+            <ToastContainer />
             <div className="otp_container">
                 <h3>Please Verify Your Email</h3>
                 <div className="wrapper">
-
                     <div className="title">OTP sent to your email address</div>
-
                     <div className="otp_area">
                         {
                             otp.map((data, index) => {
@@ -77,12 +109,15 @@ function OtpVerification() {
                         }
                     </div>
                 </div>
-                <Link>
-                    Change Email
+                <Link to="/change-email"> {/* Provide a link to change email */}
+                    Change Number
+                </Link>
+                <Link to="/resend-otp"> {/* Provide a link to resend OTP */}
+                    Resend OTP
                 </Link>
             </div>
         </>
-    )
+    );
 }
 
 export default OtpVerification;

@@ -75,7 +75,8 @@
 
 form input[type='email'],
 form input[type='password'],
-form input[type='text']
+form input[type='text'],
+form input[type='number']
  {
   width: 100%;
   padding: 16px;
