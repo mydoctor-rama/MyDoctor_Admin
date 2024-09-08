@@ -101,21 +101,21 @@ const Search = () => {
     };
 
     useEffect(() => {
-        fetchCategories();
+        // fetchCategories();
         fetchStores();
-        fetchProducts();
+        // fetchProducts();
     }, []);
 
     // Filter categories based on search term
-    const filteredCategories = allCategoryList.filter(category =>
-        category.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // const filteredCategories = allCategoryList.filter(category =>
+    //     category.name.toLowerCase().includes(searchTerm.toLowerCase())
+    // );
     const filteredStores = storeList.filter(store =>
         store.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
-    const filteredProducts = productList.filter(product =>
-        product.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // const filteredProducts = productList.filter(product =>
+    //     product.name.toLowerCase().includes(searchTerm.toLowerCase())
+    // );
 
 
     const handleScrollSaved = (direction) => {
@@ -127,9 +127,9 @@ const Search = () => {
     };
 
 
-    const toggleImage = () => {
-        setShowImage(prevShowImage => !prevShowImage);
-    };
+    // const toggleImage = () => {
+    //     setShowImage(prevShowImage => !prevShowImage);
+    // };
 
     return (
         <>
@@ -144,7 +144,7 @@ const Search = () => {
                         onChange={(e) => setSearchTerm(e.target.value)} // Update search term on input change
                     />
                 </div>
-                <div className='saved'>
+                {/* <div className='saved'>
                     <div className='title cat-title'>
                         <p>Categories ({filteredCategories.length})</p>
                     </div>
@@ -158,7 +158,7 @@ const Search = () => {
                         )
                     }
                 </div>
-                <hr />
+                <hr /> */}
 
                 <div className='saved save-history stores'>
                     <div className='title'>
@@ -185,7 +185,7 @@ const Search = () => {
                     </div>
                 </div>
 
-                <hr />
+                {/* <hr />
                 <div className='saved save-history products'>
                     <div className='title'>
                         <p>Products ({filteredProducts.length})</p>
@@ -209,7 +209,7 @@ const Search = () => {
                             <HiArrowNarrowRight />
                         </button>
                     </div>
-                </div>
+                </div> */}
             </div>
         </>
     );
