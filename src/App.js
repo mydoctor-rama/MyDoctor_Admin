@@ -63,7 +63,8 @@ const ProductImages = lazy(() => import('./admin/Pages/StoreProducts/ProductImag
 const AddProductImage = lazy(() => import('./admin/Pages/StoreProducts/AddProductImage/AddProductImage'))
 const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
-const StoreComments = lazy(()=> import('./admin/Pages/StoreComments/StoreComments'))
+const StoreComments = lazy(() => import('./admin/Pages/StoreComments/StoreComments'))
+const Search = lazy(() => import('./frontend/pages/Search/Search'))
 
 /// Lazy loaded components for vendor
 const VendorHome = lazy(() => import('./vendor/pages/Home/Home'));
@@ -92,7 +93,7 @@ function App() {
 		if (currentUser) {
 			return children;
 		}
-		return <Navigate to="/login" />;	
+		return <Navigate to="/login" />;
 	};
 
 	const LayoutFrontEnd = () => {
@@ -185,21 +186,41 @@ function App() {
 				},
 				{
 					path: '/all-categories',
-					element: <HomeAllCategory />,
+					element: (
+						<ProtectedRouteFrontend>
+							<HomeAllCategory />
+						</ProtectedRouteFrontend>
+					)
 				},
 				{
 					path: '/sub-categories/list/:id',
-					element: <SubcategoryIconList />,
+					element: (
+						<ProtectedRouteFrontend>
+							<SubcategoryIconList />
+						</ProtectedRouteFrontend>
+					)
 				},
 				{
 					path: '/sub-categories/:id',
-					element: <SubcategoryCardList />,
+					element: (
+						<ProtectedRouteFrontend>
+							<SubcategoryCardList />
+						</ProtectedRouteFrontend>
+					)
 				},
 				{
 					path: '/stores/view/:id',
 					element: (
 						<ProtectedRouteFrontend>
 							<StoresView />
+						</ProtectedRouteFrontend>
+					),
+				},
+				{
+					path: '/search',
+					element: (
+						<ProtectedRouteFrontend>
+							<Search />
 						</ProtectedRouteFrontend>
 					),
 				},
@@ -485,7 +506,7 @@ function App() {
 				</Suspense>
 			),
 		},
-		
+
 	]);
 
 	return (

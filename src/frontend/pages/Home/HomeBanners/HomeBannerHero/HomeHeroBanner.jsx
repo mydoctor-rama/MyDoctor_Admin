@@ -9,7 +9,7 @@ import Spinner from 'react-bootstrap/Spinner';
 const HomeHeroBanner = ({ bannerData }) => {
     return (
         <>
-            <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false}>
+            <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false} autoPlay={true}>
                 {
                     bannerData && bannerData.length > 0 ? bannerData.map((image, index) => (
                         <div className='Home-banner' key={index} onClick={() => image.link ? window.open(image.link) : null}>

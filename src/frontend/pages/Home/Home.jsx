@@ -11,10 +11,10 @@ import HomeBanner2 from "./HomeBanners/HomeBanner2/HomeBanner2";
 import HomeBanner3Rectangle from "./HomeBanners/HomeBanner3Rectangle/HomeBanner3Rectangle";
 import HomeBanner4 from "./HomeBanners/HomeBanner4/HomeBanner4";
 import HomeBanner5 from "./HomeBanners/HomeBanner5/HomeBanner5";
-import HomeBanner6 from "./HomeBanners/HomeBanner6/HomeBanner6";
 import HomeBanner7 from "./HomeBanners/HomeBanner7/HomeBanner7";
 import { useEffect, useState } from "react";
 import Spinner from 'react-bootstrap/Spinner';
+import { Link } from 'react-router-dom';
 
 function Home() {
     const [allBannerList, setAllBannerList] = useState([]);
@@ -84,13 +84,15 @@ function Home() {
         setFilteredCategories(filterCat);
     }, [searchCategory, allCategoryList]);
 
-   
+
     return (
         <div className='homeCon'>
             <Navbar />
             <HomeMobHeader />
             <HomeBannerHero bannerData={heroBannerList} />
-            <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
+            <Link to={'/search'}>
+                <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
+            </Link>
 
             {
                 filteredCategories.length > 0 ? (

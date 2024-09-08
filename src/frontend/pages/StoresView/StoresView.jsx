@@ -46,7 +46,7 @@ const StoresView = () => {
 
 	const fetchStores = async (uid) => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/store?cid=${uid}`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/store?cid=${uid}&status=1`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
