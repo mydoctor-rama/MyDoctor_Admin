@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import "./otpVerification.css";
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify'; // Import Toast for notifications
 import { config } from "../../../config"; // Assuming you have a config file for your API base URL
 
@@ -10,7 +10,8 @@ function OtpVerification() {
     const inputRefs = useRef([]);
     const { uid } = useParams();
     const navigate = useNavigate(); // Initialize useNavigate
-
+    const [searchParams] = useSearchParams();
+    const userType = searchParams.get('s');
     useEffect(() => {
         if (inputRefs.current[0]) {
             inputRefs.current[0].focus();
@@ -41,7 +42,6 @@ function OtpVerification() {
         inputRefs.current[index].setSelectionRange(1, 1);
     };
 
-    // Move to the previous input box on Backspace
     const handleKeyDown = (index, e) => {
         if (e.key === "Backspace" && !otp[index] && index > 0 && inputRefs.current[index - 1]) {
             inputRefs.current[index - 1].focus();
@@ -68,9 +68,19 @@ function OtpVerification() {
                 toast.success("OTP verified successfully!", {
                     position: 'top-center',
                 });
-                // Delay for 1.5 seconds before redirecting
+                let user = result.user;
+                let token = result.token;
+                localStorage.setItem('userAuthToken', token);
+                localStorage.setItem('user', JSON.stringify(user));
                 setTimeout(() => {
-                    navigate('/login'); // Redirect to the login page after a delay
+                    if (userType == 'o') {
+                        navigate(`/`) 
+                    } else {
+                        navigate(`/sign-in/details/${result.user.uid}`) 
+                    }
+
+                    // Redirect to the login page after a delay
+                    // navigate('/login'); 
                 }, 1500);
             } else {
                 toast.error("OTP verification failed: " + result.message || "Unknown error", {
@@ -88,9 +98,9 @@ function OtpVerification() {
         <>
             <ToastContainer />
             <div className="otp_container">
-                <h3>Please Verify Your Email</h3>
+                <h3>Please Verify Your Phone Number</h3>
                 <div className="wrapper">
-                    <div className="title">OTP sent to your email address</div>
+                    <div className="title">OTP sent to your Phone</div>
                     <div className="otp_area">
                         {
                             otp.map((data, index) => {
@@ -109,7 +119,7 @@ function OtpVerification() {
                         }
                     </div>
                 </div>
-                <Link to="/change-email"> {/* Provide a link to change email */}
+                <Link to="/sign-in"> {/* Provide a link to change email */}
                     Change Number
                 </Link>
                 <Link to="/resend-otp"> {/* Provide a link to resend OTP */}

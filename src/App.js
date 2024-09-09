@@ -13,7 +13,6 @@ const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
 const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
-
 const HomeAllCategory = lazy(() => import('./frontend/pages/Home/HomeAllCategory/HomeAllCategory'))
 const SubcategoryCardList = lazy(() => import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
 const SubcategoryIconList = lazy(() => import('./frontend/pages/SubcategoryIconList/SubcategoryIconList'))
@@ -23,7 +22,6 @@ const ProductService = lazy(() => import('./frontend/pages/ProductService/Produc
 const OrderHistory = lazy(() => import('./frontend/pages/OrderHistory/OrderHistory'))
 const Notification = lazy(() => import('./frontend/pages/Notification/Notification'))
 const UserProfile = lazy(() => import('./frontend/pages/UserProfile/UserProfile'))
-
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
@@ -65,6 +63,7 @@ const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/Update
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
 const StoreComments = lazy(() => import('./admin/Pages/StoreComments/StoreComments'))
 const Search = lazy(() => import('./frontend/pages/Search/Search'))
+const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
 
 /// Lazy loaded components for vendor
 const VendorHome = lazy(() => import('./vendor/pages/Home/Home'));
@@ -72,7 +71,6 @@ const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Noti
 const CustomerCare = lazy(() => import('./vendor/pages/CustomerCare/CustomerCare'));
 const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
 const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
-
 
 
 
@@ -93,7 +91,7 @@ function App() {
 		if (currentUser) {
 			return children;
 		}
-		return <Navigate to="/login" />;
+		return <Navigate to="/sign-in" />;
 	};
 
 	const LayoutFrontEnd = () => {
@@ -267,7 +265,7 @@ function App() {
 			],
 		},
 		{
-			path: '/login',
+			path: '/sign-in',
 			element: (
 				<Suspense fallback={<Loading />}>
 					<Login />
@@ -283,10 +281,18 @@ function App() {
 			),
 		},
 		{
-			path: '/verify-otp/:uid',
+			path: 'sign-in/verify-otp/:uid',
 			element: (
 				<Suspense fallback={<Loading />}>
 					<OtpVerification />
+				</Suspense>
+			),
+		},
+		{
+			path: 'sign-in/details/:uid',
+			element: (
+				<Suspense fallback={<Loading />}>
+					<SignInDetails />
 				</Suspense>
 			),
 		},
