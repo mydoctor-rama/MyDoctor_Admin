@@ -3,6 +3,8 @@ import './SaveCard.css'
 import './mediaQuery.css';
 import { sub_category_data } from '../../../ftdSubCatData.js';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
+import { FaAngleRight } from "react-icons/fa6";
+import { FaHeart } from "react-icons/fa";
 import image from '../../components/Assets/Images/card2.png';
 
 
@@ -52,8 +54,8 @@ function SaveCard({ name, details }) {
         <>
             <div className='saved save-history'>
                 <div className='title'>
-                    <p>Saved (6)</p>
-                    {/* <p className='see-more'>see more <span>{'>'}</span></p> */}
+                    <p>Saved (6) <span className='heart-icon'> <FaHeart /></span></p> 
+                    <p className='see-more'>See more <FaAngleRight /></p>
                 </div>
                 <div className='save-list' ref={listRefSaved}>
                     {/* {showLeftBlurrySaved && <span className='left-side-blurry'></span>}

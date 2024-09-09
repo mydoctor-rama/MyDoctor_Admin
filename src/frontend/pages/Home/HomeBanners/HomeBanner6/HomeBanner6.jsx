@@ -6,6 +6,7 @@ import banner6 from "../../../../components/Assets/Images/banner6.jpeg";
 import playBtn from "../../../../components/Assets/Images/banner6PlayBtn.png";
 
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
+import { FaAngleRight } from "react-icons/fa6";
 
 
 const banners = [
@@ -51,9 +52,7 @@ const HomeBanner6 = () => {
         <div className="home-banner6-container">
             <div className='title'>
                 <p>Title</p>
-                <p className='see-more'>
-                    See all <span>{'>'}</span>
-                </p>
+                <p className='see-more'>See more <FaAngleRight/></p>
             </div>
             <div className="home-banner6-inner" ref={listRef}>
                 <div className="home-banner6">

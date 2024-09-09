@@ -6,13 +6,8 @@
     justify-content: space-between;
 }
 
-.title span{
-    background: #e6e6e6;
-    border-radius: 50px;
-    height: 1.5em;
-    width: 1.5em;
-    padding: 3px;
-    color: #ccc;
+.title .see-more{
+    color: #29ec4d;
 }
 
 .home-banner-inner {
