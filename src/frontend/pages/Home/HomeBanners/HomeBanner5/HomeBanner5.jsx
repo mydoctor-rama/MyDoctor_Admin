@@ -32,7 +32,7 @@ const HomeBanner5 = ({ banner }) => {
         <div className="home-banner5-container">
             <div className='title'>
                 <p>{banner.title}</p>
-                <p className='see-more'>See more <FaAngleRight/></p>
+                {/* <p className='see-more'>See more <FaAngleRight/></p> */}
             </div>
             <div className="home-banner5-inner" ref={listRef}>
                 <div className="home-banner5">

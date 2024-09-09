@@ -55,7 +55,7 @@ function SaveCard({ name, details }) {
             <div className='saved save-history'>
                 <div className='title'>
                     <p>Saved (6) <span className='heart-icon'> <FaHeart /></span></p> 
-                    <p className='see-more'>See more <FaAngleRight /></p>
+                    {/* <p className='see-more'>See more <FaAngleRight /></p> */}
                 </div>
                 <div className='save-list' ref={listRefSaved}>
                     {/* {showLeftBlurrySaved && <span className='left-side-blurry'></span>}
