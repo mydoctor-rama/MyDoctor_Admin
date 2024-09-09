@@ -43,6 +43,7 @@ const StoreDetail = () => {
 	const [followingCount, setFollowingCount] = useState(0)
 	const [comments, setComments] = useState([])
 	const [avgComment, setAvgComment] = useState(0)
+	const [savedStores, setSavedStores] = useState([])
 
 	let user = JSON.parse(localStorage.getItem('user'));
 
@@ -101,6 +102,34 @@ const StoreDetail = () => {
 		}
 	};
 
+	const fetchUserSavedStores = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/${user.uid}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				let stores = result.data;
+				setSavedStores(stores)
+			} else {
+				setSavedStores([]);
+			}
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+			setError('Failed to load stores. Please try again later.');
+		}
+	}
+
+	useEffect(() => {
+		fetchUserSavedStores()
+	}, []);
 	const convertTo12HourFormat = (time) => {
 		let [hours, minutes] = time.split(':');
 		hours = parseInt(hours);
@@ -333,11 +362,11 @@ const StoreDetail = () => {
 						</div>
 						<div className="actions">
 							<CiShare2 onClick={handleShare} />
-							{/* <FaHeart className='heart' /> */}
+							<FaHeart className='heart' />
 						</div>
 					</div>
 					<div className="store-detail-des">
-						<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
+						<h2 className='store-name-title'>{store.owner_name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
 						<div className="description">
 							<div className='store-des' dangerouslySetInnerHTML={{ __html: store.short_desc }}></div>
 							<p className='location'>
