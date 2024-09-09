@@ -5,6 +5,9 @@
     align-items: center;
     justify-content: space-between;
 }
+.title .see-more{
+    color: #29ec4d;
+}
 .home-banner2-container{
     padding: 0px 10px 0px 10px;
 }

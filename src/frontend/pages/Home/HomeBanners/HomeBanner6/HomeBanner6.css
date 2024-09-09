@@ -5,7 +5,9 @@
     align-items: center;
     justify-content: space-between;
 }
-
+.title .see-more{
+    color: #29ec4d;
+}
 .home-banner6-container .title span{
     background: #e6e6e6;
     border-radius: 50px;

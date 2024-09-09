@@ -61,7 +61,7 @@
 
 .store-name {
   font-size: 1em;
-  margin: 5px 0;
+  margin: 5px 5px;
   color: #333;
   font-weight: bold;
 }
@@ -180,8 +180,8 @@
 
 .save-icon {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 6px;
+  right: 8px;
   cursor: pointer;
   font-size: 20px;
   color: #ff0000;

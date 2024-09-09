@@ -3,6 +3,7 @@ import './HomeBanner1.css';
 import './mediaQuery.css';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 import { config } from '../../../../../config';
+import { FaAngleRight } from "react-icons/fa6";
 import Spinner from 'react-bootstrap/Spinner';
 
 const HomeBanner1 = ({ banner }) => {
@@ -25,7 +26,7 @@ const HomeBanner1 = ({ banner }) => {
         <div className="home-banner-container">
             <div className='title'>
                 <p>{banner.title || 'Banner'}</p>
-                {/* <p className='see-more'>See all <span>{'>'}</span></p> */}
+                <p className='see-more'>See more <FaAngleRight/></p>
             </div>
             <div className="home-banner-inner" ref={listRef}>
                 <div className="home-banner">
