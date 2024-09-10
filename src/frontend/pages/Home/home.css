@@ -33,3 +33,8 @@
 		min-height: 700px;
 	}
 }
+.Toastify__toast.Toastify__toast-theme--light.Toastify__toast--success{
+	position: absolute;
+	TOP: 70px;
+	width: 100%;
+}

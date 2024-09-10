@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link, useParams } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
-import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import './SignInDetails.css';
 import { config } from '../../../config';
 import brand_logo from '../../components/Assets/Images/brand_logo.png';
@@ -11,19 +10,27 @@ import { useNavigate } from 'react-router-dom';
 
 const SignInDetails = () => {
     const [userName, setUserName] = useState("");
+    const [gender, setGender] = useState(""); // State for gender
     const [loading, setLoading] = useState(false); // State for loading
     const navigate = useNavigate();
-    const {uid}= useParams()
+    const { uid } = useParams();
 
-
-    const onChange = (event) => {
+    const onChangeUserName = (event) => {
         setUserName(event.target.value);
+    };
+
+    const onChangeGender = (event) => {
+        setGender(event.target.value);
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (userName=='') {
-            toast.error("Please Add An User Name");
+        if (userName === '') {
+            toast.error("Please Add A User Name");
+            return false;
+        }
+        if (gender === '') {
+            toast.error("Please Select Your Gender");
             return false;
         }
         setLoading(true); // Set loading to true when the request starts
@@ -35,11 +42,12 @@ const SignInDetails = () => {
                 },
                 body: JSON.stringify({
                     "userName": userName,
+                    "gender": gender, // Include gender in the request body
                 })
             });
             const json = await response.json();
             if (json.status) {
-                navigate('/')
+                window.location.href = '/?s=n'
             } else {
                 console.log('Login failed:', json.message); // Debug log
                 toast.error('Cannot Add User Name', {
@@ -54,7 +62,7 @@ const SignInDetails = () => {
         } finally {
             setLoading(false); // Set loading to false when the request completes
         }
-    }
+    };
 
     return (
         <>
@@ -65,24 +73,55 @@ const SignInDetails = () => {
                 </div>
                 <div className="login-right">
                     <div className="login-right-container">
-                        <div className="login-logo">
+                        {/* <div className="login-logo">
                             <img src={brand_logo} alt="logo" />
-                        </div>
+                        </div> */}
                         <div className="login-center">
-                            <h2>Add Your Name</h2>
+                            <h2>Enter Your Full Name</h2>
                             <form onSubmit={handleSubmit}>
                                 <input
                                     type="text"
-                                    placeholder="user name"
+                                    placeholder="User Name"
                                     required
                                     name="user_name"
                                     value={userName}
-                                    onChange={onChange}
+                                    onChange={onChangeUserName}
                                 />
-                                {/* Password input can be added here if needed */}
+                                <div className="gender-selection">
+                                    <h4>Select Your Gender:</h4>
+                                    <div className="gender-options">
+                                        <label>
+                                            <input
+                                                type="radio"
+                                                value="male"
+                                                checked={gender === "male"}
+                                                onChange={onChangeGender}
+                                            />
+                                            Male
+                                        </label>
+                                        <label>
+                                            <input
+                                                type="radio"
+                                                value="female"
+                                                checked={gender === "female"}
+                                                onChange={onChangeGender}
+                                            />
+                                            Female
+                                        </label>
+                                        <label>
+                                            <input
+                                                type="radio"
+                                                value="other"
+                                                checked={gender === "other"}
+                                                onChange={onChangeGender}
+                                            />
+                                            Other
+                                        </label>
+                                    </div>
+                                </div>
                                 <div className="login-center-buttons">
                                     <button type="submit" disabled={loading}>
-                                        {loading ? "Sumbmiting..." : "Submit"}
+                                        {loading ? "Submitting..." : "Submit"}
                                     </button>
                                 </div>
                             </form>
