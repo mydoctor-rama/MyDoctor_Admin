@@ -348,7 +348,7 @@ const StoreDetail = () => {
 							<div className="bg-style"></div>
 							<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
 							<div className="name-detail">
-								<h4>{store.name}</h4>
+								<h4>{store.owner_name}</h4>
 								<p>{followingCount} Followers</p>
 							</div>
 						</div>
@@ -366,7 +366,7 @@ const StoreDetail = () => {
 						</div>
 					</div>
 					<div className="store-detail-des">
-						<h2 className='store-name-title'>{store.owner_name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
+						<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
 						<div className="description">
 							<div className='store-des' dangerouslySetInnerHTML={{ __html: store.short_desc }}></div>
 							<p className='location'>

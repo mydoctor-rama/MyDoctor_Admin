@@ -41,6 +41,8 @@ const Login = () => {
             const json = await response.json();
             if (json.status) {
                 console.log(json);
+                localStorage.setItem('tempNumber',userData.phoneNumber)
+
                 let data = json.data;
                 if (data.type === 'oldUser') {
                     navigate(`/sign-in/verify-otp/${data.user.uid}?s=o`)
@@ -77,11 +79,12 @@ const Login = () => {
                 </div>
                 <div className="login-right">
                     <div className="login-right-container">
-                        <div className="login-logo">
+                        {/* <div className="login-logo">
                             <img src={brand_logo} alt="logo" />
-                        </div>
+                        </div> */}
                         <div className="login-center">
-                            <h2>Welcome back!</h2>
+                            <h2>Login</h2>
+                            <p>Please Enter Your Phone Number</p>
                             <form onSubmit={handleSubmit}>
                                 <input 
                                     type="text" 

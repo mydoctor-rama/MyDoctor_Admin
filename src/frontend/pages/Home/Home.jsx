@@ -14,7 +14,9 @@ import HomeBanner5 from "./HomeBanners/HomeBanner5/HomeBanner5";
 import HomeBanner7 from "./HomeBanners/HomeBanner7/HomeBanner7";
 import { useEffect, useState } from "react";
 import Spinner from 'react-bootstrap/Spinner';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';
 
 function Home() {
     const [allBannerList, setAllBannerList] = useState([]);
@@ -24,6 +26,8 @@ function Home() {
     const [loadingCategories, setLoadingCategories] = useState(true);
     const [filteredCategories, setFilteredCategories] = useState([]);
     const [searchCategory, setSearchCategory] = useState("");
+    const [searchParams] = useSearchParams();
+    const userType = searchParams.get('s');
 
     const fetchBanners = async () => {
         try {
@@ -84,53 +88,70 @@ function Home() {
         setFilteredCategories(filterCat);
     }, [searchCategory, allCategoryList]);
 
+    useEffect(() => {
+
+        if (userType == 'o') {
+            toast.success("Sign In Successfull Welcome Back", {
+                position: 'top-center',
+            });
+        } else if (userType == 'n') {
+            toast.success("Sign In Successfull", {
+                position: 'top-center',
+            });
+        }
+    }, [])
+
+
 
     return (
-        <div className='homeCon'>
-            <Navbar />
-            <HomeMobHeader />
-            <HomeBannerHero bannerData={heroBannerList} />
-            <Link to={'/search'}>
-                <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
-            </Link>
+        <>
+            <ToastContainer />
+            <div className='homeCon'>
+                <Navbar />
+                <HomeMobHeader />
+                <HomeBannerHero bannerData={heroBannerList} />
+                <Link to={'/search'}>
+                    <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
+                </Link>
 
-            {
-                filteredCategories.length > 0 ? (
-                    <HomeSomeCategory category={filteredCategories} />
+                {
+                    filteredCategories.length > 0 ? (
+                        <HomeSomeCategory category={filteredCategories} />
+                    ) : (
+                        <p>No categories found.</p>
+                    )
+                }
+
+                <SaveCard name={'Store Name'} details={'Other Detail'} />
+
+                {loadingBanners ? (
+                    <div className="spinnerCon">
+                        <Spinner animation="border" />
+                    </div>
                 ) : (
-                    <p>No categories found.</p>
-                )
-            }
-
-            <SaveCard name={'Store Name'} details={'Other Detail'} />
-
-            {loadingBanners ? (
-                <div className="spinnerCon">
-                    <Spinner animation="border" />
-                </div>
-            ) : (
-                allBannerList.length > 0 ? allBannerList.map((banner, index) => {
-                    switch (banner.type) {
-                        case 'slider':
-                            return <HomeBanner1 banner={banner} key={index} />;
-                        case 'card':
-                            return <HomeBanner2 banner={banner} key={index} />;
-                        case 'cover':
-                            return <HomeBanner3Rectangle banner={banner} key={index} />;
-                        case 'card (small)':
-                            return banner.text_position === 'bottom' ?
-                                <HomeBanner4 banner={banner} key={index} /> :
-                                <HomeBanner5 banner={banner} key={index} />;
-                        case 'carousel':
-                            return <HomeBanner7 banner={banner} key={index} />;
-                        default:
-                            return null;
-                    }
-                }) : (
-                    <p>No banners found.</p>
-                )
-            )}
-        </div>
+                    allBannerList.length > 0 ? allBannerList.map((banner, index) => {
+                        switch (banner.type) {
+                            case 'slider':
+                                return <HomeBanner1 banner={banner} key={index} />;
+                            case 'card':
+                                return <HomeBanner2 banner={banner} key={index} />;
+                            case 'cover':
+                                return <HomeBanner3Rectangle banner={banner} key={index} />;
+                            case 'card (small)':
+                                return banner.text_position === 'bottom' ?
+                                    <HomeBanner4 banner={banner} key={index} /> :
+                                    <HomeBanner5 banner={banner} key={index} />;
+                            case 'carousel':
+                                return <HomeBanner7 banner={banner} key={index} />;
+                            default:
+                                return null;
+                        }
+                    }) : (
+                        <p>No banners found.</p>
+                    )
+                )}
+            </div>
+        </>
     );
 }
 

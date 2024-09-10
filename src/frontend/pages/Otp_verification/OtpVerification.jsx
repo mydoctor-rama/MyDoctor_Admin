@@ -3,8 +3,47 @@ import "./otpVerification.css";
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify'; // Import Toast for notifications
 import { config } from "../../../config"; // Assuming you have a config file for your API base URL
-
+import 'react-toastify/dist/ReactToastify.css';
+import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
+import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
 function OtpVerification() {
+
+    const [siteDetails, setSiteDetails] = useState(null);
+
+    const fetchSiteDetails = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSiteDetails(result.data);
+            } else {
+                console.log('Internal server error');
+            }
+
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    }
+
+    useEffect(() => {
+        fetchSiteDetails();
+    }, []);
+    const socialDetails = siteDetails?.socialDetails || [];
+
+    // Helper to get the social link value
+    const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+
+
     const length = 4;
     const [otp, setOtp] = useState(new Array(length).fill(""));
     const inputRefs = useRef([]);
@@ -12,6 +51,8 @@ function OtpVerification() {
     const navigate = useNavigate(); // Initialize useNavigate
     const [searchParams] = useSearchParams();
     const userType = searchParams.get('s');
+    const phoneNumber = localStorage.getItem('tempNumber');
+
     useEffect(() => {
         if (inputRefs.current[0]) {
             inputRefs.current[0].focus();
@@ -20,6 +61,22 @@ function OtpVerification() {
 
     const handleChange = (index, e) => {
         const value = e.target.value;
+
+        // Handle paste event
+        if (e.nativeEvent.inputType === 'insertText' && value.length > 1) {
+            const newOtp = value.split("").slice(0, length); // Get only the first 'length' characters
+            setOtp(newOtp);
+            newOtp.forEach((_, i) => {
+                if (inputRefs.current[i + 1]) {
+                    inputRefs.current[i + 1].focus();
+                }
+            });
+            if (newOtp.length === length) {
+                onComplete(newOtp.join(""));
+            }
+            return;
+        }
+
         if (isNaN(value)) return;
 
         const newOtp = [...otp];
@@ -35,7 +92,36 @@ function OtpVerification() {
         // Move to the next input box if the current field is filled
         if (value && index < length - 1 && inputRefs.current[index + 1]) {
             inputRefs.current[index + 1].focus();
-        };
+        }
+    };
+
+    const handlePaste = (index, e) => {
+        e.preventDefault(); // Prevent the default paste action
+        const pastedData = e.clipboardData.getData('text');
+        const newOtp = pastedData.split("").slice(0, length); // Limit to the length of the OTP
+        const updatedOtp = [...otp];
+
+        // Fill the OTP inputs based on the pasted data
+        newOtp.forEach((digit, i) => {
+            if (i < length) {
+                updatedOtp[i] = digit; // Update the OTP state
+                if (inputRefs.current[i]) {
+                    inputRefs.current[i].value = digit; // Set the value of the input directly
+                }
+            }
+        });
+
+        setOtp(updatedOtp);
+
+        // Check if the full OTP has been entered
+        if (newOtp.length === length) {
+            onComplete(newOtp.join(""));
+        }
+
+        // Focus the next input after pasting
+        if (newOtp.length > 0 && inputRefs.current[newOtp.length]) {
+            inputRefs.current[newOtp.length].focus();
+        }
     };
 
     const handleClick = (index) => {
@@ -45,7 +131,7 @@ function OtpVerification() {
     const handleKeyDown = (index, e) => {
         if (e.key === "Backspace" && !otp[index] && index > 0 && inputRefs.current[index - 1]) {
             inputRefs.current[index - 1].focus();
-        };
+        }
     };
 
     const onComplete = async (completeOtp) => {
@@ -72,16 +158,11 @@ function OtpVerification() {
                 let token = result.token;
                 localStorage.setItem('userAuthToken', token);
                 localStorage.setItem('user', JSON.stringify(user));
-                setTimeout(() => {
-                    if (userType == 'o') {
-                        navigate(`/`) 
-                    } else {
-                        navigate(`/sign-in/details/${result.user.uid}`) 
-                    }
-
-                    // Redirect to the login page after a delay
-                    // navigate('/login'); 
-                }, 1500);
+                if (userType === 'o') {
+                    window.location.href = '/?s=o'
+                } else {
+                    navigate(`/sign-in/details/${result.user.uid}`);
+                }
             } else {
                 toast.error("OTP verification failed: " + result.message || "Unknown error", {
                     position: 'top-center',
@@ -100,7 +181,7 @@ function OtpVerification() {
             <div className="otp_container">
                 <h3>Please Verify Your Phone Number</h3>
                 <div className="wrapper">
-                    <div className="title">OTP sent to your Phone</div>
+                    <div className="title">OTP sent to <b style={{ marginLeft: '5px', color: 'darkred' }}>{phoneNumber}</b></div>
                     <div className="otp_area">
                         {
                             otp.map((data, index) => {
@@ -113,18 +194,32 @@ function OtpVerification() {
                                         onChange={(e) => handleChange(index, e)}
                                         onClick={() => handleClick(index)}
                                         onKeyDown={(e) => handleKeyDown(index, e)}
+                                        onPaste={(e) => handlePaste(index, e)} // Handle paste event
                                     />
                                 )
                             })
                         }
                     </div>
                 </div>
-                <Link to="/sign-in"> {/* Provide a link to change email */}
-                    Change Number
-                </Link>
-                <Link to="/resend-otp"> {/* Provide a link to resend OTP */}
-                    Resend OTP
-                </Link>
+                <div className='btn-wrapper'>
+                    <Link to="/sign-in"> {/* Provide a link to change email */}
+                        Change Number
+                    </Link>
+                    <Link to="/resend-otp"> {/* Provide a link to resend OTP */}
+                        Resend OTP
+                    </Link>
+                </div>
+
+                <div className='helpCon'>
+                    <h4>Need Help ?</h4>
+                    <p>
+                        Contact Us :
+                        <div className='social'>
+                            <a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
+                            <a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
+                        </div>
+                    </p>
+                </div>
             </div>
         </>
     );
