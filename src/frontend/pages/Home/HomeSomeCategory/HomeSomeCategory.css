@@ -2,13 +2,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin: 0 auto;
   margin-bottom: 20px;
+  width: 96%;
 }
 
 .category-section {
   display: flex;
-  flex-wrap: wrap;
+  /* flex-wrap: wrap; */
   justify-content: center;
+  align-items: center;
 }
 .view-all-button-container{
   width: 100%;

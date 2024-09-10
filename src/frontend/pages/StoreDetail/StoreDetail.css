@@ -91,8 +91,8 @@
 
 .follow-btn {
   background: #000;
-  font-size: 11px;
-  padding: 5px 10px;
+  font-size: 13px;
+  padding: 6px 15px;
   color: #fff;
   border-radius: 20px;
   min-width: fit-content;
@@ -136,11 +136,12 @@
 
 .store-detail-des .store-name-title {
   width: 100%;
+  font-size: 22px;
   font-family: sans-serif;
   font-weight: 700;
   display: flex;
   align-items: center;
-  margin-bottom: 0px;
+  margin-bottom: -15px;
 }
 
 .store-detail-des h2 .verified-icon {
@@ -151,11 +152,30 @@
   margin-top: 20px;
 }
 
-.store-detail-des .description .store-des {
+.store-detail-des .description .des-wrapper{
+  /* width: 100%;
+  height: auto;
+  position: relative; */
+  margin-bottom: 16px;
+}
+
+.store-detail-des .description .des-wrapper .store-des {
   font-size: 0.9em;
   line-height: 1.3em;
   font-weight: 400;
-  margin-bottom: 0px;
+}
+
+.store-detail-des .description .des-wrapper .main-store-des p, .opening-hours p{
+  margin-bottom: -5px !important;
+}
+
+.store-detail-des .description .view-des-btn, .opening-hours .view-des-btn{
+  /* position: absolute;
+  bottom: 0px;
+  right: 0px; */
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
 }
 
 .store-detail-des .description .location {
@@ -374,7 +394,7 @@
 }
 
 .image-showing img {
-  width: 80%;
+  width: 100%;
 }
 
 .header-image {
@@ -524,4 +544,44 @@
   background: rgba(0, 0, 0, 0.4);
   width: fit-content;
   text-align: center;
+}
+
+/* send query modal */
+.modal-title-custom {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.input-area-custom {
+  width: 100%;
+  padding: 10px 15px;
+  margin: 10px 0;
+  outline: none;
+  border-radius: 8px;
+  border: 2px solid #EE2E31;
+  font-size: 1rem;
+}
+
+.submit-button-custom {
+  display: block;
+  margin: 0 auto;
+  width: 90%;
+  padding: 10px;
+  margin-top: 15px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: #EE2E31;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.submit-button-custom:hover {
+  background-color: #d02528;
+}
+
+textarea.input-area-custom {
+  resize: none;
 }

@@ -18,6 +18,9 @@ import Spinner from 'react-bootstrap/Spinner';
 import MobileHeader from '../../components/MobileHeader/MobileHeader';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import Comments from '../../components/Comments/Comments.jsx';
+import { Modal, Button } from 'react-bootstrap';
+
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -44,6 +47,13 @@ const StoreDetail = () => {
 	const [comments, setComments] = useState([])
 	const [avgComment, setAvgComment] = useState(0)
 	const [savedStores, setSavedStores] = useState([])
+
+	const [isExpended, SetIsExpended] = useState(false);
+	const [isLongExpended, SetIsLongExpended] = useState(false);
+
+	const [showComments, setShowComments] = useState(false);
+	const [show, setShow] = useState(false);
+
 
 	let user = JSON.parse(localStorage.getItem('user'));
 
@@ -193,6 +203,14 @@ const StoreDetail = () => {
 		slidesToShow: 1,
 		slidesToScroll: 1,
 	};
+	const settings2 = {
+		dots: true,
+		infinite: true,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		arrows: true,
+	};
 
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -294,9 +312,8 @@ const StoreDetail = () => {
 			</>
 		)
 	}
-    // Call , WhatsApp, Location, UPI Pay, Website, Email, YouTube, Instagram, Facebook, X, Other Links.
 
-
+	// Call , WhatsApp, Location, UPI Pay, Website, Email, YouTube, Instagram, Facebook, X, Other Links.
 	const sequenceOrder = [
 		'phone',       // Call
 		'whatsapp',    // WhatsApp
@@ -323,155 +340,283 @@ const StoreDetail = () => {
 		return finalIndexA - finalIndexB;
 	});
 
+	// Description handle
+	const toggleDes = () => {
+		SetIsExpended(!isExpended);
+	}
+	const toggleLongDes = () => {
+		SetIsLongExpended(!isLongExpended);
+	}
+
+	// Comments popup
+	const handleToggleComments = () => {
+		setShowComments(prevState => !prevState);
+	};
+
+	// query form modal
+	const handleClose = () => setShow(false);
+	const handleShow = () => setShow(true);
+
 	return (
-		<div className='store-detail'>
-			<div className="slider">
-				<Slider {...settings}>
-					{
-						banners && banners.length > 0 ? banners.map((item, index) => (
-							<div className="image" key={index}>
-								<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-							</div>
-						)) :
-							<div className="image">
-								<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-							</div>
-					}
-
-				</Slider>
-				<IoMdArrowBack onClick={() => goBack()} className='arrow' />
-			</div>
-			<div className="store-info">
-				<div className="desk-screen-size">
-					<div className="head">
-						<div className="head-detail">
-							<div className="bg-style"></div>
-							<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
-							<div className="name-detail">
-								<h4>{store.name}</h4>
-								<p>{followingCount} Followers</p>
-							</div>
-						</div>
-						<button className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
-							{isFollowed ? 'Following' : 'Follow +'}
-						</button>
-					</div>
-					<div className="store-actions">
-						<div className="details">
-							<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days </p>
-						</div>
-						<div className="actions">
-							<CiShare2 onClick={handleShare} />
-							<FaHeart className='heart' />
-						</div>
-					</div>
-					<div className="store-detail-des">
-						<h2 className='store-name-title'>{store.owner_name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
-						<div className="description">
-							<div className='store-des' dangerouslySetInnerHTML={{ __html: store.short_desc }}></div>
-							<p className='location'>
-								<img src={location} alt="" className='icon-location' />
-								{address ? `${address.city}, ${address.state}` : null}
-							</p>
-							{
-								offer && offer.title && offer.discount ? (
-									<div className="discount">
-										<div className="discount-box">
-											<p>✅ {offer.title} <span>{offer.discount}%</span></p>
-										</div>
-									</div>
-								) : null
-							}
-
-						</div>
-
-						<div className='ratings-comment'>
-							<div className="store-rating">
-								<span className="rating-score">{avgComment} <FaStar /> </span>
-								<span className="rating-comments">{comments != null ? comments.length : 0} Comments</span>
-							</div>
-
-						</div>
-						<div className="enquiries">
-							<button>Send Enquiry</button>
-							<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
-						</div>
-
-						<div className="icons-action">
-							{
-								sortedDetails
-									.filter(item => item.status !== 0) // Filter out items with status 0
-									.map((item, index) => {
-										let link = item.value; // Default link
-										switch (item.type) {
-											case 'phone':
-												link = `tel:${item.value}`; // Dial phone number
-												break;
-											case 'mail':
-												link = `mailto:${item.value}`; // Open email client
-												break;
-											case 'whatsapp':
-												const message = `Hello ${store.owner_name},
-I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.
-Looking forward to your response.
-
-Best regards.`;
-												link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`; // Open WhatsApp chat
-												break;
-											default:
-												link = item.value; // For other types
-										}
-										const imgSrc = iconMapping[item.type] || ''; // Default to empty string if type not found
-										return (
-											<a className="icon-box-social" key={index} href={link} target="_blank" rel="noopener noreferrer">
-												<img src={imgSrc} alt={item.title} />
-												<p>{item.title}</p>
-											</a>
-										);
-									})
-							}
-						</div>
-
-					</div>
-					<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
-						<div onClick={() => toggleImage()} className="header-image">
-							X
-						</div>
-						<img src={image1} alt="" />
-					</div>
-					<div className="gallery blurry-eff-sm-cards">
+		<>
+			<div className='store-detail'>
+				<div className="slider">
+					<Slider {...settings}>
 						{
-							gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
+							banners && banners.length > 0 ? banners.map((item, index) => (
+								<div className="image" key={index}>
+									<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+								</div>
+							)) :
+								<div className="image">
+									<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+								</div>
 						}
-						<div className="gallery-box" ref={listRefGallery}>
-							<div className="gallery-images">
+
+					</Slider>
+					<IoMdArrowBack onClick={() => goBack()} className='arrow' />
+				</div>
+				<div className="store-info">
+					<div className="desk-screen-size">
+						<div className="head">
+							<div className="head-detail">
+								<div className="bg-style"></div>
+								<div className='profile-logo'>
+									<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
+								</div>
+								<div className="name-detail">
+									<h4>{store.owner_name}</h4>
+									<p>{followingCount} Followers</p>
+								</div>
+							</div>
+							<button className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
+								{isFollowed ? 'Following' : 'Follow +'}
+							</button>
+						</div>
+						<div className="store-actions">
+							<div className="details">
+								<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days </p>
+							</div>
+							<div className="actions">
+								<CiShare2 onClick={handleShare} />
+								<FaHeart className='heart' />
+							</div>
+						</div>
+						<div className="store-detail-des">
+							<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
+							<div className="description">
+								<div className="des-wrapper">
+									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : store.short_desc.slice(0, 150) + '...' }}></div>
+									<span className='view-des-btn' onClick={toggleDes}>
+										{isExpended ? 'View Less ▲' : 'View More ▼'}
+									</span>
+								</div>
+								<p className='location'>
+									<img src={location} alt="" className='icon-location' />
+									{address ? `${address.city}, ${address.state}` : null}
+								</p>
 								{
-									gallery && gallery.length > 0 ?
-										gallery.map((item, index) => (
-											<div key={index} onClick={() => toggleImage()} className="image-show">
-												<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+									offer && offer.title && offer.discount ? (
+										<div className="discount">
+											<div className="discount-box">
+												<p>✅ {offer.title} <span>{offer.discount}%</span></p>
 											</div>
+										</div>
+									) : null
+								}
+
+							</div>
+
+							<div className='ratings-comment'>
+								<div className="store-rating">
+									<span className="rating-score">{avgComment} <FaStar /> </span>
+									<span className="rating-comments" onClick={() => setShowComments(!showComments)}> Comments</span>
+								</div>
+
+							</div>
+							<div className="enquiries">
+								<button onClick={handleShow}>Send Enquiry</button>
+								<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+							</div>
+							{/* Modal */}
+							<Modal show={show} onHide={handleClose} centered>
+								<Modal.Header closeButton>
+									<Modal.Title className="modal-title-custom">
+										Send your queries
+									</Modal.Title>
+								</Modal.Header>
+								<Modal.Body>
+									<form>
+										<input
+											className='input-area-custom'
+											type="text"
+											placeholder='Enter your Name'
+										/>
+										<input
+											className='input-area-custom'
+											type="number"
+											placeholder='Enter your Phone'
+										/>
+										<textarea
+											className='input-area-custom'
+											name=""
+											id="message"
+											placeholder='Enter your Message'
+										></textarea>
+										<Button variant="danger" onClick={handleClose} className='submit-button-custom'>
+											Send Enquiry
+										</Button>
+									</form>
+								</Modal.Body>
+							</Modal>
+							{/* modal end */}
+
+							<div className="icons-action">
+								{
+									sortedDetails
+										.filter(item => item.status !== 0) // Filter out items with status 0
+										.map((item, index) => {
+											let link = item.value; // Default link
+											switch (item.type) {
+												case 'phone':
+													link = `tel:${item.value}`; // Dial phone number
+													break;
+												case 'mail':
+													link = `mailto:${item.value}`; // Open email client
+													break;
+												case 'whatsapp':
+													const message = `Hello ${store.owner_name},I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.Looking forward to your response.Best regards.`;
+													link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`; // Open WhatsApp chat
+													break;
+												default:
+													link = item.value; // For other types
+											}
+											const imgSrc = iconMapping[item.type] || ''; // Default to empty string if type not found
+											return (
+												<a className="icon-box-social" key={index} href={link} target="_blank" rel="noopener noreferrer">
+													<img src={imgSrc} alt={item.title} />
+													<p>{item.title}</p>
+												</a>
+											);
+										})
+								}
+							</div>
+
+						</div>
+						<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
+							<div onClick={() => toggleImage()} className="header-image">
+								X
+							</div>
+							<div className="slider">
+								<Slider {...settings2}>
+									<div>
+										<img src={image1} alt="" />
+									</div>
+									<div>
+										<img src={image1} alt="" />
+									</div>
+									<div>
+										<img src={image1} alt="" />
+									</div>
+								</Slider>
+							</div>
+						</div>
+						<div className="gallery blurry-eff-sm-cards">
+							{
+								gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
+							}
+							<div className="gallery-box" ref={listRefGallery}>
+								<div className="gallery-images">
+									{
+										gallery && gallery.length > 0 ?
+											gallery.map((item, index) => (
+												<div key={index} onClick={() => toggleImage()} className="image-show">
+													<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+												</div>
+											)) :
+											null
+									}
+								</div>
+							</div>
+							<div className="navigation-buttons">
+								<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
+								<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
+							</div>
+						</div>
+						<div className="product-list blurry-eff-sm-cards">
+							{
+								products && products.length > 0 ?
+									<p>Products/Services ({products ? products.length : 0})</p> : ''
+							}
+							<div className="products" ref={listRefProducts}>
+								{
+									products && products.length > 0 ?
+										products.map((item, index) => (
+											<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
+												<span className='product_name'>{item.name}</span>
+												<img
+													src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
+													alt="" />
+												<p>₹ {item.price} ({item.discount}% OFF)</p>
+											</Link>
 										)) :
 										null
 								}
 							</div>
+							<div className="navigation-buttons">
+								<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
+								<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
+							</div>
 						</div>
-						<div className="navigation-buttons">
-							<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
-							<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
+						<div className="opening-hours">
+							{
+								time && time.length > 0 ?
+									<h5 onClick={toggleDropdown}>
+										Store Timimg {isDropdownOpen ? '▲' : '▼'}
+									</h5> : ''
+							}
+
+
+							{isDropdownOpen && (
+								<ul className="opening-hours-list">
+									{
+										time && time.length > 0 ? time.map((item, index) => (
+											<li key={index}>
+												<strong>{item.day} : </strong>
+												<span><b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b></span>
+											</li>
+										)) : null
+									}
+								</ul>
+							)}
+							<div dangerouslySetInnerHTML={{ __html: isLongExpended ? store.long_desc : store.long_desc.slice(0, 350) + '...' }}></div>
+							<span className='view-des-btn' onClick={toggleLongDes}>
+								{isLongExpended ? 'View Less ▲' : 'View More ▼'}
+							</span>
 						</div>
 					</div>
-					<div className="product-list blurry-eff-sm-cards">
+					<div className="similar-store-wrap">
 						{
-							products && products.length > 0 ?
-								<p>Products/Services ({products ? products.length : 0})</p> : ''
+							products && products.length ?
+								<div className="heading">
+
+									<h4>Similar Store ({products && products.length ? products.length : 0})</h4>
+									<p className='see-all'>See all {'>'}</p>
+								</div>
+
+								: ''
 						}
-						<div className="products" ref={listRefProducts}>
+
+						<div className="similar-store blurry-eff-big-cards">
+							{/* <div className="list-stores" ref={listRef}>
+							{sub_category_data.map((e, i) => (
+								<StoreViewCard key={i} image={image1} id={i} className="card-1" />
+							))}
+						</div> */}
 							{
 								products && products.length > 0 ?
 									products.map((item, index) => (
-										<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
-											<span className='product_name'>{item.name}</span>
+										<Link key={index} to={`/product-service/${item.uid}`} onClick={() => toggleImage()} className="product-item">
 											<img
 												src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
 												alt="" />
@@ -480,74 +625,17 @@ Best regards.`;
 									)) :
 									null
 							}
-						</div>
-						<div className="navigation-buttons">
-							<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
-							<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
-						</div>
-					</div>
-					<div className="opening-hours">
-						{
-							time && time.length > 0 ?
-								<h5 onClick={toggleDropdown}>
-									Store Timimg {isDropdownOpen ? '▲' : '▼'}
-								</h5> : ''
-						}
-
-
-						{isDropdownOpen && (
-							<ul className="opening-hours-list">
-								{
-									time && time.length > 0 ? time.map((item, index) => (
-										<li key={index}>
-											<strong>{item.day} : </strong>
-											<span><b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b></span>
-										</li>
-									)) : null
-								}
-							</ul>
-						)}
-						<div dangerouslySetInnerHTML={{ __html: store.long_desc }}></div>
-					</div>
-				</div>
-				<div className="similar-store-wrap">
-					{
-						products && products.length ?
-							<div className="heading">
-
-								<h4>Similar Store ({products && products.length ? products.length : 0})</h4>
-								<p className='see-all'>See all {'>'}</p>
+							<div className="navigation-buttons">
+								<button className="button" onClick={() => handleScroll('left')}><HiArrowNarrowLeft /></button>
+								<button className="button" onClick={() => handleScroll('right')}>< HiArrowNarrowRight /></button>
 							</div>
-
-							: ''
-					}
-
-					<div className="similar-store blurry-eff-big-cards">
-						{/* <div className="list-stores" ref={listRef}>
-							{sub_category_data.map((e, i) => (
-								<StoreViewCard key={i} image={image1} id={i} className="card-1" />
-							))}
-						</div> */}
-						{
-							products && products.length > 0 ?
-								products.map((item, index) => (
-									<Link key={index} to={`/product-service/${item.uid}`} onClick={() => toggleImage()} className="product-item">
-										<img
-											src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
-											alt="" />
-										<p>₹ {item.price} ({item.discount}% OFF)</p>
-									</Link>
-								)) :
-								null
-						}
-						<div className="navigation-buttons">
-							<button className="button" onClick={() => handleScroll('left')}><HiArrowNarrowLeft /></button>
-							<button className="button" onClick={() => handleScroll('right')}>< HiArrowNarrowRight /></button>
 						</div>
 					</div>
 				</div>
-			</div>
-		</div >
+
+			</div >
+			<Comments isShown={showComments} onClose={handleToggleComments} />
+		</>
 	);
 };
 
