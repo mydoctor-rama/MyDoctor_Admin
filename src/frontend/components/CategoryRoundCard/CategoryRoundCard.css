@@ -14,6 +14,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-shadow: 0 5px 8px #3a3a3a3f;
 }
 
 .img-wrapper{

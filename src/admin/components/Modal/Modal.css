@@ -32,19 +32,26 @@
 
 .my-modal-close-button {
     position: fixed;
-    /* background-color: #fff !important; */
-    top: 0px;
-    left: 0px;
+    bottom: 5px;
+    right: 5px !important;
     height: 20px;
     width: -webkit-fill-available;
     background: none;
     border: none;
-    font-size: 30px;
-    color: #ffff;
     cursor: pointer;
     z-index: 10000;
     display: flex;
     justify-content: flex-end;
+}
+.my-modal-close-button span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: green;
+    color: #fff;
+    font-size: 13px;
+    border-radius: 5px !important;
+    padding: 5px !important;
 }
 
 .body-title {

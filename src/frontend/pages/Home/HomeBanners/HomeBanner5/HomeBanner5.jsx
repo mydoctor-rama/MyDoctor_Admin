@@ -11,10 +11,10 @@ import { FaAngleRight } from "react-icons/fa6";
 
 const HomeBanner5 = ({ banner }) => {
     // title words limit
-    const LimitBannerTitle = (title, wordLimit) => {
-        const words = title.split(' ');
-        return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : title;
-    };
+    // const LimitBannerTitle = (title, wordLimit) => {
+    //     const words = title.split(' ');
+    //     return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : title;
+    // };
 
 
     const listRef = useRef(null);
