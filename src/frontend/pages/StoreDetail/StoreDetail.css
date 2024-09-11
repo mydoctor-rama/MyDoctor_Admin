@@ -7,6 +7,9 @@
 }
 
 /* slider css start*/
+.top-header{
+  margin-bottom: 50px;
+}
 .slider {
   width: 100%;
   height: auto;
@@ -44,6 +47,22 @@
   left: 20px;
 }
 
+.bannerCount{
+  background-color: #919191;
+  height: 20px;
+  width: 20px;
+  color: #fff;
+  border-radius: 5px;
+  position: absolute;
+  padding: 3px;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 /* slider css end */
 
 .store-info {
@@ -584,4 +603,12 @@
 
 textarea.input-area-custom {
   resize: none;
+}
+
+.store-create{
+  font-size: 12px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }

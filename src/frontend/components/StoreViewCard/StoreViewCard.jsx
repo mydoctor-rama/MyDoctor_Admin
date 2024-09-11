@@ -6,7 +6,7 @@ import { FaEye, FaStar } from 'react-icons/fa6';
 import verified from "../Assets/Images/verified.png";
 import location from "../Assets/Images/location.png";
 import { config } from '../../../config';
-import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
+// import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -25,49 +25,49 @@ const StoreViewCard = ({ store, saved }) => {
     const averageRating = comments.length > 0 ? (totalRatings / comments.length).toFixed(1) : 0;
 
     // Determine if the store is already saved
-    const [isSaved, setIsSaved] = useState(false);
+    // const [isSaved, setIsSaved] = useState(false);
 
-    useEffect(() => {
-        if (saved) {
-            setIsSaved(saved.includes(store.uid));
-        }
-    }, [saved, store.uid]);
+    // useEffect(() => {
+    //     if (saved) {
+    //         setIsSaved(saved.includes(store.uid));
+    //     }
+    // }, [saved, store.uid]);
 
-    const handleStoreSave = async (store_id, user_id) => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/save/${store_id}`, {
-                method: 'put',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ userId: user_id }),
-            });
+    // const handleStoreSave = async (store_id, user_id) => {
+    //     try {
+    //         const response = await fetch(`${config.backEndBaseUrl}api/store/save/${store_id}`, {
+    //             method: 'put',
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //             },
+    //             body: JSON.stringify({ userId: user_id }),
+    //         });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+    //         if (!response.ok) {
+    //             throw new Error(`HTTP error! status: ${response.status}`);
+    //         }
 
-            const result = await response.json();
+    //         const result = await response.json();
 
-            if (result.status) {
-                setIsSaved(prevState => !prevState); // Toggle the saved state
-            } else {
-                toast.error('Failed to save store. Please try again.', {
-                    position: 'top-center',
-                    duration: 5000,
-                });
-            }
-        } catch (error) {
-            console.error('Error saving store:', error);
-            toast.error('An error occurred while saving the store.', {
-                position: 'top-center',
-                duration: 5000,
-            });
-        }
-    };
+    //         if (result.status) {
+    //             setIsSaved(prevState => !prevState); // Toggle the saved state
+    //         } else {
+    //             toast.error('Failed to save store. Please try again.', {
+    //                 position: 'top-center',
+    //                 duration: 5000,
+    //             });
+    //         }
+    //     } catch (error) {
+    //         console.error('Error saving store:', error);
+    //         toast.error('An error occurred while saving the store.', {
+    //             position: 'top-center',
+    //             duration: 5000,
+    //         });
+    //     }
+    // };
 
     return (
-        <div className="card-1">
+        <div className="card-1" onClick={() => storeDetail(store.uid)}>
             <div className="store-card">
                 <div className="store-image">
                     <img
@@ -110,10 +110,11 @@ const StoreViewCard = ({ store, saved }) => {
                     <button onClick={() => storeDetail(store.uid)} className="view-details-btn">
                         View Details
                     </button>
+                    <span className='open-close' >Open</span>
                 </div>
-                <div className="save-icon" onClick={() => handleStoreSave(store.uid, user.uid)}>
+                {/* <div className="save-icon" onClick={() => handleStoreSave(store.uid, user.uid)}>
                     {isSaved ? <AiFillHeart /> : <AiOutlineHeart />}
-                </div>
+                </div> */}
                 <div className="card-style1"></div>
                 <div className="card-style2"></div>
             </div>
