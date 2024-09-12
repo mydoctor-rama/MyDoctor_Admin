@@ -212,10 +212,10 @@
   bottom: 40px;
   right: 5px;
   padding: 3px;
-  background-color: #ff6262;
   color: #fff;
-  border-radius: 5px;
+  border-radius: 7px;
   font-size: 12px;
+  width: 35px;
   display: flex;
   align-items: center;
   justify-content: center;

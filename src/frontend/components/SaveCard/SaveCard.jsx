@@ -9,7 +9,7 @@ import image from '../../components/Assets/Images/card2.png';
 
 
 
-function SaveCard({ name, details }) {
+function SaveCard({title, name, details }) {
     const listRefSaved = useRef(null);
 
     // const [showLeftBlurrySaved, setShowLeftBlurrySaved] = useState(false);
@@ -54,7 +54,7 @@ function SaveCard({ name, details }) {
         <>
             <div className='saved save-history'>
                 <div className='title'>
-                    <p>Saved (6) <span className='heart-icon'> <FaHeart /></span></p> 
+                    <p>{title} (6) <span className='heart-icon'> <FaHeart /></span></p> 
                     {/* <p className='see-more'>See more <FaAngleRight /></p> */}
                 </div>
                 <div className='save-list' ref={listRefSaved}>

@@ -14,6 +14,8 @@ import { config } from '../../../config.js';
 import Spinner from 'react-bootstrap/Spinner';
 import MobileHeader from '../../components/MobileHeader/MobileHeader';
 import Comments from '../../components/Comments/Comments.jsx';
+import SearchBar from "../../components/SearchBar/SearchBar";
+
 
 const ProductService = () => {
 
@@ -21,13 +23,23 @@ const ProductService = () => {
     let [products, setProducts] = useState(null)
     const [loadingStores, setLoadingStores] = useState(true);
     const [error, setError] = useState(null);
-    const [store, setStore] = useState()
+    const [storeList, setStoreList] = useState()
     const [showComments, setShowComments] = useState(false)
     const [commentList, setCommentList] = useState([])
     const [avgRating, setAvgRating] = useState(0)
     const [commentCount, setCommentCount] = useState(0)
+    const [isSearchBarEnable, setIsSearchBarEnable] = useState(false);
+    // const [filteredSubStore, setFilteredStore] = useState([]);
+    const [searchStore, setSearchStore] = useState("");
+
+
     const handleToggleComments = () => {
         setShowComments(prevState => !prevState);
+    };
+
+    // top search bar handle
+    const handleSearchBar = () => {
+        setIsSearchBarEnable(!isSearchBarEnable);
     };
 
     const getStoresComments = async (id) => {
@@ -76,7 +88,8 @@ const ProductService = () => {
             const result = await response.json();
             if (result.status) {
                 let store = result.data;
-                setStore(store)
+                setStoreList(store)
+                // setFilteredStore(store)
                 setProducts(store.products)
             } else {
                 setProducts([]);
@@ -97,6 +110,13 @@ const ProductService = () => {
     const goBack = () => {
         navigate(-1);
     };
+
+
+    // filter search store name from store list
+    // useEffect(() => {
+    //     const filterStore = storeList.filter(item => item.name.toLowerCase().includes(setSearchStore.toLowerCase()));
+    //     setFilteredStore(filterStore);
+    // }, [setSearchStore, storeList]);
 
     if (loadingStores) {
         return (
@@ -119,19 +139,26 @@ const ProductService = () => {
                         <p> <FaEye /> 40,000 views </p>
                     </div>
                     <div className="action">
-                        <IoSearch className='icons' />
+                        <IoSearch className='icons' onClick={handleSearchBar} />
                         <CiShare2 className='icons' />
                     </div>
                 </div>
 
                 <div className="body-product-service">
+                    {
+                        isSearchBarEnable && (
+                            <span className="search-ba">
+                                <SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
+                            </span>
+                        )
+                    }
                     <div className="notification-admin">
                         <p>Any text from Admin</p>
                         <RxCross1 className='cross-icon' />
                     </div>
                     <div className="store-title">
                         <img src={image} alt="" />
-                        <h3>{store.name}</h3>
+                        <h3>{storeList.name}</h3>
                     </div>
                     <div className="product-types-btn">
                         <button className='btn-on'>All</button>
@@ -140,8 +167,14 @@ const ProductService = () => {
                     </div>
                 </div>
                 <div className="product-service-lists">
+                    {
+                        products && products.length > 0 ? products.map((item, index) => (
+                            <ProductCard product={item} />
+                        )) : null
+                    }
+                    {/* After Five Store, review card will show */}
                     <div className="review" onClick={() => setShowComments(!showComments)}>
-                        <div className="text">Your Feedback Matters</div>
+                        <div className="text">Your feedback Matters. Please rate Store Name</div>
                         <div className="stars" >
                             <FaStar className='star-icon' />
                             <FaStar className='star-icon' />
@@ -151,16 +184,9 @@ const ProductService = () => {
                         </div>
                         <div className="store-rating">
                             <span className="rating-score">{avgRating} <FaStar /></span>
-                            <span className="rating-comments">{commentCount} reviews</span>
+                            <span className="rating-comments">{commentCount} 6 People Comments ▼</span>
                         </div>
                     </div>
-
-
-                    {
-                        products && products.length > 0 ? products.map((item, index) => (
-                            <ProductCard product={item} />
-                        )) : null
-                    }
                 </div>
 
 

@@ -3,13 +3,13 @@
   display: flex;
   align-items: center;
   width: 100%;
+  height: auto;
   justify-content: space-between;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 100;
   padding: 10px;
- 
 }
 .product-service .product-header .icons {
   cursor: pointer;
@@ -50,6 +50,11 @@
   font-weight: 200;
   margin-bottom: 0px;
 }
+.search-ba {
+  width: 100%;
+  margin-top: -15px !important;
+  transition: all 0.5s ease;
+}
 .product-service .body-product-service {
   display: flex;
   align-items: center;
@@ -66,7 +71,7 @@
   position: relative;
   margin-bottom: 5px;
 }
-.product-service .notification-admin p{
+.product-service .notification-admin p {
   margin-bottom: 0px;
 }
 .product-service .cross-icon {
@@ -127,7 +132,7 @@
 }
 .rating-score {
   font-size: 0.8em;
-  background: #27ae60;
+  background: #00bd00;
   color: #fff;
   border-radius: 3px;
   gap: 5px;
@@ -138,9 +143,11 @@
   margin-right: 5px;
 }
 .rating-comments {
-  font-size: 1em;
-  color: #000000;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
+  text-align: center;
+  color: #2e3137;
 }
 .review {
   margin: 10px 15px 10px 15px;
@@ -154,16 +161,22 @@
   border-radius: 14px;
 }
 .review .text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: center;
+  color: #797979;
   background: #fff;
   padding: 10px 20px;
   border-radius: 10px;
+  margin-bottom: 0px;
 }
 .stars {
   margin: 10px 0;
 }
 .star-icon {
   margin: 10px;
-  font-size: 2em;
+  font-size: 1.8em;
   color: #fff !important;
 }
 .product-service-lists {

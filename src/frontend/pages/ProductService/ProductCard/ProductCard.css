@@ -1,9 +1,9 @@
 .product-card {
   display: flex;
   flex-direction: column;
-  /* background: #ffcaca; */
+  background: #fff5f6;
   /* box-shadow: 0 3px 5px rgba(0, 0, 0, 0.746); */
-  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.159);
   margin: 10px 15px;
   border-radius: 15px;
   width: -webkit-fill-available;
@@ -147,4 +147,44 @@
 .lower-box-inner .rows-action p {
   font-size: 0.7em;
   margin-bottom: 0px;
+}
+
+/* send query modal */
+.modal-title-custom {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.input-area-custom {
+  width: 100%;
+  padding: 10px 15px;
+  margin: 10px 0;
+  outline: none;
+  border-radius: 8px;
+  border: 2px solid #EE2E31;
+  font-size: 1rem;
+}
+
+.submit-button-custom {
+  display: block;
+  margin: 0 auto;
+  width: 90%;
+  padding: 10px;
+  margin-top: 15px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: #EE2E31;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.submit-button-custom:hover {
+  background-color: #d02528;
+}
+
+textarea.input-area-custom {
+  resize: none;
 }

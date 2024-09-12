@@ -89,7 +89,7 @@ const StoreDetail = () => {
 			if (result.status) {
 				let store = result.data;
 				let images = store.images
-
+				console.log(store);
 				setStore(store);
 				setDetails(store.details)
 				setTime(store.time)
@@ -355,7 +355,7 @@ const StoreDetail = () => {
 	});
 
 	// Store Description handle section
-	const StoreDefault4LineDes1 = store.short_desc.split(' ').splice(0, 23).join(" ");
+	const StoreDefault4LineDes1 = store.short_desc.split(' ').splice(0, 22).join(" ");
 	const desLenghtCheck1 = store.short_desc.split(' ').filter(word => word !== '').length;
 
 	const StoreDefault4LineDes2 = store.long_desc.split(' ').splice(0, 27).join(" ");
@@ -377,6 +377,9 @@ const StoreDetail = () => {
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
 
+	// Create & Update
+	const CreateAt = store.created_at;
+	const UpdatedAt = store.updated_at;
 
 
 	return (
@@ -440,8 +443,8 @@ const StoreDetail = () => {
 							<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
 							<div className="description">
 								<div className="des-wrapper">
-									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 23 ? '...' : ''}` }}></div>
-									{store.short_desc && desLenghtCheck1 >= 23 && (
+									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '...' : ''}` }}></div>
+									{store.short_desc && desLenghtCheck1 >= 22 && (
 										<span className='view-des-btn' onClick={toggleDes}>
 											{isExpended ? 'View Less ▲' : 'View More ▼'}
 										</span>
@@ -452,28 +455,31 @@ const StoreDetail = () => {
 									<img src={location} alt="" className='icon-location' />
 									{address ? `${address.city}, ${address.state}` : null}
 								</p>
-								{
-									offer && offer.title && offer.discount ? (
-										<div className="discount">
-											<div className="discount-box">
-												<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+							</div>
+
+							<div className="rating-comments-area">
+								<div className='ratings-comment'>
+									<div className="store-rating">
+										<span className="rating-score">{avgComment} <FaStar /> </span>
+										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>6 Comments ▼</span>
+									</div>
+
+									{
+										offer && offer.title && offer.discount ? (
+											<div className="discount">
+												<div className="discount-box">
+													<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+												</div>
 											</div>
-										</div>
-									) : null
-								}
-
-							</div>
-
-							<div className='ratings-comment'>
-								<div className="store-rating">
-									<span className="rating-score">{avgComment} <FaStar /> </span>
-									<span className="rating-comments" onClick={() => setShowComments(!showComments)}> Comments</span>
+										) : null
+									}
 								</div>
-
-							</div>
-							<div className="enquiries">
-								<button onClick={handleShow}>Send Enquiry</button>
-								<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+								<div className="enquiries">
+									<div>
+										<button onClick={handleShow}>Send Enquiry</button>
+										<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+									</div>
+								</div>
 							</div>
 							{/* Modal */}
 							<Modal show={show} onHide={handleClose} centered>
@@ -647,8 +653,8 @@ const StoreDetail = () => {
 
 
 							<div className='store-create'>
-								<span><LuCalendarClock /> Created on: </span>
-								<span><LuCalendarClock /> Update on: </span>
+								<span><LuCalendarClock /> Created on: <span className='time'>{CreateAt}</span></span>
+								<span><LuCalendarClock /> Update on: <span className='time'>{UpdatedAt}</span></span>
 							</div>
 						</div>
 					</div>

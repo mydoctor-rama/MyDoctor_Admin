@@ -24,6 +24,27 @@ const StoreViewCard = ({ store, saved }) => {
     const totalRatings = comments.reduce((sum, comment) => sum + comment.rating, 0);
     const averageRating = comments.length > 0 ? (totalRatings / comments.length).toFixed(1) : 0;
 
+    // timing section
+    const storeTime = store.time
+
+    const isOpenNow = (fromTime, toTime) => {
+        const currentTime = new Date();
+        const currentHours = currentTime.getHours();
+        const currentMinutes = currentTime.getMinutes();
+
+        // Convert 'fromTime' and 'toTime' to hours and minutes
+        const [fromHours, fromMinutes] = fromTime.split(':').map(Number);
+        const [toHours, toMinutes] = toTime.split(':').map(Number);
+
+        // Compare current time with opening and closing hours
+        const currentTotalMinutes = currentHours * 60 + currentMinutes;
+        const fromTotalMinutes = fromHours * 60 + fromMinutes;
+        const toTotalMinutes = toHours * 60 + toMinutes;
+
+        return currentTotalMinutes >= fromTotalMinutes && currentTotalMinutes < toTotalMinutes;
+    };
+
+
     // Determine if the store is already saved
     // const [isSaved, setIsSaved] = useState(false);
 
@@ -110,7 +131,18 @@ const StoreViewCard = ({ store, saved }) => {
                     <button onClick={() => storeDetail(store.uid)} className="view-details-btn">
                         View Details
                     </button>
-                    <span className='open-close' >Open</span>
+                    {storeTime && storeTime.length > 0
+                        ? storeTime
+                            .map((item, index) => {
+                                const isOpen = isOpenNow(item.from_time, item.to_time);
+                                return (
+
+                                    <span key={index} className='open-close' style={{ backgroundColor: isOpen ? 'green' : 'red' }}>
+                                        {isOpen ? 'Open' : 'Closed'}
+                                    </span>
+                                );
+                            })
+                        : null}
                 </div>
                 {/* <div className="save-icon" onClick={() => handleStoreSave(store.uid, user.uid)}>
                     {isSaved ? <AiFillHeart /> : <AiOutlineHeart />}
