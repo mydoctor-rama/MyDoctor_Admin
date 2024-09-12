@@ -4,20 +4,11 @@ import './mediaQuery.css';
 import { config } from '../../../../../config';
 import Spinner from 'react-bootstrap/Spinner';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
-import { FaAngleRight } from "react-icons/fa6";
-
-
-
+import { leadsAdd } from '../../../../../utils/apiCall'; // Import leadsAdd function
 
 const HomeBanner5 = ({ banner }) => {
-    // title words limit
-    // const LimitBannerTitle = (title, wordLimit) => {
-    //     const words = title.split(' ');
-    //     return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : title;
-    // };
-
-
     const listRef = useRef(null);
+    const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
     const handleScroll = (direction) => {
         if (direction === 'left') {
@@ -27,6 +18,17 @@ const HomeBanner5 = ({ banner }) => {
         }
     };
 
+    const handleBannerClick = async (image) => {
+        try {
+            const result = await leadsAdd(user_id, image.uid, 'banner'); // Assuming image.id is the item_id
+            console.log('Lead added:', result);
+        } catch (error) {
+            console.error('Error adding lead:', error);
+        }
+        if (image.link) {
+            window.open(image.link, '_blank');
+        }
+    };
 
     return (
         <div className="home-banner5-container">
@@ -38,9 +40,9 @@ const HomeBanner5 = ({ banner }) => {
                 <div className="home-banner5">
                     {
                         banner.banners && banner.banners.length > 0 ? (
-                            banner.banners.map((image, index) => (
-                                <div key={image.id} className="banner5-item" onClick={() => image.link ? window.open(image.link) : null}>
-                                    <img src={config.backEndBaseUrl + image.path} alt={image.title || "Banner Image"} />
+                            banner.banners.map((image) => (
+                                <div key={image.id} className="banner5-item" onClick={() => handleBannerClick(image)}>
+                                    <img src={`${config.backEndBaseUrl}${image.path}`} alt={image.title || "Banner Image"} />
                                     <div className='banner-title'>{image.title}</div>
                                 </div>
                             ))
@@ -50,7 +52,6 @@ const HomeBanner5 = ({ banner }) => {
                             </div>
                         )
                     }
-
                 </div>
             </div>
             <div className='navigation-buttons'>

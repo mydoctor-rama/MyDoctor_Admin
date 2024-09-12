@@ -62,6 +62,7 @@ const AddProductImage = lazy(() => import('./admin/Pages/StoreProducts/AddProduc
 const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
 const StoreComments = lazy(() => import('./admin/Pages/StoreComments/StoreComments'))
+const Leads = lazy(() => import('./admin/Pages/Leads/Leads'))
 const Search = lazy(() => import('./frontend/pages/Search/Search'))
 const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
 
@@ -457,6 +458,10 @@ function App() {
 				{
 					path: '/admin/category/banner/image/update/:uid',
 					element: <UpdateCategoryBanner />
+				},
+				{
+					path: '/admin/leads/:uid',
+					element: <Leads />
 				}
 			],
 		},

@@ -9,33 +9,34 @@ import { config } from '../../../config';
 // import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
 const StoreViewCard = ({ store, saved }) => {
     const navigate = useNavigate();
     let user = JSON.parse(localStorage.getItem('user'));
 
-    const storeDetail = (id) => {
+    const storeDetail = async (id) => {
+        try {
+            const result = await leadsAdd(user.uid, id, 'store'); // Assuming id is the store_id
+            console.log('Lead added:', result);
+        } catch (error) {
+            console.error('Error adding lead:', error);
+        }
         navigate(`/store/${id}`);
     };
 
     let covers = store.images.cover || [];
     let comments = store.comments || [];
-
     const totalRatings = comments.reduce((sum, comment) => sum + comment.rating, 0);
     const averageRating = comments.length > 0 ? (totalRatings / comments.length).toFixed(1) : 0;
-
-    // timing section
     const storeTime = store.time
-
     const isOpenNow = (fromTime, toTime) => {
         const currentTime = new Date();
         const currentHours = currentTime.getHours();
         const currentMinutes = currentTime.getMinutes();
-
         // Convert 'fromTime' and 'toTime' to hours and minutes
         const [fromHours, fromMinutes] = fromTime.split(':').map(Number);
         const [toHours, toMinutes] = toTime.split(':').map(Number);
-
         // Compare current time with opening and closing hours
         const currentTotalMinutes = currentHours * 60 + currentMinutes;
         const fromTotalMinutes = fromHours * 60 + fromMinutes;
@@ -106,7 +107,7 @@ const StoreViewCard = ({ store, saved }) => {
                             <img src={verified} alt="" className='icon-shield' />
                             <span>Verified</span>
                         </div>
-                    ):''}
+                    ) : ''}
                 </div>
                 <div className="store-infos">
                     <h2 className="store-name">{store.name}</h2>

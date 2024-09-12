@@ -5,7 +5,7 @@ import { config } from '../../../config';
 import { Link } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { CategoryRoundIcon, DynamicFaIcon } from '../../components/CategoryIcon/CategoryIcon';
-import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import { FaEdit, FaRegTrashAlt, FaEye } from "react-icons/fa";
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
@@ -124,7 +124,7 @@ function CategoryList() {
             // Filter based on dates
             if (dates) {
                 const { newStartDate, newEndDate } = dates;
-                if(newStartDate && newEndDate){
+                if (newStartDate && newEndDate) {
                     categoryList = categoryList.filter(item => {
                         const createdAt = new Date(item.created_at);
                         return createdAt >= newStartDate && createdAt <= newEndDate;
@@ -283,7 +283,18 @@ function CategoryList() {
                         </Link>
                     </>
                 ),
-            }
+            },
+            {
+                accessorKey: 'uid',
+                header: 'analytics',
+                Cell: ({ cell }) => (
+                    <>
+                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/leads/${cell.row.original.uid}`}>
+                            <FaEye /> {cell.row.original.total_leads}
+                        </Link>
+                    </>
+                ),
+            },
         ],
         [selectedOption.value, categoryList]
     );
@@ -361,7 +372,7 @@ function CategoryList() {
         handleDateChange(startDate, date);
     };
 
-    const hideClearBtn = () =>{
+    const hideClearBtn = () => {
         setIsClearBtnShown(false)
         setStartDate(null)
         setEndDate(null)
