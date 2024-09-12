@@ -9,12 +9,19 @@ import { config } from '../../../config';
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
 const StoreViewCard = ({ store, saved }) => {
     const navigate = useNavigate();
     let user = JSON.parse(localStorage.getItem('user'));
 
-    const storeDetail = (id) => {
+    const storeDetail = async (id) => {
+        try {
+            const result = await leadsAdd(user.uid, id, 'store'); // Assuming id is the store_id
+            console.log('Lead added:', result);
+        } catch (error) {
+            console.error('Error adding lead:', error);
+        }
         navigate(`/store/${id}`);
     };
 
@@ -36,7 +43,7 @@ const StoreViewCard = ({ store, saved }) => {
     const handleStoreSave = async (store_id, user_id) => {
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/store/save/${store_id}`, {
-                method: 'put',
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -85,7 +92,7 @@ const StoreViewCard = ({ store, saved }) => {
                             <img src={verified} alt="" className='icon-shield' />
                             <span>Verified</span>
                         </div>
-                    ):''}
+                    ) : ''}
                 </div>
                 <div className="store-infos">
                     <h2 className="store-name">{store.name}</h2>

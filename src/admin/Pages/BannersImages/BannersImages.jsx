@@ -9,7 +9,7 @@ import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import ReactTable from '../../components/ReactTable/ReactTable';
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
-import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import { FaEdit, FaRegTrashAlt , FaEye} from "react-icons/fa";
 import './ToggleButton.css'
 import './EditableCell.css'
 import { ToastContainer, toast } from 'react-toastify';
@@ -298,7 +298,18 @@ const BannersImages = () => {
                         </>
                     );
                 },
-            }
+            },
+            {
+                accessorKey: 'uid',
+                header: 'analytics',
+                Cell: ({ cell }) => (
+                    <>
+                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/leads/${cell.row.original.uid}`}>
+                            <FaEye /> {cell.row.original.total_leads}
+                        </Link>
+                    </>
+                ),
+            },
         ],
         [selectedOption.value,bannersImagesList]
     );

@@ -11,7 +11,7 @@ import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './BannerImages.css'
-import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
+import { FaEdit, FaRegTrashAlt , FaEye} from "react-icons/fa";
 import CustomSelect from '../../../components/CustomSelect/CustomSelect.jsx';
 import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import { useParams } from 'react-router-dom';
