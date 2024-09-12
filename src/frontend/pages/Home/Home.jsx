@@ -122,7 +122,7 @@ function Home() {
                     )
                 }
 
-                <SaveCard name={'Store Name'} details={'Other Detail'} />
+                <SaveCard title={'Save'} name={'Store Name'} details={'Other Detail'} />
 
                 {loadingBanners ? (
                     <div className="spinnerCon">

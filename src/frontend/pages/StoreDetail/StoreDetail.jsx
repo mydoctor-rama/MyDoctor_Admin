@@ -8,9 +8,11 @@ import "slick-carousel/slick/slick-theme.css";
 import image1 from '../../components/Assets/Images/card1.png';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaEye, FaHeart, FaStar } from 'react-icons/fa6';
-import { CiShare2 } from 'react-icons/ci';
+import { IoShareSocialSharp } from "react-icons/io5";
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
+import { FaClockRotateLeft } from "react-icons/fa6";
+import { LuCalendarClock } from "react-icons/lu";
 import location from "../../components/Assets/Images/location.png";
 import { useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
@@ -87,20 +89,22 @@ const StoreDetail = () => {
 			if (result.status) {
 				let store = result.data;
 				let images = store.images
+				console.log(store);
 				setStore(store);
 				setDetails(store.details)
 				setTime(store.time)
 				setAddress(store.address)
 				setOffers(store.offer)
 				setProducts(store.products)
-				setBanners(images.banner)
-				setLogo(images.logo)
-				setGallery(images.gallery)
+				setBanners(images.banner == null ? [] : images.banner)
+				setLogo(images.logo == null ? [] : images.logo)
+				setGallery(images.gallery == null ? [] : images.gallery)
 				setFollowingCount(store.following_count)
 				setComments(store.comments)
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
 				let averageRating = store.comments != null ? (totalRatings / store.comments.length).toFixed(1) : 0;
 				setAvgComment(averageRating)
+
 			} else {
 				setStore([]);
 			}
@@ -140,6 +144,8 @@ const StoreDetail = () => {
 	useEffect(() => {
 		fetchUserSavedStores()
 	}, []);
+
+	// timing section
 	const convertTo12HourFormat = (time) => {
 		let [hours, minutes] = time.split(':');
 		hours = parseInt(hours);
@@ -147,6 +153,26 @@ const StoreDetail = () => {
 		hours = hours % 12 || 12; // Convert to 12-hour format
 		return `${hours}:${minutes} ${ampm}`;
 	};
+
+	const isOpenNow = (fromTime, toTime) => {
+		const currentTime = new Date();
+		const currentHours = currentTime.getHours();
+		const currentMinutes = currentTime.getMinutes();
+
+		// Convert 'fromTime' and 'toTime' to hours and minutes
+		const [fromHours, fromMinutes] = fromTime.split(':').map(Number);
+		const [toHours, toMinutes] = toTime.split(':').map(Number);
+
+		// Compare current time with opening and closing hours
+		const currentTotalMinutes = currentHours * 60 + currentMinutes;
+		const fromTotalMinutes = fromHours * 60 + fromMinutes;
+		const toTotalMinutes = toHours * 60 + toMinutes;
+
+		return currentTotalMinutes >= fromTotalMinutes && currentTotalMinutes < toTotalMinutes;
+	};
+
+	const dayOrder = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+	// end
 
 	const toggleImage = () => {
 		setShowImage(prevShowImage => !prevShowImage);
@@ -314,19 +340,7 @@ const StoreDetail = () => {
 	}
 
 	// Call , WhatsApp, Location, UPI Pay, Website, Email, YouTube, Instagram, Facebook, X, Other Links.
-	const sequenceOrder = [
-		'phone',       // Call
-		'whatsapp',    // WhatsApp
-		'location',    // Location
-		'upi',         // UPI Pay
-		'website',     // Website
-		'mail',        // Email
-		'youtube',     // YouTube
-		'instagram',   // Instagram
-		'facebook',    // Facebook
-		'twitter',     // X (formerly Twitter)
-		'other'        // Other Links
-	];
+	const sequenceOrder = ['phone', 'whatsapp', 'location', 'upi', 'website', 'mail', 'youtube', 'instagram', 'facebook', 'twitter', 'other'];
 
 	// Sort the details array based on the sequence order
 	const sortedDetails = [...details].sort((a, b) => {
@@ -340,7 +354,13 @@ const StoreDetail = () => {
 		return finalIndexA - finalIndexB;
 	});
 
-	// Description handle
+	// Store Description handle section
+	const StoreDefault4LineDes1 = store.short_desc.split(' ').splice(0, 22).join(" ");
+	const desLenghtCheck1 = store.short_desc.split(' ').filter(word => word !== '').length;
+
+	const StoreDefault4LineDes2 = store.long_desc.split(' ').splice(0, 27).join(" ");
+	const desLenghtCheck2 = store.long_desc.split(' ').filter(word => word !== '').length;
+
 	const toggleDes = () => {
 		SetIsExpended(!isExpended);
 	}
@@ -357,25 +377,42 @@ const StoreDetail = () => {
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
 
+	// Create & Update
+	const CreateAt = store.created_at;
+	const UpdatedAt = store.updated_at;
+
+
 	return (
 		<>
 			<div className='store-detail'>
-				<div className="slider">
-					<Slider {...settings}>
-						{
-							banners && banners.length > 0 ? banners.map((item, index) => (
-								<div className="image" key={index}>
-									<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-								</div>
-							)) :
-								<div className="image">
-									<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-								</div>
-						}
+				{
+					banners && banners.length <= 0 && (
+						<div className="top-header"><MobileHeader title={"Store Details"} link={'#'} /></div>
+					)
+				}
 
-					</Slider>
-					<IoMdArrowBack onClick={() => goBack()} className='arrow' />
-				</div>
+				{
+					banners && banners.length > 0 && (
+
+						<div className="slider">
+							<Slider {...settings}>
+								{
+									banners && banners.length > 0 ? banners.map((item, index) => (
+										<div className="image" key={index}>
+											<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+										</div>
+									)) :
+										<div className="image">
+											<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+										</div>
+								}
+
+							</Slider>
+							<span className='bannerCount'>{banners.length}</span>
+							<IoMdArrowBack onClick={() => goBack()} className='arrow' />
+						</div>
+					)
+				}
 				<div className="store-info">
 					<div className="desk-screen-size">
 						<div className="head">
@@ -398,7 +435,7 @@ const StoreDetail = () => {
 								<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days </p>
 							</div>
 							<div className="actions">
-								<CiShare2 onClick={handleShare} />
+								<IoShareSocialSharp onClick={handleShare} />
 								<FaHeart className='heart' />
 							</div>
 						</div>
@@ -406,37 +443,43 @@ const StoreDetail = () => {
 							<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
 							<div className="description">
 								<div className="des-wrapper">
-									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : store.short_desc.slice(0, 150) + '...' }}></div>
-									<span className='view-des-btn' onClick={toggleDes}>
-										{isExpended ? 'View Less ▲' : 'View More ▼'}
-									</span>
+									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '...' : ''}` }}></div>
+									{store.short_desc && desLenghtCheck1 >= 22 && (
+										<span className='view-des-btn' onClick={toggleDes}>
+											{isExpended ? 'View Less ▲' : 'View More ▼'}
+										</span>
+									)
+									}
 								</div>
 								<p className='location'>
 									<img src={location} alt="" className='icon-location' />
 									{address ? `${address.city}, ${address.state}` : null}
 								</p>
-								{
-									offer && offer.title && offer.discount ? (
-										<div className="discount">
-											<div className="discount-box">
-												<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+							</div>
+
+							<div className="rating-comments-area">
+								<div className='ratings-comment'>
+									<div className="store-rating">
+										<span className="rating-score">{avgComment} <FaStar /> </span>
+										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>6 Comments ▼</span>
+									</div>
+
+									{
+										offer && offer.title && offer.discount ? (
+											<div className="discount">
+												<div className="discount-box">
+													<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+												</div>
 											</div>
-										</div>
-									) : null
-								}
-
-							</div>
-
-							<div className='ratings-comment'>
-								<div className="store-rating">
-									<span className="rating-score">{avgComment} <FaStar /> </span>
-									<span className="rating-comments" onClick={() => setShowComments(!showComments)}> Comments</span>
+										) : null
+									}
 								</div>
-
-							</div>
-							<div className="enquiries">
-								<button onClick={handleShow}>Send Enquiry</button>
-								<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+								<div className="enquiries">
+									<div>
+										<button onClick={handleShow}>Send Enquiry</button>
+										<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+									</div>
+								</div>
 							</div>
 							{/* Modal */}
 							<Modal show={show} onHide={handleClose} centered>
@@ -571,28 +614,48 @@ const StoreDetail = () => {
 						<div className="opening-hours">
 							{
 								time && time.length > 0 ?
-									<h5 onClick={toggleDropdown}>
-										Store Timimg {isDropdownOpen ? '▲' : '▼'}
+									<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
+										<FaClockRotateLeft /> Timing <span style={{ color: 'green' }}>open</span>/<span style={{ color: 'red' }}>close</span> 24 Hours {isDropdownOpen ? '▲' : '▼'}
 									</h5> : ''
 							}
 
 
 							{isDropdownOpen && (
 								<ul className="opening-hours-list">
-									{
-										time && time.length > 0 ? time.map((item, index) => (
-											<li key={index}>
-												<strong>{item.day} : </strong>
-												<span><b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b></span>
-											</li>
-										)) : null
-									}
+									{time && time.length > 0
+										? time
+											.sort((a, b) => dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day))
+											.map((item, index) => {
+												const isOpen = isOpenNow(item.from_time, item.to_time);
+												return (
+													<li key={index}>
+														<strong>{item.day} :</strong>
+														<span>
+															<span style={{ marginRight: '10px' }}>
+																<span style={{ color: isOpen ? 'green' : 'red' }}>
+																	{isOpen ? 'Open' : 'Closed'}
+																</span>
+															</span>
+															<b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b> {' '}
+														</span>
+													</li>
+												);
+											})
+										: null}
 								</ul>
 							)}
-							<div dangerouslySetInnerHTML={{ __html: isLongExpended ? store.long_desc : store.long_desc.slice(0, 350) + '...' }}></div>
-							<span className='view-des-btn' onClick={toggleLongDes}>
-								{isLongExpended ? 'View Less ▲' : 'View More ▼'}
-							</span>
+							<div dangerouslySetInnerHTML={{ __html: isLongExpended ? store.long_desc : StoreDefault4LineDes2 + `${desLenghtCheck2 >= 27 ? '...' : ''}` }}></div>
+							{store.long_desc && desLenghtCheck2 >= 27 && (
+								<span className='view-des-btn' onClick={toggleLongDes}>
+									{isLongExpended ? 'View Less ▲' : 'View More ▼'}
+								</span>
+							)}
+
+
+							<div className='store-create'>
+								<span><LuCalendarClock /> Created on: <span className='time'>{CreateAt}</span></span>
+								<span><LuCalendarClock /> Update on: <span className='time'>{UpdatedAt}</span></span>
+							</div>
 						</div>
 					</div>
 					<div className="similar-store-wrap">

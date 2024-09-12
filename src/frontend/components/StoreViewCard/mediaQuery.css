@@ -58,7 +58,6 @@
     border-bottom-right-radius: 20px;
   }
 
-
   .card-style1,
   .card-style2 {
     position: absolute;
@@ -81,11 +80,33 @@
   }
 }
 
-
-
 @media (max-width: 768px) {
   .card-style1 {
     display: none;
   }
+}
 
+/*small mobile */
+@media (min-width: 320px) {
+  .store-infos {
+    padding-right: 5px;
+  }
+  .store-name {
+    font-size: 0.8em;
+  }
+
+  .store-location {
+    font-size: 9px;
+    margin-bottom: 2px;
+  }
+  .store-rating {
+    margin-bottom: 2px;
+  }
+  .open-close {
+    bottom: 40px;
+    right: 5px;
+    padding: 3px;
+    border-radius: 5px;
+    font-size: 10px;
+  }
 }

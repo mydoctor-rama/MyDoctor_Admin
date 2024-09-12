@@ -5,8 +5,12 @@ import { MdOutlinePeopleOutline } from 'react-icons/md'
 import { IoIosCall } from 'react-icons/io'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { config } from '../../../../config';
+import { Modal, Button } from 'react-bootstrap';
+
 
 const ProductCard = ({ product }) => {
+	const [show, setShow] = useState(false);
+
 	const [quantity, setQuantity] = useState(1);
 	const incrementQuantity = () => {
 		setQuantity(quantity + 1);
@@ -16,6 +20,10 @@ const ProductCard = ({ product }) => {
 			setQuantity(quantity - 1);
 		}
 	};
+
+	// query form modal
+	const handleShow = () => setShow(true);
+	const handleClose = () => setShow(false);
 
 	return (
 		<div className='product-card'>
@@ -54,7 +62,7 @@ const ProductCard = ({ product }) => {
 						<p> <MdOutlinePeopleOutline /> 200</p>
 					</div>
 					<div className="rows-action">
-						<button>Send Enquiry</button>
+						<button onClick={handleShow}>Send Enquiry</button>
 						<p> <MdOutlinePeopleOutline /> 200</p>
 					</div>
 					<div className="rows-action">
@@ -63,6 +71,38 @@ const ProductCard = ({ product }) => {
 					</div>
 				</div>
 			</div>
+			{/* Modal */}
+			<Modal show={show} onHide={handleClose} centered>
+				<Modal.Header closeButton>
+					<Modal.Title className="modal-title-custom">
+						Send your queries
+					</Modal.Title>
+				</Modal.Header>
+				<Modal.Body>
+					<form>
+						<input
+							className='input-area-custom'
+							type="text"
+							placeholder='Enter your Name'
+						/>
+						<input
+							className='input-area-custom'
+							type="number"
+							placeholder='Enter your Phone'
+						/>
+						<textarea
+							className='input-area-custom'
+							name=""
+							id="message"
+							placeholder='Enter your Message'
+						></textarea>
+						<Button variant="danger" onClick={handleClose} className='submit-button-custom'>
+							Send Enquiry
+						</Button>
+					</form>
+				</Modal.Body>
+			</Modal>
+			{/* modal end */}
 		</div>
 	)
 }

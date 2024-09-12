@@ -5,7 +5,6 @@ import MobileHeader from '../../components/MobileHeader/MobileHeader.jsx';
 import image from '../../components/Assets/Images/card2.png';
 import { sub_category_data } from '../../../ftdSubCatData.js';
 import { IoCartOutline } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 import SaveCard from '../../components/SaveCard/SaveCard.jsx';
 import { BsFillPersonXFill } from "react-icons/bs";
@@ -14,6 +13,7 @@ import { BsFillStarFill } from "react-icons/bs";
 import { BsShareFill } from "react-icons/bs";
 import { GoPeople } from "react-icons/go";
 import { GoListUnordered } from "react-icons/go";
+import { Link } from 'react-router-dom';
 
 
 const UserProfile = () => {
@@ -21,11 +21,6 @@ const UserProfile = () => {
 
 	// const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
 	// const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
-
-	const navigate = useNavigate();
-	const goTo = (location) => {
-		navigate(location);
-	};
 
 	const handleLogout = () => {
 		localStorage.removeItem('userAuthToken')
@@ -87,12 +82,14 @@ const UserProfile = () => {
 					</div>
 				</div>
 
+				<SaveCard title={'Store Save'} name={'Store Name'} details={'Other Detail'} />
+
 				<div className='search-history'>
 					<div className='title'>
-						<p>Search History</p>
-						<p className='see-more'>
+						<p>Product Save (5)</p>
+						{/* <p className='see-more'>
 							see more <span>{'>'}</span>
-						</p>
+						</p> */}
 					</div>
 					<div className='search-list' ref={listRefHistory}>
 						{/* {showLeftBlurryHistory && <span className='left-side-blurry'></span>}
@@ -114,14 +111,16 @@ const UserProfile = () => {
 					</div>
 				</div>
 
-				<SaveCard name={'Store Name'} details={'Other Detail'} />
 
-				<div onClick={() => goTo('/order-history')} className='my-order-history list-profile'>
-					<IoCartOutline className='icon' />
-					<p>
-						My Order History {'>>'}
-					</p>
-				</div>
+				<Link to={'/order/history'}>
+					<div className='my-order-history list-profile'>
+						<IoCartOutline className='icon' />
+						<p>
+							My Order History {'>>'}
+						</p>
+					</div>
+				</Link>
+
 				<div className='list-profile-wrapper'>
 					<div className='list-profile  list-profile-shadow'>
 						<GoListUnordered className='icon' />

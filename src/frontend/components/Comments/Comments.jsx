@@ -104,7 +104,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
 
             <div className="rating-display">
                 <span className="rating-score">{rating} <FaStar /></span>
-                <span className="rating-comments">{comments.length} Reviews</span>
+                <span className="rating-comments">{comments.length} Reviews ▼</span>
             </div>
 
             <div className="comments-list">
