@@ -98,7 +98,7 @@
 
 .name-detail h4 {
   line-height: 20px;
-  font-size: 1em;
+  font-size: 1.2em;
   font-weight: 600;
 }
 
@@ -193,13 +193,17 @@
   /* position: absolute;
   bottom: 0px;
   right: 0px; */
-  text-decoration: underline;
+  /* text-decoration: underline; */
   font-size: 14px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000074;
 }
 
 .store-detail-des .description .location {
-  font-size: 15px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -230,7 +234,7 @@
 .store-rating {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .rating-score {
@@ -245,7 +249,12 @@
   justify-content: center;
   margin-right: 5px;
 }
-
+.ratings-comment{
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start !important;
+}
 .rating-comments {
   font-size: 14px !important;
   font-weight: 600;
@@ -290,12 +299,34 @@
 } */
 
 .discount-box {
-  margin-top: -8px !important;
+  /* margin-top: 4px !important; */
   background: #ffe6e6;
-  padding: 5px 10px;
+  padding: 5px 15px;
   display: inline-flex;
-  border-radius: 20px;
   margin: auto;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #ffcbcb;
+  border-bottom: 1px solid #ffcbcb;
+}
+
+.border-style-wrapper{
+  display: flex;
+  justify-content: space-between;
+  width: 110%;
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  transform: translateY(-50%);
+}
+
+.border-style-wrapper .border-style{
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 1px solid #ffcbcb;
 }
 
 .discount-box p {
@@ -369,7 +400,7 @@
   align-items: start;
   flex-direction: column;
   width: 100%;
-  margin: 0px 10px 0px 10px;
+  margin: 20px 10px 0px 10px;
 }
 
 .gallery p {
@@ -434,6 +465,19 @@
   margin-top: 10px;
   width: 100%;
   margin: 0px 10px 0px 10px;
+}
+
+.title{
+  width: 95%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title .see-more{
+  color: #29ec4d;
+  padding-left: 0px;
+  cursor: pointer;
 }
 
 .product-list p {
@@ -611,6 +655,14 @@ textarea.input-area-custom {
   justify-content: space-between;
   align-items: center;
 }
+
 .store-create .time{
   font-size: 10px;
+}
+
+.store-create .store-listing{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
 }

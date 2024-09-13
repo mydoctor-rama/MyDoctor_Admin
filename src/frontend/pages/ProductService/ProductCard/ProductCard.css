@@ -73,9 +73,9 @@
 }
 
 .cart-options button {
-  padding: 5px 10px;
+  padding: 5px 8px;
   background: red;
-  font-size: 12px;
+  font-size: 10px;
   color: #fff;
   outline: none;
   border: 0;
@@ -92,7 +92,7 @@
   z-index: 40;
   border-radius: 50%;
   width: 5px;
-  height: 13px;
+  height: 10px;
   color: red;
   outline: none;
   border: 1px solid red;
@@ -102,7 +102,7 @@
 }
 .cart-change span {
   width: 30px;
-  height: 25px;
+  height: 23px;
   display: flex;
   align-items: center;
   justify-content: center;
