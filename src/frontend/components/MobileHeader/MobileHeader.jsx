@@ -2,9 +2,9 @@ import React from 'react'
 import './MobileHeader.css'
 import arrow_back from '../Assets/Images/arrow_back.png';
 import share from '../Assets/Images/share.png'
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
-const MobileHeader = ({ title, link }) => {
+const MobileHeader = ({ title }) => {
 	const navigate = useNavigate();
 
 	const handleBackClick = () => {

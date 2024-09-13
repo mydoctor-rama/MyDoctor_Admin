@@ -11,7 +11,7 @@ import { FaEye, FaHeart, FaStar } from 'react-icons/fa6';
 import { IoShareSocialSharp } from "react-icons/io5";
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
-import { FaClockRotateLeft } from "react-icons/fa6";
+import { FaClockRotateLeft, FaAngleRight } from "react-icons/fa6";
 import { LuCalendarClock } from "react-icons/lu";
 import location from "../../components/Assets/Images/location.png";
 import { useParams } from 'react-router-dom';
@@ -89,7 +89,6 @@ const StoreDetail = () => {
 			if (result.status) {
 				let store = result.data;
 				let images = store.images
-				console.log(store);
 				setStore(store);
 				setDetails(store.details)
 				setTime(store.time)
@@ -104,7 +103,6 @@ const StoreDetail = () => {
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
 				let averageRating = store.comments != null ? (totalRatings / store.comments.length).toFixed(1) : 0;
 				setAvgComment(averageRating)
-
 			} else {
 				setStore([]);
 			}
@@ -155,23 +153,41 @@ const StoreDetail = () => {
 	};
 
 	const isOpenNow = (fromTime, toTime) => {
-		const currentTime = new Date();
-		const currentHours = currentTime.getHours();
-		const currentMinutes = currentTime.getMinutes();
+		let currentTime = new Date();
+		let currentHours = currentTime.getHours();
+		let currentMinutes = currentTime.getMinutes();
 
 		// Convert 'fromTime' and 'toTime' to hours and minutes
-		const [fromHours, fromMinutes] = fromTime.split(':').map(Number);
-		const [toHours, toMinutes] = toTime.split(':').map(Number);
+		let [fromHours, fromMinutes] = fromTime.split(':').map(Number);
+		let [toHours, toMinutes] = toTime.split(':').map(Number);
 
 		// Compare current time with opening and closing hours
-		const currentTotalMinutes = currentHours * 60 + currentMinutes;
-		const fromTotalMinutes = fromHours * 60 + fromMinutes;
-		const toTotalMinutes = toHours * 60 + toMinutes;
+		let currentTotalMinutes = currentHours * 60 + currentMinutes;
+		let fromTotalMinutes = fromHours * 60 + fromMinutes;
+		let toTotalMinutes = toHours * 60 + toMinutes;
 
 		return currentTotalMinutes >= fromTotalMinutes && currentTotalMinutes < toTotalMinutes;
 	};
 
 	const dayOrder = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+	const checkStoreStatus = (time) => {
+		let currentDay = dayOrder[new Date().getDay()]; // Get the current day
+		let currentDaySchedule = time.find(t => t.day === currentDay); // Find today's schedule
+
+		// If no schedule is found for today
+		if (!currentDaySchedule) return 'Closed';
+
+		let { from_time, to_time } = currentDaySchedule;
+
+		// Check if the store operates 24 hours
+		if (from_time === '00:00' && to_time === '23:59') {
+			return '24 Hours';
+		}
+
+		// Check if the store is open now
+		return isOpenNow(from_time, to_time) ? 'Open' : 'Closed';
+	};
 	// end
 
 	const toggleImage = () => {
@@ -387,7 +403,7 @@ const StoreDetail = () => {
 			<div className='store-detail'>
 				{
 					banners && banners.length <= 0 && (
-						<div className="top-header"><MobileHeader title={"Store Details"} link={'#'} /></div>
+						<div className="top-header"><MobileHeader title={"Store Details"} /></div>
 					)
 				}
 
@@ -409,10 +425,12 @@ const StoreDetail = () => {
 
 							</Slider>
 							<span className='bannerCount'>{banners.length}</span>
-							<IoMdArrowBack onClick={() => goBack()} className='arrow' />
 						</div>
 					)
 				}
+				<IoMdArrowBack onClick={goBack} className='arrow' />
+
+
 				<div className="store-info">
 					<div className="desk-screen-size">
 						<div className="head">
@@ -426,8 +444,10 @@ const StoreDetail = () => {
 									<p>{followingCount} Followers</p>
 								</div>
 							</div>
-							<button className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
-								{isFollowed ? 'Following' : 'Follow +'}
+
+							<button style={{ backgroundColor: isFollowed ? 'gray' : 'black' }} className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
+								{isFollowed && <span>Following</span>}
+								{!isFollowed && <span style={{ fontWeight: '600' }}>Follow +</span>}
 							</button>
 						</div>
 						<div className="store-actions">
@@ -435,8 +455,8 @@ const StoreDetail = () => {
 								<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days </p>
 							</div>
 							<div className="actions">
-								<IoShareSocialSharp onClick={handleShare} />
 								<FaHeart className='heart' />
+								<IoShareSocialSharp onClick={handleShare} />
 							</div>
 						</div>
 						<div className="store-detail-des">
@@ -446,14 +466,14 @@ const StoreDetail = () => {
 									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '...' : ''}` }}></div>
 									{store.short_desc && desLenghtCheck1 >= 22 && (
 										<span className='view-des-btn' onClick={toggleDes}>
-											{isExpended ? 'View Less ▲' : 'View More ▼'}
+											{isExpended ? 'View Less ▲' : 'View More...▼'}
 										</span>
 									)
 									}
 								</div>
 								<p className='location'>
 									<img src={location} alt="" className='icon-location' />
-									{address ? `${address.city}, ${address.state}` : null}
+									{address ? `${address.area}, ${address.near_by}, ${address.city}, ${address.state}, ${address.pincode}` : null}
 								</p>
 							</div>
 
@@ -468,6 +488,10 @@ const StoreDetail = () => {
 										offer && offer.title && offer.discount ? (
 											<div className="discount">
 												<div className="discount-box">
+													<div className="border-style-wrapper">
+														<span className="border-style"></span>
+														<span className="border-style"></span>
+													</div>
 													<p>✅ {offer.title} <span>{offer.discount}%</span></p>
 												</div>
 											</div>
@@ -546,6 +570,37 @@ const StoreDetail = () => {
 							</div>
 
 						</div>
+						{/* Products/Services section start */}
+						<div className="product-list blurry-eff-sm-cards">
+							<div className='title'>
+								{
+									products && products.length > 0 ? <p>Products/Services ({products ? products.length : 0})</p> : ''
+								}
+								<p className='see-more'>See more <FaAngleRight /></p>
+							</div>
+							<div className="products" ref={listRefProducts}>
+								{
+									products && products.length > 0 ?
+										products.map((item, index) => (
+											<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
+												<span className='product_name'>{item.name}</span>
+												<img
+													src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
+													alt="" />
+												<p>₹ {item.price} ({item.discount}% OFF)</p>
+											</Link>
+										)) :
+										null
+								}
+							</div>
+							<div className="navigation-buttons">
+								<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
+								<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
+							</div>
+						</div>
+						{/* Products/Services end */}
+
+						{/* Gallery section start */}
 						<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
 							<div onClick={() => toggleImage()} className="header-image">
 								X
@@ -586,38 +641,19 @@ const StoreDetail = () => {
 								<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
 							</div>
 						</div>
-						<div className="product-list blurry-eff-sm-cards">
-							{
-								products && products.length > 0 ?
-									<p>Products/Services ({products ? products.length : 0})</p> : ''
-							}
-							<div className="products" ref={listRefProducts}>
-								{
-									products && products.length > 0 ?
-										products.map((item, index) => (
-											<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
-												<span className='product_name'>{item.name}</span>
-												<img
-													src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
-													alt="" />
-												<p>₹ {item.price} ({item.discount}% OFF)</p>
-											</Link>
-										)) :
-										null
-								}
-							</div>
-							<div className="navigation-buttons">
-								<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
-								<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
-							</div>
-						</div>
+						{/* Gallery section end */}
+
+						{/* Timing section start */}
 						<div className="opening-hours">
-							{
-								time && time.length > 0 ?
-									<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
-										<FaClockRotateLeft /> Timing <span style={{ color: 'green' }}>open</span>/<span style={{ color: 'red' }}>close</span> 24 Hours {isDropdownOpen ? '▲' : '▼'}
-									</h5> : ''
-							}
+							{time && time.length > 0 ? (
+								<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
+									<FaClockRotateLeft /> Timing:
+									<span style={{ marginLeft: '5px', color: checkStoreStatus(time) === 'Open' ? 'green' : checkStoreStatus(time) === '24 Hours' ? 'blue' : 'red' }}>
+										{checkStoreStatus(time)}
+									</span>
+									{isDropdownOpen ? '▲' : '▼'}
+								</h5>
+							) : ''}
 
 
 							{isDropdownOpen && (
@@ -644,20 +680,23 @@ const StoreDetail = () => {
 										: null}
 								</ul>
 							)}
-							<div dangerouslySetInnerHTML={{ __html: isLongExpended ? store.long_desc : StoreDefault4LineDes2 + `${desLenghtCheck2 >= 27 ? '...' : ''}` }}></div>
+							<div dangerouslySetInnerHTML={{ __html: isLongExpended ? store.long_desc : StoreDefault4LineDes2 + `${desLenghtCheck1 >= 22 ? '...' : ''}` }}></div>
 							{store.long_desc && desLenghtCheck2 >= 27 && (
 								<span className='view-des-btn' onClick={toggleLongDes}>
-									{isLongExpended ? 'View Less ▲' : 'View More ▼'}
+									{isLongExpended ? 'View Less ▲' : 'View More...▼'}
 								</span>
 							)}
 
 
 							<div className='store-create'>
-								<span><LuCalendarClock /> Created on: <span className='time'>{CreateAt}</span></span>
-								<span><LuCalendarClock /> Update on: <span className='time'>{UpdatedAt}</span></span>
+								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
+								<span className='store-listing'><LuCalendarClock /> Update on: <span className='time'>{UpdatedAt}</span></span>
 							</div>
 						</div>
+						{/* Timing section end */}
 					</div>
+
+					{/* Similar store section start */}
 					<div className="similar-store-wrap">
 						{
 							products && products.length ?
@@ -694,6 +733,8 @@ const StoreDetail = () => {
 							</div>
 						</div>
 					</div>
+					{/* Similar store section end */}
+
 				</div>
 
 			</div >
