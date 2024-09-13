@@ -29,8 +29,8 @@ const ProductService = () => {
     const [avgRating, setAvgRating] = useState(0)
     const [commentCount, setCommentCount] = useState(0)
     const [isSearchBarEnable, setIsSearchBarEnable] = useState(false);
-    // const [filteredSubStore, setFilteredStore] = useState([]);
     const [searchStore, setSearchStore] = useState("");
+    const [filterProductList, setFilterProductList] = useState([]);
 
 
     const handleToggleComments = () => {
@@ -42,6 +42,19 @@ const ProductService = () => {
         setIsSearchBarEnable(!isSearchBarEnable);
     };
 
+    // Product search 
+    useEffect(() => {
+        if (searchStore) {
+            let filterProduct = products?.filter(product =>
+                product.name.toLowerCase().includes(searchStore.toLowerCase())
+            );
+            setFilterProductList(filterProduct);
+        } else {
+            setFilterProductList(products);
+        };
+    }, [products, searchStore]);
+    // end
+    
     const getStoresComments = async (id) => {
 
         try {
@@ -89,7 +102,6 @@ const ProductService = () => {
             if (result.status) {
                 let store = result.data;
                 setStoreList(store)
-                // setFilteredStore(store)
                 setProducts(store.products)
             } else {
                 setProducts([]);
@@ -111,13 +123,6 @@ const ProductService = () => {
         navigate(-1);
     };
 
-
-    // filter search store name from store list
-    // useEffect(() => {
-    //     const filterStore = storeList.filter(item => item.name.toLowerCase().includes(setSearchStore.toLowerCase()));
-    //     setFilteredStore(filterStore);
-    // }, [setSearchStore, storeList]);
-
     if (loadingStores) {
         return (
             <>
@@ -133,7 +138,7 @@ const ProductService = () => {
         <>
             <div className='product-service'>
                 <div className="product-header">
-                    <FaArrowLeft onClick={() => goBack()} className='icons' />
+                    <FaArrowLeft onClick={goBack} className='icons' />
                     <div className="title">
                         <h3>Product/Service ({products ? products.length : 0})</h3>
                         <p> <FaEye /> 40,000 views </p>
@@ -152,10 +157,10 @@ const ProductService = () => {
                             </span>
                         )
                     }
-                    <div className="notification-admin">
+                    {/* <div className="notification-admin">
                         <p>Any text from Admin</p>
                         <RxCross1 className='cross-icon' />
-                    </div>
+                    </div> */}
                     <div className="store-title">
                         <img src={image} alt="" />
                         <h3>{storeList.name}</h3>
@@ -168,9 +173,9 @@ const ProductService = () => {
                 </div>
                 <div className="product-service-lists">
                     {
-                        products && products.length > 0 ? products.map((item, index) => (
-                            <ProductCard product={item} />
-                        )) : null
+                        filterProductList && filterProductList.length > 0 ? filterProductList.map((item, index) => (
+                            <ProductCard product={item} key={index} />
+                        )) : <p>No product found!</p>
                     }
                     {/* After Five Store, review card will show */}
                     <div className="review" onClick={() => setShowComments(!showComments)}>
@@ -194,9 +199,9 @@ const ProductService = () => {
                 <div className="product-service-lists-desktop-screen">
                     <div className="cards-container">
                         {
-                            products && products.length > 0 ? products.map((item, index) => (
-                                <ProductCard product={item} />
-                            )) : null
+                            filterProductList && filterProductList.length > 0 ? filterProductList.map((item, index) => (
+                                <ProductCard product={item} key={index} />
+                            )) : <p>No product found!</p>
                         }
                     </div>
                     <div className="review" style={{ position: 'sticky' }} key={4} onClick={() => setShowComments(!showComments)}>
