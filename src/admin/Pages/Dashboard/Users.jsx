@@ -2,13 +2,14 @@ import React, { useMemo, useState } from 'react';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import { FaEdit, FaRegTrashAlt, FaEye } from "react-icons/fa";
+import { Link } from 'react-router-dom';
 
-function Users() {
+function Users({ users }) {
 
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
-
 
     // date filter section start
     const handleDateChange = (newStartDate, newEndDate) => {
@@ -34,82 +35,52 @@ function Users() {
         setStartDate(null)
         setEndDate(null)
     }
-    // date filter section send
+    // date filter section end
 
-    //   table section start
+    // table section start
     const columns = useMemo(
         () => [
             {
-                accessorKey: 'Image',
-                header: 'Image',
+                accessorKey: 'user_name', 
+                header: 'Name',
             },
             {
-                accessorKey: 'Product_Name',
-                header: 'Product Name',
+                accessorKey: 'phone', 
+                header: 'Number',
             },
             {
-                accessorKey: 'Product_Id',
-                header: 'Product Id',
+                accessorKey: 'gender', 
+                header: 'Gender',
             },
             {
-                accessorKey: 'Price',
-                header: 'Price',
-            },
-            {
-                accessorKey: 'MRP',
-                header: 'MRP',
-            },
-            {
-                accessorKey: 'off',
-                header: 'Off',
-            },
-            {
-                accessorKey: 'Quantity',
-                header: 'Quantity',
-            },
-            {
-                accessorKey: 'Vendor_name',
-                header: 'Vendor Name',
-            },
-            {
-                accessorKey: 'Customer_name',
-                header: 'Customer Name',
-            },
-            {
-                accessorKey: 'status',
-                header: 'Status',
+                accessorKey: 'uid',
+                header: 'analytics',
+                Cell: ({ cell }) => (
+                    <>
+                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/leads/${cell.row.original.uid}`}>
+                            <FaEye /> {cell.row.original.total_clicks}
+                        </Link>
+                    </>
+                ),
             },
         ],
         []
     );
 
-    // Temporary data
-    const data = useMemo(() => [
-        {
-            Image: 'url-to-image',
-            Product_Name: 'Product 1',
-            Product_Id: '1234',
-            Price: '$20',
-            MRP: '$25',
-            off: '20%',
-            Quantity: '100',
-            Vendor_name: 'Vendor A',
-            Customer_name: 'Customer A',
-            status: 'Shipped',
-        },
-    ], []);
-    //   table section end
+    // Use users data passed as a prop
+    const data = useMemo(() => users || [], [users]);
+    // table section end
 
     return (
         <>
             {/* product-overview */}
-            <div className="main-content-wrap mb-27">
+            <div className="main-content-wrap">
                 <div className="tf-section">
                     <div className="wg-box">
                         <div className="flex items-center justify-between">
-                            <h5>Orders overview</h5>
+                            <h5>Users overview</h5>
                             {/* date filter */}
-                            <div className="flex items-center flex-wrap gap20 mb-27 date-pick">
+                            {/* <div className="flex items-center flex-wrap gap20 mb-27 date-pick">
                                 <div className='DatePicker-wrap' style={{
                                     display: 'flex',
                                     fontSize: '13px',
@@ -148,7 +119,7 @@ function Users() {
                                         </button>
                                     }
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
                         {/* Pass both columns and data to ReactTable */}
                         <ReactTable columns={columns} data={data} />
