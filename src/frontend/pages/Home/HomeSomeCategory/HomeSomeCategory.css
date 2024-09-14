@@ -6,11 +6,11 @@
   margin-bottom: 20px;
   width: 96%;
 }
-
 .category-section {
-  display: flex;
-  /* flex-wrap: wrap; */
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 16px; 
+  justify-items: center; 
   align-items: center;
 }
 .view-all-button-container{
@@ -30,11 +30,16 @@
 }
 .view-all-button{
   width: -webkit-fill-available;
-  outline: 1px solid #f9dac0;
+  outline: 1px solid #ffd5b2;
   text-align: center;
   padding: 5px 0px;
   border-radius: 5px;
   margin-top: 10px;
+  transition: all 0.2s ease;
+}
+.view-all-button:hover{
+  outline: 2px solid #ff9c9c;
+  color: #ff6d6d;
 }
 
 .category-label {

@@ -9,7 +9,7 @@ const HomeSomeCategory = ({ category }) => {
     const navigate = useNavigate();
 
     // Display 8 categories, and show more if the user clicks view all
-    const visibleCategories = showMore ? category : category.slice(0, 8);
+    const visibleCategories = showMore ? category : category.slice(0, 16);
 
     const seeAll = () => {
         navigate('/all-categories');

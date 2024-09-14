@@ -40,7 +40,8 @@
   flex-basis: 40%;
   margin: 10px 0;
   position: relative;
-
+  width: 130px;
+  height: 130px;
 }
 .store-image img {
   width: 100%;
@@ -93,7 +94,7 @@
 }
 
 .rating-score {
-  font-size: 0.8em;
+  font-size: 0.7em;
   background: #27ae60;
   color: #fff;
   border-radius: 3px;
@@ -197,9 +198,10 @@
   border-radius: 20px;
   background-color: #fef7f7;
   font-family: Arial, sans-serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: bold;
   color: #000;
+  margin: 0px;
 }
 
 .offer-discount .discount {
@@ -214,7 +216,7 @@
   padding: 3px;
   color: #fff;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 10px;
   width: 35px;
   display: flex;
   align-items: center;

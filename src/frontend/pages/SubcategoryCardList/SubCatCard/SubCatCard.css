@@ -3,10 +3,13 @@
     position: relative;
     border-radius: 20px;
     box-shadow: 0 5px 5px rgba(148, 148, 148, 0.863);
+    width: 155px;
+    height: 90px;
 }
 .Sub-Cat-Card img{
     width: 100%;
     height: 100%;
+    object-fit: cover;
     border-radius: 20px;
 }
 .Sub-Cat-Card .detail{
@@ -22,6 +25,6 @@
 .Sub-Cat-Card .detail .title{
     margin-bottom: 0px;
     text-align: center;
-    font-size: 12px;
+    font-size: 10.5px;
     margin-top: 0px !important;
 }
