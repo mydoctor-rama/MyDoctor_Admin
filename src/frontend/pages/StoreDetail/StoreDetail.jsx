@@ -56,6 +56,8 @@ const StoreDetail = () => {
 	const [showComments, setShowComments] = useState(false);
 	const [show, setShow] = useState(false);
 
+	const [views, setViews] = useState(0)
+
 
 	let user = JSON.parse(localStorage.getItem('user'));
 
@@ -103,6 +105,7 @@ const StoreDetail = () => {
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
 				let averageRating = store.comments != null ? (totalRatings / store.comments.length).toFixed(1) : 0;
 				setAvgComment(averageRating)
+				setViews(store.total_views)
 			} else {
 				setStore([]);
 			}
@@ -452,7 +455,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> 40,000 views &#8226; 20Days </p>
+								<p className='views-num'> <FaEye /> {views} views &#8226; 20Days </p>
 							</div>
 							<div className="actions">
 								<FaHeart className='heart' />
