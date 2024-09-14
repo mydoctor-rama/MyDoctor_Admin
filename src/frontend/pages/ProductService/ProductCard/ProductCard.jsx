@@ -6,6 +6,9 @@ import { IoIosCall } from 'react-icons/io'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { config } from '../../../../config';
 import { Modal, Button } from 'react-bootstrap';
+import Slider from 'react-slick';
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import { leadsAdd } from '../../../../utils/apiCall';
 
 const ProductCard = ({ product }) => {
@@ -21,10 +24,24 @@ const ProductCard = ({ product }) => {
 		}
 	};
 
+	let images = product.images
+	let imageQuantities = product.images.length
+	console.log(product);
+
+
 	// query form modal
 	const handleShow = () => setShow(true);
 	const handleClose = () => setShow(false);
 
+
+	const settings = {
+		dots: true,
+		infinite: true,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		arrows: false,
+	};
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
     const handleCardClick = async () => {
@@ -36,15 +53,22 @@ const ProductCard = ({ product }) => {
         }
     };
 
+
 	return (
 		<div className='product-card'>
 			<div className="upper-box">
-				<div className="card-style1"></div>
-				<div className="card-style2"></div>
-
 				<div className="image-box">
-					<img src={product.images && product.images.length > 0 ? config.backEndBaseUrl + product.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-					<span>1 image</span>
+					<Slider {...settings}>
+						{
+							images.map((img, index) => (
+								<div key={index}>
+									<img src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage} alt="img" />
+								</div>
+
+							))
+						}
+					</Slider>
+					<span>{imageQuantities} images</span>
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>

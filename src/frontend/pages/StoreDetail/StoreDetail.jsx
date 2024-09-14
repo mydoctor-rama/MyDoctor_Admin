@@ -2,11 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import './StoreDetail.css';
 import './mediaQuery.css';
 import Slider from 'react-slick';
-import { IoMdArrowBack } from "react-icons/io";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import image1 from '../../components/Assets/Images/card1.png';
 import { Link, useNavigate } from 'react-router-dom';
+import { IoMdArrowBack } from "react-icons/io";
 import { FaEye, FaHeart, FaStar } from 'react-icons/fa6';
 import { IoShareSocialSharp } from "react-icons/io5";
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
@@ -579,7 +579,7 @@ const StoreDetail = () => {
 								{
 									products && products.length > 0 ? <p>Products/Services ({products ? products.length : 0})</p> : ''
 								}
-								<p className='see-more'>See more <FaAngleRight /></p>
+								<p className='see-more'>See all <FaAngleRight /></p>
 							</div>
 							<div className="products" ref={listRefProducts}>
 								{
@@ -706,7 +706,7 @@ const StoreDetail = () => {
 								<div className="heading">
 
 									<h4>Similar Store ({products && products.length ? products.length : 0})</h4>
-									<p className='see-all'>See all {'>'}</p>
+									<p className='see-all'>See all <FaAngleRight /></p>
 								</div>
 
 								: ''

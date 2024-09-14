@@ -249,7 +249,7 @@
   justify-content: center;
   margin-right: 5px;
 }
-.ratings-comment{
+.ratings-comment {
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -310,7 +310,7 @@
   border-bottom: 1px solid #ffcbcb;
 }
 
-.border-style-wrapper{
+.border-style-wrapper {
   display: flex;
   justify-content: space-between;
   width: 110%;
@@ -321,7 +321,7 @@
   transform: translateY(-50%);
 }
 
-.border-style-wrapper .border-style{
+.border-style-wrapper .border-style {
   height: 16px;
   width: 16px;
   border-radius: 50%;
@@ -467,17 +467,21 @@
   margin: 0px 10px 0px 10px;
 }
 
-.title{
+.title {
   width: 95%;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.title .see-more{
+.title .see-more {
   color: #29ec4d;
   padding-left: 0px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .product-list p {
@@ -545,6 +549,15 @@
   justify-content: space-between;
 }
 
+.similar-store-wrap .see-all {
+  color: #29ec4d;
+  padding-left: 0px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
 .similar-store-wrap {
   margin: 0px 10px 0px 10px;
 }
@@ -656,11 +669,11 @@ textarea.input-area-custom {
   align-items: center;
 }
 
-.store-create .time{
+.store-create .time {
   font-size: 10px;
 }
 
-.store-create .store-listing{
+.store-create .store-listing {
   display: flex;
   align-items: center;
   justify-content: center;
