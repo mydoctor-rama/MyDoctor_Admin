@@ -10,7 +10,7 @@ const SubCatCard = ({ category }) => {
 
     const handleCardClick = async () => {
         try {
-            const result = await leadsAdd(user_id, category.uid, 'category'); // Assuming category.uid is the item_id
+            const result = await leadsAdd(user_id, category.uid, 'sub-category'); // Assuming category.uid is the item_id
             console.log('Lead added:', result);
         } catch (error) {
             console.error('Error adding lead:', error);
