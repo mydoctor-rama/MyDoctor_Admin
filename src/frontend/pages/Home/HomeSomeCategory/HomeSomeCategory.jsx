@@ -24,7 +24,7 @@ const HomeSomeCategory = ({ category }) => {
             </div>
 
             {/* Add View All button only if there are more than 8 categories */}
-            {!showMore && category.length > 8 && (
+            {!showMore && category.length > 16 && (
                 <div className="view-all-button-container">
                     <button className="view-all-button" onClick={seeAll}>
                         View All

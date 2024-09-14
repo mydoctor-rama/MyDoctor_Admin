@@ -6,7 +6,7 @@ import { IoIosCall } from 'react-icons/io'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { config } from '../../../../config';
 import { Modal, Button } from 'react-bootstrap';
-
+import { leadsAdd } from '../../../../utils/apiCall';
 
 const ProductCard = ({ product }) => {
 	const [show, setShow] = useState(false);
@@ -25,6 +25,17 @@ const ProductCard = ({ product }) => {
 	const handleShow = () => setShow(true);
 	const handleClose = () => setShow(false);
 
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
+    const handleCardClick = async () => {
+        try {
+            const result = await leadsAdd(user_id, product.uid, 'product'); // Assuming category.uid is the item_id
+            console.log('Lead added:', result);
+        } catch (error) {
+            console.error('Error adding lead:', error);
+        }
+    };
+
 	return (
 		<div className='product-card'>
 			<div className="upper-box">
@@ -41,7 +52,7 @@ const ProductCard = ({ product }) => {
 					<p className='original-price'>MRP <span>{product.price} </span> </p>
 
 					<div className="cart-options">
-						<button>ADD TO CART</button>
+						<button onClick={handleCardClick}>ADD TO CART</button>
 						<div className="cart-change">
 							<button className='cart-quantity' onClick={decrementQuantity}>-</button>
 							<span>{quantity}</span>

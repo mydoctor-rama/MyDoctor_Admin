@@ -7,35 +7,35 @@ import { Link } from 'react-router-dom';
 
 function Users({ users }) {
 
-    const [startDate, setStartDate] = useState(null);
-    const [endDate, setEndDate] = useState(null);
-    const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+    // const [startDate, setStartDate] = useState(null);
+    // const [endDate, setEndDate] = useState(null);
+    // const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 
-    // date filter section start
-    const handleDateChange = (newStartDate, newEndDate) => {
-        let dates = {
-            newStartDate: newStartDate,
-            newEndDate: newEndDate
-        };
-        setIsClearBtnShown(true)
-    };
+    // // date filter section start
+    // const handleDateChange = (newStartDate, newEndDate) => {
+    //     let dates = {
+    //         newStartDate: newStartDate,
+    //         newEndDate: newEndDate
+    //     };
+    //     setIsClearBtnShown(true)
+    // };
 
-    const handleStartDateChange = (date) => {
-        setStartDate(date);
-        handleDateChange(date, endDate);
-    };
+    // const handleStartDateChange = (date) => {
+    //     setStartDate(date);
+    //     handleDateChange(date, endDate);
+    // };
 
-    const handleEndDateChange = (date) => {
-        setEndDate(date);
-        handleDateChange(startDate, date);
-    };
+    // const handleEndDateChange = (date) => {
+    //     setEndDate(date);
+    //     handleDateChange(startDate, date);
+    // };
 
-    const hideClearBtn = () => {
-        setIsClearBtnShown(false)
-        setStartDate(null)
-        setEndDate(null)
-    }
-    // date filter section end
+    // const hideClearBtn = () => {
+    //     setIsClearBtnShown(false)
+    //     setStartDate(null)
+    //     setEndDate(null)
+    // }
+    // // date filter section end
 
     // table section start
     const columns = useMemo(
@@ -57,8 +57,8 @@ function Users({ users }) {
                 header: 'analytics',
                 Cell: ({ cell }) => (
                     <>
-                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/leads/${cell.row.original.uid}`}>
-                            <FaEye /> {cell.row.original.total_clicks}
+                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/user/leads/${cell.row.original.uid}`}>
+                            <FaEye /> {formatNumber(cell.row.original.total_clicks)}
                         </Link>
                     </>
                 ),
@@ -66,6 +66,16 @@ function Users({ users }) {
         ],
         []
     );
+
+    function formatNumber(number) {
+        if (number >= 1000000) {
+            return (number / 1000000).toFixed(1) + 'm';
+        } else if (number >= 1000) {
+            return (number / 1000).toFixed(1) + 'k';
+        }
+        return number;
+    }
+    
 
     // Use users data passed as a prop
     const data = useMemo(() => users || [], [users]);
