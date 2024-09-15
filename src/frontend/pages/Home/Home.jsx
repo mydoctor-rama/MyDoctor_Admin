@@ -109,7 +109,7 @@ function Home() {
             <div className='homeCon'>
                 <Navbar />
                 <HomeMobHeader />
-                <HomeBannerHero bannerData={heroBannerList} />
+                {heroBannerList.length ? <HomeBannerHero bannerData={heroBannerList} /> : ''}
                 <Link to={'/search'}>
                     <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
                 </Link>

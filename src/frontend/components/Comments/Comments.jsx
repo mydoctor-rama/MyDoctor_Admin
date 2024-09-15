@@ -13,6 +13,8 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
     const [isLoading, setIsLoading] = useState(false)
     const { id } = useParams();
 
+    console.log(comments)
+
     const handleRatingClick = (ratingValue) => {
         setSelectedRating(ratingValue);
     };
@@ -104,11 +106,11 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
 
             <div className="rating-display">
                 <span className="rating-score">{rating} <FaStar /></span>
-                <span className="rating-comments">{comments.length} Reviews ▼</span>
+                <span className="rating-comments">{comments ? comments.length : 0} Reviews ▼</span>
             </div>
 
             <div className="comments-list">
-                {comments.map((comment, index) => (
+                {comments ? comments.map((comment, index) => (
                     <div key={index} className="comment-item">
                         <div className="comment-header">
                             <span className="commenter-name">{comment.user_name}</span>
@@ -121,7 +123,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
                         </div>
                         <div className="comment-text">{comment.comment}</div>
                     </div>
-                ))}
+                )): ''}
             </div>
         </div>
     );

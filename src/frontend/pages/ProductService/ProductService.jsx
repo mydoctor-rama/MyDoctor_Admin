@@ -23,7 +23,7 @@ const ProductService = () => {
     let [products, setProducts] = useState(null)
     const [loadingStores, setLoadingStores] = useState(true);
     const [error, setError] = useState(null);
-    const [storeList, setStoreList] = useState()
+    const [store, setStore] = useState()
     const [showComments, setShowComments] = useState(false)
     const [commentList, setCommentList] = useState([])
     const [avgRating, setAvgRating] = useState(0)
@@ -54,7 +54,7 @@ const ProductService = () => {
         };
     }, [products, searchStore]);
     // end
-    
+
     const getStoresComments = async (id) => {
 
         try {
@@ -101,7 +101,7 @@ const ProductService = () => {
             const result = await response.json();
             if (result.status) {
                 let store = result.data;
-                setStoreList(store)
+                setStore(store)
                 setProducts(store.products)
             } else {
                 setProducts([]);
@@ -141,7 +141,6 @@ const ProductService = () => {
                     <FaArrowLeft onClick={goBack} className='icons' />
                     <div className="title">
                         <h3>Product/Service ({products ? products.length : 0})</h3>
-                        <p> <FaEye /> 40,000 views </p>
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />
@@ -163,7 +162,7 @@ const ProductService = () => {
                     </div> */}
                     <div className="store-title">
                         <img src={image} alt="" />
-                        <h3>{storeList.name}</h3>
+                        <h3>{store.name}</h3>
                     </div>
                     <div className="product-types-btn">
                         <button className='btn-on'>All</button>
@@ -174,7 +173,7 @@ const ProductService = () => {
                 <div className="product-service-lists">
                     {
                         filterProductList && filterProductList.length > 0 ? filterProductList.map((item, index) => (
-                            <ProductCard product={item} key={index} />
+                            <ProductCard product={item} store={store} key={index} />
                         )) : <p>No product found!</p>
                     }
                     {/* After Five Store, review card will show */}
@@ -200,7 +199,7 @@ const ProductService = () => {
                     <div className="cards-container">
                         {
                             filterProductList && filterProductList.length > 0 ? filterProductList.map((item, index) => (
-                                <ProductCard product={item} key={index} />
+                                <ProductCard product={item}  store={store} key={index} />
                             )) : <p>No product found!</p>
                         }
                     </div>

@@ -18,11 +18,12 @@ import { useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
 import Spinner from 'react-bootstrap/Spinner';
 import MobileHeader from '../../components/MobileHeader/MobileHeader';
-import { toast,ToastContainer } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Comments from '../../components/Comments/Comments.jsx';
 import { Modal, Button } from 'react-bootstrap';
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
+import { AiOutlineHeart } from "react-icons/ai";
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -49,6 +50,8 @@ const StoreDetail = () => {
 	const [comments, setComments] = useState([])
 	const [avgComment, setAvgComment] = useState(0)
 	const [savedStores, setSavedStores] = useState([])
+	const [selectedType, setSelectedType] = useState(null); // For tracking selected type (e.g., 'phone', 'whatsapp')
+	const [modalOpen, setModalOpen] = useState(false); // For tracking modal state
 
 	const [isExpended, SetIsExpended] = useState(false);
 	const [isLongExpended, SetIsLongExpended] = useState(false);
@@ -60,17 +63,55 @@ const StoreDetail = () => {
 	const [phone, setPhone] = useState('');
 	const [message, setMessage] = useState('');
 	let user = JSON.parse(localStorage.getItem('user'));
+
+
+
+	const handleIconClick = async (type) => {
+		setSelectedType(type);
+		setModalOpen(true);
+
+		const leadsData = {
+			userId: user.uid,
+			storeId: id,
+			type: type
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(leadsData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+		} catch (error) {
+			console.error('Error:', error);
+			//alert('There was an error sending your enquiry. Please try again later.');
+		}
+
+
+	};
+
+	const handleCloseModal = () => {
+		setModalOpen(false);
+		setSelectedType(null);
+	};
 	// Handle form submission
 	const handleSubmit = async (event) => {
 		event.preventDefault();
-		
+
 
 		const enquiryData = {
-			userId:user.uid,
+			userId: user.uid,
 			name,
 			phone,
 			message,
-			storeId : id
+			storeId: id
 		};
 
 		try {
@@ -88,10 +129,10 @@ const StoreDetail = () => {
 
 			const result = await response.json();
 			console.log('Success:', result);
-			if(result.status){
+			if (result.status) {
 				// toast.success('Enquiry Submitted', {
-                //     position: 'top-center',
-                // });
+				//     position: 'top-center',
+				// });
 			}
 			handleClose()
 			setName('');
@@ -117,6 +158,34 @@ const StoreDetail = () => {
 		whatsapp: 'https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png',
 		others: 'https://cdn-icons-png.flaticon.com/512/341/341077.png',
 	};
+
+	const handleSave = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/save/${id}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'put',
+				body: JSON.stringify({ userId: user.uid })
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				if (result.type === 'added') {
+					setSavedStores(prevStores => [...prevStores, id]);
+				} else if (result.type === 'removed') {
+					setSavedStores(prevStores => prevStores.filter(storeId => storeId !== id));
+				}
+			}
+		} catch (error) {
+			setError('Failed to load stores. Please try again later.');
+		} finally {
+			setLoadingStores(false);
+		}
+	}
 
 	const fetchStore = async (uid) => {
 		try {
@@ -162,12 +231,12 @@ const StoreDetail = () => {
 	function getDaysSince(dateString) {
 		const today = new Date();
 		const targetDate = new Date(dateString);
-		
+
 		const oneDay = 24 * 60 * 60 * 1000; // Hours * Minutes * Seconds * Milliseconds
 		const diffDays = Math.round(Math.abs((today - targetDate) / oneDay));
-		
+
 		return diffDays;
-	  }
+	}
 
 	const fetchUserSavedStores = async () => {
 		try {
@@ -413,6 +482,7 @@ const StoreDetail = () => {
 	// Call , WhatsApp, Location, UPI Pay, Website, Email, YouTube, Instagram, Facebook, X, Other Links.
 	const sequenceOrder = ['phone', 'whatsapp', 'location', 'upi', 'website', 'mail', 'youtube', 'instagram', 'facebook', 'twitter', 'other'];
 
+
 	// Sort the details array based on the sequence order
 	const sortedDetails = [...details].sort((a, b) => {
 		const indexA = sequenceOrder.indexOf(a.type);
@@ -424,6 +494,14 @@ const StoreDetail = () => {
 
 		return finalIndexA - finalIndexB;
 	});
+	// Group items by type
+	const groupedItems = sortedDetails
+		.filter(item => item.status !== 0) // Filter out items with status 0
+		.reduce((acc, item) => {
+			if (!acc[item.type]) acc[item.type] = [];
+			acc[item.type].push(item);
+			return acc;
+		}, {});
 
 	// Store Description handle section
 	const StoreDefault4LineDes1 = store.short_desc.split(' ').splice(0, 22).join(" ");
@@ -454,7 +532,7 @@ const StoreDetail = () => {
 
 
 	return (
-		<>	
+		<>
 			<ToastContainer />
 			<div className='store-detail'>
 				{
@@ -511,8 +589,12 @@ const StoreDetail = () => {
 								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; {getDaysSince(store.created_at)} days </p>
 							</div>
 							<div className="actions">
-								<FaHeart className='heart' />
 								<IoShareSocialSharp onClick={handleShare} />
+								{
+									savedStores.includes(id) ? (
+										<FaHeart className='heart' onClick={() => handleSave()} />
+									) : <AiOutlineHeart onClick={() => handleSave()} />
+								}
 							</div>
 						</div>
 						<div className="store-detail-des">
@@ -532,32 +614,33 @@ const StoreDetail = () => {
 									{address ? `${address.area}, ${address.near_by}, ${address.city}, ${address.state}, ${address.pincode}` : null}
 								</p>
 							</div>
+							{
+								offer && offer.title && offer.discount ? (
+									<div className="discount">
+										<div className="discount-box">
+											{/* <div className="border-style-wrapper">
+												<span className="border-style"></span>
+												<span className="border-style"></span>
+											</div> */}
+											<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+										</div>
+									</div>
+								) : null
+							}
 
 							<div className="rating-comments-area">
 								<div className='ratings-comment'>
 									<div className="store-rating">
 										<span className="rating-score">{avgComment} <FaStar /> </span>
-										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>6 Comments ▼</span>
+										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>{comments ? comments.length : 0} Comments ▼</span>
 									</div>
 
-									{
-										offer && offer.title && offer.discount ? (
-											<div className="discount">
-												<div className="discount-box">
-													<div className="border-style-wrapper">
-														<span className="border-style"></span>
-														<span className="border-style"></span>
-													</div>
-													<p>✅ {offer.title} <span>{offer.discount}%</span></p>
-												</div>
-											</div>
-										) : null
-									}
+
 								</div>
 								<div className="enquiries">
 									<div>
 										<button onClick={handleShow}>Send Enquiry</button>
-										<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+										<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
 									</div>
 								</div>
 							</div>
@@ -598,35 +681,52 @@ const StoreDetail = () => {
 							{/* modal end */}
 
 							<div className="icons-action">
-								{
-									sortedDetails
-										.filter(item => item.status !== 0) // Filter out items with status 0
-										.map((item, index) => {
-											let link = item.value; // Default link
-											switch (item.type) {
-												case 'phone':
-													link = `tel:${item.value}`; // Dial phone number
-													break;
-												case 'mail':
-													link = `mailto:${item.value}`; // Open email client
-													break;
-												case 'whatsapp':
-													const message = `Hello ${store.owner_name},I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.Looking forward to your response.Best regards.`;
-													link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`; // Open WhatsApp chat
-													break;
-												default:
-													link = item.value; // For other types
-											}
-											const imgSrc = iconMapping[item.type] || ''; // Default to empty string if type not found
-											return (
-												<a className="icon-box-social" key={index} href={link} target="_blank" rel="noopener noreferrer">
-													<img src={imgSrc} alt={item.title} />
-													<p>{item.title}</p>
-												</a>
-											);
-										})
-								}
+								{Object.keys(groupedItems).map((type, index) => {
+									const imgSrc = iconMapping[type] || ''; // Use the icon mapping
+									return (
+										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
+											<img src={imgSrc} alt={type} />
+											<p>{type}</p>
+										</div>
+									);
+								})}
 							</div>
+
+							{/* Modal for showing multiple items */}
+							{modalOpen && (
+								<div className="modal">
+									<div className="modal-content">
+										<span className="close" onClick={handleCloseModal}>&times;</span>
+										<ul>
+											{groupedItems[selectedType].map((item, index) => {
+												let link = item.value;
+												switch (item.type) {
+													case 'phone':
+														link = `tel:${item.value}`;
+														break;
+													case 'mail':
+														link = `mailto:${item.value}`;
+														break;
+													case 'whatsapp':
+														const message = `Hello ${store.owner_name},I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.Looking forward to your response. Best regards.`;
+														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`;
+														break;
+													default:
+														link = item.value;
+												}
+
+												return (
+													<p key={index}>
+														<a href={link} target="_blank" rel="noopener noreferrer">
+															{item.value}
+														</a>
+													</p>
+												);
+											})}
+										</ul>
+									</div>
+								</div>
+							)}
 
 						</div>
 						{/* Products/Services section start */}
@@ -635,7 +735,7 @@ const StoreDetail = () => {
 								{
 									products && products.length > 0 ? <p>Products/Services ({products ? products.length : 0})</p> : ''
 								}
-								<p className='see-more'>See all <FaAngleRight /></p>
+								<Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link>
 							</div>
 							<div className="products" ref={listRefProducts}>
 								{
@@ -797,7 +897,7 @@ const StoreDetail = () => {
 				</div>
 
 			</div >
-			<Comments isShown={showComments} onClose={handleToggleComments} />
+			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments}/>
 		</>
 	);
 };

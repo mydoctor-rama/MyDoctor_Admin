@@ -17,7 +17,6 @@ const HomeHeroBanner = ({ bannerData }) => {
             window.open(link, '_blank');
         }
     };
-   
 
     return (
         <>

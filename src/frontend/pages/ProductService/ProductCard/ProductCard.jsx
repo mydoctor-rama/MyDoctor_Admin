@@ -11,9 +11,11 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { leadsAdd } from '../../../../utils/apiCall';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product ,store }) => {
 	const [show, setShow] = useState(false);
-
+	const [name, setName] = useState('');
+	const [phone, setPhone] = useState('');
+	const [message, setMessage] = useState('');
 	const [quantity, setQuantity] = useState(1);
 	const incrementQuantity = () => {
 		setQuantity(quantity + 1);
@@ -44,14 +46,58 @@ const ProductCard = ({ product }) => {
 	};
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
-    const handleCardClick = async () => {
-        try {
-            const result = await leadsAdd(user_id, product.uid, 'product'); // Assuming category.uid is the item_id
-            console.log('Lead added:', result);
-        } catch (error) {
-            console.error('Error adding lead:', error);
-        }
-    };
+	const handleCardClick = async () => {
+		try {
+			const result = await leadsAdd(user_id, product.uid, 'product'); // Assuming category.uid is the item_id
+			console.log('Lead added:', result);
+		} catch (error) {
+			console.error('Error adding lead:', error);
+		}
+	};
+    const user = JSON.parse(localStorage.getItem('user'));
+
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+
+
+		const enquiryData = {
+			userId: user.uid,
+			name,
+			phone,
+			message,
+			storeId: product.store_id
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/enquiry/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(enquiryData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			console.log('Success:', result);
+			if (result.status) {
+				// toast.success('Enquiry Submitted', {
+				//     position: 'top-center',
+				// });
+			}
+			handleClose()
+			setName('');
+			setPhone('');
+			setMessage('');
+			//alert('Your enquiry has been sent successfully!');
+		} catch (error) {
+			console.error('Error:', error);
+			//alert('There was an error sending your enquiry. Please try again later.');
+		}
+	};
 
 
 	return (
@@ -90,19 +136,19 @@ const ProductCard = ({ product }) => {
 				<div className="lower-box-inner">
 					<div className="rows-action">
 						<button> <IoIosCall /> Call Now</button>
-						<p> <MdOutlinePeopleOutline /> 200</p>
+						<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
 					</div>
 					<div className="rows-action">
 						<button> <FaWhatsapp /> Chat Now</button>
-						<p> <MdOutlinePeopleOutline /> 200</p>
+						<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
 					</div>
 					<div className="rows-action">
 						<button onClick={handleShow}>Send Enquiry</button>
-						<p> <MdOutlinePeopleOutline /> 200</p>
+						<p> <MdOutlinePeopleOutline /> {store.total_enquiries}</p>
 					</div>
 					<div className="rows-action">
 						<button>Similar ▼</button>
-						<p> 10 products</p>
+						<p> 0 products</p>
 					</div>
 				</div>
 			</div>
@@ -114,24 +160,27 @@ const ProductCard = ({ product }) => {
 					</Modal.Title>
 				</Modal.Header>
 				<Modal.Body>
-					<form>
+					<form >
 						<input
 							className='input-area-custom'
 							type="text"
 							placeholder='Enter your Name'
+							onChange={(e) => setName(e.target.value)}
 						/>
 						<input
 							className='input-area-custom'
 							type="number"
 							placeholder='Enter your Phone'
+							onChange={(e) => setPhone(e.target.value)}
 						/>
 						<textarea
 							className='input-area-custom'
 							name=""
 							id="message"
 							placeholder='Enter your Message'
+							onChange={(e) => setMessage(e.target.value)}
 						></textarea>
-						<Button variant="danger" onClick={handleClose} className='submit-button-custom'>
+						<Button variant="danger" onClick={handleSubmit} className='submit-button-custom'>
 							Send Enquiry
 						</Button>
 					</form>
