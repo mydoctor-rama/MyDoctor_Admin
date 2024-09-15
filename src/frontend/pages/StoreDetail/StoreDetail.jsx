@@ -18,11 +18,11 @@ import { useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
 import Spinner from 'react-bootstrap/Spinner';
 import MobileHeader from '../../components/MobileHeader/MobileHeader';
-import { toast } from 'react-toastify';
+import { toast,ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Comments from '../../components/Comments/Comments.jsx';
 import { Modal, Button } from 'react-bootstrap';
-
+import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -56,10 +56,53 @@ const StoreDetail = () => {
 	const [showComments, setShowComments] = useState(false);
 	const [show, setShow] = useState(false);
 
-	const [views, setViews] = useState(0)
-
-
+	const [name, setName] = useState('');
+	const [phone, setPhone] = useState('');
+	const [message, setMessage] = useState('');
 	let user = JSON.parse(localStorage.getItem('user'));
+	// Handle form submission
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+		
+
+		const enquiryData = {
+			userId:user.uid,
+			name,
+			phone,
+			message,
+			storeId : id
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/enquiry/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(enquiryData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			console.log('Success:', result);
+			if(result.status){
+				// toast.success('Enquiry Submitted', {
+                //     position: 'top-center',
+                // });
+			}
+			handleClose()
+			setName('');
+			setPhone('');
+			setMessage('');
+			//alert('Your enquiry has been sent successfully!');
+		} catch (error) {
+			console.error('Error:', error);
+			//alert('There was an error sending your enquiry. Please try again later.');
+		}
+	};
 
 	const iconMapping = {
 		facebook: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShE432V2K8x-pkqSVX_dWQQ0rMTEYlYVYjYg&s',
@@ -105,7 +148,6 @@ const StoreDetail = () => {
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
 				let averageRating = store.comments != null ? (totalRatings / store.comments.length).toFixed(1) : 0;
 				setAvgComment(averageRating)
-				setViews(store.total_views)
 			} else {
 				setStore([]);
 			}
@@ -116,6 +158,16 @@ const StoreDetail = () => {
 			setLoadingStores(false);
 		}
 	};
+
+	function getDaysSince(dateString) {
+		const today = new Date();
+		const targetDate = new Date(dateString);
+		
+		const oneDay = 24 * 60 * 60 * 1000; // Hours * Minutes * Seconds * Milliseconds
+		const diffDays = Math.round(Math.abs((today - targetDate) / oneDay));
+		
+		return diffDays;
+	  }
 
 	const fetchUserSavedStores = async () => {
 		try {
@@ -402,7 +454,8 @@ const StoreDetail = () => {
 
 
 	return (
-		<>
+		<>	
+			<ToastContainer />
 			<div className='store-detail'>
 				{
 					banners && banners.length <= 0 && (
@@ -455,7 +508,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {views} views &#8226; 20Days </p>
+								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; {getDaysSince(store.created_at)} days </p>
 							</div>
 							<div className="actions">
 								<FaHeart className='heart' />
@@ -516,24 +569,27 @@ const StoreDetail = () => {
 									</Modal.Title>
 								</Modal.Header>
 								<Modal.Body>
-									<form>
+									<form >
 										<input
 											className='input-area-custom'
 											type="text"
 											placeholder='Enter your Name'
+											onChange={(e) => setName(e.target.value)}
 										/>
 										<input
 											className='input-area-custom'
 											type="number"
 											placeholder='Enter your Phone'
+											onChange={(e) => setPhone(e.target.value)}
 										/>
 										<textarea
 											className='input-area-custom'
 											name=""
 											id="message"
 											placeholder='Enter your Message'
+											onChange={(e) => setMessage(e.target.value)}
 										></textarea>
-										<Button variant="danger" onClick={handleClose} className='submit-button-custom'>
+										<Button variant="danger" onClick={handleSubmit} className='submit-button-custom'>
 											Send Enquiry
 										</Button>
 									</form>
