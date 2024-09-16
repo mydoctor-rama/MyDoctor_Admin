@@ -8,13 +8,11 @@
   box-shadow: 0 0px 200px 0px rgba(0, 0, 0, 0.8);
   position: fixed;
   width: 100%;
-  bottom: 80px;
+  bottom: 0px;
   z-index: 1000;
-
   transition: 100ms ease-in-out;
   display: none;
   padding-bottom: 180px;
-  overflow: hidden;
   /* border: 1px solid #e74c3c; */
 }
 .comment-section.show {

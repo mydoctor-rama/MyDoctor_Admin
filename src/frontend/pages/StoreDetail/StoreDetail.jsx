@@ -93,9 +93,9 @@ const StoreDetail = () => {
 			console.error('Error:', error);
 			//alert('There was an error sending your enquiry. Please try again later.');
 		}
-
-
 	};
+
+
 
 	const handleCloseModal = () => {
 		setModalOpen(false);
@@ -346,20 +346,46 @@ const StoreDetail = () => {
 		}
 	};
 	const handleShare = async () => {
-		if (navigator.share) {
-			try {
-				await navigator.share({
-					title: 'Adilabad store',
-					text: 'Shop Now',
-					url: `/store/${id}`,
-				});
-				// console.log('Content shared successfully');
-			} catch (error) {
-				console.error('Error sharing:', error);
+		const leadsData = {
+			userId: user.uid,
+			storeId: id,
+			type: 'share'
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(leadsData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
 			}
-		} else {
-			alert('Cannot Share .');
+
+		} catch (error) {
+			console.error('Error:', error);
+			//alert('There was an error sending your enquiry. Please try again later.');
+		} finally {
+			if (navigator.share) {
+				try {
+					await navigator.share({
+						title: 'Adilabad store',
+						text: 'Shop Now',
+						url: `/store/${id}`,
+					});
+					// console.log('Content shared successfully');
+				} catch (error) {
+					console.error('Error sharing:', error);
+				}
+			} else {
+				alert('Cannot Share .');
+			}
 		}
+
+
 	};
 
 	const settings = {
@@ -368,6 +394,8 @@ const StoreDetail = () => {
 		speed: 500,
 		slidesToShow: 1,
 		slidesToScroll: 1,
+		autoplay: true,
+		autoplaySpeed: 2000,
 	};
 	const settings2 = {
 		dots: true,
@@ -548,9 +576,9 @@ const StoreDetail = () => {
 							<Slider {...settings}>
 								{
 									banners && banners.length > 0 ? banners.map((item, index) => (
-										<div className="image" key={index}>
+										<Link className="image" key={index} to={item.link}>
 											<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-										</div>
+										</Link>
 									)) :
 										<div className="image">
 											<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
@@ -589,25 +617,30 @@ const StoreDetail = () => {
 								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; {getDaysSince(store.created_at)} days </p>
 							</div>
 							<div className="actions">
-								<IoShareSocialSharp onClick={handleShare} />
-								{
-									savedStores.includes(id) ? (
-										<FaHeart className='heart' onClick={() => handleSave()} />
-									) : <AiOutlineHeart onClick={() => handleSave()} />
-								}
+								<span className='countBx'>
+									<IoShareSocialSharp onClick={handleShare} />
+									<span className='count'>{store.total_share}</span>
+								</span>
+								<span className='countBx'>
+									{
+										savedStores.includes(id) ? (
+											<FaHeart className='heart' onClick={() => handleSave()} />
+										) : <AiOutlineHeart onClick={() => handleSave()} />
+									}
+									<span className='count'>{store.total_saves}</span>
+								</span>
 							</div>
 						</div>
 						<div className="store-detail-des">
 							<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
 							<div className="description">
 								<div className="des-wrapper">
-									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '...' : ''}` }}></div>
+									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '' : ''}` }}></div>
 									{store.short_desc && desLenghtCheck1 >= 22 && (
 										<span className='view-des-btn' onClick={toggleDes}>
 											{isExpended ? 'View Less ▲' : 'View More...▼'}
 										</span>
-									)
-									}
+									)}
 								</div>
 								<p className='location'>
 									<img src={location} alt="" className='icon-location' />
@@ -682,6 +715,7 @@ const StoreDetail = () => {
 
 							<div className="icons-action">
 								{Object.keys(groupedItems).map((type, index) => {
+									console.log(type)
 									const imgSrc = iconMapping[type] || ''; // Use the icon mapping
 									return (
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
@@ -699,6 +733,7 @@ const StoreDetail = () => {
 										<span className="close" onClick={handleCloseModal}>&times;</span>
 										<ul>
 											{groupedItems[selectedType].map((item, index) => {
+
 												let link = item.value;
 												switch (item.type) {
 													case 'phone':
@@ -716,11 +751,11 @@ const StoreDetail = () => {
 												}
 
 												return (
-													<p key={index}>
+													<li key={index} style={{ listStyle: 'disc' }}>
 														<a href={link} target="_blank" rel="noopener noreferrer">
 															{item.value}
 														</a>
-													</p>
+													</li>
 												);
 											})}
 										</ul>
@@ -822,19 +857,21 @@ const StoreDetail = () => {
 											.sort((a, b) => dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day))
 											.map((item, index) => {
 												const isOpen = isOpenNow(item.from_time, item.to_time);
-												return (
-													<li key={index}>
-														<strong>{item.day} :</strong>
-														<span>
-															<span style={{ marginRight: '10px' }}>
-																<span style={{ color: isOpen ? 'green' : 'red' }}>
-																	{isOpen ? 'Open' : 'Closed'}
+												if(item.status == 1){
+													return (
+														<li key={index}>
+															<strong>{item.day} :</strong>
+															<span>
+																<span style={{ marginRight: '10px' }}>
+																	<span style={{ color: isOpen ? 'green' : 'red' }}>
+																		{isOpen ? 'Open' : 'Closed'}
+																	</span>
 																</span>
+																<b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b> {' '}
 															</span>
-															<b>{convertTo12HourFormat(item.from_time)}</b> - <b>{convertTo12HourFormat(item.to_time)}</b> {' '}
-														</span>
-													</li>
-												);
+														</li>
+													);
+												}
 											})
 										: null}
 								</ul>
@@ -897,7 +934,7 @@ const StoreDetail = () => {
 				</div>
 
 			</div >
-			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments}/>
+			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments} />
 		</>
 	);
 };

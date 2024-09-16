@@ -7,7 +7,6 @@ import { CiShare2 } from 'react-icons/ci';
 import image from '../../components/Assets/Images/Vector.png';
 import { RxCross1 } from 'react-icons/rx';
 import ProductCard from './ProductCard/ProductCard.jsx';
-import { sub_category_data } from '../../../ftdSubCatData.js'
 import image1 from '../../components/Assets/Images/card1.png';
 import { useNavigate, useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
@@ -16,47 +15,59 @@ import MobileHeader from '../../components/MobileHeader/MobileHeader';
 import Comments from '../../components/Comments/Comments.jsx';
 import SearchBar from "../../components/SearchBar/SearchBar";
 
-
 const ProductService = () => {
-
-    let { id } = useParams()
-    let [products, setProducts] = useState(null)
+    let { id } = useParams();
+    let [products, setProducts] = useState(null);
     const [loadingStores, setLoadingStores] = useState(true);
     const [error, setError] = useState(null);
-    const [store, setStore] = useState()
-    const [showComments, setShowComments] = useState(false)
-    const [commentList, setCommentList] = useState([])
-    const [avgRating, setAvgRating] = useState(0)
-    const [commentCount, setCommentCount] = useState(0)
+    const [store, setStore] = useState();
+    const [showComments, setShowComments] = useState(false);
+    const [commentList, setCommentList] = useState([]);
+    const [avgRating, setAvgRating] = useState(0);
+    const [commentCount, setCommentCount] = useState(0);
     const [isSearchBarEnable, setIsSearchBarEnable] = useState(false);
     const [searchStore, setSearchStore] = useState("");
     const [filterProductList, setFilterProductList] = useState([]);
-
+    const [keyWords, setKeyWords] = useState([]);
+    const [selectedKeywords, setSelectedKeywords] = useState([]); // Array to store selected keywords
 
     const handleToggleComments = () => {
         setShowComments(prevState => !prevState);
     };
 
-    // top search bar handle
+    // Handle Search Bar
     const handleSearchBar = () => {
         setIsSearchBarEnable(!isSearchBarEnable);
     };
 
-    // Product search 
+    // Product Search and Filter
     useEffect(() => {
+        let filterProduct = products;
+
+        // If "All" is selected, show all products
+        if (selectedKeywords.length === 0) {
+            filterProduct = products;  // No filtering
+        } else {
+            // Filter by selected keywords (multi-select)
+            filterProduct = filterProduct?.filter(product =>
+                selectedKeywords.some(selectedKeyword =>
+                    product.keywords.some(keyword => keyword.keyword.toLowerCase() === selectedKeyword.toLowerCase())
+                )
+            );
+        }
+
+        // Further filter by search input if entered
         if (searchStore) {
-            let filterProduct = products?.filter(product =>
+            filterProduct = filterProduct?.filter(product =>
                 product.name.toLowerCase().includes(searchStore.toLowerCase())
             );
-            setFilterProductList(filterProduct);
-        } else {
-            setFilterProductList(products);
-        };
-    }, [products, searchStore]);
-    // end
+        }
 
+        setFilterProductList(filterProduct);
+    }, [products, searchStore, selectedKeywords]);
+
+    // Fetch store comments
     const getStoresComments = async (id) => {
-
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/store/comments/${id}?status=1`, {
                 headers: {
@@ -70,22 +81,22 @@ const ProductService = () => {
             }
 
             const result = await response.json();
-            let commentList = result.data
+            let commentList = result.data;
             const totalRatings = commentList.reduce((sum, comment) => sum + comment.rating, 0);
             const averageRating = (totalRatings / commentList.length).toFixed(1);
-            setCommentCount(commentList.length)
-            setAvgRating(averageRating)
-            setCommentList(commentList)
+            setCommentCount(commentList.length);
+            setAvgRating(averageRating);
+            setCommentList(commentList);
         } catch (error) {
-            console.error('Fetching banners failed', error);
+            console.error('Fetching comments failed', error);
         }
     };
 
     useEffect(() => {
-        getStoresComments(id)
-    }, [id])
+        getStoresComments(id);
+    }, [id]);
 
-
+    // Fetch store details
     const fetchStore = async (uid) => {
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
@@ -101,8 +112,8 @@ const ProductService = () => {
             const result = await response.json();
             if (result.status) {
                 let store = result.data;
-                setStore(store)
-                setProducts(store.products)
+                setStore(store);
+                setProducts(store.products);
             } else {
                 setProducts([]);
             }
@@ -114,9 +125,51 @@ const ProductService = () => {
         }
     };
 
+    // Fetch keywords
+    const fetchKeyWords = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let words = result.data;
+                setKeyWords(words);
+            } else {
+                setKeyWords([]);
+            }
+        } catch (error) {
+            console.error('Fetching keywords failed', error);
+        }
+    };
+
     useEffect(() => {
+        fetchKeyWords();
         fetchStore(id);
     }, [id]);
+
+    // Handle keyword selection (multi-select)
+    const toggleKeywordSelection = (keyword) => {
+        setSelectedKeywords(prevSelected => {
+            if (keyword === "All") {
+                // If "All" is selected, clear all selected keywords
+                return [];
+            } else if (prevSelected.includes(keyword)) {
+                // Deselect keyword
+                return prevSelected.filter(k => k !== keyword);
+            } else {
+                // Select keyword
+                return [...prevSelected, keyword];
+            }
+        });
+    };
 
     const navigate = useNavigate();
     const goBack = () => {
@@ -129,9 +182,9 @@ const ProductService = () => {
                 <MobileHeader title={"Store"} />
                 <div className='loading-container'>
                     <Spinner animation="border" />
-                </div>;
+                </div>
             </>
-        )
+        );
     }
 
     return (
@@ -149,77 +202,47 @@ const ProductService = () => {
                 </div>
 
                 <div className="body-product-service">
-                    {
-                        isSearchBarEnable && (
-                            <span className="search-ba">
-                                <SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
-                            </span>
-                        )
-                    }
-                    {/* <div className="notification-admin">
-                        <p>Any text from Admin</p>
-                        <RxCross1 className='cross-icon' />
-                    </div> */}
+                    {isSearchBarEnable && (
+                        <span className="search-bar">
+                            <SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
+                        </span>
+                    )}
                     <div className="store-title">
                         <img src={image} alt="" />
-                        <h3>{store.name}</h3>
+                        <h3>{store ? store.name : ''}</h3>
                     </div>
+
+                    {/* Render Keyword Buttons with Multi-Select and All Button */}
                     <div className="product-types-btn">
-                        <button className='btn-on'>All</button>
-                        <button className='btn-off'>Food1</button>
-                        <button className='btn-off'>Food2</button>
+                        <button
+                            className={selectedKeywords.length === 0 ? 'btn-on' : 'btn-off'}
+                            onClick={() => toggleKeywordSelection("All")}
+                        >
+                            All
+                        </button>
+                        {keyWords.map((keyword) => (
+                            <button
+                                key={keyword.id}
+                                className={selectedKeywords.includes(keyword.keyword) ? 'btn-on' : 'btn-off'}
+                                onClick={() => toggleKeywordSelection(keyword.keyword)}
+                            >
+                                {keyword.keyword}
+                            </button>
+                        ))}
                     </div>
                 </div>
+
                 <div className="product-service-lists">
-                    {
-                        filterProductList && filterProductList.length > 0 ? filterProductList.map((item, index) => (
+                    {filterProductList && filterProductList.length > 0 ? (
+                        filterProductList.map((item, index) => (
                             <ProductCard product={item} store={store} key={index} />
-                        )) : <p>No product found!</p>
-                    }
-                    {/* After Five Store, review card will show */}
-                    <div className="review" onClick={() => setShowComments(!showComments)}>
-                        <div className="text">Your feedback Matters. Please rate Store Name</div>
-                        <div className="stars" >
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                        </div>
-                        <div className="store-rating">
-                            <span className="rating-score">{avgRating} <FaStar /></span>
-                            <span className="rating-comments">{commentCount} 6 People Comments ▼</span>
-                        </div>
-                    </div>
-                </div>
-
-
-                {/*modify product-service-lists for desktop screen layout*/}
-                <div className="product-service-lists-desktop-screen">
-                    <div className="cards-container">
-                        {
-                            filterProductList && filterProductList.length > 0 ? filterProductList.map((item, index) => (
-                                <ProductCard product={item}  store={store} key={index} />
-                            )) : <p>No product found!</p>
-                        }
-                    </div>
-                    <div className="review" style={{ position: 'sticky' }} key={4} onClick={() => setShowComments(!showComments)}>
-                        <div className="text">Your Feedback Matters</div>
-                        <div className="stars">
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                            <FaStar className='star-icon' />
-                        </div>
-                        <div className="store-rating">
-                            <span className="rating-score">{avgRating} <FaStar /></span>
-                            <span className="rating-comments">{commentCount} reviews</span>
-                        </div>
-                    </div>
-
+                        ))
+                    ) : (
+                        <p>No product found!</p>
+                    )}
                 </div>
             </div>
+
             <Comments rating={avgRating} isShown={showComments} comments={commentList} onClose={handleToggleComments} />
         </>
     );
