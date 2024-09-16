@@ -1,6 +1,10 @@
 .homeCon {
 	margin: 70px 0px;
 }
+.homeCon .display-msg{
+	text-align: center !important;
+	margin-top: 10px;
+}
 
 .spinnerCon {
 	display: flex;

@@ -94,17 +94,17 @@ const StoreViewCard = ({ store, saved }) => {
                     </div>
                     <button onClick={handleButtonClick} className="view-details-btn">
                         View Details
+                        {storeTime && storeTime.length > 0
+                            ? storeTime.map((item, index) => {
+                                const isOpen = isOpenNow(item.from_time, item.to_time);
+                                return (
+                                    <span key={index} className='open-close' style={{ backgroundColor: isOpen ? 'green' : 'red' }}>
+                                        {isOpen ? 'Open' : 'Closed'}
+                                    </span>
+                                );
+                            })
+                            : null}
                     </button>
-                    {storeTime && storeTime.length > 0
-                        ? storeTime.map((item, index) => {
-                            const isOpen = isOpenNow(item.from_time, item.to_time);
-                            return (
-                                <span key={index} className='open-close' style={{ backgroundColor: isOpen ? 'green' : 'red' }}>
-                                    {isOpen ? 'Open' : 'Closed'}
-                                </span>
-                            );
-                        })
-                        : null}
                 </div>
             </div>
             <div className="card-details">

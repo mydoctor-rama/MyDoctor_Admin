@@ -118,7 +118,7 @@ function Home() {
                     filteredCategories.length > 0 ? (
                         <HomeSomeCategory category={filteredCategories} />
                     ) : (
-                        <p>No categories found.</p>
+                        <p className="display-msg">No categories found!</p>
                     )
                 }
 
@@ -147,7 +147,7 @@ function Home() {
                                 return null;
                         }
                     }) : (
-                        <p>No banners found.</p>
+                        <p className="display-msg">No banners found!</p>
                     )
                 )}
             </div>
