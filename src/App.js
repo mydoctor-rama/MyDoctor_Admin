@@ -21,7 +21,8 @@ const StoreDetail = lazy(() => import('./frontend/pages/StoreDetail/StoreDetail'
 const ProductService = lazy(() => import('./frontend/pages/ProductService/ProductService'))
 const OrderHistory = lazy(() => import('./frontend/pages/OrderHistory/OrderHistory'))
 const Notification = lazy(() => import('./frontend/pages/Notification/Notification'))
-const UserProfile = lazy(() => import('./frontend/pages/UserProfile/UserProfile'))
+const UserProfile = lazy(() => import('./frontend/pages/UserProfile/UserProfile'));
+const OrderPlace = lazy(() => import('./frontend/pages/OrderPlace/OrderPlace'));
 
 // Lazy loaded components for admin
 const AdminLogin = lazy(() => import('./admin/Pages/AdminLogin/AdminLogin'));
@@ -261,6 +262,14 @@ function App() {
 					element: (
 						<ProtectedRouteFrontend>
 							<UserProfile />
+						</ProtectedRouteFrontend>
+					),
+				},
+				{
+					path: '/order-place',
+					element: (
+						<ProtectedRouteFrontend>
+							<OrderPlace />
 						</ProtectedRouteFrontend>
 					),
 				},
