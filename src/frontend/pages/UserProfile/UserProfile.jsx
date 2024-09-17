@@ -13,11 +13,25 @@ import { BsFillStarFill } from "react-icons/bs";
 import { BsShareFill } from "react-icons/bs";
 import { GoPeople } from "react-icons/go";
 import { GoListUnordered } from "react-icons/go";
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { Link } from 'react-router-dom';
+import { Modal, Button } from 'react-bootstrap';
+import { config } from '../../../config.js';
+
+
 
 
 const UserProfile = () => {
 	const listRefHistory = useRef(null);
+	const [name, setName] = useState('');
+	const [phone, setPhone] = useState('');
+	const [localArea, setLocalArea] = useState('');
+	const [nearBy, setNearBy] = useState('');
+	const [city, setCity] = useState('');
+	const [state, setState] = useState('');
+	const [pincode, setPincode] = useState('');
+	const [show, setShow] = useState(false);
 
 	// const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
 	// const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
@@ -64,6 +78,54 @@ const UserProfile = () => {
 	};
 	// ______
 
+	// Handle form submission
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+		const profileData = {
+			name,
+			phone,
+			localArea,
+			nearBy,
+			city,
+			state,
+			pincode
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(profileData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			console.log('Success:', result);
+			if (result.status) {
+				toast.success('Profile updated', {
+				    position: 'top-center',
+				});
+			}
+			handleClose();
+			setName('');
+			setPhone('');
+			setLocalArea('');
+			setNearBy('');
+			setCity('');
+			setState('');
+			setPincode('');
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	};
+	// query form modal
+	const handleClose = () => setShow(false);
+	const handleShow = () => setShow(true);
 
 
 	return (
@@ -80,7 +142,29 @@ const UserProfile = () => {
 					<div className='profile-pic'>
 						<img src={image} alt='' />
 					</div>
+					<button onClick={handleShow} className='pf-edit-btn'>Edit Profile</button>
 				</div>
+				{/* Modal */}
+				<Modal show={show} onHide={handleClose} centered>
+					<Modal.Header closeButton>
+						<Modal.Title className="modal-title-custom">
+							Profile Update
+						</Modal.Title>
+					</Modal.Header>
+					<Modal.Body>
+						<form >
+							<input className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
+							<input className='input-area-custom' type="number" placeholder='Enter your phone no.' onChange={(e) => setPhone(e.target.value)} />
+							<input className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
+							<input className='input-area-custom' name="" id="nearby" placeholder='Enter near by' onChange={(e) => setNearBy(e.target.value)} />
+							<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
+							<input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
+							<input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
+							<Button variant="danger" onClick={handleSubmit} className='submit-button-custom'> Submit </Button>
+						</form>
+					</Modal.Body>
+				</Modal>
+				{/* modal end */}
 
 				<SaveCard title={'Store Save'} name={'Store Name'} details={'Other Detail'} />
 

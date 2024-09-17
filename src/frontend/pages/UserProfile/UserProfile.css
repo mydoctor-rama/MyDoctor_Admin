@@ -15,11 +15,13 @@
     background: linear-gradient( #f3b787, #ffffff);
     box-shadow: 0px 5px 13px rgb(234, 234, 234);
     border-radius: 20px;
-    padding: 20px;
+    padding: 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
 }
 
 .profile-pic {
@@ -45,6 +47,129 @@
     font-size: 0.8em;
     font-weight: 600;
 }
+.pf-edit-btn{
+    background-color: #fbd4b4;
+    outline: none;
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    font-size: 10.5px;
+    padding: 1px 10px;
+    border-top-left-radius: 15px;
+    box-shadow: 0px 4px 5px 0px #b86f01d2;
+}
+.pf-edit-btn:hover{
+    background-color: #feaf6f;
+}
+
+/* Modal styles */
+.modal {
+	display: block;
+	position: fixed;
+	z-index: 1;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+	background-color: #fff;
+	margin: 15% auto;
+	padding: 20px;
+	border: 1px solid #888;
+	width: 100%;
+	max-width: 500px;
+}
+
+.close {
+	color: #aaa;
+	float: right;
+	font-size: 28px;
+	font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+	color: black;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.fade.modal-backdrop.show {
+	display: none;
+}
+
+.actions .countBx{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+}
+.actions .countBx .count{
+	font-size: 14px;
+}
+/* Profile update modal */
+.modal-title-custom {
+	font-size: 1.5rem;
+	font-weight: bold;
+	text-align: center;
+}
+
+.input-area-custom {
+	width: 100%;
+	padding: 10px 15px;
+	margin: 10px 0;
+	outline: none;
+	border-radius: 8px;
+	border: 2px solid #ee2e31;
+	font-size: 1rem;
+}
+
+.submit-button-custom {
+	display: block;
+	margin: 0 auto;
+	width: 90%;
+	padding: 10px;
+	margin-top: 15px;
+	font-size: 1rem;
+	font-weight: bold;
+	color: white;
+	background-color: #ee2e31;
+	border: none;
+	border-radius: 8px;
+	text-align: center;
+}
+
+.submit-button-custom:hover {
+	background-color: #d02528;
+}
+
+textarea.input-area-custom {
+	resize: none;
+}
+
+.store-create {
+	font-size: 12px;
+	margin-top: 10px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.store-create .time {
+	font-size: 10px;
+}
+
+.store-create .store-listing {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+}
+/* end */
+
 .title{
     margin-top: 10px;
     margin-bottom: 10px;
@@ -52,9 +177,9 @@
     align-items: center;
     justify-content: space-between;
 }
-.title p{
+/* .title p{
     margin-bottom: 0px;
-}
+} */
 .title span{
     background: #e6e6e6;
     border-radius: 50px;

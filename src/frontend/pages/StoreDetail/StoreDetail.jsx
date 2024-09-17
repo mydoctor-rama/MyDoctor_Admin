@@ -770,7 +770,10 @@ const StoreDetail = () => {
 								{
 									products && products.length > 0 ? <p>Products/Services ({products ? products.length : 0})</p> : ''
 								}
-								<Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link>
+								{
+									products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
+								}
+								
 							</div>
 							<div className="products" ref={listRefProducts}>
 								{
