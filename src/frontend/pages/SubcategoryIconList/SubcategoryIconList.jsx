@@ -65,7 +65,7 @@ const SubcategoryIconList = () => {
                         <SubCatIconCard category={category} key={index} />
                     ))
                 ) : (
-                    <p className='no-subcategories'>No Sub categories found.</p>
+                    <p className='no-subcategories'>No Sub categories found!</p>
                 )}
             </div>
         </>
