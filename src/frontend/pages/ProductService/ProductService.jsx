@@ -203,7 +203,7 @@ const ProductService = () => {
 
                 <div className="body-product-service">
                     {isSearchBarEnable && (
-                        <span className="search-bar">
+                        <span >
                             <SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
                         </span>
                     )}

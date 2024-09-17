@@ -11,12 +11,15 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { leadsAdd } from '../../../../utils/apiCall';
 
-const ProductCard = ({ product ,store }) => {
+const ProductCard = ({ product, store }) => {
 	const [show, setShow] = useState(false);
 	const [name, setName] = useState('');
 	const [phone, setPhone] = useState('');
 	const [message, setMessage] = useState('');
 	const [quantity, setQuantity] = useState(1);
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [contactType, setContactType] = useState('');
+	const [contacts, setContacts] = useState([]);
 	const incrementQuantity = () => {
 		setQuantity(quantity + 1);
 	};
@@ -28,7 +31,7 @@ const ProductCard = ({ product ,store }) => {
 
 	let images = product.images
 	let imageQuantities = product.images.length
-	console.log(product);
+	console.log(store);
 
 
 	// query form modal
@@ -37,31 +40,55 @@ const ProductCard = ({ product ,store }) => {
 
 
 	const settings = {
-		dots: true,
+		// dots: true,
 		infinite: true,
 		speed: 500,
 		slidesToShow: 1,
 		slidesToScroll: 1,
 		arrows: false,
+		autoplay: true
 	};
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
 	const handleCardClick = async () => {
 		try {
-			const result = await leadsAdd(user_id, product.uid, 'product'); // Assuming category.uid is the item_id
-			console.log('Lead added:', result);
+			let orderData = {
+				userId: user_id,
+				productId: product.uid,
+				qty: quantity
+			}
+
+			const response = await fetch(`${config.backEndBaseUrl}api/user/order/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(orderData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+
+			if (result.status) {
+				// toast.success('Enquiry Submitted', {
+				//     position: 'top-center',
+				// });
+			}
 		} catch (error) {
-			console.error('Error adding lead:', error);
+			console.error('Error:', error);
 		}
 	};
-    const user = JSON.parse(localStorage.getItem('user'));
+
 
 	const handleSubmit = async (event) => {
 		event.preventDefault();
 
 
 		const enquiryData = {
-			userId: user.uid,
+			userId: user_id,
 			name,
 			phone,
 			message,
@@ -82,7 +109,7 @@ const ProductCard = ({ product ,store }) => {
 			}
 
 			const result = await response.json();
-			console.log('Success:', result);
+			// console.log('Success:', result);
 			if (result.status) {
 				// toast.success('Enquiry Submitted', {
 				//     position: 'top-center',
@@ -99,6 +126,102 @@ const ProductCard = ({ product ,store }) => {
 		}
 	};
 
+	const getButtonText = (cartAction) => {
+		if (cartAction === 'orderNow') {
+			return 'Order Now';
+		} else if (cartAction === 'bookNow') {
+			return 'Book Now';
+		} else if (cartAction === 'addToCart') {
+			return 'Add to Cart';
+		}
+		return ''; // Default case if none match
+	};
+
+
+
+	// Extract phone numbers and WhatsApp numbers
+	const phoneNumbers = store.details.filter(item => item.type === 'phone').map(item => item.value);
+	const whatsappNumbers = store.details.filter(item => item.type === 'whatsapp').map(item => item.value);
+
+	const handleCallNow = async (type) => {
+		const leadsData = {
+			userId: user_id,
+			storeId: store.uid,
+			type: type
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(leadsData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+		} catch (error) {
+			console.error('Error:', error);
+			//alert('There was an error sending your enquiry. Please try again later.');
+		} finally {
+			if (phoneNumbers.length > 0) {
+				setContactType('phone');
+				setContacts(phoneNumbers);
+				setIsModalOpen(true);
+			} else {
+				alert('No phone number available');
+			}
+		}
+	};
+
+	const handleChatNow = async (type) => {
+
+		const leadsData = {
+			userId: user_id,
+			storeId: store.uid,
+			type: type
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(leadsData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+		} catch (error) {
+			console.error('Error:', error);
+			//alert('There was an error sending your enquiry. Please try again later.');
+		} finally {
+			if (whatsappNumbers.length > 0) {
+				setContactType('whatsapp');
+				setContacts(whatsappNumbers);
+				setIsModalOpen(true);
+			} else {
+				alert('No WhatsApp number available');
+			}
+		}
+
+	};
+
+	const handleContactSelect = (contact) => {
+		if (contactType === 'phone') {
+			window.open(`tel:${contact}`);
+		} else if (contactType === 'whatsapp') {
+			const message = `Hello ${store.owner_name}, I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*. Looking forward to your response. Best regards.`;
+			window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`);
+		}
+		setIsModalOpen(false); // Close the modal after selection
+	};
 
 	return (
 		<div className='product-card'>
@@ -122,24 +245,26 @@ const ProductCard = ({ product ,store }) => {
 					<p className='original-price'>MRP <span>{product.price} </span> </p>
 
 					<div className="cart-options">
-						<button onClick={handleCardClick}>ADD TO CART</button>
+						<button onClick={handleCardClick}>
+							{getButtonText(product.cart_action)}
+						</button>
 						<div className="cart-change">
 							<button className='cart-quantity' onClick={decrementQuantity}>-</button>
 							<span>{quantity}</span>
 							<button className='cart-quantity' onClick={incrementQuantity}>+</button>
 						</div>
 					</div>
-					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> 4 people enquired </h6>
+					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
 				</div>
 			</div>
 			<div className="lower-box">
 				<div className="lower-box-inner">
 					<div className="rows-action">
-						<button> <IoIosCall /> Call Now</button>
+						<button onClick={() => handleCallNow('phone')}> <IoIosCall /> Call Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
 					</div>
 					<div className="rows-action">
-						<button> <FaWhatsapp /> Chat Now</button>
+						<button onClick={() => handleChatNow('whatsapp')}> <FaWhatsapp /> Chat Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
 					</div>
 					<div className="rows-action">
@@ -151,6 +276,23 @@ const ProductCard = ({ product ,store }) => {
 						<p> 0 products</p>
 					</div>
 				</div>
+
+				{/* Inline Modal for selecting contact */}
+				{isModalOpen && (
+					<div className="modal-overlay">
+						<div className="modal-content">
+							<h3>Select a Contact</h3>
+							<ul>
+								{contacts.map((contact, index) => (
+									<li key={index} onClick={() => handleContactSelect(contact)}>
+										{contact}
+									</li>
+								))}
+							</ul>
+							<button className='btn btn-sm btn-danger' onClick={() => setIsModalOpen(false)}>Close</button>
+						</div>
+					</div>
+				)}
 			</div>
 			{/* Modal */}
 			<Modal show={show} onHide={handleClose} centered>
