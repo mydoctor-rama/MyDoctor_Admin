@@ -30,6 +30,9 @@ const UserProfile = () => {
 	const [photo, setPhoto] = useState('');
 	const [documents, setDocuments] = useState([]);
 	const [localArea, setLocalArea] = useState('');
+	const [saveStoreName, setSaveStoreName] = useState('');
+    const [saveStores, setSaveStores] = useState([]);
+    const [saveStoreOwnerName, setSaveStoreOwnerName] = useState('');
 	const [nearBy, setNearBy] = useState('');
 	const [city, setCity] = useState('');
 	const [state, setState] = useState('');
@@ -80,6 +83,36 @@ const UserProfile = () => {
 		}
 	};
 	// ______
+	// saved stores
+    const fetchSaveStores = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let storesName = result.data.find(data => data).name;
+                let storesOwnerName = result.data.find(data => data).owner_name;
+                // console.log('==',storesName);
+                setSaveStoreName(storesName);
+                setSaveStoreOwnerName(storesOwnerName);
+                setSaveStores(result.data);
+            } else {
+                setSaveStoreName('');
+                setSaveStoreOwnerName('');
+
+            };
+        } catch (error) {
+            console.error('Fetching stores failed', error);
+        }
+    };
 
 	// Handle form submission
 	const handleSubmit = async (event) => {
@@ -126,6 +159,9 @@ const UserProfile = () => {
 			console.error('Error:', error);
 		}
 	};
+	useEffect(() => {
+		fetchSaveStores(0);
+	}, []);
 
     const handleFileChange = (event) => {
         // const files = Array.from(event.target.files);
@@ -189,7 +225,9 @@ const UserProfile = () => {
 				</Modal>
 				{/* modal end */}
 
-				<SaveCard title={'Store Save'} name={'Store Name'} details={'Other Detail'} />
+				{
+                    saveStores.length > 0 ? (<SaveCard title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />) : ''
+                }
 
 				<div className='search-history'>
 					<div className='title'>
