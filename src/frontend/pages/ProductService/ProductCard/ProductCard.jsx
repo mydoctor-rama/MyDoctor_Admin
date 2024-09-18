@@ -10,6 +10,7 @@ import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { leadsAdd } from '../../../../utils/apiCall';
+import { useNavigate } from 'react-router-dom';
 
 const ProductCard = ({ product, store }) => {
 	const [show, setShow] = useState(false);
@@ -20,6 +21,8 @@ const ProductCard = ({ product, store }) => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [contactType, setContactType] = useState('');
 	const [contacts, setContacts] = useState([]);
+	const navigate = useNavigate();
+
 	const incrementQuantity = () => {
 		setQuantity(quantity + 1);
 	};
@@ -31,7 +34,7 @@ const ProductCard = ({ product, store }) => {
 
 	let images = product.images
 	let imageQuantities = product.images.length
-	console.log(store);
+	// console.log(store);
 
 
 	// query form modal
@@ -71,8 +74,10 @@ const ProductCard = ({ product, store }) => {
 			}
 
 			const result = await response.json();
+			let id = result.data.orderId;
 
-			if (result.status) {
+			if (id) {
+				navigate(`/order-place/${id}`);
 				// toast.success('Enquiry Submitted', {
 				//     position: 'top-center',
 				// });
