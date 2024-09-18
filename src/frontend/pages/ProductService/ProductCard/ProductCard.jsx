@@ -11,9 +11,12 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { leadsAdd } from '../../../../utils/apiCall';
 import { useNavigate } from 'react-router-dom';
+import { toast,ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'
 
 const ProductCard = ({ product, store }) => {
 	const [show, setShow] = useState(false);
+	const [showAddress, setShowAddress] = useState(false);
 	const [name, setName] = useState('');
 	const [phone, setPhone] = useState('');
 	const [message, setMessage] = useState('');
@@ -21,6 +24,12 @@ const ProductCard = ({ product, store }) => {
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [contactType, setContactType] = useState('');
 	const [contacts, setContacts] = useState([]);
+	const [localArea, setLocalArea] = useState('');
+	const [city, setCity] = useState('');
+	const [state, setState] = useState('');
+	const [pincode, setPincode] = useState('');
+	const [orderId, setOrderId] = useState('')
+
 	const navigate = useNavigate();
 
 	const incrementQuantity = () => {
@@ -40,6 +49,7 @@ const ProductCard = ({ product, store }) => {
 	// query form modal
 	const handleShow = () => setShow(true);
 	const handleClose = () => setShow(false);
+	const handleCloseAddress = () => setShowAddress(false);
 
 
 	const settings = {
@@ -52,6 +62,64 @@ const ProductCard = ({ product, store }) => {
 		autoplay: true
 	};
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
+	const handleAddressSubmit = async (event) => {
+		event.preventDefault();
+
+		// Validate input fields
+		if (!localArea || !city || !state || !pincode) {
+			toast.error('Please fill in all fields.', {
+				position: 'top-center',
+			});
+			return; // Exit the function if validation fails
+		}
+
+		// Additional validation for pincode (assuming it's a 6-digit number)
+		const pincodeRegex = /^\d{6}$/;
+		if (!pincodeRegex.test(pincode)) {
+			toast.error('Pincode must be a 6-digit number.', {
+				position: 'top-center',
+			});
+			return; // Exit the function if validation fails
+		}
+
+		const profileData = {
+			localArea,
+			city,
+			state,
+			pincode,
+			userId: user_id
+		};
+
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/address/add`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(profileData),
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			console.log('Success:', result);
+
+			if (result.status) {
+				toast.success('Address Added', {
+					position: 'top-center',
+				});
+				navigate(`/order/place/${orderId}`);
+			}
+		} catch (error) {
+			console.error('Error:', error);
+			toast.error('Failed to add address. Please try again.', {
+				position: 'top-center',
+			});
+		}
+	};
 
 	const handleCardClick = async () => {
 		try {
@@ -74,13 +142,19 @@ const ProductCard = ({ product, store }) => {
 			}
 
 			const result = await response.json();
-			let id = result.data.orderId;
 
-			if (id) {
-				navigate(`/order-place/${id}`);
-				// toast.success('Enquiry Submitted', {
-				//     position: 'top-center',
-				// });
+			if (result.status) {
+				let id = result.data.orderId;
+				setOrderId(id)
+				if (result.data.isAddress) {
+					navigate(`/order/place/${id}`);
+					toast.success('Enquiry Submitted', {
+						position: 'top-center',
+					});
+				} else {
+					setShowAddress(true)
+				}
+
 			}
 		} catch (error) {
 			console.error('Error:', error);
@@ -230,6 +304,7 @@ const ProductCard = ({ product, store }) => {
 
 	return (
 		<div className='product-card'>
+			<ToastContainer/>
 			<div className="upper-box">
 				<div className="image-box">
 					<Slider {...settings}>
@@ -300,6 +375,22 @@ const ProductCard = ({ product, store }) => {
 				)}
 			</div>
 			{/* Modal */}
+			<Modal show={showAddress} onHide={handleCloseAddress} centered>
+				<Modal.Header closeButton>
+					<Modal.Title className="modal-title-custom">
+						Add a Biling Address
+					</Modal.Title>
+				</Modal.Header>
+				<Modal.Body>
+					<form >
+						<input className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
+						<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
+						<input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
+						<input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
+						<Button variant="danger" onClick={handleAddressSubmit} className='submit-button-custom'> Submit </Button>
+					</form>
+				</Modal.Body>
+			</Modal>
 			<Modal show={show} onHide={handleClose} centered>
 				<Modal.Header closeButton>
 					<Modal.Title className="modal-title-custom">

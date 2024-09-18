@@ -11,7 +11,7 @@ const UpdateStore = lazy(() => import('./admin/Pages/UpdateStore/UpdateStore'));
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
-const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
+const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));	
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
 const HomeAllCategory = lazy(() => import('./frontend/pages/Home/HomeAllCategory/HomeAllCategory'))
 const SubcategoryCardList = lazy(() => import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
@@ -266,7 +266,7 @@ function App() {
 					),
 				},
 				{
-					path: '/order-place/:id',
+					path: '/order/place/:id',
 					element: (
 						<ProtectedRouteFrontend>
 							<OrderPlace />
