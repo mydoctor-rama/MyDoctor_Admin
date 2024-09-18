@@ -22,6 +22,9 @@ function Home() {
     const [allBannerList, setAllBannerList] = useState([]);
     const [allCategoryList, setAllCategoryList] = useState([]);
     const [heroBannerList, setHeroBannerList] = useState([]);
+    const [saveStoreName, setSaveStoreName] = useState('');
+    const [saveStores, setSaveStores] = useState([]);
+    const [saveStoreOwnerName, setSaveStoreOwnerName] = useState('');
     const [loadingBanners, setLoadingBanners] = useState(true);
     const [loadingCategories, setLoadingCategories] = useState(true);
     const [filteredCategories, setFilteredCategories] = useState([]);
@@ -77,11 +80,41 @@ function Home() {
         }
     };
 
+    // saved stores
+    const fetchSaveStores = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let storesName = result.data.find(data => data).name;
+                let storesOwnerName = result.data.find(data => data).owner_name;
+                // console.log('==',storesName);
+                setSaveStoreName(storesName);
+                setSaveStoreOwnerName(storesOwnerName);
+                setSaveStores(result.data);
+            } else {
+                setSaveStoreName('');
+                setSaveStoreOwnerName('');
+
+            };
+        } catch (error) {
+            console.error('Fetching stores failed', error);
+        }
+    };
     useEffect(() => {
         fetchBanners();
         fetchCategories();
+        fetchSaveStores();
     }, []);
-
     // filter search category name from category list
     useEffect(() => {
         const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchCategory.toLowerCase()));
@@ -122,7 +155,10 @@ function Home() {
                     )
                 }
 
-                <SaveCard title={'Save'} name={'Store Name'} details={'Other Detail'} />
+                {
+                    saveStores.length > 0 ? (<SaveCard title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />) : ''
+                }
+
 
                 {loadingBanners ? (
                     <div className="spinnerCon">

@@ -64,8 +64,8 @@ function SaveCard({title, name, details }) {
                         <div className='saved-box' key={e.id}>
                             <img src={image} alt='' />
                             <div className='details pf-dts'>
-                                <h5>{name}</h5>
-                                <p>{details}</p>
+                                <h5 className='name'>{name}</h5>
+                                <p className='details'>{details}</p>
                             </div>
                         </div>
                     ))}

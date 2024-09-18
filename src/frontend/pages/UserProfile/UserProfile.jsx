@@ -10,6 +10,7 @@ import SaveCard from '../../components/SaveCard/SaveCard.jsx';
 import { BsFillPersonXFill } from "react-icons/bs";
 import { BsCardText } from "react-icons/bs";
 import { BsFillStarFill } from "react-icons/bs";
+import { TiDelete } from "react-icons/ti";
 import { BsShareFill } from "react-icons/bs";
 import { GoPeople } from "react-icons/go";
 import { GoListUnordered } from "react-icons/go";
@@ -26,6 +27,8 @@ const UserProfile = () => {
 	const listRefHistory = useRef(null);
 	const [name, setName] = useState('');
 	const [phone, setPhone] = useState('');
+	const [photo, setPhoto] = useState('');
+	const [documents, setDocuments] = useState([]);
 	const [localArea, setLocalArea] = useState('');
 	const [nearBy, setNearBy] = useState('');
 	const [city, setCity] = useState('');
@@ -108,7 +111,7 @@ const UserProfile = () => {
 			console.log('Success:', result);
 			if (result.status) {
 				toast.success('Profile updated', {
-				    position: 'top-center',
+					position: 'top-center',
 				});
 			}
 			handleClose();
@@ -123,6 +126,16 @@ const UserProfile = () => {
 			console.error('Error:', error);
 		}
 	};
+
+    const handleFileChange = (event) => {
+        // const files = Array.from(event.target.files);
+        // setDocuments(files);
+    };
+
+    // const handleRemoveFile = (fileName) => {
+    //     setDocuments(documents.filter(file => file.name !== fileName));
+	// };
+	
 	// query form modal
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
@@ -155,6 +168,16 @@ const UserProfile = () => {
 						<form >
 							<input className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
 							<input className='input-area-custom' type="number" placeholder='Enter your phone no.' onChange={(e) => setPhone(e.target.value)} />
+							<input className='input-area-custom' type="file" placeholder='Upload your profile photo' onChange={(e) => setPhoto(e.target.value)} />
+							{/* <label for="sign" class="file-label" multiple onChange={handleFileChange}>Choose your file</label>
+							<div className="file-preview">
+								{documents.map(file => (
+									<div key={file.name} className="file-item">
+										<img src={URL.createObjectURL(file)} alt={file.name} className="file-view" />
+										<div onClick={() => handleRemoveFile(file.name)} className="remove-btn"><TiDelete /></div>
+									</div>
+								))}
+							</div> */}
 							<input className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
 							<input className='input-area-custom' name="" id="nearby" placeholder='Enter near by' onChange={(e) => setNearBy(e.target.value)} />
 							<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
