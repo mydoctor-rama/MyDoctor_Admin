@@ -17,7 +17,7 @@
   justify-content: center;
   padding: 15px 20px;
   cursor: pointer;
-  background: #efede9;
+  background: #ffefd0;
   border-radius: 10px;
   box-shadow: 0px 4px 4px 0px #00000040;
 }
@@ -25,11 +25,19 @@
 .order-header-top-sec {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* justify-content: space-between; */
   width: 100%;
-  background: #32343e;
+  height: auto;
+  background: #3e3632;
   border-radius: 8px;
+  /* position: relative; */
 }
+
+/* .order-header-top-sec .arrow{
+  position: absolute;
+  top: 0px;
+  right: 3px;
+} */
 
 .order-card.expanded .order-summary-collapsed {
   display: none;
@@ -45,10 +53,10 @@
 
 .order-id span {
   color: #fff;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 24px;
-  padding: 18px 0 18px 10px;
+  padding: 18px 0 18px 2px;
 }
 
 .order-summary-collapsed {
@@ -119,16 +127,18 @@
 }
 
 .product-info h3 {
-  font-size: 20px;
+  font-size: 16.5px;
   font-weight: 600;
   margin-bottom: 8px;
   color: #000;
+  line-height: 14px;
 }
 
 .product-info p {
   font-size: 14px;
   color: #000;
-  margin-bottom: 4px;
+  margin-bottom: 7px;
+  line-height: 14px;
 }
 
 .order-summary p {
@@ -164,6 +174,7 @@
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  box-shadow: 0px 7px 15px 0px #FE724C66;
 
   font-size: 16px;
   font-style: italic;
@@ -179,7 +190,7 @@
 /* Expanded & Collapsed States */
 .order-card.expanded .order-content {
   display: block;
-  background: #efede9;
+  background: #ffefd0;
   border-radius: 10px;
   box-shadow: 0px 4px 4px 0px #00000040;
 }

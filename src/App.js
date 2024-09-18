@@ -266,7 +266,7 @@ function App() {
 					),
 				},
 				{
-					path: '/order-place',
+					path: '/order-place/:id',
 					element: (
 						<ProtectedRouteFrontend>
 							<OrderPlace />
