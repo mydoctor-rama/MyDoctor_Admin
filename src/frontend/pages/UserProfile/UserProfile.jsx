@@ -221,8 +221,10 @@ const UserProfile = () => {
 						<p className='pf-detail'>Phone = {phone}</p>
 						<p className='pf-detail'>Address = {localArea}, {city}, {state} pin: {pincode}</p>
 					</div>
-					<div className='profile-pic'>
-						<img src={image} alt='' />
+					<div>
+						<div className='profile-pic'>
+							<img src={image} alt='' />
+						</div>
 					</div>
 					<button onClick={handleShow} className='pf-edit-btn'>Edit Profile</button>
 				</div>
@@ -258,12 +260,12 @@ const UserProfile = () => {
 				{/* modal end */}
 
 				{
-                    saveStores.length > 0 ? (<SaveCard title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />) : ''
+                    saveStores.length && (<SaveCard storeData={saveStores} title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />)
                 }
 
 				<div className='search-history'>
 					<div className='title'>
-						<p>Product Save (5)</p>
+						<p className='product-tit'>Product Save (5)</p>
 						{/* <p className='see-more'>
 							see more <span>{'>'}</span>
 						</p> */}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef } from 'react'
 import './SaveCard.css'
 import './mediaQuery.css';
 import { sub_category_data } from '../../../ftdSubCatData.js';
@@ -6,40 +6,12 @@ import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 import { FaAngleRight } from "react-icons/fa6";
 import { FaHeart } from "react-icons/fa";
 import image from '../../components/Assets/Images/card2.png';
+import { config } from '../../../config';
 
-
-
-function SaveCard({title, name, details }) {
+function SaveCard({ title, name, details, storeData }) {
     const listRefSaved = useRef(null);
 
-    // const [showLeftBlurrySaved, setShowLeftBlurrySaved] = useState(false);
-    // const [showRightBlurrySaved, setShowRightBlurrySaved] = useState(true);
-
-    // slider's bottom nav buttons and side blurry effect for desktop
-    // useEffect(() => {
-    //     const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
-    //         if (ref.current) {
-    //             const { scrollLeft, scrollWidth, clientWidth } = ref.current;
-    //             setShowLeftBlurry(scrollLeft > 0);
-    //             setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
-    //         }
-    //     };
-
-    //     const handleScrollSaved = () => handleScroll(listRefSaved, setShowLeftBlurrySaved, setShowRightBlurrySaved);
-
-    //     const savedRefCurrent = listRefSaved.current;
-    //     if (savedRefCurrent) {
-    //         savedRefCurrent.addEventListener('scroll', handleScrollSaved);
-    //     }
-
-    //     handleScrollSaved();
-
-    //     return () => {
-    //         if (savedRefCurrent) {
-    //             savedRefCurrent.removeEventListener('scroll', handleScrollSaved);
-    //         }
-    //     };
-    // }, []);
+    const images = storeData?.images?.banner?.[0] ?? []; 
 
     const handleScrollSaved = (direction) => {
         if (direction === 'left') {
@@ -49,20 +21,34 @@ function SaveCard({title, name, details }) {
         }
     };
 
-
     return (
         <>
             <div className='saved save-history'>
-                <div className='title'>
-                    <p>{title} (6) <span className='heart-icon'> <FaHeart /></span></p> 
-                    {/* <p className='see-more'>See more <FaAngleRight /></p> */}
-                </div>
+                {
+                    storeData.length > 0 ? (
+                        <div className='title'>
+                            <p className='save-til'>{title} {`(${storeData.length})`} <span className='heart-icon'> <FaHeart /></span></p> 
+                        </div>
+
+                    ) : ''
+                }
                 <div className='save-list' ref={listRefSaved}>
-                    {/* {showLeftBlurrySaved && <span className='left-side-blurry'></span>}
-                    {showRightBlurrySaved && <span className='right-side-blurry'></span>} */}
                     {sub_category_data.map((e) => (
                         <div className='saved-box' key={e.id}>
-                            <img src={image} alt='' />
+                            {
+                                images.length > 0 ? (
+                                    images.map((img, index) => (
+                                        <div key={index}>
+                                            <img
+                                                src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage}
+                                                alt="img"
+                                            />
+                                        </div>
+                                    ))
+                                ) : (
+                                    <img src={config.backEndBaseUrl + config.placeHolderImage} alt="placeholder" />
+                                )
+                            }
                             <div className='details pf-dts'>
                                 <h5 className='name'>{name}</h5>
                                 <p className='details'>{details}</p>
@@ -79,9 +65,8 @@ function SaveCard({title, name, details }) {
                     </button>
                 </div>
             </div>
-
         </>
     )
 }
 
-export default SaveCard
+export default SaveCard;

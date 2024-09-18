@@ -94,6 +94,7 @@ function Home() {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             const result = await response.json();
+
             if (result.status) {
                 let storesName = result.data.find(data => data).name;
                 let storesOwnerName = result.data.find(data => data).owner_name;
@@ -115,6 +116,8 @@ function Home() {
         fetchCategories();
         fetchSaveStores();
     }, []);
+
+
     // filter search category name from category list
     useEffect(() => {
         const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchCategory.toLowerCase()));
@@ -156,7 +159,9 @@ function Home() {
                 }
 
                 {
-                    saveStores.length > 0 ? (<SaveCard title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />) : ''
+                    saveStores && (
+                        <SaveCard storeData={saveStores} title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />
+                    )
                 }
 
 
