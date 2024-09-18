@@ -88,7 +88,6 @@ const UserProfile = () => {
 			name,
 			phone,
 			localArea,
-			nearBy,
 			city,
 			state,
 			pincode
@@ -126,16 +125,50 @@ const UserProfile = () => {
 			console.error('Error:', error);
 		}
 	};
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
-    const handleFileChange = (event) => {
-        // const files = Array.from(event.target.files);
-        // setDocuments(files);
-    };
+	const fetchUser = async (user_id) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${user_id}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
 
-    // const handleRemoveFile = (fileName) => {
-    //     setDocuments(documents.filter(file => file.name !== fileName));
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				let user = result.data
+				setName(user.user_name)
+				setPhone(user.phone)
+				setLocalArea(user.address.area)
+				setCity(user.address.city)
+				setState(user.address.state)
+				setPincode(user.address.pin) 
+			}
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchUser(user_id)
+	}, [user_id])
+
+
+	// const handleFileChange = (event) => {
+	//     const files = Array.from(event.target.files);
+	//     setDocuments(files);
 	// };
-	
+
+	// const handleRemoveFile = (fileName) => {
+	//     setDocuments(documents.filter(file => file.name !== fileName));
+	// };
+
 	// query form modal
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
@@ -148,9 +181,9 @@ const UserProfile = () => {
 			<div className='body-profile'>
 				<div className='profile-card'>
 					<div className='details'>
-						<p className='pf-detail'>Name = Adilabad</p>
-						<p className='pf-detail'>Phone = 12234124</p>
-						<p className='pf-detail'>Address = Hyderabad</p>
+						<p className='pf-detail'>Name = {name}</p>
+						<p className='pf-detail'>Phone = {phone}</p>
+						<p className='pf-detail'>Address = {localArea}, {city}, {state} pin: {pincode}</p>
 					</div>
 					<div className='profile-pic'>
 						<img src={image} alt='' />
@@ -166,9 +199,9 @@ const UserProfile = () => {
 					</Modal.Header>
 					<Modal.Body>
 						<form >
-							<input className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
-							<input className='input-area-custom' type="number" placeholder='Enter your phone no.' onChange={(e) => setPhone(e.target.value)} />
-							<input className='input-area-custom' type="file" placeholder='Upload your profile photo' onChange={(e) => setPhoto(e.target.value)} />
+							<input value={name} className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
+							<input value={phone} className='input-area-custom' type="number" placeholder='Enter your phone no.' onChange={(e) => setPhone(e.target.value)} />
+							<input value={photo} className='input-area-custom' type="file" placeholder='Upload your profile photo' onChange={(e) => setPhoto(e.target.value)} />
 							{/* <label for="sign" class="file-label" multiple onChange={handleFileChange}>Choose your file</label>
 							<div className="file-preview">
 								{documents.map(file => (
@@ -178,11 +211,10 @@ const UserProfile = () => {
 									</div>
 								))}
 							</div> */}
-							<input className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
-							<input className='input-area-custom' name="" id="nearby" placeholder='Enter near by' onChange={(e) => setNearBy(e.target.value)} />
-							<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
-							<input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
-							<input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
+							<input value={localArea} className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
+							<input value={city} className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
+							<input value={state} className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
+							<input value={pincode} className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
 							<Button variant="danger" onClick={handleSubmit} className='submit-button-custom'> Submit </Button>
 						</form>
 					</Modal.Body>

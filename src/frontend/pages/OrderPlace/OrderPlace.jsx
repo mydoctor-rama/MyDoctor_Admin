@@ -6,6 +6,10 @@ import { useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
 import MobileHeader from '../../components/MobileHeader/MobileHeader.jsx';
 import Spinner from 'react-bootstrap/Spinner';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'
+import { useNavigate } from 'react-router-dom';
+
 
 function OrderPlace() {
     let { id } = useParams();
@@ -13,6 +17,7 @@ function OrderPlace() {
     const [isExpanded, setIsExpanded] = useState(true);
     const [orderData, setOrderData] = useState(null);
     const [error, setError] = useState(null); // State to handle errors
+    const navigate = useNavigate();
 
     const toggleCard = () => {
         setIsExpanded(prevState => !prevState);
@@ -45,9 +50,9 @@ function OrderPlace() {
         fetchOrderData(id);
     }, [id]);
 
-    if (error) {
-        return <div className="error-message">Error: {error}</div>; // Display error message
-    }
+    // if (error) {
+    //     return <div className="error-message">Error: {error}</div>; // Display error message
+    // }
 
     if (!orderData) {
         return (
@@ -70,7 +75,12 @@ function OrderPlace() {
             }
             const result = await response.json();
             if (result.status) {
-              
+                toast.success('Order Placed', {
+                    position: 'top-center',
+                });
+                setTimeout(() => {
+                    navigate(`/order/history`);
+                }, 2000)
             } else {
                 throw new Error('Failed to fetch order data');
             }
@@ -90,8 +100,9 @@ function OrderPlace() {
 
     return (
         <>
-            <MobileHeader title={'Order Details'} />
+            {/* <MobileHeader title={'Order Details'} /> */}
             <div className="order-cards-container">
+                <ToastContainer />
                 <div className={`order-card ${isExpanded ? 'expanded' : 'collapsed'}`}>
                     <div className="order-header" onClick={toggleCard}>
                         <div className="order-header-top-sec">
@@ -120,6 +131,7 @@ function OrderPlace() {
                         </div>
                         <div className="order-summary">
                             <p>Subtotal: <span>&#8377;{subtotal.toFixed(2)}</span></p>
+                            <p>Qty: <span>{orderData.qty}</span></p>
                             <p>Discount: <span>&#8377;-{discount.toFixed(2)}</span></p>
                             <p>Delivery: <span>&#8377;{deliveryCharge.toFixed(2)}</span></p>
                             <p className="total">Total: <span>&#8377;{total.toFixed(2)}</span></p>
