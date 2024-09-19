@@ -1,13 +1,46 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './OrderHistory.css'
 import './mediaQuery.css'
 import MobileHeader from '../../components/MobileHeader/MobileHeader'
 import { IoIosArrowDown, IoIosArrowForward } from 'react-icons/io'
 import { sub_category_data } from '../../../ftdSubCatData.js'
 import image from '../../components/Assets/Images/card1.png'
+import { config } from '../../../config.js'
 
 
 const OrderHistory = () => {
+    let [orders, setOrders] = useState([]);
+
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+	const fetchUser = async (user_id) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/orders/${user_id}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				let orders = result.data
+                setOrders(orders)
+                console.log(orders)
+			}
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	}
+
+
+    useEffect(()=>{
+        fetchUser(user_id)
+    },[user_id])
+
 
     return (
         <>

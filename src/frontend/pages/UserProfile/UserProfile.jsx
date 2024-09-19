@@ -255,7 +255,7 @@ const UserProfile = () => {
 					<Modal.Body>
 						<form>
 							<input value={name} className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
-							<input value={phone} className='input-area-custom' type="number" placeholder='Enter your phone no.' onChange={(e) => setPhone(e.target.value)} />
+							<input value={phone} className='input-area-custom' type="number" placeholder='Enter your phone no.' readOnly onChange={(e) => setPhone(e.target.value)} />
 							<input className='input-area-custom' type="file" accept="image/*" onChange={handleFileChange} />
 							<input value={localArea} className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
 							<input value={city} className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
