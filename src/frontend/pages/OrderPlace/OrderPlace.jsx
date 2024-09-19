@@ -105,9 +105,9 @@ function OrderPlace() {
             <div className="order-cards-container">
                 <ToastContainer />
                 <div className={`order-card ${isExpanded ? 'expanded' : 'collapsed'}`}>
-                    <div className="order-header" onClick={toggleCard}>
+                    <div className="order-header" >
                         <div className="order-header-top-sec">
-                            <div className="arrow">
+                            <div className="arrow" onClick={toggleCard}>
                                 <img src={uparrow} alt="arrow" />
                             </div>
                             <div className="order-id">
