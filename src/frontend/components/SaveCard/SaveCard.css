@@ -17,6 +17,9 @@
     align-items: center;
     justify-content: space-between;
 }
+.title .save-til{
+    margin-bottom: 10px;
+}
 
 .title .see-more{
     color: #29ec4d;

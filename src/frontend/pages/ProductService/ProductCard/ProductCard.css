@@ -97,7 +97,7 @@
 }
 .product-card .cart-change .cart-quantity {
   background: #fff;
-  z-index: 40;
+  z-index: 1;
   border-radius: 50%;
   width: 5px;
   height: 10px;

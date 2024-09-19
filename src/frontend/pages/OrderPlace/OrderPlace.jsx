@@ -14,9 +14,10 @@ import { useNavigate } from 'react-router-dom';
 function OrderPlace() {
     let { id } = useParams();
 
-    const [isExpanded, setIsExpanded] = useState(true);
+    const [isExpanded, setIsExpanded] = useState(false);
     const [orderData, setOrderData] = useState(null);
     const [error, setError] = useState(null); // State to handle errors
+    
     const navigate = useNavigate();
 
     const toggleCard = () => {
