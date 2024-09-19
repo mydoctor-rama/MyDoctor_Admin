@@ -705,6 +705,7 @@ textarea.input-area-custom {
 	border: 1px solid #888;
 	width: 80%;
 	max-width: 500px;
+	z-index: 1000 !important;
 }
 
 .close {
