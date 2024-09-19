@@ -19,6 +19,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { Link } from 'react-router-dom';
 import { Modal, Button } from 'react-bootstrap';
 import { config } from '../../../config.js';
+import { readFileAsBase64 } from '../../../utils/fileHandle'
 
 
 
@@ -31,16 +32,32 @@ const UserProfile = () => {
 	const [documents, setDocuments] = useState([]);
 	const [localArea, setLocalArea] = useState('');
 	const [saveStoreName, setSaveStoreName] = useState('');
-    const [saveStores, setSaveStores] = useState([]);
-    const [saveStoreOwnerName, setSaveStoreOwnerName] = useState('');
+	const [saveStores, setSaveStores] = useState([]);
+	const [saveStoreOwnerName, setSaveStoreOwnerName] = useState('');
 	const [nearBy, setNearBy] = useState('');
 	const [city, setCity] = useState('');
 	const [state, setState] = useState('');
 	const [pincode, setPincode] = useState('');
 	const [show, setShow] = useState(false);
+	const [path, setPath] = useState('')
+	const [gender,setGender] = useState('')
 
 	// const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
 	// const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
+
+	const handleFileChange = async (e) => {
+		const selectedFile = e.target.files[0];
+		if (selectedFile) {
+			try {
+				const base64 = await readFileAsBase64(selectedFile);
+				setPhoto(base64); // Store the base64 representation of the image
+			} catch (error) {
+				console.error('Error reading file:', error);
+			}
+		} else {
+			setPhoto('');
+		}
+	};
 
 	const handleLogout = () => {
 		localStorage.removeItem('userAuthToken')
@@ -84,51 +101,59 @@ const UserProfile = () => {
 	};
 	// ______
 	// saved stores
-    const fetchSaveStores = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                method: 'GET',
-            });
+	const fetchSaveStores = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const result = await response.json();
-            if (result.status) {
-                let storesName = result.data.find(data => data).name;
-                let storesOwnerName = result.data.find(data => data).owner_name;
-                // console.log('==',storesName);
-                setSaveStoreName(storesName);
-                setSaveStoreOwnerName(storesOwnerName);
-                setSaveStores(result.data);
-            } else {
-                setSaveStoreName('');
-                setSaveStoreOwnerName('');
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				let storesName = result.data.find(data => data).name;
+				let storesOwnerName = result.data.find(data => data).owner_name;
+				// console.log('==',storesName);
+				setSaveStoreName(storesName);
+				setSaveStoreOwnerName(storesOwnerName);
+				setSaveStores(result.data);
+			} else {
+				setSaveStoreName('');
+				setSaveStoreOwnerName('');
 
-            };
-        } catch (error) {
-            console.error('Fetching stores failed', error);
-        }
-    };
+			};
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+		}
+	};
 
 	// Handle form submission
 	const handleSubmit = async (event) => {
 		event.preventDefault();
+
 		const profileData = {
 			name,
 			phone,
 			localArea,
 			city,
 			state,
-			pincode
+			pincode,
+			gender
 		};
 
+		if (photo) {
+			profileData.file = photo
+		} else {
+			profileData.path = path
+		}
+
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/`, {
-				method: 'POST',
+			const response = await fetch(`${config.backEndBaseUrl}api/user/update/details/${user_id}`, {
+				method: 'PUT',
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -140,22 +165,14 @@ const UserProfile = () => {
 			}
 
 			const result = await response.json();
-			console.log('Success:', result);
 			if (result.status) {
-				toast.success('Profile updated', {
+				toast.success('Profile updated successfully', {
 					position: 'top-center',
 				});
 			}
 			handleClose();
-			setName('');
-			setPhone('');
-			setLocalArea('');
-			setNearBy('');
-			setCity('');
-			setState('');
-			setPincode('');
 		} catch (error) {
-			console.error('Error:', error);
+			console.error('Error updating profile:', error);
 		}
 	};
 	useEffect(() => {
@@ -184,7 +201,9 @@ const UserProfile = () => {
 				setLocalArea(user.address.area)
 				setCity(user.address.city)
 				setState(user.address.state)
-				setPincode(user.address.pin) 
+				setPincode(user.address.pin)
+				setPath(user.profile_image)
+				setGender(user.gender)
 			}
 		} catch (error) {
 			console.error('Error:', error);
@@ -223,7 +242,7 @@ const UserProfile = () => {
 					</div>
 					<div>
 						<div className='profile-pic'>
-							<img src={image} alt='' />
+							<img src={path != '' ? `${config.backEndBaseUrl}${path}` : image} alt='' />
 						</div>
 					</div>
 					<button onClick={handleShow} className='pf-edit-btn'>Edit Profile</button>
@@ -231,37 +250,39 @@ const UserProfile = () => {
 				{/* Modal */}
 				<Modal show={show} onHide={handleClose} centered>
 					<Modal.Header closeButton>
-						<Modal.Title className="modal-title-custom">
-							Profile Update
-						</Modal.Title>
+						<Modal.Title className="modal-title-custom">Profile Update</Modal.Title>
 					</Modal.Header>
 					<Modal.Body>
-						<form >
+						<form>
 							<input value={name} className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
 							<input value={phone} className='input-area-custom' type="number" placeholder='Enter your phone no.' onChange={(e) => setPhone(e.target.value)} />
-							<input value={photo} className='input-area-custom' type="file" placeholder='Upload your profile photo' onChange={(e) => setPhoto(e.target.value)} />
-							{/* <label for="sign" class="file-label" multiple onChange={handleFileChange}>Choose your file</label>
-							<div className="file-preview">
-								{documents.map(file => (
-									<div key={file.name} className="file-item">
-										<img src={URL.createObjectURL(file)} alt={file.name} className="file-view" />
-										<div onClick={() => handleRemoveFile(file.name)} className="remove-btn"><TiDelete /></div>
-									</div>
-								))}
-							</div> */}
+							<input className='input-area-custom' type="file" accept="image/*" onChange={handleFileChange} />
 							<input value={localArea} className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
 							<input value={city} className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
 							<input value={state} className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
 							<input value={pincode} className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
-							<Button variant="danger" onClick={handleSubmit} className='submit-button-custom'> Submit </Button>
+
+							<div className='gender-container'>
+								<label>
+									<input type="radio" value="male" checked={gender === 'male'} onChange={(e) => setGender(e.target.value)} />
+									Male
+								</label>
+								<label>
+									<input type="radio" value="female" checked={gender === 'female'} onChange={(e) => setGender(e.target.value)} />
+									Female
+								</label>
+							</div>
 						</form>
 					</Modal.Body>
+					<Modal.Footer>
+						<Button className='pf-edit-btn-modal' onClick={handleSubmit}>Save</Button>
+					</Modal.Footer>
 				</Modal>
 				{/* modal end */}
 
 				{
-                    saveStores.length && (<SaveCard storeData={saveStores} title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />)
-                }
+					saveStores.length && (<SaveCard storeData={saveStores} title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />)
+				}
 
 				<div className='search-history'>
 					<div className='title'>

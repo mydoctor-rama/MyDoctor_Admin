@@ -279,3 +279,70 @@ textarea.input-area-custom {
 .search-history{
     padding-left: 10px;
 }
+
+/* UserProfile.css */
+
+/* Styling for the input fields */
+.input-area-custom {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  
+  .input-area-custom:focus {
+    outline: none;
+    border-color: #007bff;
+  }
+  
+  
+  .profile-pic img {
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+  
+  /* Modal styling */
+  .modal-title-custom {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .pf-edit-btn-modal {
+    background-color: #007bff;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .pf-edit-btn-modal:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Gender container styling */
+  .gender-container {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 20px 0;
+  }
+  
+  .gender-container label {
+    font-size: 16px;
+    color: #333;
+  }
+  
+  .gender-container input {
+    margin-right: 10px;
+  }
+  
+  /* Style for the gender radio buttons */
+  .gender-container label input[type="radio"] {
+    accent-color: #007bff;
+  }
+
