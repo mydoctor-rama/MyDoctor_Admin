@@ -614,7 +614,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; {getDaysSince(store.created_at)} days </p>
+								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; {getDaysSince(store.created_at)} days </p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
