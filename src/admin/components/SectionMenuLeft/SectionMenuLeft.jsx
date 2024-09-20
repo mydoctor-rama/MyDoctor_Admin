@@ -126,16 +126,7 @@ function SectionMenuLeft() {
                                             <div className="text" onClick={handleSidebarClose}>Orders</div>
                                         </Link>
                                     </li>
-                                    <li className="sub-menu-item">
-                                        <Link to="/admin/store/queries" className="">
-                                            <div className="text" onClick={handleSidebarClose}>Queries</div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link to="/admin/store/vendors" className="">
-                                            <div className="text" onClick={handleSidebarClose}>Vendors</div>
-                                        </Link>
-                                    </li>
+
                                 </ul>
                             </li>
                             <li className={`menu-item has-children ${isActiveBanner ? 'active' : ''}`} onClick={() => toggleSubMenu(isActiveBanner, setIsActiveBanner)}>
@@ -168,11 +159,24 @@ function SectionMenuLeft() {
                                 </Link>
                             </li> */}
                             <li className="menu-item">
+                                <Link to="/admin/store/vendors" className="">
+                                    <div className="icon"><i className="icon-users"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Vendors</div>
+                                </Link>
+                            </li>
+                            <li className="menu-item">
+                                <Link to="/admin/store/queries" className="">
+                                    <div className="icon"><i className="icon-round"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Queries</div>
+                                </Link>
+                            </li>
+                            <li className="menu-item">
                                 <Link to="/admin/notifications" className="menu-item-button">
                                     <div className="icon"><i className="icon-alert-octagon"></i></div>
                                     <div className="text">Push Notifications</div>
                                 </Link>
                             </li>
+
                         </ul>
                     </div>
                     {/* <div className="center-item">
