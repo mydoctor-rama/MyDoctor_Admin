@@ -25,3 +25,12 @@
       align-items: center;
       justify-content: right;
   } */
+
+  .customChartContainer {
+    width: 100% !important;  
+  }
+  
+  .customChartContainer > div[dir="ltr"] {
+    width: 100% !important; 
+  }
+  

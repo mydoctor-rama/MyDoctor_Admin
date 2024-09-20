@@ -86,7 +86,7 @@ function Users({ users }) {
             {/* product-overview */}
             <div className="main-content-wrap">
                 <div className="tf-section">
-                    <div className="wg-box">
+                    <div className="wg-box" style={{marginBottom: '20px'}}>
                         <div className="flex items-center justify-between">
                             <h5>Users overview</h5>
                             {/* date filter */}
