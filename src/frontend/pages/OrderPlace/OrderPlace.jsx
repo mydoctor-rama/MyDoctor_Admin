@@ -17,7 +17,7 @@ function OrderPlace() {
     const [isExpanded, setIsExpanded] = useState(false);
     const [orderData, setOrderData] = useState(null);
     const [error, setError] = useState(null); // State to handle errors
-    
+
     const navigate = useNavigate();
 
     const toggleCard = () => {
@@ -80,7 +80,7 @@ function OrderPlace() {
                     position: 'top-center',
                 });
                 setTimeout(() => {
-                    navigate(`/order/history`);
+                    window.location.href = '/order/history';
                 }, 2000)
             } else {
                 throw new Error('Failed to fetch order data');
@@ -108,7 +108,7 @@ function OrderPlace() {
                     <div className="order-header" >
                         <div className="order-header-top-sec">
                             <div className="arrow" onClick={toggleCard}>
-                                <img src={uparrow} alt="arrow" />
+                                <img src={uparrow} alt="arrow" style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(-180deg)' }} />
                             </div>
                             <div className="order-id">
                                 <span>ORDER ID &nbsp; #{id}</span>

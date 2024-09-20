@@ -111,7 +111,7 @@ const ProductCard = ({ product, store }) => {
 				toast.success('Address Added', {
 					position: 'top-center',
 				});
-				navigate(`/order/place/${orderId}`);
+				window.location.href = `/order/place/${orderId}`;
 			}
 		} catch (error) {
 			console.error('Error:', error);
