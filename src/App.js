@@ -5,6 +5,7 @@ import { AdminSidebarContextProvider } from './context/adminSidebarContext'
 import Loading from './Loading/Loading';
 import loadAssets from './utils/loadAssets';
 
+
 // Lazy loaded components for frontend
 const Feedback = lazy(() => import('./frontend/components/Feedback/Feedback'));
 const UpdateStore = lazy(() => import('./admin/Pages/UpdateStore/UpdateStore'));
@@ -61,6 +62,9 @@ const UpdateStoreImage = lazy(() => import('./admin/Pages/StoreImages/UpdateStor
 const ProductImages = lazy(() => import('./admin/Pages/StoreProducts/ProductImages/ProductImages'))
 const AddProductImage = lazy(() => import('./admin/Pages/StoreProducts/AddProductImage/AddProductImage'))
 const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/UpdateProductImage/UpdateProductImage'))
+const Orders = lazy(() => import('./admin/Pages/Orders/Orders'))
+const Queries = lazy(() => import('./admin/Pages/Queries/Queries'))
+const Vendors = lazy(() => import('./admin/Pages/Vendor/Vendors'))
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
 const StoreComments = lazy(() => import('./admin/Pages/StoreComments/StoreComments'))
 const Leads = lazy(() => import('./admin/Pages/Leads/Leads'))
@@ -424,6 +428,18 @@ function App() {
 				{
 					path: '/admin/store/gallary/add/:uid',
 					element: <AddStoreGallaryImage />
+				},
+				{
+					path: '/admin/store/orders',
+					element: <Orders />
+				},
+				{
+					path: '/admin/store/queries',
+					element: <Queries />
+				},
+				{
+					path: '/admin/store/vendors',
+					element: <Vendors />
 				},
 				{
 					path: '/admin/category/update/:uid',

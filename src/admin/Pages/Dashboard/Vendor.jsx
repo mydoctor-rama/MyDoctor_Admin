@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import './Dashboard.css';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -184,11 +185,23 @@ function Vendor() {
             </div>
             {/* chart */}
             <Chart
+              className="barChart"
               chartType="BarChart"
               data={[["Age", "Weight"], [4, 5.5], [8, 12]]}
-              width="100%"
+              width="100%"  // Keep this
               height="250px"
+              options={{
+                chartArea: {
+                  width: '100%'  // This ensures the chart area uses full width
+                }
+              }}
               legendToggle
+              // Manually apply styles to make the chart and parent divs responsive
+              chartWrapperParams={{
+                chartWrapper: {
+                  setContainerCssClass: 'customChartContainer',  // Apply custom class
+                }
+              }}
             />
             <div className="col-xl-6 mb-20">
               <div>

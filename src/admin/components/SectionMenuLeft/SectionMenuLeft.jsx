@@ -121,6 +121,21 @@ function SectionMenuLeft() {
                                             <div className="text" onClick={handleSidebarClose}>Add Store</div>
                                         </Link>
                                     </li>
+                                    <li className="sub-menu-item">
+                                        <Link to="/admin/store/orders" className="">
+                                            <div className="text" onClick={handleSidebarClose}>Orders</div>
+                                        </Link>
+                                    </li>
+                                    <li className="sub-menu-item">
+                                        <Link to="/admin/store/queries" className="">
+                                            <div className="text" onClick={handleSidebarClose}>Queries</div>
+                                        </Link>
+                                    </li>
+                                    <li className="sub-menu-item">
+                                        <Link to="/admin/store/vendors" className="">
+                                            <div className="text" onClick={handleSidebarClose}>Vendors</div>
+                                        </Link>
+                                    </li>
                                 </ul>
                             </li>
                             <li className={`menu-item has-children ${isActiveBanner ? 'active' : ''}`} onClick={() => toggleSubMenu(isActiveBanner, setIsActiveBanner)}>
