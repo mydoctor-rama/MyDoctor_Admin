@@ -1,9 +1,11 @@
 import './App.css';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router-dom';
-import { AdminSidebarContextProvider } from './context/adminSidebarContext'
+import { AdminSidebarContextProvider } from './context/adminSidebarContext';
+import { VendorSidebarContextProvider } from './context/vendorSidebarContext'; 
 import Loading from './Loading/Loading';
 import loadAssets from './utils/loadAssets';
+import loadAssetsForVendor from './utils/loadAssetsForVendor';
 
 
 // Lazy loaded components for frontend
@@ -74,12 +76,13 @@ const Search = lazy(() => import('./frontend/pages/Search/Search'))
 const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
 
 /// Lazy loaded components for vendor
-const VendorHome = lazy(() => import('./vendor/pages/Home/Home'));
-const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Notifications'));
-const CustomerCare = lazy(() => import('./vendor/pages/CustomerCare/CustomerCare'));
-const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
-const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
-
+const VendorLogin = lazy(() => import('./Vendor/Pages/AdminLogin/AdminLogin'));
+const VendorNavbar = lazy(() => import('./Vendor/components/Navbar/Navbar'));
+const VendorFooter = lazy(() => import('./Vendor/components/Footer/Footer'));
+const VendorDashboard = lazy(() => import('./Vendor/Pages/Dashboard/Dashboard'));
+const VendorProductsList = lazy(() => import('./Vendor/Pages/StoreProducts/StoreProducts'))
+const VendorAddProduct = lazy(() => import('./Vendor/Pages/StoreProducts/AddProduct/AddProduct'))
+const VendorSetting = lazy(() => import('./Vendor/Pages/AdminSetting/AdminSetting'))
 
 
 function App() {
@@ -87,6 +90,11 @@ function App() {
 		const isAdmin = window.location.href.includes('admin');
 		loadAssets(isAdmin);
 	}, []);
+	useEffect(() => {
+		const isVendor = window.location.href.includes('vendor');
+		loadAssetsForVendor(isVendor);
+	}, []);
+
 	const [feedbackOn, setFeedbackOn] = useState(false);
 
 	let currentUser = localStorage.getItem('userAuthToken');
@@ -520,27 +528,19 @@ function App() {
 			children: [
 				{
 					path: '/vendor',
-					element: (
-						<>
-							<VendorHome />
-						</>
-					),
+					element: <VendorDashboard />,
 				},
 				{
-					path: '/vendor/notifications',
-					element: (
-						<>
-							<VendorNotifications />
-						</>
-					),
+					path: '/vendor/store/products/:uid',
+					element: <VendorProductsList />
 				},
 				{
-					path: '/vendor/customer-care',
-					element: (
-						<>
-							<CustomerCare />
-						</>
-					),
+					path: '/vendor/store/product/add/:uid',
+					element: <VendorAddProduct />
+				},
+				{
+					path: '/vendor/setting',
+					element: <VendorSetting />,
 				},
 			],
 		},
@@ -548,7 +548,7 @@ function App() {
 			path: '/vendor/login',
 			element: (
 				<Suspense fallback={<Loading />}>
-					{/* <VendorLogin /> */}
+					<VendorLogin />
 				</Suspense>
 			),
 		},
@@ -556,11 +556,14 @@ function App() {
 	]);
 
 	return (
-		<AdminSidebarContextProvider>
-			<RouterProvider router={router} />
-		</AdminSidebarContextProvider>
-
-	)
+    <>
+      <AdminSidebarContextProvider>
+        <VendorSidebarContextProvider>
+          <RouterProvider router={router} />
+        </VendorSidebarContextProvider>
+      </AdminSidebarContextProvider>
+    </>
+  );
 }
 
 export default App;
