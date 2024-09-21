@@ -312,7 +312,7 @@ function StoreDetailsForm() {
             amountPaid: amountPaid
         };
 
-        console.log(storeData);
+        // console.log(storeData);
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/store/add`, {
                 method: 'POST',

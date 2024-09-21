@@ -159,14 +159,14 @@ function SectionMenuLeft() {
                                 </Link>
                             </li> */}
                             <li className="menu-item">
-                                <Link to="/admin/store/vendors" className="">
+                                <Link to="/admin/vendors" className="">
                                     <div className="icon"><i className="icon-users"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Vendors</div>
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to="/admin/store/queries" className="">
-                                    <div className="icon"><i className="icon-round"></i></div>
+                                <Link to="/admin/queries" className="">
+                                    <div className="icon"><i className="icon-circle"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Queries</div>
                                 </Link>
                             </li>

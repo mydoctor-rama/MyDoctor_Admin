@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react'
-import './Vendors.css'
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.jsx';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext.js';
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 
 const Vendors = () => {
 
@@ -113,8 +113,15 @@ const Vendors = () => {
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/* main-content-wrap */}
                                     <div className="main-content-inner">
-                                        <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                                            <h3>Vendors</h3>
+                                        <div className=" items-center flex-wrap gap20 mb-27">
+											<h3 className="mb-5">Vendors</h3>
+											<div className="mt-5" style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
+												<Link to={`/admin/vendors/add`}>
+													<button className='btn btn-lg btn-success' style={{ padding: '10px 15px', fontSize: '14px' }}>
+														Add Vendor
+													</button>
+												</Link>
+											</div>
                                         </div>
                                         <ReactTable columns={columns} data={''} />
                                         {/* /main-content-wrap */}

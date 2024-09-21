@@ -65,6 +65,7 @@ const UpdateProductImage = lazy(() => import('./admin/Pages/StoreProducts/Update
 const Orders = lazy(() => import('./admin/Pages/Orders/Orders'))
 const Queries = lazy(() => import('./admin/Pages/Queries/Queries'))
 const Vendors = lazy(() => import('./admin/Pages/Vendor/Vendors'))
+const VendorsAdd = lazy(() => import('./admin/Pages/VendorsAdd/VendorsAdd'))
 const OtpVerification = lazy(() => import('./frontend/pages/Otp_verification/OtpVerification'))
 const StoreComments = lazy(() => import('./admin/Pages/StoreComments/StoreComments'))
 const Leads = lazy(() => import('./admin/Pages/Leads/Leads'))
@@ -434,12 +435,16 @@ function App() {
 					element: <Orders />
 				},
 				{
-					path: '/admin/store/queries',
+					path: '/admin/queries',
 					element: <Queries />
 				},
 				{
-					path: '/admin/store/vendors',
+					path: '/admin/vendors',
 					element: <Vendors />
+				},
+				{
+					path: '/admin/vendors/add',
+					element: <VendorsAdd />
 				},
 				{
 					path: '/admin/category/update/:uid',
