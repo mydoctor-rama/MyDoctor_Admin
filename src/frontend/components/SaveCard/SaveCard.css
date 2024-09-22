@@ -40,7 +40,7 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
-    min-width: 190px;
+    min-width: fit-content;
     margin: 0 10px 0 0;
     padding: 10px 15px;
     gap: 10px;
@@ -55,16 +55,17 @@
 }
 
 .pf-dts{
-    white-space: nowrap;
+    /* white-space: nowrap; */
     overflow: hidden;
     text-overflow: ellipsis;
 }
 .pf-dts .name{
     font-size: 0.8em;
     font-weight: 700;
-    white-space: nowrap;
+    /* white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: ellipsis; */
+
 }
 .pf-dts .details{
     white-space: nowrap;

@@ -29,12 +29,8 @@ const UserProfile = () => {
 	const [name, setName] = useState('');
 	const [phone, setPhone] = useState('');
 	const [photo, setPhoto] = useState('');
-	const [documents, setDocuments] = useState([]);
 	const [localArea, setLocalArea] = useState('');
-	const [saveStoreName, setSaveStoreName] = useState('');
 	const [saveStores, setSaveStores] = useState([]);
-	const [saveStoreOwnerName, setSaveStoreOwnerName] = useState('');
-	const [nearBy, setNearBy] = useState('');
 	const [city, setCity] = useState('');
 	const [state, setState] = useState('');
 	const [pincode, setPincode] = useState('');
@@ -44,6 +40,7 @@ const UserProfile = () => {
 
 	// const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
 	// const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
 	const handleFileChange = async (e) => {
 		const selectedFile = e.target.files[0];
@@ -103,7 +100,7 @@ const UserProfile = () => {
 	// saved stores
 	const fetchSaveStores = async () => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/store`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/list/${user_id}`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -115,17 +112,8 @@ const UserProfile = () => {
 			}
 			const result = await response.json();
 			if (result.status) {
-				let storesName = result.data.find(data => data).name;
-				let storesOwnerName = result.data.find(data => data).owner_name;
-				// console.log('==',storesName);
-				setSaveStoreName(storesName);
-				setSaveStoreOwnerName(storesOwnerName);
 				setSaveStores(result.data);
-			} else {
-				setSaveStoreName('');
-				setSaveStoreOwnerName('');
-
-			};
+			} 
 		} catch (error) {
 			console.error('Fetching stores failed', error);
 		}
@@ -176,9 +164,9 @@ const UserProfile = () => {
 		}
 	};
 	useEffect(() => {
-		fetchSaveStores(0);
+		fetchSaveStores();
 	}, []);
-	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+	
 
 	const fetchUser = async (user_id) => {
 		try {
@@ -281,7 +269,7 @@ const UserProfile = () => {
 				{/* modal end */}
 
 				{
-					saveStores.length && (<SaveCard storeData={saveStores} title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />)
+					saveStores.length ? <SaveCard storeData={saveStores} setStoreData={setSaveStores}/> : ''
 				}
 
 				<div className='search-history'>

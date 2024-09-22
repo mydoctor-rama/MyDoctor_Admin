@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './EnquiryCard.css';
 import './mediaQuery.css';
 import { config } from '../../../../config';
@@ -9,6 +9,37 @@ const EnquiryCard = ({ title }) => {
 	const [name, setName] = useState('');
 	const [phone, setPhone] = useState('');
 	const [message, setMessage] = useState('');
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
+
+	const fetchUser = async (user_id) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${user_id}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				let user = result.data
+				setName(user.user_name)
+				setPhone(user.phone)
+			}
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	}
+
+	useEffect(()=>{
+		fetchUser(user_id)
+	},[user_id])
+
 
 	// Handle form submission
 	const handleSubmit = async (event) => {

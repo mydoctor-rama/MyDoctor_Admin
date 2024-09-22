@@ -108,7 +108,7 @@ const StoreViewCard = ({ store, saved }) => {
                 </div>
             </div>
             <div className="card-details">
-                <p className='bottom_dets'><FaEye />{store.total_views} views</p>
+                <p className='bottom_dets'><FaEye />{store.total_unique_views} views</p>
                 <span></span>
                 <p className='bottom_dets'>{store.total_calls} calls</p>
                 <span></span>

@@ -64,6 +64,36 @@ const StoreDetail = () => {
 	const [message, setMessage] = useState('');
 	let user = JSON.parse(localStorage.getItem('user'));
 
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
+
+	const fetchUser = async (user_id) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${user_id}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				let user = result.data
+				setName(user.user_name)
+				setPhone(user.phone)
+			}
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchUser(user_id)
+	}, [user_id])
 
 
 	const handleIconClick = async (type) => {
@@ -690,12 +720,14 @@ const StoreDetail = () => {
 											className='input-area-custom'
 											type="text"
 											placeholder='Enter your Name'
+											value={name}
 											onChange={(e) => setName(e.target.value)}
 										/>
 										<input
 											className='input-area-custom'
 											type="number"
 											placeholder='Enter your Phone'
+											value={phone}
 											onChange={(e) => setPhone(e.target.value)}
 										/>
 										<textarea
@@ -728,9 +760,8 @@ const StoreDetail = () => {
 
 							{/* Modal for showing multiple items */}
 							{modalOpen && (
-								<div className="modal">
+								<div className="modal" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
 									<div className="modal-content">
-										<span className="close" onClick={handleCloseModal}>&times;</span>
 										<ul>
 											{groupedItems[selectedType].map((item, index) => {
 
@@ -759,6 +790,7 @@ const StoreDetail = () => {
 												);
 											})}
 										</ul>
+										<button className='btn btn-danger btn-sm' onClick={handleCloseModal}>Close</button>
 									</div>
 								</div>
 							)}
@@ -773,7 +805,7 @@ const StoreDetail = () => {
 								{
 									products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
 								}
-								
+
 							</div>
 							<div className="products" ref={listRefProducts}>
 								{
@@ -790,10 +822,13 @@ const StoreDetail = () => {
 										null
 								}
 							</div>
-							<div className="navigation-buttons">
-								<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
-								<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
-							</div>
+							{
+								products && products.length > 0 ? <div className="navigation-buttons">
+									<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
+									<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
+								</div> : ''
+							}
+
 						</div>
 						{/* Products/Services end */}
 
@@ -833,10 +868,13 @@ const StoreDetail = () => {
 									}
 								</div>
 							</div>
-							<div className="navigation-buttons">
-								<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
-								<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
-							</div>
+							{
+								gallery && gallery.length > 0 ? <div className="navigation-buttons">
+									<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
+									<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
+								</div> : ''
+							}
+
 						</div>
 						{/* Gallery section end */}
 
@@ -860,7 +898,7 @@ const StoreDetail = () => {
 											.sort((a, b) => dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day))
 											.map((item, index) => {
 												const isOpen = isOpenNow(item.from_time, item.to_time);
-												if(item.status == 1){
+												if (item.status == 1) {
 													return (
 														<li key={index}>
 															<strong>{item.day} :</strong>
@@ -926,10 +964,13 @@ const StoreDetail = () => {
 									)) :
 									null
 							}
-							<div className="navigation-buttons">
-								<button className="button" onClick={() => handleScroll('left')}><HiArrowNarrowLeft /></button>
-								<button className="button" onClick={() => handleScroll('right')}>< HiArrowNarrowRight /></button>
-							</div>
+							{
+								products && products.length > 0 ? <div className="navigation-buttons">
+									<button className="button" onClick={() => handleScroll('left')}><HiArrowNarrowLeft /></button>
+									<button className="button" onClick={() => handleScroll('right')}>< HiArrowNarrowRight /></button>
+								</div> : ''
+							}
+
 						</div>
 					</div>
 					{/* Similar store section end */}

@@ -10,128 +10,128 @@ import Spinner from 'react-bootstrap/Spinner';
 import { useParams } from 'react-router-dom';
 
 const StoresView = () => {
-	const { id } = useParams();
-	const [storeList, setStoreList] = useState([]);
-	const [loadingStores, setLoadingStores] = useState(true);
-	const [filteredStore, setFilteredStore] = useState([]);
+    const { id } = useParams();
+    const [storeList, setStoreList] = useState([]);
+    const [loadingStores, setLoadingStores] = useState(true);
+    const [filteredStore, setFilteredStore] = useState([]);
     const [searchStore, setSearchStore] = useState("");
-	const [error, setError] = useState(null);
-	const user = JSON.parse(localStorage.getItem('user'))
-	const [savedStores, setSavedStores] = useState([])
-	
-	const fetchUserSavedStores = async () => {
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/${user.uid}`, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				method: 'GET',
-			});
+    const [error, setError] = useState(null);
+    const user = JSON.parse(localStorage.getItem('user'));
+    const [savedStores, setSavedStores] = useState([]);
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-			const result = await response.json();
-			if (result.status) {
-				let stores = result.data;
-				setSavedStores(stores)
-			} else {
-				setSavedStores([]);
-			}
-		} catch (error) {
-			console.error('Fetching stores failed', error);
-			setError('Failed to load stores. Please try again later.');
-		}
-	}
+    const fetchUserSavedStores = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/stores/${user.uid}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
-	const fetchStores = async (uid) => {
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/store?cid=${uid}&status=1`, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				method: 'GET',
-			});
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let stores = result.data;
+                setSavedStores(stores);
+            } else {
+                setSavedStores([]);
+            }
+        } catch (error) {
+            console.error('Fetching stores failed', error);
+            setError('Failed to load stores. Please try again later.');
+        }
+    };
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-			const result = await response.json();
-			if (result.status) {
-				let stores = result.data;
-				setStoreList(stores);
-				setFilteredStore(result.data);
-			} else {
-				setStoreList([]);
-			}
-		} catch (error) {
-			console.error('Fetching stores failed', error);
-			setError('Failed to load stores. Please try again later.');
-		} finally {
-			setLoadingStores(false);
-		}
-	};
+    const fetchStores = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store?cid=${uid}&status=1`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
-	useEffect(() => {
-		fetchStores(id);
-		fetchUserSavedStores()
-	}, [id]);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let stores = result.data;
+                setStoreList(stores);
+                setFilteredStore(result.data);
+            } else {
+                setStoreList([]);
+            }
+        } catch (error) {
+            console.error('Fetching stores failed', error);
+            setError('Failed to load stores. Please try again later.');
+        } finally {
+            setLoadingStores(false);
+        }
+    };
 
-	
-    // filter search category name from category list
+    useEffect(() => {
+        fetchStores(id);
+        fetchUserSavedStores();
+    }, [id]);
+
+    // Filter search category name from category list
     useEffect(() => {
         const filterCat = storeList.filter(cat => cat.name.toLowerCase().includes(searchStore.toLowerCase()));
         setFilteredStore(filterCat);
     }, [searchStore, storeList]);
 
-
-	return (
-		<>
-			<MobileHeader title={"Store List"}/>
-			{loadingStores ? (
-				<div className='loading-container'>
-					<Spinner animation="border" />
-				</div>
-			) : error ? (
-				<div className='error-container'>
-					<p>{error}</p>
-				</div>
-			) : storeList.length == 0 ? (
-				<div className='no-data-container'>
-					<p>No stores found.</p>
-				</div>
-			) : (
-				<>
-					<div className='search'>
-					<SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
-					</div>
-					<div className='sub-category'>
-						{filteredStore.slice(0, 3).map((store, i) => (
-							<StoreViewCard store={store} key={i} saved={savedStores}/>
-						))}
-						<EnquiryCard />
-						{filteredStore.slice(3).map((store, i) => (
-							<StoreViewCard store={store} key={i + 3} saved={savedStores}/>
-						))}
-					</div>
-					{/* Modify sub-category for desktop screen layout */}
-					<div className='sub-category-desktop-only'>
-						<div className='card1-container'>
-							{filteredStore.slice(0, 3).map((store, i) => (
-								<StoreViewCard store={store} key={i} saved={savedStores}/>
-							))}
-							{filteredStore.slice(3).map((store, i) => (
-								<StoreViewCard store={store} key={i + 3} saved={savedStores}/>
-							))}
-						</div>
-						<div className='enquiry-card-container'>
-							<EnquiryCard />
-						</div>
-					</div>
-				</>
-			)}
-		</>
-	);
+    return (
+        <>
+            <MobileHeader title={"Store List"} />
+            {loadingStores ? (
+                <div className='loading-container'>
+                    <Spinner animation="border" />
+                </div>
+            ) : error ? (
+                <div className='error-container'>
+                    <p>{error}</p>
+                </div>
+            ) : storeList.length === 0 ? (
+                <div className='no-data-container'>
+                    <p>No stores found.</p>
+                </div>
+            ) : (
+                <>
+                    <div className='search'>
+                        <SearchBar searchItem={searchStore} setSearchItem={setSearchStore} />
+                    </div>
+                    <div className='sub-category'>
+                        {filteredStore.slice(0, 4).map((store, i) => (
+                            <StoreViewCard store={store} key={i} saved={savedStores} />
+                        ))}
+                        {/* Only show EnquiryCard if there are 4 or more filtered stores */}
+                        {filteredStore.length >= 4 && <EnquiryCard />}
+                        {filteredStore.slice(4).map((store, i) => (
+                            <StoreViewCard store={store} key={i + 3} saved={savedStores} />
+                        ))}
+                    </div>
+                    {/* Modify sub-category for desktop screen layout */}
+                    <div className='sub-category-desktop-only'>
+                        <div className='card1-container'>
+                            {filteredStore.slice(0, 4).map((store, i) => (
+                                <StoreViewCard store={store} key={i} saved={savedStores} />
+                            ))}
+                            {filteredStore.slice(4).map((store, i) => (
+                                <StoreViewCard store={store} key={i + 3} saved={savedStores} />
+                            ))}
+                        </div>
+                        <div className='enquiry-card-container'>
+                            {/* Only show EnquiryCard if there are 4 or more filtered stores */}
+                            {filteredStore.length >= 4 && <EnquiryCard />}
+                        </div>
+                    </div>
+                </>
+            )}
+        </>
+    );
 };
 
 export default StoresView;

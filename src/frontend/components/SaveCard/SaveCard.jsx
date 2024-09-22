@@ -1,17 +1,12 @@
-import React, { useRef } from 'react'
-import './SaveCard.css'
+import React, { useRef } from 'react';
+import './SaveCard.css';
 import './mediaQuery.css';
-import { sub_category_data } from '../../../ftdSubCatData.js';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
-import { FaAngleRight } from "react-icons/fa6";
-import { FaHeart } from "react-icons/fa";
-import image from '../../components/Assets/Images/card2.png';
 import { config } from '../../../config';
+import { FaHeart } from 'react-icons/fa6';
 
-function SaveCard({ title, name, details, storeData }) {
+function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a prop
     const listRefSaved = useRef(null);
-
-    const images = storeData?.images?.banner?.[0] ?? [];
 
     const handleScrollSaved = (direction) => {
         if (direction === 'left') {
@@ -21,53 +16,67 @@ function SaveCard({ title, name, details, storeData }) {
         }
     };
 
+    const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
+    const handleSave = async (store_id) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/save/${store_id}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'PUT',
+                body: JSON.stringify({ userId: user_id })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                // Remove the store from the storeData array
+                setStoreData(prevStores => prevStores.filter(store => store.uid !== store_id)); // Use the passed function
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
     return (
         <>
-            {
-                storeData.length > 0 ? (
-
-                    <div className='saved save-history'>
-                        <div className='title'>
-                            <p className='save-til'>{title} {`(${storeData.length})`} <span className='heart-icon'> <FaHeart /></span></p>
-                        </div>
-
-                        <div className='save-list' ref={listRefSaved}>
-                            {sub_category_data.map((e) => (
-                                <div className='saved-box' key={e.id}>
-                                    {
-                                        images.length > 0 ? (
-                                            images.map((img, index) => (
-                                                <div key={index}>
-                                                    <img
-                                                        src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage}
-                                                        alt="img"
-                                                    />
-                                                </div>
-                                            ))
-                                        ) : (
-                                            <img src={config.backEndBaseUrl + config.placeHolderImage} alt="placeholder" />
-                                        )
-                                    }
-                                    <div className='details pf-dts'>
-                                        <h5 className='name'>{name}</h5>
-                                        <p className='details'>{details}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                        <div className='navigation-buttons'>
-                            <button className='button' onClick={() => handleScrollSaved('left')}>
-                                <HiArrowNarrowLeft />
-                            </button>
-                            <button className='button' onClick={() => handleScrollSaved('right')}>
-                                <HiArrowNarrowRight />
-                            </button>
-                        </div>
+            {storeData.length > 0 ? (
+                <div className='saved save-history'>
+                    <div className='title'>
+                        <p className='save-til'>Saved Stores {`(${storeData.length})`} <span className='heart-icon'> <FaHeart /></span></p>
                     </div>
-                ) : ''
-            }
+
+                    <div className='save-list' ref={listRefSaved}>
+                        {storeData.map((store) => (
+                            <div className='saved-box' key={store.uid}>
+                                <div>
+                                    <img
+                                        src={store.img != null ? config.backEndBaseUrl + store.img : config.backEndBaseUrl + config.placeHolderImage} 
+                                    />
+                                </div>
+                                <div className='details pf-dts'>
+                                    <h5 className='name'>{store.name}</h5>
+                                </div>
+                                <FaHeart className='heart' onClick={() => handleSave(store.uid)} style={{color: 'red'}}/>
+                            </div>
+                        ))}
+                    </div>
+                    <div className='navigation-buttons'>
+                        <button className='button' onClick={() => handleScrollSaved('left')}>
+                            <HiArrowNarrowLeft />
+                        </button>
+                        <button className='button' onClick={() => handleScrollSaved('right')}>
+                            <HiArrowNarrowRight />
+                        </button>
+                    </div>
+                </div>
+            ) : ''}
         </>
-    )
+    );
 }
 
 export default SaveCard;

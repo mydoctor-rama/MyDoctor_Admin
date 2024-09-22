@@ -22,15 +22,16 @@ function Home() {
     const [allBannerList, setAllBannerList] = useState([]);
     const [allCategoryList, setAllCategoryList] = useState([]);
     const [heroBannerList, setHeroBannerList] = useState([]);
-    const [saveStoreName, setSaveStoreName] = useState('');
     const [saveStores, setSaveStores] = useState([]);
-    const [saveStoreOwnerName, setSaveStoreOwnerName] = useState('');
     const [loadingBanners, setLoadingBanners] = useState(true);
     const [loadingCategories, setLoadingCategories] = useState(true);
     const [filteredCategories, setFilteredCategories] = useState([]);
     const [searchCategory, setSearchCategory] = useState("");
     const [searchParams] = useSearchParams();
     const userType = searchParams.get('s');
+
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
 
     const fetchBanners = async () => {
         try {
@@ -82,35 +83,25 @@ function Home() {
 
     // saved stores
     const fetchSaveStores = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                method: 'GET',
-            });
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/list/${user_id}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const result = await response.json();
-
-            if (result.status) {
-                let storesName = result.data.find(data => data).name;
-                let storesOwnerName = result.data.find(data => data).owner_name;
-                // console.log('==',storesName);
-                setSaveStoreName(storesName);
-                setSaveStoreOwnerName(storesOwnerName);
-                setSaveStores(result.data);
-            } else {
-                setSaveStoreName('');
-                setSaveStoreOwnerName('');
-
-            };
-        } catch (error) {
-            console.error('Fetching stores failed', error);
-        }
-    };
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				setSaveStores(result.data);
+			} 
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+		}
+	};
     useEffect(() => {
         fetchBanners();
         fetchCategories();
@@ -160,7 +151,7 @@ function Home() {
 
                 {
                     saveStores && (
-                        <SaveCard storeData={saveStores} title={'Save'} name={`${saveStoreName}`} details={`${saveStoreOwnerName}`} />
+                        <SaveCard storeData={saveStores} setStoreData={setSaveStores} />
                     )
                 }
 
