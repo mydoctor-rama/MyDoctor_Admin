@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import './Footer.css'
+import './footer.css'
 import { Link } from 'react-router-dom';
 import { CiHeart } from "react-icons/ci";
 import { config } from '../../../config';

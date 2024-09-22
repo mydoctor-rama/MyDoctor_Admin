@@ -76,13 +76,13 @@ const Search = lazy(() => import('./frontend/pages/Search/Search'))
 const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
 
 /// Lazy loaded components for vendor
-const VendorLogin = lazy(() => import('./Vendor/Pages/AdminLogin/AdminLogin'));
-const VendorNavbar = lazy(() => import('./Vendor/components/Navbar/Navbar'));
-const VendorFooter = lazy(() => import('./Vendor/components/Footer/Footer'));
-const VendorDashboard = lazy(() => import('./Vendor/Pages/Dashboard/Dashboard'));
-const VendorProductsList = lazy(() => import('./Vendor/Pages/StoreProducts/StoreProducts'))
-const VendorAddProduct = lazy(() => import('./Vendor/Pages/StoreProducts/AddProduct/AddProduct'))
-const VendorSetting = lazy(() => import('./Vendor/Pages/AdminSetting/AdminSetting'))
+const VendorLogin = lazy(() => import('./vendor/pages/VendorLogin/VendorLogin'));
+const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
+const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
+const VendorDashboard = lazy(() => import('./vendor/pages/Dashboard/Dashboard'));
+const VendorProductsList = lazy(() => import('./vendor/pages/StoreProducts/StoreProducts'))
+const VendorAddProduct = lazy(() => import('./vendor/pages/StoreProducts/AddProduct/AddProduct'))
+const VendorSetting = lazy(() => import('./vendor/pages/AdminSetting/AdminSetting'))
 
 
 function App() {

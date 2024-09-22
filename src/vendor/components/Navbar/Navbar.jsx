@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { config } from '../../../config';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
-import './Navbar.css'
+import './navbar.css'
 
 function Header() {
 	const navigate = useNavigate();
