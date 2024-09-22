@@ -1,0 +1,107 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { config } from '../../../config';
+import { VendorSidebarContext } from '../../../context/vendorSidebarContext';
+import { useContext } from 'react';
+
+function SectionMenuLeft() {
+    const { frontEndBaseUrl } = config;
+    const { toggle, isSidebar } = useContext(VendorSidebarContext);
+    const sidebarRef = useRef(null);
+
+    // let [isActiveCat, setIsActiveCat] = useState(false);s
+    let [isActiveSubCat, setIsActiveSubCat] = useState(false);
+    // let [isActiveStore, setIsActiveStore] = useState(false);
+    // let [isActiveBanner, setIsActiveBanner] = useState(false);
+
+    const toggleSubMenu = (state, func) => {
+        func(!state);
+    };
+
+    // side bar close on outside clicking
+    const handleClickOutside = (event) => {
+        if (sidebarRef.current && !sidebarRef.current.contains(event.target) && window.innerWidth <= 768) {
+            if (isSidebar) {
+                toggle();
+            };
+        };
+    };
+    useEffect(() => {
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [isSidebar]);
+
+    // Side bar close on side nav link clicking
+    const handleSidebarClose = () => {
+        if (window.innerWidth <= 768) {
+            toggle();
+        };
+    };
+
+    return (
+        <>
+
+            {/* section-menu-left */}
+            <div ref={sidebarRef} className="section-menu-left" style={{ left: isSidebar ? '0px' : '-100%' }}>
+                <div className="box-logo" style={{ left: isSidebar ? '0px' : '-100%' }}>
+                    <Link to="/vendor" id="site-logo-inner">
+                        <img className="" id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} />
+                    </Link>
+                    <div className="button-show-hide" onClick={toggle}>
+                        <i className="icon-menu-left"></i>
+                    </div>
+                </div>
+                <div className="center">
+                    <div className="center-item">
+                        <div className="center-heading">Main Home</div>
+                        <ul className="menu-list">
+                            <li className="menu-item">
+                                <Link to="/vendor" className="menu-item-button">
+                                    <div className="icon"><i className="icon-menu"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Dashboard</div>
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
+                    <div className="center-item">
+                        <div className="center-heading">All page</div>
+                        <ul className="menu-list">
+                            <li className="menu-item">
+                                <Link to="/vendor/store/products/:uid" className="">
+                                <div className="icon"><i className="icon-layers"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Product List</div>
+                                </Link>
+                            </li>
+                            <li className="menu-item">
+                                <Link to="/vendor/store/product/add/:uid" className="menu-item-button">
+                                <div className="icon"><i className="icon-file"></i></div>
+                                    <div className="text">Add Products</div>
+                                </Link>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                </div>
+                <div className="bot text-center">
+                    <div className="wrap">
+                        <div className="mb-20">
+                            <img src={`${frontEndBaseUrl}adminAssets/images/menu-left/img-bot.png`} alt="img-bot" />
+                        </div>
+                        <div className="mb-20">
+                            <h6>Hi, how can we help?</h6>
+                            <div className="text">Contact us if you have any assistance, we will contact you as soon as possible</div>
+                        </div>
+                        <Link to="#" className="tf-button w-full">Contact</Link>
+                    </div>
+                </div>
+            </div>
+            {/* /section-menu-left */}
+
+        </>
+    )
+}
+
+export default SectionMenuLeft

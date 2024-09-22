@@ -1,71 +1,55 @@
-import React from 'react';
-import "./footer.css";
+import React, { useEffect, useState } from 'react';
+import './Footer.css'
 import { Link } from 'react-router-dom';
-import brand_logo from '../Assets/Images/brand_logo.png';
-import contact_call_png from '../Assets/Images/contact_call_png.png';
-import whatsapp_pnp from '../Assets/Images/whatsapp_pnp.png';
-import facebook_png from '../Assets/Images/facebook_png.png';
-import insta_png from '../Assets/Images/insta_png.png';
-import twitter_png from '../Assets/Images/twitter_png.png';
-
-
+import { CiHeart } from "react-icons/ci";
+import { config } from '../../../config';
 
 function Footer() {
 
-	return (
-		<>
-			<div className='footer_container'>
-				<div className="footer_wrapper">
-					<div className="content_area">
+    let [copywrite, setCopyWrite] = useState('')
+    let uid = localStorage.getItem('adminUserId')
 
-						<div className="brand_info">
-							<div className="brand_img">
-								<img src={brand_logo} alt="logo" />
-							</div>
-							<div className="brand_details">
-								<p className='brand_name'>Adilabad App</p>
-								<span className='brand_Location'>Address : Adilabad Telangana</span>
-								<br />
-								<span className='brand_Location'>India, Asia</span>
-							</div>
-							<div className="social mobile_only_pos">
-								<Link to='/'><img src={contact_call_png} className='call_icon' alt="call_icon" /></Link>
-								<Link to='/'><img src={whatsapp_pnp} alt="whatsapp_icon" /></Link>
-							</div>
-						</div>
+    const fetchAdmin = async (uid) => {
+        try {
 
-						<div className="footer_links">
-							<ul>
-								<li><Link to='/'> &gt; About Us</Link></li>
-								<li><Link to='/'> &gt; Contact Us</Link></li>
-								<li><Link to='/'> &gt; Blogs</Link></li>
-								<li><Link to='/'> &gt; FAQs</Link></li>
-								<li><Link to='/'> &gt; Chat Us</Link></li>
-							</ul>
-						</div>
-						<div className="footer_links">
-							<ul>
-								<li><Link to='/'> &gt; Terms and Conditions</Link></li>
-								<li><Link to='/'> &gt; Private Policy</Link></li>
-								<li><Link to='/'> &gt; Return and Refunds</Link></li>
-								<li><Link to='/'> &gt; Purchase Guide</Link></li>
-							</ul>
-						</div>
-						<div className="footer_social_links">
-							<div className="social">
-								<Link to='/'><img src={facebook_png} alt="facebook_icon" /></Link>
-								<Link to='/'><img src={insta_png} alt="insta_icon" /></Link>
-								<Link to='/'><img src={twitter_png} alt="twitter_icon" /></Link>
-								<Link to='/'><img src={whatsapp_pnp} className='desktop_only_position' alt="whatsapp_icon" /></Link>
-								<Link to='/'><img src={contact_call_png} className='desktop_only_position' alt="call_icon" /></Link>
-							</div>
-							<div><p>2024 @Copyright Adilabad</p></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</>
-	)
+            // Send the request
+            const response = await fetch(`${config.backEndBaseUrl}api/user/${uid}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setCopyWrite(result.data.seoDetails.copywrite)
+            } else {
+                console.log('internal server error')
+            }
+
+        } catch (error) {
+            console.error('Error update data:', error);
+        }
+    }
+
+    useEffect(() => {
+        fetchAdmin(uid)
+    }, [uid])
+
+    return (
+        <>
+            {/* bottom-page */}
+            <div className="bottom-page">
+                {/* <CiHeart className="heart-icon"/> */}
+                <div className="body-text">Copyright © 2024 <Link to="">{copywrite}</Link> All rights reserved.</div>
+            </div>
+
+        </>
+    )
 }
 
 export default Footer
