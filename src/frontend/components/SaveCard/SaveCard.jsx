@@ -4,6 +4,7 @@ import './mediaQuery.css';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi';
 import { config } from '../../../config';
 import { FaHeart } from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
 
 function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a prop
     const listRefSaved = useRef(null);
@@ -52,7 +53,7 @@ function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a pro
 
                     <div className='save-list' ref={listRefSaved}>
                         {storeData.map((store) => (
-                            <div className='saved-box' key={store.uid}>
+                            <Link className='saved-box' to={`/store/${store.uid}`} key={store.uid}>
                                 <div>
                                     <img
                                         src={store.img != null ? config.backEndBaseUrl + store.img : config.backEndBaseUrl + config.placeHolderImage} 
@@ -62,7 +63,7 @@ function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a pro
                                     <h5 className='name'>{store.name}</h5>
                                 </div>
                                 <FaHeart className='heart' onClick={() => handleSave(store.uid)} style={{color: 'red'}}/>
-                            </div>
+                            </Link>
                         ))}
                     </div>
                     <div className='navigation-buttons'>

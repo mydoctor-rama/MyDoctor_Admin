@@ -105,22 +105,22 @@ const StoresView = () => {
                     </div>
                     <div className='sub-category'>
                         {filteredStore.slice(0, 4).map((store, i) => (
-                            <StoreViewCard store={store} key={i} saved={savedStores} />
+                            <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id}/>
                         ))}
                         {/* Only show EnquiryCard if there are 4 or more filtered stores */}
                         {filteredStore.length >= 4 && <EnquiryCard />}
                         {filteredStore.slice(4).map((store, i) => (
-                            <StoreViewCard store={store} key={i + 3} saved={savedStores} />
+                            <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id}/>
                         ))}
                     </div>
                     {/* Modify sub-category for desktop screen layout */}
                     <div className='sub-category-desktop-only'>
                         <div className='card1-container'>
                             {filteredStore.slice(0, 4).map((store, i) => (
-                                <StoreViewCard store={store} key={i} saved={savedStores} />
+                                <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id}/>
                             ))}
                             {filteredStore.slice(4).map((store, i) => (
-                                <StoreViewCard store={store} key={i + 3} saved={savedStores} />
+                                <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id}/>
                             ))}
                         </div>
                         <div className='enquiry-card-container'>

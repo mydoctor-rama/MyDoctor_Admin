@@ -10,7 +10,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
-const StoreViewCard = ({ store, saved }) => {
+const StoreViewCard = ({ store, saved ,categoryId}) => {
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem('user'));
 
@@ -30,8 +30,12 @@ const StoreViewCard = ({ store, saved }) => {
     };
 
     const handleButtonClick = (e) => {
+        localStorage.removeItem('cat_uid');
+        localStorage.setItem('cat_uid', categoryId);
         e.stopPropagation(); // Prevent the click event from bubbling up
         storeDetail(store.uid);
+
+
     };
 
     let covers = store.images.cover || [];

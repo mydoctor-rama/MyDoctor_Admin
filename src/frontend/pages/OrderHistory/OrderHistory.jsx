@@ -49,6 +49,28 @@ const OrderHistory = () => {
         }
     }, [user_id]);
 
+    // Status mapping
+    const statusNames = {
+        placed: 'Placed',
+        processing: 'Processing',
+        delivered: 'Delivered',
+        cancelled: 'Cancelled', // Add more statuses as needed
+    };
+
+    // Function to determine the progress percentage based on order status
+    const getProgressPercentage = (status) => {
+        switch (status) {
+            case 'placed':
+                return 33; // 1/3
+            case 'processing':
+                return 66; // 2/3
+            case 'delivered':
+                return 100; // Completed
+            default:
+                return 0; // Unknown status
+        }
+    };
+
     return (
         <>
             <MobileHeader title={"My Orders"} />
@@ -78,6 +100,7 @@ const OrderHistory = () => {
                                         </div>
                                     )}
                                 </div>
+
                                 {expandedOrderId === order.uid && (
                                     <div className="order-content">
                                         <div className="order-details">
@@ -86,19 +109,29 @@ const OrderHistory = () => {
                                                 <h3>Product: {order.product.name}</h3>
                                                 <p>Shop: {order.user.user_name}</p>
                                                 <p>Date: {new Date(order.created_at).toLocaleDateString()}</p>
-                                                <p>Order Status: {order.status}</p>
+                                                <p>Order Status: <b>{statusNames[order.status] || "Unknown Status"}</b></p> {/* Display status name */}
                                             </div>
                                         </div>
+
+
                                         <div className="order-summary">
                                             <p>Subtotal: <span>&#8377;{order.product.selling_price}</span></p>
                                             <p>Qty: <span>{order.qty}</span></p>
                                             <p>Discount: <span>&#8377;{order.product.discount}</span></p>
                                             <p>Delivery: <span>&#8377;0</span></p> {/* Assuming delivery is free */}
-                                            <p className="total">Total: <span>&#8377;{(order.product.selling_price * order.qty - order.product.discount).toFixed(2)}</span></p>
+                                            <p className="total">Total:
+                                                <span>&#8377;{(order.product.selling_price * order.qty - order.product.discount).toFixed(2)}</span>
+                                            </p>
                                         </div>
-                                        {/* Update button to use React's event handling */}
-                                        {/* Replace with your actual tracking page URL */}
-                                        <button className="track-order-btn mx-auto">Track Order</button>
+
+                                        {/* Progress Bar */}
+                                        <div className="progress-container">
+                                            <div
+                                                className="progress-bar"
+                                                style={{ width: `${getProgressPercentage(order.status)}%` }}
+                                            />
+                                        </div>
+
                                     </div>
                                 )}
                             </div>
@@ -107,7 +140,7 @@ const OrderHistory = () => {
                 </div>
             </div>
 
-            {/* Add some styles for the spinner */}
+            {/* Add some styles for the spinner and progress bar */}
             <style jsx>{`
                 .spinnerCon {
                     display: flex;
@@ -126,6 +159,18 @@ const OrderHistory = () => {
                 @keyframes spin {
                     0% { transform: rotate(0deg); }
                     100% { transform: rotate(360deg); }
+                }
+                .progress-container {
+                    background-color: #eee;
+                    border-radius: 5px;
+                    height: 10px;
+                    margin-top: 10px;
+                    overflow: hidden;
+                }
+                .progress-bar {
+                    background-color: #4caf50; /* Green color for progress */
+                    height: 100%;
+                    transition: width 0.4s ease; /* Smooth transition */
                 }
             `}</style>
 

@@ -178,7 +178,7 @@ function ContactDetailsForm() {
                         case 'phone':
                             phone.push(contactObject);
                             break;
-                        case 'google_map':
+                        case 'map':
                             googleMap.push(contactObject);
                             break;
                         case 'gmail':

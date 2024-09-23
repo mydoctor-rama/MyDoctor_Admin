@@ -272,16 +272,11 @@ const UserProfile = () => {
 					saveStores.length ? <SaveCard storeData={saveStores} setStoreData={setSaveStores}/> : ''
 				}
 
-				<div className='search-history'>
+				{/* <div className='search-history'>
 					<div className='title'>
 						<p className='product-tit'>Product Save (5)</p>
-						{/* <p className='see-more'>
-							see more <span>{'>'}</span>
-						</p> */}
 					</div>
 					<div className='search-list' ref={listRefHistory}>
-						{/* {showLeftBlurryHistory && <span className='left-side-blurry'></span>}
-            {showRightBlurryHistory && <span className='right-side-blurry'></span>} */}
 						{sub_category_data.map((e) => (
 							<div className='searched-box' key={e.id}>
 								<img src={image} alt='' />
@@ -297,7 +292,7 @@ const UserProfile = () => {
 							<HiArrowNarrowRight />
 						</button>
 					</div>
-				</div>
+				</div> */}
 
 
 				<Link to={'/order/history'}>

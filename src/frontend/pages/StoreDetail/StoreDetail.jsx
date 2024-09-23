@@ -24,6 +24,9 @@ import Comments from '../../components/Comments/Comments.jsx';
 import { Modal, Button } from 'react-bootstrap';
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import { AiOutlineHeart } from "react-icons/ai";
+import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
+import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
+
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -62,10 +65,44 @@ const StoreDetail = () => {
 	const [name, setName] = useState('');
 	const [phone, setPhone] = useState('');
 	const [message, setMessage] = useState('');
+
+	const [storeList, setStoreList] = useState([]);
+
+
 	let user = JSON.parse(localStorage.getItem('user'));
 
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+	const cat_id = localStorage.getItem('cat_uid');
 
+
+
+	const fetchStores = async (uid) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store?cid=${uid}&status=1`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				let stores = result.data;
+				setStoreList(stores);
+			} else {
+				setStoreList([]);
+			}
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+		}
+	};
+
+	useEffect(() => {
+		fetchStores(cat_id);
+	}, [cat_id]);
 
 	const fetchUser = async (user_id) => {
 		try {
@@ -99,7 +136,9 @@ const StoreDetail = () => {
 	const handleIconClick = async (type) => {
 		setSelectedType(type);
 		setModalOpen(true);
+	};
 
+	const handleContactClick = async (type) => {
 		const leadsData = {
 			userId: user.uid,
 			storeId: id,
@@ -123,8 +162,7 @@ const StoreDetail = () => {
 			console.error('Error:', error);
 			//alert('There was an error sending your enquiry. Please try again later.');
 		}
-	};
-
+	}
 
 
 	const handleCloseModal = () => {
@@ -538,7 +576,7 @@ const StoreDetail = () => {
 	}
 
 	// Call , WhatsApp, Location, UPI Pay, Website, Email, YouTube, Instagram, Facebook, X, Other Links.
-	const sequenceOrder = ['phone', 'whatsapp', 'location', 'upi', 'website', 'mail', 'youtube', 'instagram', 'facebook', 'twitter', 'other'];
+	const sequenceOrder = ['phone', 'whatsapp', 'map', 'upi', 'website', 'mail', 'youtube', 'instagram', 'facebook', 'twitter', 'other'];
 
 
 	// Sort the details array based on the sequence order
@@ -782,7 +820,7 @@ const StoreDetail = () => {
 												}
 
 												return (
-													<li key={index} style={{ listStyle: 'disc' }}>
+													<li key={index} style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 														<a href={link} target="_blank" rel="noopener noreferrer">
 															{item.value}
 														</a>
@@ -839,15 +877,15 @@ const StoreDetail = () => {
 							</div>
 							<div className="slider">
 								<Slider {...settings2}>
-									<div>
-										<img src={image1} alt="" />
-									</div>
-									<div>
-										<img src={image1} alt="" />
-									</div>
-									<div>
-										<img src={image1} alt="" />
-									</div>
+									{
+										gallery && gallery.length > 0 ?
+											gallery.map((item, index) => (
+												<div>
+													<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
+												</div>
+											)) :
+											null
+									}
 								</Slider>
 							</div>
 						</div>
@@ -874,7 +912,6 @@ const StoreDetail = () => {
 									<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
 								</div> : ''
 							}
-
 						</div>
 						{/* Gallery section end */}
 
@@ -935,43 +972,51 @@ const StoreDetail = () => {
 
 					{/* Similar store section start */}
 					<div className="similar-store-wrap">
-						{
-							products && products.length ?
-								<div className="heading">
-
-									<h4>Similar Store ({products && products.length ? products.length : 0})</h4>
-									<p className='see-all'>See all <FaAngleRight /></p>
-								</div>
-
-								: ''
-						}
-
-						<div className="similar-store blurry-eff-big-cards">
-							{/* <div className="list-stores" ref={listRef}>
-							{sub_category_data.map((e, i) => (
-								<StoreViewCard key={i} image={image1} id={i} className="card-1" />
-							))}
-						</div> */}
-							{
-								products && products.length > 0 ?
-									products.map((item, index) => (
-										<Link key={index} to={`/product-service/${item.uid}`} onClick={() => toggleImage()} className="product-item">
-											<img
-												src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
-												alt="" />
-											<p>₹ {item.price} ({item.discount}% OFF)</p>
-										</Link>
-									)) :
-									null
-							}
-							{
-								products && products.length > 0 ? <div className="navigation-buttons">
-									<button className="button" onClick={() => handleScroll('left')}><HiArrowNarrowLeft /></button>
-									<button className="button" onClick={() => handleScroll('right')}>< HiArrowNarrowRight /></button>
-								</div> : ''
-							}
-
+						<div className="heading">
+							<h4>Similar Store</h4>
+							<Link to={`/stores/view/${cat_id}`} className='see-all'>See all <FaAngleRight /></Link>
 						</div>
+						{loadingStores ? (
+							<div className='loading-container'>
+								<Spinner animation="border" />
+							</div>
+						) : error ? (
+							<div className='error-container'>
+								<p>{error}</p>
+							</div>
+						) : storeList.length === 0 ? (
+							<div className='no-data-container'>
+								<p>No stores found.</p>
+							</div>
+						) : (
+							<>
+								<div className='sub-category'>
+									{storeList.slice(0, 4).map((store, i) => (
+										<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+									))}
+									{/* Only show EnquiryCard if there are 4 or more filtered stores */}
+									{storeList.length >= 4 && <EnquiryCard />}
+									{storeList.slice(4).map((store, i) => (
+										<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+									))}
+								</div>
+								{/* Modify sub-category for desktop screen layout */}
+								<div className='sub-category-desktop-only'>
+									<div className='card1-container'>
+										{storeList.slice(0, 4).map((store, i) => (
+											<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+										))}
+										{storeList.slice(4).map((store, i) => (
+											<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+										))}
+									</div>
+									<div className='enquiry-card-container'>
+										{/* Only show EnquiryCard if there are 4 or more filtered stores */}
+										{storeList.length >= 4 && <EnquiryCard />}
+									</div>
+								</div>
+							</>
+						)}
 					</div>
 					{/* Similar store section end */}
 
