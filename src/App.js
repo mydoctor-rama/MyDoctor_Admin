@@ -2,7 +2,6 @@ import './App.css';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { AdminSidebarContextProvider } from './context/adminSidebarContext';
-import { VendorSidebarContextProvider } from './context/vendorSidebarContext'; 
 import Loading from './Loading/Loading';
 import loadAssets from './utils/loadAssets';
 import loadAssetsForVendor from './utils/loadAssetsForVendor';
@@ -83,6 +82,9 @@ const VendorDashboard = lazy(() => import('./vendor/pages/Dashboard/Dashboard'))
 const VendorProductsList = lazy(() => import('./vendor/pages/StoreProducts/StoreProducts'))
 const VendorAddProduct = lazy(() => import('./vendor/pages/StoreProducts/AddProduct/AddProduct'))
 const VendorSetting = lazy(() => import('./vendor/pages/AdminSetting/AdminSetting'))
+const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Notifications'))
+const VendorCustomerCare = lazy(() => import('./vendor/pages/CustomerCare/CustomerCare'))
+
 
 
 function App() {
@@ -539,6 +541,14 @@ function App() {
 					element: <VendorAddProduct />
 				},
 				{
+					path: '/vendor/notifications',
+					element: <VendorNotifications />
+				},
+				{
+					path: '/vendor/customer-Care',
+					element: <VendorCustomerCare />
+				},
+				{
 					path: '/vendor/setting',
 					element: <VendorSetting />,
 				},
@@ -558,9 +568,7 @@ function App() {
 	return (
     <>
       <AdminSidebarContextProvider>
-        <VendorSidebarContextProvider>
           <RouterProvider router={router} />
-        </VendorSidebarContextProvider>
       </AdminSidebarContextProvider>
     </>
   );

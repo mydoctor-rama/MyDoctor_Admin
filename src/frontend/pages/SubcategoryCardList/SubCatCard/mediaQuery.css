@@ -17,6 +17,7 @@
 
   .Sub-Cat-Card img {
     border-radius: 25px;
+    object-fit: contain !important;
   }
 
   .Sub-Cat-Card .detail {

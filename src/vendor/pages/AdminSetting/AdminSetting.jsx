@@ -1,14 +1,12 @@
 import React, { useState, useContext, useEffect } from 'react';
-import SectionMenuLeft from '../../components/VendorSectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import AccountForm from './AdminAccount/AccountForm';
-import SocialAndContacts from './SocialAndContacts/SocialAndContacts';
-import { VendorSidebarContext } from '../../../context/vendorSidebarContext';
-import AboutUsAndSEO from './AboutUsAndSEO/AboutUsAndSEO';
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { config } from '../../../config';
+import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 
 function AdminSetting() {
-    const { isSidebar } = useContext(VendorSidebarContext);
+    const { isSidebar } = useContext(AdminSidebarContext);
     const [activeTab, setActiveTab] = useState('account_setting');
     const [userData, setUserData] = useState(null)
 
@@ -86,15 +84,13 @@ function AdminSetting() {
                                     <div className="main-content-inner" >
                                         <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', borderTopRightRadius: '12px', borderTopLeftRadius: '12px', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)'}}>
                                             <h3 onClick={() => handleTabClick('account_setting')} style={activeTab === 'account_setting' ? activeTabStyle : inactiveTabStyle}>Account Setting</h3>
-                                            <h3 onClick={() => handleTabClick('contacts_&_social_media')} style={activeTab === 'contacts_&_social_media' ? activeTabStyle : inactiveTabStyle}>Contacts & Social Media Details</h3>
-                                            <h3 onClick={() => handleTabClick('about_us')} style={activeTab === 'about_us' ? activeTabStyle : inactiveTabStyle}>About Us & SEO</h3>
+                                            {/* <h3 onClick={() => handleTabClick('contacts_&_social_media')} style={activeTab === 'contacts_&_social_media' ? activeTabStyle : inactiveTabStyle}></h3> */}
+                                            {/* <h3 onClick={() => handleTabClick('about_us')} style={activeTab === 'about_us' ? activeTabStyle : inactiveTabStyle}></h3> */}
                                             {/* <BreadCrumbs /> */}
                                         </div>
                                         {/*main-content-wrap */}
 
                                         {activeTab === 'account_setting' && <AccountForm user={userData}/>}
-                                        {activeTab === 'contacts_&_social_media' && <SocialAndContacts user={userData}/>}
-                                        {activeTab === 'about_us' && <AboutUsAndSEO user={userData}/>}
                                     </div>
                                     {/*/main-content-wrap */}
                                 </div>

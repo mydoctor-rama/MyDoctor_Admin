@@ -111,7 +111,7 @@
 }
 
 .follow-btn {
-	background: #000;
+	background: #1549e6;
 	font-size: 13px;
 	padding: 6px 15px;
 	color: #fff;
@@ -308,6 +308,7 @@
 	border-top: 1px solid #ffcbcb;
 	border-bottom: 1px solid #ffcbcb;
 	width: 100%;
+	border-radius: 10px;
 }
 
 .border-style-wrapper {

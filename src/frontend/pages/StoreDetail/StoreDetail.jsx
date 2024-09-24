@@ -27,17 +27,17 @@ import { AiOutlineHeart } from "react-icons/ai";
 import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
 import { AiOutlineClockCircle } from "react-icons/ai";
-import { 
+import {
 	AiFillFacebook,
-	AiFillPhone, 
-	AiOutlineMail, 
-	AiOutlineWhatsApp, 
-	AiFillYoutube, 
-	AiFillPushpin, 
-	AiFillInstagram, 
-	AiOutlineWifi, 
-	AiFillDollarCircle, 
-	AiFillTwitterCircle 
+	AiFillPhone,
+	AiOutlineMail,
+	AiOutlineWhatsApp,
+	AiFillYoutube,
+	AiFillPushpin,
+	AiFillInstagram,
+	AiOutlineWifi,
+	AiFillDollarCircle,
+	AiFillTwitterCircle
 } from "react-icons/ai";
 
 
@@ -688,7 +688,7 @@ const StoreDetail = () => {
 								</div>
 							</div>
 
-							<button style={{ backgroundColor: isFollowed ? 'gray' : 'black' }} className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
+							<button style={{ backgroundColor: isFollowed ? 'gray' : '#1549e6' }} className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
 								{isFollowed && <span>Following</span>}
 								{!isFollowed && <span style={{ fontWeight: '600' }}>Follow +</span>}
 							</button>
@@ -911,34 +911,14 @@ const StoreDetail = () => {
 						{/* Products/Services end */}
 
 						{/* Gallery section start */}
-						<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
-							<div onClick={() => toggleImage()} className="header-image">
-								X
-							</div>
-							<div className="slider">
-								<Slider {...settings2}>
-									{
-										gallery && gallery.length > 0 ?
-											gallery.map((item, index) => (
-												<div>
-													<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-												</div>
-											)) :
-											null
-									}
-								</Slider>
-							</div>
-						</div>
-						<div className="gallery blurry-eff-sm-cards">
-							<div className='title'>
 
-								{
-									gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
-								}
-								{
-									gallery && gallery.length > 0 ? <Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link> : ''
-								}
-							</div>
+						<div className="gallery blurry-eff-sm-cards">
+							{
+								gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
+							}
+							{
+								gallery && gallery.length > 0 ? <Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link> : ''
+							}
 							<div className="gallery-box" ref={listRefGallery}>
 								<div className="gallery-images">
 									{
@@ -958,6 +938,25 @@ const StoreDetail = () => {
 									<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
 								</div> : ''
 							}
+						</div>
+						<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
+
+							<div className="slider">
+								<Slider {...settings2}>
+									{
+										gallery && gallery.length > 0 ?
+											gallery.map((item, index) => (
+												<div>
+													<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
+												</div>
+											)) :
+											null
+									}
+								</Slider>
+							</div>
+							<div onClick={() => toggleImage()} className="header-image">
+								X
+							</div>
 						</div>
 						{/* Gallery section end */}
 

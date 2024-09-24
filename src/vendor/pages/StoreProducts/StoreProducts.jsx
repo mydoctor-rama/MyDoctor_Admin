@@ -15,12 +15,12 @@ import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { useParams } from 'react-router-dom';
-import SectionMenuLeft from '../../components/VendorSectionMenuLeft/SectionMenuLeft.jsx';
-import { VendorSidebarContext } from '../../../context/vendorSidebarContext';
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
+import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.jsx';
 
 function StoreProducts() {
-    const { isSidebar } = useContext(VendorSidebarContext);
+    const { isSidebar } = useContext(AdminSidebarContext);
     const [productCount, setProductCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [productList, setProductList] = useState([]);

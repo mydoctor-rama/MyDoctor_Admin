@@ -1,22 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { config } from '../../../config';
-import { VendorSidebarContext } from '../../../context/vendorSidebarContext';
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
 function SectionMenuLeft() {
     const { frontEndBaseUrl } = config;
-    const { toggle, isSidebar } = useContext(VendorSidebarContext);
+    const { toggle, isSidebar } = useContext(AdminSidebarContext);
     const sidebarRef = useRef(null);
 
-    // let [isActiveCat, setIsActiveCat] = useState(false);s
-    let [isActiveSubCat, setIsActiveSubCat] = useState(false);
+    // let [isActiveCat, setIsActiveCat] = useState(false);
+    // let [isActiveSubCat, setIsActiveSubCat] = useState(false);
     // let [isActiveStore, setIsActiveStore] = useState(false);
     // let [isActiveBanner, setIsActiveBanner] = useState(false);
 
-    const toggleSubMenu = (state, func) => {
-        func(!state);
-    };
+    // const toggleSubMenu = (state, func) => {
+    //     func(!state);
+    // };
 
     // side bar close on outside clicking
     const handleClickOutside = (event) => {
@@ -46,7 +46,7 @@ function SectionMenuLeft() {
             {/* section-menu-left */}
             <div ref={sidebarRef} className="section-menu-left" style={{ left: isSidebar ? '0px' : '-100%' }}>
                 <div className="box-logo" style={{ left: isSidebar ? '0px' : '-100%' }}>
-                    <Link to="/vendor" id="site-logo-inner">
+                    <Link to="/admin" id="site-logo-inner">
                         <img className="" id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} />
                     </Link>
                     <div className="button-show-hide" onClick={toggle}>
@@ -69,23 +69,36 @@ function SectionMenuLeft() {
                         <div className="center-heading">All page</div>
                         <ul className="menu-list">
                             <li className="menu-item">
+                                <Link to="/vendor/store/product/add/:uid" className="">
+                                    <div className="icon"><i className="icon-layers"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Add Product</div>
+                                </Link>
+                            </li>
+                            <li className="menu-item">
                                 <Link to="/vendor/store/products/:uid" className="">
-                                <div className="icon"><i className="icon-layers"></i></div>
+                                    <div className="icon"><i className="icon-list"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Product List</div>
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to="/vendor/store/product/add/:uid" className="menu-item-button">
-                                <div className="icon"><i className="icon-file"></i></div>
-                                    <div className="text">Add Products</div>
+                                <Link to="/vendor/notifications" className="">
+                                    <div className="icon"><i className="icon-alert-octagon"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Notifications</div>
                                 </Link>
                             </li>
+                            <li className="menu-item">
+                                <Link to="/vendor/customer-care" className="">
+                                    <div className="icon"><i className="icon-phone"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Customer Care</div>
+                                </Link>
+                            </li>
+                        
 
                         </ul>
                     </div>
-
+                
                 </div>
-                <div className="bot text-center">
+                {/* <div className="bot text-center">
                     <div className="wrap">
                         <div className="mb-20">
                             <img src={`${frontEndBaseUrl}adminAssets/images/menu-left/img-bot.png`} alt="img-bot" />
@@ -96,7 +109,7 @@ function SectionMenuLeft() {
                         </div>
                         <Link to="#" className="tf-button w-full">Contact</Link>
                     </div>
-                </div>
+                </div> */}
             </div>
             {/* /section-menu-left */}
 

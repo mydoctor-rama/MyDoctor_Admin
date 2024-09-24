@@ -1,11 +1,11 @@
 import React, { useState, useContext, useRef } from 'react';
-import SectionMenuLeft from '../../../components/VendorSectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
 import './AddProduct.css'
 // import { useParams } from 'react-router-dom';
 import AddProductForm from './AddProductForm'
 import 'react-tabs/style/react-tabs.css';
+import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
 
 function AddProduct() {
     const { isSidebar } = useContext(AdminSidebarContext);

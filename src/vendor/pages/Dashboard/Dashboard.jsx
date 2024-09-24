@@ -1,44 +1,71 @@
 import React, { useEffect, useState, useContext } from 'react';
 import './Dashboard.css';
-import SectionMenuLeft from '../../components/VendorSectionMenuLeft/SectionMenuLeft';
-import TopDefaultCharts from './TopDefaultCharts';
-import ProductOverview from './ProductOverview';
-import Users from './Users';
-import Vendor from './Vendor';
-import CustomerGrowth from './CustomerGrowth';
-import Revenue from './Revenue';
-import { VendorSidebarContext } from '../../../context/vendorSidebarContext';
+import { Link } from 'react-router-dom';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import sample_img from '../../components/Assets/Images/Home_banner.png';
+import verified from '../../components/Assets/Images/verified.png';
+import location from '../../components/Assets/Images/location.png';
+import search_file from '../../components/Assets/Images/search-file.png';
+import contact_card from '../../components/Assets/Images/contact-card.png';
+import camera from '../../components/Assets/Images/camera.png';
+import discount from '../../components/Assets/Images/discount.png';
+import order from '../../components/Assets/Images/order.png';
+import motorbike from '../../components/Assets/Images/motorbike.png';
+import save from '../../components/Assets/Images/save.png';
+import seo from '../../components/Assets/Images/seo.png';
+import { FaWhatsapp, FaRegEye } from "react-icons/fa";
+import { SlUserFollowing } from "react-icons/sl";
+import { IoCallOutline } from "react-icons/io5";
+import { FaBoxesPacking } from "react-icons/fa6";
+import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { config } from '../../../config';
+import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 
 function Dashboard() {
-    const { isSidebar } = useContext(VendorSidebarContext);
-    const [users, setUsers] = useState([]);
+    const [startDate, setStartDate] = React.useState(new Date());
 
-    const getUsers = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/user?type=user&status=active`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                method: 'GET',
-            });
+    const [isBusinessOnline, setIsBusinessOnline] = useState(true);
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+    const [startDatePick, setStartDatePick] = useState(null);
+    const [endDate, setEndDate] = useState(null);
+    const [isClearBtnShown, setIsClearBtnShown] = useState(false)
 
-            const result = await response.json();
-            if (result.status) {
-                setUsers(result.data);
-            }
-        } catch (error) {
-            console.error('Fetching users failed', error);
-        }
+    const toggleBusinessStatus = () => {
+        setIsBusinessOnline(!isBusinessOnline);
     };
 
-    useEffect(() => {
-        getUsers();
-    }, []);
+
+    // date filter section start
+    const handleDateChange = (newStartDate, newEndDate) => {
+        let dates = {
+            newStartDate: newStartDate,
+            newEndDate: newEndDate
+        };
+        setIsClearBtnShown(true)
+    };
+
+    const handleStartDateChange = (date) => {
+        setStartDatePick(date);
+        handleDateChange(date, endDate);
+    };
+
+    const handleEndDateChange = (date) => {
+        setEndDate(date);
+        handleDateChange(startDate, date);
+    };
+
+    const hideClearBtn = () => {
+        setIsClearBtnShown(false)
+        setStartDatePick(null)
+        setEndDate(null)
+    }
+    // date filter section end
+
+    const { isSidebar } = useContext(AdminSidebarContext);
+    const [users, setUsers] = useState([]);
+
+
 
     return (
         <>
@@ -49,18 +76,210 @@ function Dashboard() {
                             <SectionMenuLeft />
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
-                                    <div className="main-content-inner">
-                                        <TopDefaultCharts />
-                                        <Users users={users} />
-                                        <ProductOverview />
-                                        <br />
-                                        <br />
-                                        <Vendor />
-                                        <div className="tf-section-6 mb-30">
-                                            <CustomerGrowth />
-                                            <Revenue />
+                                    {/* <div className="main-content-inner"> */}
+                                        <div className='homeCon'>
+                                            <div className="app-container">
+                                                {/* Title and Message Section */}
+                                                <div className="title-message-section">
+                                                    <div className="noti-box">
+                                                        <Link to='./vendor/notifications'>
+                                                            <div className="new-noti-tag">New <br /> Notification</div>
+                                                            <div className='noti-cont mb-2 mt-1'>
+                                                                <div className='noti-cont-inner'>
+                                                                    <img src={sample_img} alt="noti-img" />
+                                                                    <div>
+                                                                        <div className="title">Title</div>
+                                                                        <div className="message">Message</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div className="view-button">View</div>
+                                                            </div>
+                                                            <div className='noti-cont'>
+                                                                <div className='noti-cont-inner'>
+                                                                    <img src={sample_img} alt="noti-img" />
+                                                                    <div>
+                                                                        <div className="title">Title</div>
+                                                                        <div className="message">Message</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div className="view-button">View</div>
+                                                            </div>
+                                                        </Link>
+                                                    </div>
+                                                </div>
+
+                                                {/* Image Banner Section */}
+                                                <div className="image-banner-section">
+                                                    <div className="banner">
+                                                        <img src={sample_img} alt="noti-img" />
+                                                    </div>
+                                                </div>
+
+                                                {/* Business Header */}
+                                                <header className="business-header">
+                                                    <div className="business-name">Quantum Brize Store <img src={verified} alt="verified" /></div>
+                                                    <div className="business-location"><img src={location} alt="location" />Area, Nearby, District, Pincode</div>
+                                                </header>
+
+                                                {/* Online Business Status */}
+                                                <div className="business-online-status">
+                                                    <span className="business-view">Your business is now {isBusinessOnline ? "online" : "offline"}</span>
+                                                    <label className="switch">
+                                                        <input type="checkbox" checked={isBusinessOnline} onChange={toggleBusinessStatus} />
+                                                        <span className="slider"></span>
+                                                    </label>
+                                                    <span> <Link to={'#'}>view now</Link> </span>
+                                                </div>
+
+                                                {/* Business Dates */}
+                                                <div className="business-dates">
+                                                    <div>Live on: 6/9/2023</div>
+                                                    <div>
+                                                        <div>Renewal on: 6/9/2024</div>
+                                                        <div className='days'>365 days left</div>
+                                                    </div>
+                                                </div>
+
+                                                {/* divider */}
+                                                <div className="divider">
+                                                    <div className="end-dots"></div>
+                                                    <div className="end-dots"></div>
+                                                    <div className="line-wrap">
+                                                        <div className="line"></div>
+                                                    </div>
+                                                </div>
+
+                                                {/*Round Button Section (Updated) */}
+                                                <div className="button-cont">
+                                                    <span className='note'>Note: Please update your business details regularly of get more customers lead.</span>
+                                                    <div className="button-section">
+                                                        <div className="button-icon">
+                                                            <div className='icons'><img src={search_file} alt="search_file" /></div>
+                                                            <span>Store Details</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={contact_card} alt="search_file" />
+                                                            </div>
+                                                            <span>Contact Details</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={camera} alt="search_file" />
+                                                            </div>
+                                                            <span>Add Photos</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={discount} alt="search_file" />
+                                                            </div>
+                                                            <span>Add Offers</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={order} alt="search_file" />
+                                                            </div>
+                                                            <span>Product / Services</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={motorbike} alt="search_file" />
+                                                            </div>
+                                                            <span>Delivery Charges</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={save} alt="search_file" />
+                                                            </div>
+                                                            <span>GST Charges</span>
+                                                        </div>
+                                                        <div className="button-icon">
+                                                            <div className='icons'>
+                                                                <div className="disable-icons"></div>
+                                                                <img src={seo} alt="search_file" />
+                                                            </div>
+                                                            <span>SEO Details</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                {/* divider */}
+                                                <div className="divider">
+                                                    <div className="end-dots"></div>
+                                                    <div className="end-dots"></div>
+                                                    <div className="line-wrap">
+                                                        <div className="line"></div>
+                                                    </div>
+                                                </div>
+
+                                                {/* Analytical Reports Section */}
+                                                <div className="analytics-section">
+                                                    <span>Analytical Reports</span>
+                                                    <div className="analytics-header">
+                                                        <div className="date-pick">
+                                                            {/* date filter */}
+                                                            <div className='DatePicker-wrap'>
+                                                                <DatePicker id="startDate" selected={startDatePick} onChange={handleStartDateChange} dateFormat="dd MMM yyyy" placeholderText="Start Date" autoComplete='off' className="calendar-picker" />
+                                                                <DatePicker id="endDate" selected={endDate} onChange={handleEndDateChange} dateFormat="dd MMM yyyy" placeholderText="End Date" autoComplete='off' className="calendar-picker" />
+                                                                {
+                                                                    isClearBtnShown
+                                                                    &&
+                                                                    <button className='btn btn-lg'
+                                                                        style={{ width: 'fit-content', padding: '2px 8px', fontSize: '10px', backgroundColor: '#505356', color: '#fff' }}
+                                                                        onClick={() => hideClearBtn()}>
+                                                                        Clear
+                                                                    </button>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="analytics-data">
+                                                        <div className="box red">My Orders <div style={{ marginTop: '3px'}}>5</div></div>
+                                                        <div className="box red">Enquiry <div style={{ marginTop: '3px',}}>5</div></div>
+                                                        <div className="box red">
+                                                            <div className='comments'>
+                                                                <span className='box green'> 4.9★ </span>
+                                                                Comments
+                                                            </div>
+                                                            <div>5</div>
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Additional Data */}
+                                                    <div className="additional-analytics">
+                                                        <div className="date-pick">
+                                                            {/* date filter */}
+                                                            <div className='DatePicker-wrap'>
+                                                                <DatePicker id="startDate" selected={startDatePick} onChange={handleStartDateChange} dateFormat="dd MMM yyyy" placeholderText="Start Date" autoComplete='off' className="calendar-picker" />
+                                                                <DatePicker id="endDate" selected={endDate} onChange={handleEndDateChange} dateFormat="dd MMM yyyy" placeholderText="End Date" autoComplete='off' className="calendar-picker" />
+                                                                {
+                                                                    isClearBtnShown
+                                                                    &&
+                                                                    <button className='btn btn-lg'
+                                                                        style={{ width: 'fit-content', padding: '2px 8px', fontSize: '10px', backgroundColor: '#505356', color: '#fff' }}
+                                                                        onClick={() => hideClearBtn()}>
+                                                                        Clear
+                                                                    </button>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                        <div className='data-additional'> <div className="data-additional-icon"><FaRegEye /></div>Total Views: 750</div>
+                                                        <div className='data-additional'> <div className="data-additional-icon"><SlUserFollowing /></div>Followers: 750</div>
+                                                        <div className='data-additional'> <div className="data-additional-icon"><IoCallOutline /></div>Call Received: 10</div>
+                                                        <div className='data-additional'> <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp Count: 10</div>
+                                                        <div className='data-additional'> <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services Count: 90</div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
+                                    {/* </div> */}
                                 </div>
                             </div>
                         </div>
