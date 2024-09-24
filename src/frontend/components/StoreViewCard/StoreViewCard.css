@@ -125,7 +125,7 @@
 }
 .offer-products {
   display: block;
-  font-size: 0.7em;
+  font-size: 0.6em;
   color: #2c3e50;
   margin: 5px 0;
 }
@@ -146,8 +146,8 @@
   font-weight: 700;
 }
 .store-verified .icon-shield {
-  height: 28px;
-  width: 28px;
+  height: 20px;
+  width: 20px;
   margin-right: 2px;
   margin-left: -5px;
 }

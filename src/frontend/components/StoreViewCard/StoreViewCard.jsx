@@ -80,7 +80,7 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
                     <h2 className="store-name">{store.name}</h2>
                     <p className="store-location">
                         <img src={location} alt="" className='icon-location' />
-                        {store.address.area}, {store.address.city}, {store.address.state}
+                        {store.address.area}, {store.address.near_by}, {store.address.city}
                     </p>
                     <div className="store-rating">
                         <span className="rating-score">
@@ -94,7 +94,9 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
                                 ✅ {store.offer.title} <span className="discount">{store.offer.discount}%</span>
                             </span>
                         )}
-                        <span className="offer-products">🛒 {store.product_count} Products Available</span>
+                        {
+                            store.product_count > 0 && (<span className="offer-products">🛒 {store.product_count} Products Available</span>)
+                        }
                     </div>
                     <button onClick={handleButtonClick} className="view-details-btn">
                         View Details
