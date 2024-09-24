@@ -30,7 +30,7 @@ const HomeBanner1 = ({ banner }) => {
         else if (youtubeLink.includes("youtu.be/")) {
             videoId = youtubeLink.split('youtu.be/')[1].split('?')[0]; // Get the video ID and remove any additional parameters
         } else {
-            throw new Error("Invalid YouTube link");
+            // throw new Error("Invalid YouTube link");
         }
 
         return `https://www.youtube.com/embed/${videoId}`;

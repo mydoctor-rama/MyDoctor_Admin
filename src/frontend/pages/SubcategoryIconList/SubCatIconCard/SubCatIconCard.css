@@ -39,3 +39,10 @@
     margin-bottom: 0px;
     margin-top: 0px;
 }
+.new-tag{
+    padding: 0px 10px 0px 10px;
+    margin: 0px 10px 0px 10px;
+    border-radius: 100px;
+    background: #ee2e31;
+    color: white;
+}

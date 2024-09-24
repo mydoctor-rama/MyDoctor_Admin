@@ -53,6 +53,8 @@ function UpdateStoreImageForm() {
         }
     };
 
+    console.log(uid)
+
     const isValidURL = (string) => {
         const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
         return (res !== null);
@@ -111,7 +113,7 @@ function UpdateStoreImageForm() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
-                    // navigate(`/admin/banner/image/${bannerId}`);
+                    navigate(`/admin/store/images/${uid}`);
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

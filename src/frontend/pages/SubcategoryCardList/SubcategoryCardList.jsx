@@ -18,6 +18,7 @@ const SubcategoryCardList = () => {
     const [filteredSubCategories, setFilteredSubCategories] = useState([]);
     const [searchSubCategory, setSearchSubCategory] = useState("");
     const { id } = useParams();
+    const [bannerData, setBannerData] = useState({}) 
 
     const fetchCategories = async (uid) => {
         try {
@@ -53,6 +54,8 @@ const SubcategoryCardList = () => {
 
             const result = await response.json();
             setCategoryBanner(result.data.banners);
+            setBannerData(result.data)
+
         } catch (error) {
             console.error('Fetching banners failed', error);
         } finally {
@@ -83,7 +86,7 @@ const SubcategoryCardList = () => {
                     </div>
                 ) : (
                     <Carousel infiniteLoop={true} showThumbs={false} showArrows={false} showStatus={false}>
-                        {categoryBanner.length > 0 ? (
+                        {categoryBanner.length > 0 && bannerData.banner_status == 1 ? (
                             categoryBanner.map((banner, index) => (
                                 <div
                                     className='Home-banner'

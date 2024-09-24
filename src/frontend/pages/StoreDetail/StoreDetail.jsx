@@ -26,6 +26,19 @@ import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
 import { AiOutlineHeart } from "react-icons/ai";
 import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
+import { AiOutlineClockCircle } from "react-icons/ai";
+import { 
+	AiFillFacebook,
+	AiFillPhone, 
+	AiOutlineMail, 
+	AiOutlineWhatsApp, 
+	AiFillYoutube, 
+	AiFillPushpin, 
+	AiFillInstagram, 
+	AiOutlineWifi, 
+	AiFillDollarCircle, 
+	AiFillTwitterCircle 
+} from "react-icons/ai";
 
 
 const StoreDetail = () => {
@@ -804,23 +817,50 @@ const StoreDetail = () => {
 											{groupedItems[selectedType].map((item, index) => {
 
 												let link = item.value;
+												let icon = ''
 												switch (item.type) {
 													case 'phone':
+														icon = <AiFillPhone className='icons' />
 														link = `tel:${item.value}`;
 														break;
 													case 'mail':
+														icon = <AiOutlineMail className='icons' />
 														link = `mailto:${item.value}`;
 														break;
 													case 'whatsapp':
+														icon = <AiOutlineWhatsApp className='icons' />
 														const message = `Hello ${store.owner_name},I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.Looking forward to your response. Best regards.`;
 														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`;
 														break;
+													case 'facebook':
+														icon = <AiFillFacebook className='icons' />
+														break;
+													case 'youtube':
+														icon = <AiFillYoutube className='icons' />
+														break;
+													case 'map':
+														icon = <AiFillPushpin className='icons' />
+														break;
+													case 'instagram':
+														icon = <AiFillInstagram className='icons' />
+														break;
+													case 'website':
+														icon = <AiOutlineWifi className='icons' />
+														break;
+													case 'upi':
+														icon = <AiFillDollarCircle className='icons' />
+														break;
+													case 'twitter':
+														icon = <AiFillTwitterCircle className='icons' />
+														break;
+
 													default:
 														link = item.value;
 												}
 
 												return (
 													<li key={index} style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
+														{icon}
 														<a href={link} target="_blank" rel="noopener noreferrer">
 															{item.value}
 														</a>
@@ -890,9 +930,15 @@ const StoreDetail = () => {
 							</div>
 						</div>
 						<div className="gallery blurry-eff-sm-cards">
-							{
-								gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
-							}
+							<div className='title'>
+
+								{
+									gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
+								}
+								{
+									gallery && gallery.length > 0 ? <Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link> : ''
+								}
+							</div>
 							<div className="gallery-box" ref={listRefGallery}>
 								<div className="gallery-images">
 									{
@@ -919,7 +965,7 @@ const StoreDetail = () => {
 						<div className="opening-hours">
 							{time && time.length > 0 ? (
 								<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
-									<FaClockRotateLeft /> Timing:
+									<AiOutlineClockCircle /> Timing:
 									<span style={{ marginLeft: '5px', color: checkStoreStatus(time) === 'Open' ? 'green' : checkStoreStatus(time) === '24 Hours' ? 'blue' : 'red' }}>
 										{checkStoreStatus(time)}
 									</span>

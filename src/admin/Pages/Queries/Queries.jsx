@@ -1,140 +1,102 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState,useEffect } from 'react'
 import './Queries.css'
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
+import { config } from '../../../config.js';
 
 const Queries = () => {
 
-    const { isSidebar } = useContext(AdminSidebarContext);
+	const { isSidebar } = useContext(AdminSidebarContext);
+	const [queries, setQueries] = useState([])
 
+	const fetchQueries = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/queries`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			setQueries(result.data);
+		} catch (error) {
+			console.error('Fetching orders failed', error);
+		}
+	};
 
-    const columns = useMemo(
+	useEffect(() => {
+		fetchQueries();
+	}, []);
+
+	const columns = useMemo(
 		() => [
 			{
-				accessorKey: 'position',
-				header: 'position',
-				Cell: ({ row, cell }) => {}
-			},
-			{
 				accessorKey: 'name',
-				header: 'Store Name',
-				index: 4,
+				header: 'User',
 			},
 			{
-				accessorKey: 'owner_name',
-				header: 'Owner name',
+				accessorKey: 'phone',
+				header: 'Phone',
 			},
 			{
-				accessorKey: 'details',
-				header: 'Contact',
-				Cell: ({ row }) => {
-				}
-			},
-			{
-				accessorKey: 'address',
-				header: 'Address',
-				Cell: ({ row }) => {
-				}
-			},
-			{
-				accessorKey: 'categories',
-				header: 'Categories',
-				Cell: ({ row, cell }) => {
-				},
-			},
-			{
-				accessorKey: 'uid',
-				header: 'Sub Categories',
-				Cell: ({ row, cell }) => {
-				},
-			},
-			{
-				accessorKey: 'uid',
-				header: 'Store Images',
-				Cell: ({ cell }) => {
-					
-				}
-			},
-			{
-				accessorKey: 'uid',
-				header: 'Comments',
-				Cell: ({ cell }) => {
-				
-				}
+				accessorKey: 'message',
+				header: 'Message',
 			},
 			{
 				accessorKey: 'created_at',
 				header: 'Created On',
 			},
-			{
-				accessorKey: 'status',
-				header: 'Status',
-				Cell: ({ cell }) => {
-				
-				},
-			},
-			{
-				accessorKey: 'valid_till',
-				header: 'Valid Till',
-				Cell: ({ cell }) => {
-					
-				}
-			},			
-			{
-				accessorKey: 'amount_paid',
-				header: 'Amount Paid',
-				Cell: ({ row, cell }) => {
-			
-				},
-			},
-	
+
 		],
 		[]
 	);
 
-    return (
+	return (
 
 
-        <>
-            <div className="body">
+		<>
+			<div className="body">
 
-                {/* #wrapper */}
-                <div id="wrapper">
-                    {/* #page */}
-                    <div id="page" className="">
-                        {/* layout-wrap */}
-                        <div className="layout-wrap">
-                            <SectionMenuLeft />
+				{/* #wrapper */}
+				<div id="wrapper">
+					{/* #page */}
+					<div id="page" className="">
+						{/* layout-wrap */}
+						<div className="layout-wrap">
+							<SectionMenuLeft />
 
-                            <div className="section-content-right">
-                                {/* main-content */}
-                                <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
-                                    {/* main-content-wrap */}
-                                    <div className="main-content-inner">
-                                        <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                                            <h3>Queries</h3>
-                                        </div>
-                                        <ReactTable columns={columns} data={''} />
-                                        {/* /main-content-wrap */}
-                                    </div>
-                                    {/* /main-content-wrap */}
+							<div className="section-content-right">
+								{/* main-content */}
+								<div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
+									{/* main-content-wrap */}
+									<div className="main-content-inner">
+										<div className="flex items-center flex-wrap justify-between gap20 mb-27">
+											<h3>Queries</h3>
+										</div>
+										<ReactTable columns={columns} data={queries} />
+										{/* /main-content-wrap */}
+									</div>
+									{/* /main-content-wrap */}
 
-                                </div>
-                                {/* /main-content */}
-                            </div>
-                            {/* /section-content-right */}
-                        </div>
-                        {/* /layout-wrap */}
-                    </div>
-                    {/* /#page */}
-                </div>
-                {/* /#wrapper */}
+								</div>
+								{/* /main-content */}
+							</div>
+							{/* /section-content-right */}
+						</div>
+						{/* /layout-wrap */}
+					</div>
+					{/* /#page */}
+				</div>
+				{/* /#wrapper */}
 
 
-            </div>
-        </>
-    )
+			</div>
+		</>
+	)
 }
 export default Queries

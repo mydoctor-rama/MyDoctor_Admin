@@ -18,6 +18,7 @@ const StoresView = () => {
     const [error, setError] = useState(null);
     const user = JSON.parse(localStorage.getItem('user'));
     const [savedStores, setSavedStores] = useState([]);
+    const [categoryData, setCategoryData] = useState({})
 
     const fetchUserSavedStores = async () => {
         try {
@@ -61,6 +62,7 @@ const StoresView = () => {
                 let stores = result.data;
                 setStoreList(stores);
                 setFilteredStore(result.data);
+                setCategoryData(result.categoryData)
             } else {
                 setStoreList([]);
             }
@@ -108,7 +110,7 @@ const StoresView = () => {
                             <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id}/>
                         ))}
                         {/* Only show EnquiryCard if there are 4 or more filtered stores */}
-                        {filteredStore.length >= 4 && <EnquiryCard />}
+                        {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name}/>}
                         {filteredStore.slice(4).map((store, i) => (
                             <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id}/>
                         ))}
@@ -125,7 +127,7 @@ const StoresView = () => {
                         </div>
                         <div className='enquiry-card-container'>
                             {/* Only show EnquiryCard if there are 4 or more filtered stores */}
-                            {filteredStore.length >= 4 && <EnquiryCard />}
+                            {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name}/>}
                         </div>
                     </div>
                 </>

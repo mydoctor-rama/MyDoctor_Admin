@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import './StoreViewCard.css';
 import './mediaQuery.css';
 import { useNavigate } from 'react-router-dom';
@@ -6,11 +6,9 @@ import { FaEye, FaStar } from 'react-icons/fa6';
 import verified from "../Assets/Images/verified.png";
 import location from "../Assets/Images/location.png";
 import { config } from '../../../config';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
-const StoreViewCard = ({ store, saved ,categoryId}) => {
+const StoreViewCard = ({ store, saved, categoryId }) => {
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem('user'));
 
@@ -34,8 +32,6 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
         localStorage.setItem('cat_uid', categoryId);
         e.stopPropagation(); // Prevent the click event from bubbling up
         storeDetail(store.uid);
-
-
     };
 
     let covers = store.images.cover || [];
@@ -44,17 +40,47 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
     const averageRating = comments.length > 0 ? (totalRatings / comments.length).toFixed(1) : 0;
     const storeTime = store.time;
 
-    const isOpenNow = (fromTime, toTime) => {
+    const isOpenNow = (storeTime) => {
         const currentTime = new Date();
+        const currentDay = currentTime.toLocaleString('en-US', { weekday: 'long' });
         const currentHours = currentTime.getHours();
         const currentMinutes = currentTime.getMinutes();
-        const [fromHours, fromMinutes] = fromTime.split(':').map(Number);
-        const [toHours, toMinutes] = toTime.split(':').map(Number);
         const currentTotalMinutes = currentHours * 60 + currentMinutes;
-        const fromTotalMinutes = fromHours * 60 + fromMinutes;
-        const toTotalMinutes = toHours * 60 + toMinutes;
 
-        return currentTotalMinutes >= fromTotalMinutes && currentTotalMinutes < toTotalMinutes;
+        const todayHours = storeTime.find(item => item.day === currentDay);
+
+        if (todayHours) {
+            const [fromHours, fromMinutes] = todayHours.from_time.split(':').map(Number);
+            const [toHours, toMinutes] = todayHours.to_time.split(':').map(Number);
+            const fromTotalMinutes = fromHours * 60 + fromMinutes;
+            const toTotalMinutes = toHours * 60 + toMinutes;
+
+            return currentTotalMinutes >= fromTotalMinutes && currentTotalMinutes < toTotalMinutes;
+        }
+
+        return false;
+    };
+
+    const formatTimeToAMPM = (timeStr) => {
+        let [hours, minutes] = timeStr.split(':').map(Number);
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12; // the hour '0' should be '12'
+        minutes = minutes < 10 ? `0${minutes}` : minutes; // add leading zero if needed
+        return `${hours}:${minutes} ${ampm}`;
+    };
+
+    const getClosingTime = (storeTime) => {
+        const currentTime = new Date();
+        const currentDay = currentTime.toLocaleString('en-US', { weekday: 'long' });
+        
+        const todayHours = storeTime.find(item => item.day === currentDay);
+
+        if (todayHours) {
+            return formatTimeToAMPM(todayHours.to_time); // Return the closing time in AM/PM format
+        }
+
+        return null; // Store is closed or no hours found for today
     };
 
     return (
@@ -69,12 +95,12 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
                         }
                         alt="Store"
                     />
-                    {store.is_verified ? (
+                    {store.is_verified && (
                         <div className="store-verified">
                             <img src={verified} alt="" className='icon-shield' />
                             <span>Verified</span>
                         </div>
-                    ) : ''}
+                    )}
                 </div>
                 <div className="store-infos">
                     <h2 className="store-name">{store.name}</h2>
@@ -87,6 +113,13 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
                             {averageRating} <FaStar />
                         </span>
                         <span className="rating-comments">{comments.length} Comments</span>
+                        {storeTime && storeTime.length > 0 ? (
+                            <>
+                                <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? 'green' : 'red' }}>
+                                    {isOpenNow(storeTime) ? `Till ${getClosingTime(storeTime)}` : 'Closed'}
+                                </span>
+                            </>
+                        ) : null}
                     </div>
                     <div className="store-offers">
                         {store.offer && (
@@ -94,32 +127,20 @@ const StoreViewCard = ({ store, saved ,categoryId}) => {
                                 ✅ {store.offer.title} <span className="discount">{store.offer.discount}%</span>
                             </span>
                         )}
-                        <span className="offer-products">🛒 {store.product_count} Products Available</span>
+                        {store.product_count > 0 && (
+                            <span className="offer-products">🛒 {store.product_count} Products Available</span>
+                        )}
                     </div>
                     <button onClick={handleButtonClick} className="view-details-btn">
                         View Details
-                        {storeTime && storeTime.length > 0
-                            ? storeTime.map((item, index) => {
-                                const isOpen = isOpenNow(item.from_time, item.to_time);
-                                return (
-                                    <span key={index} className='open-close' style={{ backgroundColor: isOpen ? 'green' : 'red' }}>
-                                        {isOpen ? 'Open' : 'Closed'}
-                                    </span>
-                                );
-                            })
-                            : null}
                     </button>
                 </div>
             </div>
             <div className="card-details">
                 <p className='bottom_dets'><FaEye />{store.total_unique_views} views</p>
-                <span></span>
                 <p className='bottom_dets'>{store.total_calls} calls</p>
-                <span></span>
                 <p className='bottom_dets'>{store.total_chats} chats</p>
-                <span></span>
                 <p className='bottom_dets'>0 orders</p>
-                <span></span>
                 <p className='bottom_dets'>{store.total_enquiries} enquiry</p>
             </div>
         </div>

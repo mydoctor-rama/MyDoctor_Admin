@@ -7,6 +7,9 @@ import Spinner from 'react-bootstrap/Spinner';
 import { config } from '../../../config';
 import './SubcategoryIconList.css';
 import './mediaQuery.css';
+import { Carousel } from 'react-responsive-carousel';
+import "react-responsive-carousel/lib/styles/carousel.min.css";
+
 
 const SubcategoryIconList = () => {
     let [allCategoryList, setAllCategoryList] = useState([]);
@@ -14,6 +17,9 @@ const SubcategoryIconList = () => {
     const [filteredSubCategories, setFilteredSubCategories] = useState([]);
     const [searchSubCategory, setSearchSubCategory] = useState("");
     let { id } = useParams();
+    const [loadingBanner, setLoadingBanner] = useState(true);
+    const [categoryBanner, setCategoryBanner] = useState([]);
+    const [bannerData, setBannerData] = useState({})
 
     const fetchCategories = async (uid) => {
         try {
@@ -35,13 +41,37 @@ const SubcategoryIconList = () => {
             console.error('Fetching categories failed', error);
         } finally {
             setLoading(false);
+            setLoadingBanner(false)
+
+        }
+    };
+
+    const fetchCategoryById = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/category/${uid}`, {
+                headers: { 'Content-Type': 'application/json' },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            setCategoryBanner(result.data.banners);
+            setBannerData(result.data)
+        } catch (error) {
+            console.error('Fetching banners failed', error);
+        } finally {
+            setLoadingBanner(false);
         }
     };
 
     useEffect(() => {
         fetchCategories(id);
+        fetchCategoryById(id)
     }, [id]);
-       
+
     // filter search category name from category list
     useEffect(() => {
         const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchSubCategory.toLowerCase()));
@@ -52,8 +82,35 @@ const SubcategoryIconList = () => {
     return (
         <>
             <MobileHeader title="SubCategory" />
+
+            {loadingBanner ? (
+                <div className='spinner-container'>
+                    <Spinner animation="border" />
+                </div>
+            ) : (
+                <div className='car-con'>
+                    <Carousel infiniteLoop={true} showThumbs={false} showArrows={false} showStatus={false}>
+                        {categoryBanner.length > 0 && bannerData.banner_status == 1 ? (
+                            categoryBanner.map((banner, index) => (
+                                <div
+                                    className='Home-banner'
+                                    key={index}
+                                    onClick={() => banner.url ? window.open(banner.url) : null}
+                                >
+                                    <img
+                                        src={banner.banner_path ? config.backEndBaseUrl + banner.banner_path : config.backEndBaseUrl + config.placeHolderImage}
+                                        alt={banner.banner_path || "Banner Image"}
+                                        className='img'
+                                    />
+                                </div>
+                            ))
+                        ) : ''}
+                    </Carousel>
+                </div>
+            )}
             <div className='search'>
-            <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
+
+                <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
             </div>
             <div className='category'>
                 {loading ? (

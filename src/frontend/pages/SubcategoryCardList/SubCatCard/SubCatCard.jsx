@@ -21,11 +21,14 @@ const SubCatCard = ({ category }) => {
         <Link to={`/stores/view/${category.uid}`} className='Sub-Cat-Card' onClick={handleCardClick}>
             <img
                 src={category.cover_img_path ? config.backEndBaseUrl + category.cover_img_path : config.backEndBaseUrl + config.placeHolderImage}
-                alt="" 
+                alt=""
             />
             <div className="detail">
                 <p className="title">{category.name} ({category.store_count})</p>
             </div>
+            {
+                category.new_tag == 1 ? <p className='new-tag'>{category.new_tag_text}</p> : ''
+            }
         </Link>
     );
 }

@@ -90,7 +90,9 @@
 .store-rating {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
 }
 
 .rating-score {
@@ -211,14 +213,11 @@
 }
 
 .open-close{
-  position: absolute;
-  bottom: 10px;
-  right: 5px;
   padding: 3px;
   color: #fff;
   border-radius: 7px;
-  font-size: 10px;
-  width: 35px;
+  font-size: 10px !important;
+  /* width: 35px; */
   display: flex;
   align-items: center;
   justify-content: center;

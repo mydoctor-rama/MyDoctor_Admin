@@ -487,7 +487,7 @@ function StoreList() {
 			},
 			{
 				accessorKey: 'updated_at',
-				header: 'Last Updated',
+				header: 'Updated on',
 			},
 			{
 				accessorKey: 'uid',

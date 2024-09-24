@@ -25,6 +25,10 @@ const SubCatIconCard = ({ category }) => {
 				<p className='card-box-title'>{category.name}</p>
 			</div>
 			<div className="box-right card-box">
+				{
+					category.new_tag == 1 ? <p className='new-tag'>{category.new_tag_text}</p> : ''
+				}
+				
 				<p className='card-box-num'>{category.store_count > 0 ? category.store_count : ""}</p>
 				<img src={arrow} alt="" />
 			</div>

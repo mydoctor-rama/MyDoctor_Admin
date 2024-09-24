@@ -707,7 +707,14 @@ textarea.input-area-custom {
 	max-width: 500px;
 	z-index: 1000 !important;
 }
-
+.modal-content ul li{
+	list-style: none !important;
+}
+.modal-content ul li .icons{
+	margin: 0px 10px 0px 0px;
+    font-size: 22px;
+    color: blue;
+}
 .close {
 	color: #aaa;
 	float: right;
