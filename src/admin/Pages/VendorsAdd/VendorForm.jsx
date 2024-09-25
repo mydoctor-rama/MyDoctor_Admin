@@ -59,9 +59,7 @@ function VendorForm() {
                 vendorState: vendorState,
                 vendorCity: vendorCity,
                 vendorArea: vendorArea,
-                vendorNearBy: vendorNearBy,
                 vendorPin: vendorPin,
-                searchStore: searchStore,
             }
 
 
@@ -75,13 +73,9 @@ function VendorForm() {
                 toast.error('please add phone number', {
                     position: 'top-center',
                 });
-            }else if ( searchStore == ''){
-                toast.error('please add store', {
-                    position: 'top-center',
-                });
             }else {
                 // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/user/vendor/add`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -95,7 +89,7 @@ function VendorForm() {
 
                 const result = await response.json();
                 if (!result.status) {
-                    toast.error(result.errors[0].msg, {
+                    toast.error(result.message, {
                         position: 'top-center',
                     });
                 } else {
@@ -148,41 +142,41 @@ function VendorForm() {
         }
     };
 
-    const fetchStore = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
+    // const fetchStore = async () => {
+    //     try {
+    //         const response = await fetch(`${config.backEndBaseUrl}api/`, {
+    //             method: 'GET',
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //             },
+    //         });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+    //         if (!response.ok) {
+    //             throw new Error(`HTTP error! status: ${response.status}`);
+    //         }
 
-            const result = await response.json();
-            setStoreList(result.data); 
-
-
-        } catch (error) {
-            console.error('Error fetching categories:', error);
-        }
-    };
-
-    useEffect(() => {
-        fetchStore();
-    }, []);
+    //         const result = await response.json();
+    //         setStoreList(result.data); 
 
 
-    const filteredStoreList = storeList.filter(item =>
-        item.name.toLowerCase().includes(searchStore.toLowerCase())
-    );
+    //     } catch (error) {
+    //         console.error('Error fetching categories:', error);
+    //     }
+    // };
 
-    const handleFilteredStoreList = (itemName, itemUid) => {
-        setSelectedStore(itemName);
-        setIsOpenStoreList(false);
-    };
+    // useEffect(() => {
+    //     fetchStore();
+    // }, []);
+
+
+    // const filteredStoreList = storeList.filter(item =>
+    //     item.name.toLowerCase().includes(searchStore.toLowerCase())
+    // );
+
+    // const handleFilteredStoreList = (itemName, itemUid) => {
+    //     setSelectedStore(itemName);
+    //     setIsOpenStoreList(false);
+    // };
 
 
     // custom hooks
@@ -217,13 +211,13 @@ function VendorForm() {
                             <input className="flex-grow mb-4 addr_inp" type="text" placeholder="State" name="text" tabIndex="0" value={vendorState} onChange={(e) => setVendorState(e.target.value)} />
                             <input className="flex-grow mb-4 addr_inp" type="text" placeholder="City" name="text" tabIndex="0" value={vendorCity} onChange={(e) => setVendorCity(e.target.value)} />
                             <input className="flex-grow mb-4 addr_inp" type="text" placeholder="Area" name="text" tabIndex="0" value={vendorArea} onChange={(e) => setVendorArea(e.target.value)} />
-                            <input className="flex-grow mb-4 addr_inp" type="text" placeholder="Near by" name="text" tabIndex="0" value={vendorNearBy} onChange={(e) => setVendorNearBy(e.target.value)} />
+                            {/* <input className="flex-grow mb-4 addr_inp" type="text" placeholder="Near by" name="text" tabIndex="0" value={vendorNearBy} onChange={(e) => setVendorNearBy(e.target.value)} /> */}
                             <input ref={inputRef3} className="flex-grow addr_inp" type="number" placeholder="Pin" name="text" tabIndex="0" value={vendorPin} onChange={(e) => setVendorPin(e.target.value)} />
                         </div>
 
                     </fieldset>
 
-                    <fieldset className="name">
+                    {/* <fieldset className="name">
                         <div className="body-title">Choose Store: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenStoreList(!isOpenStoreList)}>
@@ -244,7 +238,7 @@ function VendorForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
 
                     <fieldset>
                         <div className="body-title">Upload Photo:</div>

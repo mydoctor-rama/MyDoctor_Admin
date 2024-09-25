@@ -1,32 +1,60 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState,useEffect } from 'react'
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.jsx';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext.js';
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { config } from '../../../config.js';
 
 const Vendors = () => {
 
     const { isSidebar } = useContext(AdminSidebarContext);
+    const [vendors, setVendors] = useState([])
+
+	const fetchVendors = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user?type=vendor&status=active`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			setVendors(result.data);
+
+
+		} catch (error) {
+			console.error('Error fetching categories:', error);
+		}
+	};
+
+	useEffect(() => {
+		fetchVendors();
+	}, []);
 
 
     const columns = useMemo(
 		() => [
 			{
-				accessorKey: 'name',
-				header: 'User',
+				accessorKey: 'user_name',
+				header: 'Vendor',
 			},
 			{
-				accessorKey: 'name',
+				accessorKey: 'phone',
 				header: 'Phone',
 			},
 			{
-				accessorKey: 'name',
-				header: 'Message',
+				accessorKey: 'email',
+				header: 'Email',
 			},
-			{
+            {
 				accessorKey: 'created_at',
-				header: 'Created On',
+				header: 'Created on',
 			},
 		],
 		[]
@@ -61,7 +89,7 @@ const Vendors = () => {
 												</Link>
 											</div>
                                         </div>
-                                        <ReactTable columns={columns} data={''} />
+                                        <ReactTable columns={columns} data={vendors} />
                                         {/* /main-content-wrap */}
                                     </div>
                                     {/* /main-content-wrap */}
