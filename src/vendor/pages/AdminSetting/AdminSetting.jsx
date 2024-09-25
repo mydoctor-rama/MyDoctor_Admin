@@ -32,7 +32,8 @@ function AdminSetting() {
         ...tabStyle,
     };
 
-    let uid = localStorage.getItem('adminUserId')
+    let vendor = JSON.parse(localStorage.getItem('vendor'))
+    let uid = vendor.uid
 
     const fetchAdmin = async (uid) => {
 		try {

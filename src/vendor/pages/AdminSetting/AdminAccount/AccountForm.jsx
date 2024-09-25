@@ -157,11 +157,11 @@ function AccountForm({user}) {
 							</div>
 						</div>
 					</fieldset>
-					<fieldset className="name pass_input_div">
+					{/* <fieldset className="name pass_input_div">
 						<div className="body-title input_label">Password :</div>
 						<input className="flex-grow input_field pasInput" type={showPassword ? "text" : "password"} placeholder="Enter password" value={password} onChange={onPasswordChange} />
 						{showPassword ? <FaEyeSlash onClick={() => { setShowPassword(!showPassword) }} /> : <FaEye onClick={() => { setShowPassword(!showPassword) }} />}
-					</fieldset>
+					</fieldset> */}
 					<div className="bot from_btn_wrap">
 						<button type="submit" className="tf-button w208 h10 from_btn">Submit</button>
 					</div>

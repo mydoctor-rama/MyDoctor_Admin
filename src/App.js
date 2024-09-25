@@ -13,7 +13,7 @@ const UpdateStore = lazy(() => import('./admin/Pages/UpdateStore/UpdateStore'));
 const Login = lazy(() => import('./frontend/pages/login/Login'));
 const Signup = lazy(() => import('./frontend/pages/Signup/Signup'));
 const Home = lazy(() => import('./frontend/pages/Home/Home'));
-const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));	
+const FrontendNavbar = lazy(() => import('./frontend/components/Navbar/Navbar'));
 const FrontendFooter = lazy(() => import('./frontend/components/Footer/Footer'));
 const HomeAllCategory = lazy(() => import('./frontend/pages/Home/HomeAllCategory/HomeAllCategory'))
 const SubcategoryCardList = lazy(() => import('./frontend/pages/SubcategoryCardList/SubcategoryCardList'))
@@ -84,7 +84,8 @@ const VendorAddProduct = lazy(() => import('./vendor/pages/StoreProducts/AddProd
 const VendorSetting = lazy(() => import('./vendor/pages/AdminSetting/AdminSetting'))
 const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Notifications'))
 const VendorCustomerCare = lazy(() => import('./vendor/pages/CustomerCare/CustomerCare'))
-
+const OtpVerificationVendor = lazy(() => import('./vendor/pages/Otp_verification/OtpVerificationVendor'))
+const UpdateVendorStore = lazy(() => import('./vendor/pages/UpdateStore/UpdateAdminStore'))
 
 
 function App() {
@@ -101,8 +102,8 @@ function App() {
 
 	let currentUser = localStorage.getItem('userAuthToken');
 	let currentAdmin = localStorage.getItem('adminAuthToken');
-	// let currentVendor = localStorage.getItem('vendorAuthToken');
-	let currentVendor = true;
+	let currentVendor = localStorage.getItem('vendorAuthToken');
+	// let currentVendor = true;
 
 	// Frontend layout start
 	const ProtectedRouteFrontend = ({ children }) => {
@@ -552,6 +553,11 @@ function App() {
 					path: '/vendor/setting',
 					element: <VendorSetting />,
 				},
+				{
+					path: '/vendor/store/update/:uid',
+					element: <UpdateVendorStore />,
+				},
+
 			],
 		},
 		{
@@ -562,16 +568,24 @@ function App() {
 				</Suspense>
 			),
 		},
+		{
+			path: '/vendor/verify-otp/:uid',
+			element: (
+				<Suspense fallback={<Loading />}>
+					<OtpVerificationVendor />
+				</Suspense>
+			),
+		},
 
 	]);
 
 	return (
-    <>
-      <AdminSidebarContextProvider>
-          <RouterProvider router={router} />
-      </AdminSidebarContextProvider>
-    </>
-  );
+		<>
+			<AdminSidebarContextProvider>
+				<RouterProvider router={router} />
+			</AdminSidebarContextProvider>
+		</>
+	);
 }
 
 export default App;

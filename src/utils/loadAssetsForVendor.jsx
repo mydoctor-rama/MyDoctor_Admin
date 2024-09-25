@@ -22,7 +22,7 @@ const loadAssetsForVendor = (isVendor) => {
         `${baseUrl}adminAssets/css/bootstrap.css`,
         `${baseUrl}adminAssets/css/bootstrap-select.min.css`,
         `${baseUrl}adminAssets/css/style.css`,
-        `${baseUrl}adminAssets/css/login.css`,
+        // `${baseUrl}adminAssets/css/login.css`,
         // `${baseUrl}adminAssets/css/adminAddProductsForSocial.css`,
         `${baseUrl}adminAssets/font/fonts.css`,
         `${baseUrl}adminAssets/icon/style.css`,

@@ -13,17 +13,17 @@ function Header() {
 	const [logo, setLogo] = useState('')
 	const [userImage, setUserImage] = useState('')
 	const handleLogout = () => {
-		localStorage.removeItem('adminUserId')
-		localStorage.removeItem('adminAuthToken')
-		window.location.href = '/admin';
+		localStorage.removeItem('vendorUserId')
+		localStorage.removeItem('vendorAuthToken')
+		window.location.href = '/vendor';
 	}
 
-	let uid = localStorage.getItem('adminUserId')
+	let uid = localStorage.getItem('vendorUserId')
 	const fetchAdmin = async (uid) => {
 		try {
 
 			// Send the request
-			const response = await fetch(`${config.backEndBaseUrl}api/user/${uid}`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}`, {
 				method: 'GET',
 				headers: {
 					'Content-Type': 'application/json',

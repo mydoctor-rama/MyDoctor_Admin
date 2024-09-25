@@ -6,100 +6,96 @@ import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
 import './AdminLogin.css'
 import { config } from '../../../config'
+import image from '../../components/Assets/Images/image.png';
+import { useNavigate } from 'react-router-dom';
+
 
 const VendorLogin = () => {
-	const { frontEndBaseUrl } = config;
-
-	const [showPassword, setShowPassword] = useState(false);
+	const [loading, setLoading] = useState(false);
 	const [userData, setUserData] = useState({
-		"email": "",
-		"password": ""
-	})
+		"phoneNumber": "",
+	});
+	const navigate = useNavigate();
 	const onChange = (event) => {
 		setUserData({ ...userData, [event.target.name]: event.target.value });
 	};
+
 	const handleSubmit = async (e) => {
-		e.preventDefault()
+		e.preventDefault();
+		if (!/^\d{10}$/.test(userData.phoneNumber)) {
+			toast.error("Phone number must be 10 digits");
+			return false;
+		}
+		setLoading(true);
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/log-in`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/sign-in`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
 				},
 				body: JSON.stringify({
-					"email": userData.email,
-					"password": userData.password,
-					"type": 'admin'
+					"phoneNumber": userData.phoneNumber,
+					"type": 'vendor'
 				})
-			})
-			const json = await response.json()
-			
-
-
-			// let json = { success: false }
-			// if (userData.email == 'admin@gmail.com' && userData.password == '123456') {
-			// 	json = { success: true, userId: '1', authToken: 'qwerty' }
-			// }
+			});
+			const json = await response.json();
 			if (json.status) {
-				localStorage.setItem('adminAuthToken', json.data.token);
-				localStorage.setItem('adminUserId', json.data.user.uid);
-				//console.log('Login successful:', config); // Debug log
-				//navigate('/')
-				window.location.href = '/admin';
+				if(json.data.type == "newUser"){
+					toast.error('Wrong Phone Number', {
+						position: 'top-center',
+					});
+				}else{
+					localStorage.setItem('tempNumber', userData.phoneNumber)
+					navigate(`/vendor/verify-otp/${json.data.user.uid}`)
+				}
 			} else {
 				console.log('Login failed:', json.message); // Debug log
-				toast.error('Wrong Email or Password', {
+				toast.error('Wrong Phone Number', {
 					position: 'top-center',
 				});
 			}
 		} catch (err) {
-			console.log(err)
+			console.log(err);
+			toast.error('An error occurred. Please try again.', {
+				position: 'top-center',
+			});
+		} finally {
+			setLoading(false); // Set loading to false when the request completes
 		}
-
-
 	}
-	
 
 	return (
 		<>
 			<ToastContainer />
 			<div className="login-main">
+				<div className="login-left">
+					<img src={image} alt="img" />
+				</div>
 				<div className="login-right">
 					<div className="login-right-container">
-						<div className="login-logo">
-							<img src={`${frontEndBaseUrl}adminAssets/images/logo.png`} alt="logo" />
-						</div>
+						{/* <div className="login-logo">
+                            <img src={brand_logo} alt="logo" />
+                        </div> */}
 						<div className="login-center">
-							<h2>Welcome back Admin!</h2>
-							<p>Please enter your details</p>
+							<h2>Login</h2>
+							<p>Please Enter Your Phone Number</p>
 							<form onSubmit={handleSubmit}>
-								<input type="text" placeholder="Email" required name="email" value={userData.email} onChange={onChange} />
-								<div className="pass-input-div">
-									<input type={showPassword ? "text" : "password"} placeholder="Password" required name="password" value={userData.password} onChange={onChange} />
-									{showPassword ? <FaEyeSlash onClick={() => { setShowPassword(!showPassword) }} /> : <FaEye onClick={() => { setShowPassword(!showPassword) }} />}
-
-								</div>
-
-								<div className="login-center-options">
-									<div className="remember-div">
-										<input type="checkbox" id="remember-checkbox" />
-										<label htmlFor="remember-checkbox">
-											Remember Me
-										</label>
-									</div>
-									<Link href="/" className="forgot-pass-link">
-										Forgot password?
-									</Link>
-								</div>
+								<input
+									type="text"
+									placeholder="Phone Number"
+									required
+									name="phoneNumber"
+									value={userData.phoneNumber}
+									onChange={onChange}
+								/>
+								{/* Password input can be added here if needed */}
 								<div className="login-center-buttons">
-									<button type="submit">Log In</button>
+									<button type="submit" disabled={loading}>
+										{loading ? "Signing In..." : "Sign In"}
+									</button>
 								</div>
 							</form>
 						</div>
-
-						<p className="login-bottom-p">
-							Don't have an account? <Link className="login-bottom-btn" to="/signup">Signup</Link>
-						</p>
 					</div>
 				</div>
 			</div>
