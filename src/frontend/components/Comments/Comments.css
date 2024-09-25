@@ -25,10 +25,10 @@
   margin-bottom: 20px;
 }
 
-.text {
+.title-text {
   font-size: 16px;
   font-weight: 600;
-  margin-top: -10px;
+  margin-top: 20px;
   margin-bottom: 10px;
 }
 
@@ -98,7 +98,6 @@
     text-align: center;
 }
 
-
 .comments-list {
   border-top: 1px solid #eee;
   padding-top: 10px;
@@ -127,9 +126,13 @@
 }
 
 .cross_con {
+  background-color: #fff;
+  border-radius: 10px;
   text-align: end;
   margin-bottom: 20px;
   color: red;
   font-size: 20px;
   font-weight: 700;
+  position: fixed;
+  margin-top: -25px !important;
 }

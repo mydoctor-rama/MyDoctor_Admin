@@ -15,6 +15,7 @@ import MobileHeader from '../../components/MobileHeader/MobileHeader';
 import Comments from '../../components/Comments/Comments.jsx';
 import SearchBar from "../../components/SearchBar/SearchBar";
 
+
 const ProductService = () => {
     let { id } = useParams();
     let [products, setProducts] = useState(null);
@@ -194,10 +195,11 @@ const ProductService = () => {
                     <FaArrowLeft onClick={goBack} className='icons' />
                     <div className="title">
                         <h3>Product/Service ({products ? products.length : 0})</h3>
+                        <p> <FaEye /> 10 views </p>
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />
-                        <CiShare2 className='icons' />
+                        <span><CiShare2 className='icons' /> <span className='share-count' style={{fontSize:'12px', color:'#fff', marginBottom:'4px'}}>0</span></span>
                     </div>
                 </div>
 

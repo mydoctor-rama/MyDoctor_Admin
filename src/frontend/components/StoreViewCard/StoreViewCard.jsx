@@ -70,18 +70,18 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
         return `${hours}:${minutes} ${ampm}`;
     };
 
-    const getClosingTime = (storeTime) => {
-        const currentTime = new Date();
-        const currentDay = currentTime.toLocaleString('en-US', { weekday: 'long' });
+    // const getClosingTime = (storeTime) => {
+    //     const currentTime = new Date();
+    //     const currentDay = currentTime.toLocaleString('en-US', { weekday: 'long' });
         
-        const todayHours = storeTime.find(item => item.day === currentDay);
+    //     const todayHours = storeTime.find(item => item.day === currentDay);
 
-        if (todayHours) {
-            return formatTimeToAMPM(todayHours.to_time); // Return the closing time in AM/PM format
-        }
+    //     if (todayHours) {
+    //         return formatTimeToAMPM(todayHours.to_time); // Return the closing time in AM/PM format
+    //     }
 
-        return null; // Store is closed or no hours found for today
-    };
+    //     return null; // Store is closed or no hours found for today
+    // };
 
     return (
         <div className="card-1" onClick={handleCardClick}>
@@ -109,15 +109,20 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                         {store.address.area}, {store.address.near_by}, {store.address.city}
                     </p>
                     <div className="store-rating">
-                        <span className="rating-score">
-                            {averageRating} <FaStar />
-                        </span>
-                        <span className="rating-comments">{comments.length} Comments</span>
+                        <div style={{ display: "flex", alignItems: "start", justifyContent: "center"}}>
+                            <span className="rating-score">
+                                {averageRating} <FaStar />
+                            </span>
+                            <span className="rating-comments-store">{comments.length} Comments</span>
+                        </div>
                         {storeTime && storeTime.length > 0 ? (
                             <>
                                 <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? 'green' : 'red' }}>
-                                    {isOpenNow(storeTime) ? `Till ${getClosingTime(storeTime)}` : 'Closed'}
+                                    {isOpenNow(storeTime) ? `Open` : 'Closed'}
                                 </span>
+                                {/* <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? 'green' : 'red' }}>
+                                    {isOpenNow(storeTime) ? `Till ${getClosingTime(storeTime)}` : 'Closed'}
+                                </span> */}
                             </>
                         ) : null}
                     </div>

@@ -108,8 +108,8 @@
   margin-right: 5px;
 }
 
-.rating-comments {
-  font-size: 0.8em;
+.rating-comments-store {
+  font-size: 0.7em !important;
   color: #828282;
   font-weight: 550;
 }

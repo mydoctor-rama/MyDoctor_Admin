@@ -96,7 +96,7 @@ function Footer() {
 								<a href={getSocialLink('twitter')}><img src={twitter_png} alt="twitter_icon" /></a>
 							</div>
 							<div>
-								<p>{new Date().getFullYear()} &copy; Copyright {seoDetails?.copywrite}</p>
+								<p>Copyright &copy; {seoDetails?.copywrite} {new Date().getFullYear()}  </p>
 							</div>
 						</div>
 					</div>
