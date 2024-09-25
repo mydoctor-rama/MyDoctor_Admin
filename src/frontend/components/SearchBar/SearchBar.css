@@ -32,7 +32,7 @@
 
 .sticky {
     position: fixed;
-    top: 60px;
+    top: 55px;
     left: 0;
     right: 0;
     z-index: 1000; /* Ensures it's on top of other elements */
@@ -45,6 +45,13 @@
 
 /* Desktop styles */
 @media (min-width: 768px) {
+    .sticky {
+        top: 20px !important;
+    }
+    
+    .sticky + .contentWithStickySearchBar {
+        margin-top: 0px !important; /* Adjust this value based on the height of your search bar */
+    }
     .search-bar {
         width: 60%;
         height: 55px;

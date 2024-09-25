@@ -3,8 +3,10 @@ import './MobileHeader.css';
 import arrow_back from '../Assets/Images/arrow_back.png';
 import share from '../Assets/Images/share.png';
 import { useNavigate } from 'react-router-dom';
+import { FaEye } from 'react-icons/fa6';
 
-const MobileHeader = ({ title }) => {
+
+const MobileHeader = ({ title, shareCount, views }) => {
     const navigate = useNavigate();
 
     const handleBackClick = () => {
@@ -34,10 +36,14 @@ const MobileHeader = ({ title }) => {
                 <button onClick={handleBackClick} className="back-button">
                     <img src={arrow_back} alt="back_arrow" />
                 </button>
-                <h3 className='header-left-title'>{title ? title : "Category"}</h3>
+                <span>
+                    <h3 className='header-left-title'>{title ? title : "Category"}</h3>
+                    <span content='views' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '8px' }}> <FaEye /> {views} views </span>
+                </span>
             </div>
             <div className="header-right">
                 <img src={share} alt="Share" onClick={handleShareClick} style={{ cursor: 'pointer' }} />
+                <span style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '5px' }}>{shareCount}</span>
             </div>
         </div>
     );

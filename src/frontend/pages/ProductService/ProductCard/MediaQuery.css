@@ -138,6 +138,9 @@
   .cart-change span {
     height: 21px;
   }
+  .product-details {
+    margin-left: 15px;
+  }
 }
 @media (max-width: 320px) {
   .cart-options button {

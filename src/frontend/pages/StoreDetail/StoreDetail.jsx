@@ -27,19 +27,8 @@ import { AiOutlineHeart } from "react-icons/ai";
 import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
 import { AiOutlineClockCircle } from "react-icons/ai";
-import {
-	AiFillFacebook,
-	AiFillPhone,
-	AiOutlineMail,
-	AiOutlineWhatsApp,
-	AiFillYoutube,
-	AiFillPushpin,
-	AiFillInstagram,
-	AiOutlineWifi,
-	AiFillDollarCircle,
-	AiFillTwitterCircle
-} from "react-icons/ai";
-
+import { AiFillFacebook, AiFillPhone, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
+import { CiImageOn } from "react-icons/ci";
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -80,6 +69,9 @@ const StoreDetail = () => {
 	const [message, setMessage] = useState('');
 
 	const [storeList, setStoreList] = useState([]);
+
+	const [currentIndex, setCurrentIndex] = useState(0);
+	const [currentBIndex, setCurrentBIndex] = useState(0);
 
 
 	let user = JSON.parse(localStorage.getItem('user'));
@@ -209,11 +201,11 @@ const StoreDetail = () => {
 			}
 
 			const result = await response.json();
-			console.log('Success:', result);
+			// console.log('Success:', result);
 			if (result.status) {
-				// toast.success('Enquiry Submitted', {
-				//     position: 'top-center',
-				// });
+				toast.success('Enquiry Submitted', {
+				    position: 'top-center',
+				});
 			}
 			handleClose()
 			setName('');
@@ -391,8 +383,14 @@ const StoreDetail = () => {
 		}
 
 		// Check if the store is open now
-		return isOpenNow(from_time, to_time) ? 'Open' : 'Closed';
+		if (isOpenNow(from_time, to_time)) {
+			// Return Open along with the closing time (to_time)
+			return `Open, till ${convertTo12HourFormat(to_time)}`;
+		}
+
+		return 'Closed';
 	};
+
 	// end
 
 	const toggleImage = () => {
@@ -477,6 +475,7 @@ const StoreDetail = () => {
 		slidesToScroll: 1,
 		autoplay: true,
 		autoplaySpeed: 2000,
+		afterChange: (current) => setCurrentBIndex(current),
 	};
 	const settings2 = {
 		dots: true,
@@ -485,6 +484,7 @@ const StoreDetail = () => {
 		slidesToShow: 1,
 		slidesToScroll: 1,
 		arrows: true,
+		afterChange: (current) => setCurrentIndex(current),
 	};
 
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -560,7 +560,17 @@ const StoreDetail = () => {
 					setFollowingCount(prevfollowingCount => prevfollowingCount - 1)
 				} else {
 					setFollowingCount(prevfollowingCount => prevfollowingCount + 1)
-
+				}
+				if (isFollowed) {
+					toast.success('Followed Successfully.', {
+						position: 'top-center',
+						duration: 5000,
+					});
+				} else {
+					toast.success('Unfollowed Successfully.', {
+						position: 'top-center',
+						duration: 5000,
+					});
 				}
 			} else {
 				toast.error('Failed to save store. Please try again.', {
@@ -667,7 +677,7 @@ const StoreDetail = () => {
 								}
 
 							</Slider>
-							<span className='bannerCount'>{banners.length}</span>
+							<span className='bannerCount galleryCount'>{currentBIndex + 1}/{banners.length} <span><CiImageOn /></span></span>
 						</div>
 					)
 				}
@@ -678,7 +688,7 @@ const StoreDetail = () => {
 					<div className="desk-screen-size">
 						<div className="head">
 							<div className="head-detail">
-								<div className="bg-style"></div>
+								{/* <div className="bg-style"></div> */}
 								<div className='profile-logo'>
 									<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
 								</div>
@@ -883,7 +893,6 @@ const StoreDetail = () => {
 								{
 									products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
 								}
-
 							</div>
 							<div className="products" ref={listRefProducts}>
 								{
@@ -891,10 +900,8 @@ const StoreDetail = () => {
 										products.map((item, index) => (
 											<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
 												<span className='product_name'>{item.name}</span>
-												<img
-													src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage}
-													alt="" />
-												<p>₹ {item.price} ({item.discount}% OFF)</p>
+												<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
+												<p>₹ {item.price} {item.discount ? `(${item.discount}% OFF)` : ''}</p>
 											</Link>
 										)) :
 										null
@@ -911,14 +918,15 @@ const StoreDetail = () => {
 						{/* Products/Services end */}
 
 						{/* Gallery section start */}
-
 						<div className="gallery blurry-eff-sm-cards">
-							{
-								gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
-							}
-							{
-								gallery && gallery.length > 0 ? <Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link> : ''
-							}
+							<div className='title'>
+								{
+									gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
+								}
+								{
+									gallery && gallery.length > 0 ? <Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link> : ''
+								}
+							</div>
 							<div className="gallery-box" ref={listRefGallery}>
 								<div className="gallery-images">
 									{
@@ -940,8 +948,7 @@ const StoreDetail = () => {
 							}
 						</div>
 						<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
-
-							<div className="slider">
+							<div className="slider gallery-slider">
 								<Slider {...settings2}>
 									{
 										gallery && gallery.length > 0 ?
@@ -953,9 +960,10 @@ const StoreDetail = () => {
 											null
 									}
 								</Slider>
-							</div>
-							<div onClick={() => toggleImage()} className="header-image">
-								X
+								<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
+								<div onClick={() => toggleImage()} className="header-image ">
+									X
+								</div>
 							</div>
 						</div>
 						{/* Gallery section end */}
@@ -965,7 +973,7 @@ const StoreDetail = () => {
 							{time && time.length > 0 ? (
 								<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
 									<AiOutlineClockCircle /> Timing:
-									<span style={{ marginLeft: '5px', color: checkStoreStatus(time) === 'Open' ? 'green' : checkStoreStatus(time) === '24 Hours' ? 'blue' : 'red' }}>
+									<span style={{ marginLeft: '5px', color: checkStoreStatus(time).includes('Open') ? 'green' : checkStoreStatus(time) === '24 Hours' ? 'blue' : 'red' }}>
 										{checkStoreStatus(time)}
 									</span>
 									{isDropdownOpen ? '▲' : '▼'}

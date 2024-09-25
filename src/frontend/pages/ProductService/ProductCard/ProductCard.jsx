@@ -4,14 +4,17 @@ import './MediaQuery.css';
 import { MdOutlinePeopleOutline } from 'react-icons/md'
 import { IoIosCall } from 'react-icons/io'
 import { FaWhatsapp } from 'react-icons/fa6'
+import { FaHeart } from "react-icons/fa";
+import { IoMdShare } from "react-icons/io";
 import { config } from '../../../../config';
 import { Modal, Button } from 'react-bootstrap';
 import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { leadsAdd } from '../../../../utils/apiCall';
+import { LiaRupeeSignSolid } from "react-icons/lia";
 import { useNavigate } from 'react-router-dom';
-import { toast,ToastContainer } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
 
 const ProductCard = ({ product, store }) => {
@@ -162,7 +165,7 @@ const ProductCard = ({ product, store }) => {
 	};
 
 
-	const handleSubmit = async (event) => {
+	const handleQuerySubmit = async (event) => {
 		event.preventDefault();
 
 
@@ -190,9 +193,9 @@ const ProductCard = ({ product, store }) => {
 			const result = await response.json();
 			// console.log('Success:', result);
 			if (result.status) {
-				// toast.success('Enquiry Submitted', {
-				//     position: 'top-center',
-				// });
+				toast.success('Enquiry Submitted', {
+				    position: 'top-center',
+				});
 			}
 			handleClose()
 			setName('');
@@ -302,9 +305,18 @@ const ProductCard = ({ product, store }) => {
 		setIsModalOpen(false); // Close the modal after selection
 	};
 
+	const normalizeAction = (cartAction) => {
+		if (cartAction.toLowerCase().includes("order")) {
+			return "Order Now";
+		} else if (cartAction.toLowerCase().includes("book")) {
+			return "Book Now";
+		}
+		return "";
+	}
+
 	return (
 		<div className='product-card'>
-			<ToastContainer/>
+			<ToastContainer />
 			<div className="upper-box">
 				<div className="image-box">
 					<Slider {...settings}>
@@ -317,22 +329,29 @@ const ProductCard = ({ product, store }) => {
 							))
 						}
 					</Slider>
-					<span>{imageQuantities} images</span>
+					<span className='images-count'>{imageQuantities} images</span>
+					<span className='pt-icon'><IoMdShare /></span>
+					<span className='pt-icon2'><FaHeart /></span>
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>
-					<p className='offer-price'>₹ {product.selling_price} <span>(- {product.discount}% oFF)</span> </p>
+					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} <span>(- {product.discount}% oFF)</span> </p>
 					<p className='original-price'>MRP <span>{product.price} </span> </p>
 
 					<div className="cart-options">
 						<button onClick={handleCardClick}>
 							{getButtonText(product.cart_action)}
 						</button>
-						<div className="cart-change">
-							<button className='cart-quantity' onClick={decrementQuantity}>-</button>
-							<span>{quantity}</span>
-							<button className='cart-quantity' onClick={incrementQuantity}>+</button>
-						</div>
+
+						{
+							normalizeAction(product.cart_action) === "Order Now" || normalizeAction(product.cart_action) === "Book Now" ? '': (
+								<div className="cart-change">
+									<button className='cart-quantity' onClick={decrementQuantity}>-</button>
+									<span>{quantity}</span>
+									<button className='cart-quantity' onClick={incrementQuantity}>+</button>
+								</div>
+							) 
+						}
 					</div>
 					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
 				</div>
@@ -340,11 +359,11 @@ const ProductCard = ({ product, store }) => {
 			<div className="lower-box">
 				<div className="lower-box-inner">
 					<div className="rows-action">
-						<button onClick={() => handleCallNow('phone')}> <IoIosCall /> Call Now</button>
+						<button onClick={() => handleCallNow('phone')}> <IoIosCall className='call-svg'/> Call Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
 					</div>
 					<div className="rows-action">
-						<button onClick={() => handleChatNow('whatsapp')}> <FaWhatsapp /> Chat Now</button>
+						<button onClick={() => handleChatNow('whatsapp')}> <FaWhatsapp className='chat-svg'/> Chat Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
 					</div>
 					<div className="rows-action">
@@ -418,7 +437,7 @@ const ProductCard = ({ product, store }) => {
 							placeholder='Enter your Message'
 							onChange={(e) => setMessage(e.target.value)}
 						></textarea>
-						<Button variant="danger" onClick={handleSubmit} className='submit-button-custom'>
+						<Button variant="danger" onClick={handleQuerySubmit} className='submit-button-custom'>
 							Send Enquiry
 						</Button>
 					</form>

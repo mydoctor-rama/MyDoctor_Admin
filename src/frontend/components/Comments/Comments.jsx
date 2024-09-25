@@ -80,7 +80,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
                 <div className='cross_con' onClick={onClose}>
                     <AiOutlineClose />
                 </div>
-                <div className="text">Your Feedback Matters.</div>
+                <div className="title-text">Your Feedback Matters.</div>
                 <div className="c_stars">
                     {[...Array(5)].map((star, index) => {
                         const ratingValue = index + 1;

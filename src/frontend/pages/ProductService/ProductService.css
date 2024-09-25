@@ -16,6 +16,7 @@
   font-size: 1.5em;
   color: #fff;
 }
+
 .product-service .header-left {
   display: flex;
   align-items: center;
@@ -114,6 +115,7 @@
   outline: none;
   padding: 2px 15px;
   border-radius: 50px;
+  font-size: 14px;
 }
 .product-service .product-types-btn .btn-on {
   background: red;
