@@ -25,7 +25,7 @@ const loadAssetsForVendor = (isVendor) => {
         // `${baseUrl}adminAssets/css/login.css`,
         // `${baseUrl}adminAssets/css/adminAddProductsForSocial.css`,
         `${baseUrl}adminAssets/font/fonts.css`,
-        `${baseUrl}adminAssets/icon/style.css`,
+        // `${baseUrl}adminAssets/icon/style.css`,
         `${baseUrl}adminAssets/images/logo_trans.png`,
     ];
 

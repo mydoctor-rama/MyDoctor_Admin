@@ -102,6 +102,7 @@ function StoreList() {
 			if (result.categoryData) {
 				setCategoryName(result.categoryData.name)
 			}
+			
 			// console.log(storeList)
 			setStoresList(storeList);
 			setStoresCount(storeList.length);
@@ -444,21 +445,21 @@ function StoreList() {
 				Cell: ({ cell }) => {
 					const validTillRaw = cell.row.original.valid_till;
 					// console.log(validTillRaw);
-			
+
 					// Check for null or invalid dates
 					if (!validTillRaw || validTillRaw === '0000-00-00 00:00:00') {
 						return 'Not set';
 					}
-			
+
 					const validTillDate = new Date(validTillRaw);
 					const currentDate = new Date();
-			
+
 					// Calculate the difference in milliseconds
 					const differenceInTime = validTillDate.getTime() - currentDate.getTime();
-			
+
 					// Calculate the difference in days
 					const remainingDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
-			
+
 					return (
 						<>
 							<span style={{ color: remainingDays > 0 ? '' : 'red' }}>
@@ -473,7 +474,7 @@ function StoreList() {
 						</>
 					);
 				}
-			},			
+			},
 			{
 				accessorKey: 'amount_paid',
 				header: 'Amount Paid',

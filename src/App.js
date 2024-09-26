@@ -86,7 +86,12 @@ const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Noti
 const VendorCustomerCare = lazy(() => import('./vendor/pages/CustomerCare/CustomerCare'))
 const OtpVerificationVendor = lazy(() => import('./vendor/pages/Otp_verification/OtpVerificationVendor'))
 const UpdateVendorStore = lazy(() => import('./vendor/pages/UpdateStore/UpdateAdminStore'))
-
+const StoreImagesVendor = lazy(() => import('./vendor/pages/StoreImages/StoreImagesVendor'))
+const AddCoverImageVendor = lazy(() => import('./vendor/pages/StoreImages/CoverImages/AddCoverImage/AddCoverImageVendor'))
+const AddStoreBannerImageVendor = lazy(() => import('./vendor/pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImageVendor'))
+const AddStoreGallaryImageVendor = lazy(() => import('./vendor/pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImageVendor'))
+const AddLogoVendor = lazy(() => import('./vendor/pages/StoreImages/LogoImage/AddLogo/AddLogoVendor'))
+const UpdateStoreImageVendor = lazy(() => import('./vendor/pages/StoreImages/UpdateStoreImage/UpdateStoreImageVendor'))
 
 function App() {
 	useEffect(() => {
@@ -556,6 +561,30 @@ function App() {
 				{
 					path: '/vendor/store/update/:uid',
 					element: <UpdateVendorStore />,
+				},
+				{
+					path: '/vendor/store/images/:uid',
+					element: <StoreImagesVendor />,
+				},
+				{
+					path: '/vendor/store/cover/add/:uid',
+					element: <AddCoverImageVendor />
+				},
+				{
+					path: '/vendor/store/logo/add/:uid',
+					element: <AddLogoVendor />
+				},
+				{
+					path: '/vendor/store/banner/add/:uid',
+					element: <AddStoreBannerImageVendor />
+				},
+				{
+					path: '/vendor/store/gallary/add/:uid',
+					element: <AddStoreGallaryImageVendor />
+				},
+				{
+					path: '/vendor/store/image/update/:uid',
+					element: <UpdateStoreImageVendor />
 				},
 
 			],

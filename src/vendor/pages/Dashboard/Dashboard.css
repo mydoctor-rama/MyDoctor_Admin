@@ -47,6 +47,7 @@
   width: 95%;
   margin: 0 auto;
 }
+
 .noti-box .noti-cont-inner {
   display: flex;
   align-items: center;
@@ -56,6 +57,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .noti-box .noti-cont-inner .title,
 .noti-box .noti-cont-inner .message {
   width: 200px;
@@ -80,6 +82,7 @@
   font-weight: 500;
   color: #000;
 }
+
 .message {
   font-size: 12px;
   margin-top: -5px;
@@ -130,6 +133,7 @@
   font-weight: 800;
   line-height: 20px;
 }
+
 .business-name img {
   height: 20px;
   width: 20px;
@@ -203,12 +207,12 @@
   border-radius: 50%;
 }
 
-input:checked + .slider {
+input:checked+.slider {
   width: 40px;
   background-color: #11c800;
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
   transform: translateX(20px);
 }
 
@@ -218,11 +222,13 @@ input:checked + .slider:before {
   align-items: center;
   margin-bottom: 5px;
 }
+
 .business-online-status a {
   color: #ff2222;
   text-decoration: underline !important;
   cursor: pointer;
 }
+
 /* Business Dates */
 .business-dates {
   display: flex;
@@ -251,12 +257,14 @@ input:checked + .slider:before {
   position: relative;
   margin-bottom: 5px;
 }
+
 .end-dots {
   height: 7px;
   width: 7px;
   border-radius: 50%;
   background-color: #000;
 }
+
 .line-wrap {
   position: absolute;
   top: 50%;
@@ -264,6 +272,7 @@ input:checked + .slider:before {
   transform: translateY(-50%);
   width: 100%;
 }
+
 .line {
   height: 1.3px;
   background-color: #000;
@@ -359,6 +368,7 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
 }
+
 .DatePicker-wrap {
   display: flex;
   font-size: 11px;
@@ -371,6 +381,7 @@ input:checked + .slider:before {
   flex-wrap: wrap;
   margin-top: 5px;
 }
+
 .date-pick {
   margin: 0 auto;
 }
@@ -418,10 +429,11 @@ input:checked + .slider:before {
   font-size: 11px;
   padding: 1px;
 }
+
 .comments {
   display: flex;
   align-items: center;
-  justify-content: start;
+  justify-content: space-between;
   margin-left: -8px;
 }
 
@@ -430,12 +442,14 @@ input:checked + .slider:before {
   margin-top: 30px;
   margin-bottom: 70px;
 }
+
 .additional-analytics .date-pick {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 10px;
 }
+
 .additional-analytics .data-additional {
   font-size: 12px;
   font-weight: 700;
@@ -445,10 +459,12 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: left;
 }
+
 .additional-analytics .data-additional:hover .data-additional-icon {
   transform: scale(1.04);
   box-shadow: 0 5px 8px #3a3a3a6a;
 }
+
 .additional-analytics .data-additional .data-additional-icon {
   height: 20px;
   width: 20px;
@@ -471,9 +487,11 @@ input:checked + .slider:before {
     margin-bottom: 5px;
     gap: 10px;
   }
+
   .noti-box .noti-cont {
     margin-top: 15px;
   }
+
   .button-section {
     gap: 20px;
   }
@@ -489,6 +507,7 @@ input:checked + .slider:before {
     margin-top: 20px;
     margin-bottom: 20px;
   }
+
   .analytics-data {
     justify-content: space-between;
   }
@@ -497,20 +516,24 @@ input:checked + .slider:before {
     font-size: 16px;
     width: 150px;
   }
+
   .DatePicker-wrap {
     font-size: 13px;
     gap: 8px;
     padding: 10px;
   }
+
   .analytics-header .date-pick,
   .additional-analytics .date-pick {
     justify-content: left;
     margin-top: 15px;
   }
+
   .analytics-section span {
     font-size: 17px;
     margin-top: 16px !important;
   }
+
   .box.green {
     text-align: center;
   }
@@ -529,4 +552,52 @@ input:checked + .slider:before {
   button {
     width: 22%;
   }
+}
+
+/* Preloader.css */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 1);
+  /* Semi-transparent background */
+  z-index: 999;
+  /* Ensure it sits above other content */
+}
+
+.spinner {
+  border: 8px solid #f3f3f3;
+  /* Light grey */
+  border-top: 8px solid #ff2222;
+  /* Blue */
+  border-radius: 50%;
+  width: 60px;
+  /* Size of the spinner */
+  height: 60px;
+  /* Size of the spinner */
+  animation: spin 1s linear infinite;
+  /* Animation effect */
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+p {
+  margin-top: 10px;
+  /* Space between spinner and text */
+  font-size: 16px;
+  /* Font size for loading text */
 }

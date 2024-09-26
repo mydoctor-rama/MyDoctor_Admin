@@ -59,7 +59,7 @@ function Header() {
 			<div className="header-dashboard" style={{ width: isSidebar ? 'calc(100% - 280px)' : '100%' }}>
 				<div className="wrap">
 					<div className="header-left">
-						<Link to="/admin/home" style={{ display: isSidebar ? 'none' : 'block' }}>
+						<Link to="/vendor" style={{ display: isSidebar ? 'none' : 'block' }}>
 							<img className="" id="logo_header_mobile" alt="logo_header" src={`${logo}`} />
 						</Link>
 						<div className="button-show-hide" style={{ display: isSidebar ? 'none' : 'block' }} onClick={toggle}>

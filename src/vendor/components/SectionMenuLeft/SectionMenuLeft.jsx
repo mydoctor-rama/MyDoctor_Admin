@@ -8,6 +8,7 @@ function SectionMenuLeft() {
     const { frontEndBaseUrl } = config;
     const { toggle, isSidebar } = useContext(AdminSidebarContext);
     const sidebarRef = useRef(null);
+    const [storeId, setStoreId] = useState('')
 
     // let [isActiveCat, setIsActiveCat] = useState(false);
     // let [isActiveSubCat, setIsActiveSubCat] = useState(false);
@@ -40,6 +41,38 @@ function SectionMenuLeft() {
         };
     };
 
+    let vendor = JSON.parse(localStorage.getItem('vendor'))
+    let vendor_id = vendor.uid
+    const fetchVendorStore = async (vendor_id) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/vendor/store/${vendor_id}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                let store_id = result.store_id
+                setStoreId(store_id)
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    }
+
+    useEffect(() => {
+        fetchVendorStore(vendor_id)
+    }, [vendor_id])
+
     return (
         <>
 
@@ -69,13 +102,13 @@ function SectionMenuLeft() {
                         <div className="center-heading">All page</div>
                         <ul className="menu-list">
                             <li className="menu-item">
-                                <Link to="/vendor/store/product/add/:uid" className="">
+                                <Link to={`/vendor/store/product/add/${storeId}`} className="">
                                     <div className="icon"><i className="icon-layers"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Add Product</div>
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to="/vendor/store/products/:uid" className="">
+                                <Link to={`/vendor/store/products/${storeId}`} className="">
                                     <div className="icon"><i className="icon-list"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Product List</div>
                                 </Link>

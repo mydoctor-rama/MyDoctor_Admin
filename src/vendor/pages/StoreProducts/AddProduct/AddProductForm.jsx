@@ -131,7 +131,7 @@ function AddProductForm() {
                 });
                 // Uncomment these lines if you want to reset the form or navigate after success
                 resetForm();
-                navigate(`/admin/store/products/${uid}`);
+                navigate(`/vendor/store/products/${uid}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);

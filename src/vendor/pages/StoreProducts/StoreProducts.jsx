@@ -271,7 +271,7 @@ function StoreProducts() {
                 Cell: ({ cell }) => {
                     return (
 
-                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/product/images/${cell.row.original.uid}`}>
+                        <Link className='actionBtn btn btn-lg btn-success' to={`/vendor/product/images/${cell.row.original.uid}`}>
                             View ({cell.row.original.banner_count})
                         </Link>
                     );
@@ -286,7 +286,7 @@ function StoreProducts() {
                 header: 'Store Name',
                 Cell: ({ row, cell }) => {
                     return (
-                        <Link style={{color:'blue' ,cursor: 'pointer'}} to={`/admin/store/list`}>
+                        <Link style={{color:'blue' ,cursor: 'pointer'}} to={`/vendor/store/list`}>
                             {storeName} 
                         </Link>
                     )
@@ -332,7 +332,7 @@ function StoreProducts() {
                                 onClick={() => handleDelete(cell.row.original.uid)}>
                                 <FaRegTrashAlt />
                             </div>
-                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/product/update/${cell.row.original.uid}`}>
+                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/vendor/product/update/${cell.row.original.uid}`}>
                                 <FaEdit />
                             </Link>
                         </>

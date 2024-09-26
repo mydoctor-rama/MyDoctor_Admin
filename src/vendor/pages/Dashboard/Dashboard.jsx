@@ -21,16 +21,58 @@ import { FaBoxesPacking } from "react-icons/fa6";
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { config } from '../../../config';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
-
+import Loading from '../../../Loading/Loading'
+ 
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
-
     const [isBusinessOnline, setIsBusinessOnline] = useState(true);
 
     const [startDatePick, setStartDatePick] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const [storeId, setStoreId] = useState('')
+    const [store, setStore] = useState(null)
+
+
+    const [storeName, setStoreName] = useState('');
+    const [storeCreatedAt, setStoreCreatedAt] = useState('');
+    const [ownerName, setOwnerName] = useState('');
+    const [storeState, setStoreState] = useState('');
+    const [storeCity, setStoreCity] = useState('');
+    const [storeArea, setStoreArea] = useState('');
+    const [storeNearBy, setStoreNearBy] = useState('');
+    const [storePin, setStorePin] = useState('');
+    const [storeShortDesc, setStoreShortDesc] = useState('');
+    const [storeLongDesc, setStoreLongDesc] = useState('');
+    const [isLoading, setIsLoading] = useState(false)
+    const [isVerified, SetIsVerified] = useState(0)
+    const [validityDate, setValidityDate] = useState('')
+    const [amountPaid, setAmountPaid] = useState(0)
+    const [storeTiming, setStoreTiming] = useState([
+        { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Tuesday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Wednesday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Thursday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
+        { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
+    ]);
+    const updateDefaultArray = (defaultArray, dataArray) => {
+        return defaultArray.map(item => {
+            const matchedData = dataArray.find(data => data.day === item.day);
+
+            if (matchedData) {
+                return {
+                    ...item,
+                    fromTime: matchedData.from_time,
+                    toTime: matchedData.to_time,
+                    isEnabled: matchedData.status === 1,
+                };
+            }
+
+            return item;
+        });
+    };
 
 
     const toggleBusinessStatus = () => {
@@ -41,7 +83,6 @@ function Dashboard() {
     let vendor_id = vendor.uid
 
     const fetchVendorStore = async (vendor_id) => {
-
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/vendor/store/${vendor_id}`, {
                 method: 'GET',
@@ -64,13 +105,77 @@ function Dashboard() {
         } catch (error) {
             console.error('Error fetching categories:', error);
             // Handle error state or display error message
-        } 
+        }
     }
 
-    useEffect(()=>{
-        fetchVendorStore(vendor_id)
-    },[vendor_id])
+    const fetchStore = async (uid) => {
+        setIsLoading(true)
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
 
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                let store = result.data
+                setStoreName(store.name)
+                setOwnerName(store.owner_name)
+                setStoreShortDesc(store.short_desc)
+                setStoreLongDesc(store.long_desc)
+                SetIsVerified(store.is_verified)
+                setAmountPaid(store.amount_paid)
+                setStoreCreatedAt(store.created_at)
+                const originalDate = store.valid_till;
+
+                let formattedDate;
+                if (originalDate === null) {
+                    formattedDate = '0000-00-00'; // Preserve the original value
+                } else {
+                    const dateObject = new Date(originalDate);
+                    const day = String(dateObject.getDate()).padStart(2, '0');
+                    const month = String(dateObject.getMonth() + 1).padStart(2, '0');
+                    const year = dateObject.getFullYear();
+                    formattedDate = `${year}-${month}-${day}`;
+                }
+                setValidityDate(formattedDate);
+
+                if (store.address) {
+                    setStoreState(store.address.state)
+                    setStoreCity(store.address.city)
+                    setStoreArea(store.address.area)
+                    setStoreNearBy(store.address.near_by)
+                    setStorePin(store.address.pincode)
+                }
+                if (store.time) {
+                    setStoreTiming(updateDefaultArray(storeTiming, store.time))
+                }
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        } finally {
+            setIsLoading(false)
+        }
+    };
+
+
+
+    useEffect(() => {
+        fetchVendorStore(vendor_id)
+    }, [vendor_id])
+
+    useEffect(() => {
+        fetchStore(storeId)
+    }, [storeId])
 
 
     // date filter section start
@@ -102,7 +207,27 @@ function Dashboard() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [users, setUsers] = useState([]);
 
+    function calculateDaysLeft(date) {
+        // Get today's date
+        const today = new Date();
+    
+        // Set the target date (December 31, 2024)
+        const targetDate = new Date(date);
+    
+        // Calculate the difference in milliseconds
+        const differenceInTime = targetDate - today;
+    
+        // Calculate the difference in days
+        const differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
+    
+        return differenceInDays
+    }
 
+    if (isLoading) {
+        return (
+            <Loading />
+        )
+    }
 
     return (
         <>
@@ -154,8 +279,11 @@ function Dashboard() {
 
                                             {/* Business Header */}
                                             <header className="business-header">
-                                                <div className="business-name">Quantum Brize Store <img src={verified} alt="verified" /></div>
-                                                <div className="business-location"><img src={location} alt="location" />Area, Nearby, District, Pincode</div>
+                                                <div className="business-name">
+                                                    {storeName}
+                                                    {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
+                                                </div>
+                                                <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
                                             </header>
 
                                             {/* Online Business Status */}
@@ -165,15 +293,17 @@ function Dashboard() {
                                                     <input type="checkbox" checked={isBusinessOnline} onChange={toggleBusinessStatus} />
                                                     <span className="slider"></span>
                                                 </label>
-                                                <span> <Link to={'#'}>view now</Link> </span>
+                                                <span> <Link to={`/store/${storeId}`}>view now</Link> </span>
                                             </div>
 
                                             {/* Business Dates */}
                                             <div className="business-dates">
-                                                <div>Live on: 6/9/2023</div>
+                                                <div>Live on: {storeCreatedAt}</div>
                                                 <div>
-                                                    <div>Renewal on: 6/9/2024</div>
-                                                    <div className='days'>365 days left</div>
+                                                    <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div>
+                                                    <div className='days'>
+                                                        {validityDate == '0000-00-00' ? '' :  calculateDaysLeft(validityDate) + 'days left'} 
+                                                    </div>
                                                 </div>
                                             </div>
 
@@ -204,7 +334,7 @@ function Dashboard() {
                                                         </div>
                                                         <span>Contact Details</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=ph`}>
+                                                    <Link className="button-icon" to={`/vendor/store/images/${storeId}`}>
                                                         <div className='icons'>
                                                             <div className="disable-icons"></div>
                                                             <img src={camera} alt="search_file" />
@@ -218,7 +348,7 @@ function Dashboard() {
                                                         </div>
                                                         <span>Add Offers</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=prs`}>
+                                                    <Link className="button-icon" to={`/vendor/store/products/${storeId}`}>
                                                         <div className='icons'>
                                                             <div className="disable-icons"></div>
                                                             <img src={order} alt="search_file" />
@@ -286,9 +416,8 @@ function Dashboard() {
                                                     <div className="box red">
                                                         <div className='comments'>
                                                             <span className='box green'> 4.9★ </span>
-                                                            Comments
+                                                            Comments 5
                                                         </div>
-                                                        <div>5</div>
                                                     </div>
                                                 </div>
 
