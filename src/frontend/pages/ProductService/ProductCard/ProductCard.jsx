@@ -305,14 +305,14 @@ const ProductCard = ({ product, store }) => {
 		setIsModalOpen(false); // Close the modal after selection
 	};
 
-	const normalizeAction = (cartAction) => {
-		if (cartAction.toLowerCase().includes("order")) {
-			return "Order Now";
-		} else if (cartAction.toLowerCase().includes("book")) {
-			return "Book Now";
-		}
-		return "";
-	}
+	// const normalizeAction = (cartAction) => {
+	// 	if (cartAction.toLowerCase().includes("order")) {
+	// 		return "Order Now";
+	// 	} else if (cartAction.toLowerCase().includes("book")) {
+	// 		return "Book Now";
+	// 	}
+	// 	return "";
+	// }
 
 	return (
 		<div className='product-card'>
@@ -330,27 +330,26 @@ const ProductCard = ({ product, store }) => {
 						}
 					</Slider>
 					<span className='images-count'>{imageQuantities} images</span>
-					<span className='pt-icon'><IoMdShare /></span>
-					<span className='pt-icon2'><FaHeart /></span>
+					{/* <span className='pt-icon'><IoMdShare /></span>
+					<span className='pt-icon2'><FaHeart /></span> */}
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>
 					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} <span>(- {product.discount}% oFF)</span> </p>
-					<p className='original-price'>MRP <span>{product.price} </span> </p>
+					<p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p>
 
 					<div className="cart-options">
 						<button onClick={handleCardClick}>
 							{getButtonText(product.cart_action)}
 						</button>
-
 						{
-							normalizeAction(product.cart_action) === "Order Now" || normalizeAction(product.cart_action) === "Book Now" ? '': (
+							// normalizeAction(product.cart_action) === "Order Now" || normalizeAction(product.cart_action) === "Book Now" ? '': (
 								<div className="cart-change">
 									<button className='cart-quantity' onClick={decrementQuantity}>-</button>
 									<span>{quantity}</span>
 									<button className='cart-quantity' onClick={incrementQuantity}>+</button>
 								</div>
-							) 
+							// ) 
 						}
 					</div>
 					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
@@ -370,10 +369,10 @@ const ProductCard = ({ product, store }) => {
 						<button onClick={handleShow}>Send Enquiry</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_enquiries}</p>
 					</div>
-					<div className="rows-action">
+					{/* <div className="rows-action">
 						<button>Similar ▼</button>
 						<p> 0 products</p>
-					</div>
+					</div> */}
 				</div>
 
 				{/* Inline Modal for selecting contact */}

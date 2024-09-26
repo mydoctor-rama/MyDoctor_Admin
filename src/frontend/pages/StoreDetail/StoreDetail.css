@@ -34,10 +34,20 @@
 	bottom: 5px !important;
 }
 
-.slick-dots li button::before {
-	color: #000 !important;
+/* .slick-dots li button::before {
+	color: #fafafa !important;
 	opacity: 0.9 !important;
-}
+} */
+.slick-dots li button::before {
+	color: #bababa !important; 
+	font-size: 10px !important; 
+  }
+  
+  .slick-dots li.slick-active button::before {
+	color: #3b3b3b !important; 
+	opacity: 1 !important;  
+  }
+  
 
 .arrow {
 	font-size: 1.5em;
@@ -79,6 +89,7 @@
 	justify-content: space-between;
 	width: 100%;
 	padding: 10px;
+	margin-top: 8px;
 }
 
 .head-detail {
@@ -366,6 +377,20 @@
 	position: relative;
 	margin: 0px 12px 10px 12px;
 }
+.icon-box-social .counting{
+	position: absolute;
+	top: -2px;
+	right: 1px;
+	height: 20px;
+	width: 20px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	background-color: rgb(255, 52, 52);
+	color: #fff;
+}
 
 .icon-box-social img:hover {
 	box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.4);
@@ -535,6 +560,7 @@
 	font-size: 0.8em;
 	color: red;
 	font-weight: 700;
+	padding-left: 0px;
 }
 
 .opening-hours {
@@ -636,7 +662,7 @@
 	position: absolute;
 	bottom: 38px;
 	border-radius: 30px;
-	left: 20px;
+	/* left: 20px; */
 	padding: 2px 10px 2px 10px;
 	color: white;
 	background: rgba(0, 0, 0, 0.4);
@@ -727,18 +753,31 @@ textarea.input-area-custom {
 	margin: 15% auto;
 	padding: 20px;
 	border: 1px solid #888;
-	width: 80%;
+	width: 90%;
 	max-width: 500px;
 	z-index: 1000 !important;
 }
 .modal-content ul li{
 	list-style: none !important;
 }
+.modal-content .modal-content-social{
+	padding-left: 0px !important;
+
+}
 .modal-content ul li .icons{
 	margin: 0px 10px 0px 0px;
     font-size: 22px;
     color: blue;
 }
+.modal-content .social-link-wrapper{
+	width: 100%;
+}
+.modal-content .social-link{
+	font-size: 10px;
+	width: 100% !important;
+	color: #000;
+}
+
 .close {
 	color: #aaa;
 	float: right;

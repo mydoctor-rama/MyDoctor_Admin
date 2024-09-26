@@ -50,7 +50,7 @@
   color: white;
   border-radius: 50px;
 }
-.image-box .pt-icon , .pt-icon2{
+/* .image-box .pt-icon , .pt-icon2{
   position: absolute;
   font-size: 16px;
   top: 10px;
@@ -58,7 +58,7 @@
 }
 .image-box .pt-icon2{
   top: 35px;
-}
+} */
 .product-details {
   padding: 0px;
 }
