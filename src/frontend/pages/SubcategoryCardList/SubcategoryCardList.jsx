@@ -18,7 +18,7 @@ const SubcategoryCardList = () => {
     const [filteredSubCategories, setFilteredSubCategories] = useState([]);
     const [searchSubCategory, setSearchSubCategory] = useState("");
     const { id } = useParams();
-    const [bannerData, setBannerData] = useState({}) 
+    const [bannerData, setBannerData] = useState({})
 
     const fetchCategories = async (uid) => {
         try {
@@ -68,7 +68,7 @@ const SubcategoryCardList = () => {
         fetchCategoryById(id);
     }, [id]);
 
-    
+
     // filter search category name from category list
     useEffect(() => {
         const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchSubCategory.toLowerCase()));
@@ -78,30 +78,33 @@ const SubcategoryCardList = () => {
 
     return (
         <>
-            <MobileHeader title="Category Detail" />
+            <MobileHeader title={`Category Detail (${allCategoryList.length})`} shareCount={`${0}`} views={`${0}`} />
             <div className='category-detail'>
                 {loadingBanner ? (
                     <div className='spinner-container'>
                         <Spinner animation="border" />
                     </div>
                 ) : (
-                    <Carousel infiniteLoop={true} showThumbs={false} showArrows={false} showStatus={false}>
-                        {categoryBanner.length > 0 && bannerData.banner_status == 1 ? (
-                            categoryBanner.map((banner, index) => (
-                                <div
-                                    className='Home-banner'
-                                    key={index}
-                                    onClick={() => banner.url ? window.open(banner.url) : null}
-                                >
-                                    <img
-                                        src={banner.banner_path ? config.backEndBaseUrl + banner.banner_path : config.backEndBaseUrl + config.placeHolderImage}
-                                        alt={banner.banner_path || "Banner Image"}
-                                        className='img'
-                                    />
-                                </div>
-                            ))
-                        ) : ''}
-                    </Carousel>
+                    <div className='car-con-card-type'>
+                        <Carousel infiniteLoop={true} showThumbs={false} showArrows={false} showStatus={false}>
+                            {categoryBanner.length > 0 && bannerData.banner_status == 1 ? (
+                                categoryBanner.map((banner, index) => (
+                                    <div
+                                        className='Home-banner'
+                                        key={index}
+                                        onClick={() => banner.url ? window.open(banner.url) : null}
+                                    >
+                                        <img
+                                            src={banner.banner_path ? config.backEndBaseUrl + banner.banner_path : config.backEndBaseUrl + config.placeHolderImage}
+                                            alt={banner.banner_path || "Banner Image"}
+                                            className='img'
+                                        />
+                                    </div>
+                                ))
+                            ) : ''}
+                        </Carousel>
+                    </div>
+
                 )}
                 <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
 

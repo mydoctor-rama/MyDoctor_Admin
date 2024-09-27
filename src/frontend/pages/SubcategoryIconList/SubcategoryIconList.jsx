@@ -81,7 +81,7 @@ const SubcategoryIconList = () => {
 
     return (
         <>
-            <MobileHeader title={`SubCategory (${0})`} shareCount={`${0}`} views={`${0}`} />
+            <MobileHeader title={`SubCategory (${allCategoryList.length})`} shareCount={`${0}`} views={`${1}`} />
 
             {loadingBanner ? (
                 <div className='spinner-container'>

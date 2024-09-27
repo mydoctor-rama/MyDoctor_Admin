@@ -177,7 +177,7 @@
 
 /* =====Mobile Navbar css with responsive===== */
 .mobile_navbar .nav__item .nav__link.active{
-  background-color: #ffdd00;
+  background-color: #ff3131;
 }
 
 @media screen and (max-width: 768px) {

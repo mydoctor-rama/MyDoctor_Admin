@@ -87,7 +87,7 @@ const StoresView = () => {
 
     return (
         <>
-            <MobileHeader title={"Store List"} />
+            <MobileHeader title={`Store List (${filteredStore.length})`} shareCount={`${0}`} views={`${0}`} />
             {loadingStores ? (
                 <div className='loading-container'>
                     <Spinner animation="border" />

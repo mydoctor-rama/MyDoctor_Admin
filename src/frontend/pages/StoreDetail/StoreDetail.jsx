@@ -12,6 +12,7 @@ import { IoShareSocialSharp } from "react-icons/io5";
 import { MdOutlinePeopleOutline, MdVerifiedUser } from 'react-icons/md';
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
 import { FaClockRotateLeft, FaAngleRight } from "react-icons/fa6";
+import { LiaRupeeSignSolid } from "react-icons/lia";
 import { LuCalendarClock } from "react-icons/lu";
 import location from "../../components/Assets/Images/location.png";
 import { useParams } from 'react-router-dom';
@@ -562,12 +563,12 @@ const StoreDetail = () => {
 					setFollowingCount(prevfollowingCount => prevfollowingCount + 1)
 				}
 				if (isFollowed) {
-					toast.success('Followed Successfully.', {
+					toast.success('Unfollowed Successfully.', {
 						position: 'top-center',
 						duration: 5000,
 					});
 				} else {
-					toast.success('Unfollowed Successfully.', {
+					toast.success('Followed Successfully.', {
 						position: 'top-center',
 						duration: 5000,
 					});
@@ -656,7 +657,7 @@ const StoreDetail = () => {
 			<div className='store-detail'>
 				{
 					banners && banners.length <= 0 && (
-						<div className="top-header"><MobileHeader title={"Store Details"} /></div>
+						<div className="top-header"><MobileHeader title={`Store Details`} shareCount={`${1}`}/></div>
 					)
 				}
 
@@ -758,8 +759,6 @@ const StoreDetail = () => {
 										<span className="rating-score">{avgComment} <FaStar /> </span>
 										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>{comments ? comments.length : 0} Comments ▼</span>
 									</div>
-
-
 								</div>
 								<div className="enquiries">
 									<div>
@@ -808,12 +807,13 @@ const StoreDetail = () => {
 
 							<div className="icons-action">
 								{Object.keys(groupedItems).map((type, index) => {
-									console.log(type)
+									// console.log(type)
 									const imgSrc = iconMapping[type] || ''; // Use the icon mapping
 									return (
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
 											<p>{type}</p>
+											<div className="counting">0</div>
 										</div>
 									);
 								})}
@@ -822,8 +822,8 @@ const StoreDetail = () => {
 							{/* Modal for showing multiple items */}
 							{modalOpen && (
 								<div className="modal" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-									<div className="modal-content">
-										<ul>
+									<div className="modal-content ">
+										<ul className='modal-content-social'>
 											{groupedItems[selectedType].map((item, index) => {
 
 												let link = item.value;
@@ -839,8 +839,8 @@ const StoreDetail = () => {
 														break;
 													case 'whatsapp':
 														icon = <AiOutlineWhatsApp className='icons' />
-														const message = `Hello ${store.owner_name},I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*.Looking forward to your response. Best regards.`;
-														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`;
+														const message = `Hi, ${store.owner_name}, ${store.name}, seen on AdilabadApp. Link- *${config.frontEndBaseUrl}store/${store.uid}*.please reply...**Message from Adilabad**}`;
+														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`; 
 														break;
 													case 'facebook':
 														icon = <AiFillFacebook className='icons' />
@@ -869,9 +869,9 @@ const StoreDetail = () => {
 												}
 
 												return (
-													<li key={index} style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
+													<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 														{icon}
-														<a href={link} target="_blank" rel="noopener noreferrer">
+														<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
 															{item.value}
 														</a>
 													</li>
@@ -888,7 +888,7 @@ const StoreDetail = () => {
 						<div className="product-list blurry-eff-sm-cards">
 							<div className='title'>
 								{
-									products && products.length > 0 ? <p>Products/Services ({products ? products.length : 0})</p> : ''
+									products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
 								}
 								{
 									products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
@@ -901,7 +901,7 @@ const StoreDetail = () => {
 											<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
 												<span className='product_name'>{item.name}</span>
 												<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-												<p>₹ {item.price} {item.discount ? `(${item.discount}% OFF)` : ''}</p>
+												<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount ? `(${item.discount}% OFF)` : ''}</p>
 											</Link>
 										)) :
 										null
