@@ -108,8 +108,7 @@ const SubcategoryIconList = () => {
                     </Carousel>
                 </div>
             )}
-            <div className='search'>
-
+            <div className='search' style={{marginTop: categoryBanner.length > 0 ? '7px': '65px'}}>
                 <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
             </div>
             <div className='category'>

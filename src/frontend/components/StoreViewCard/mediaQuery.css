@@ -90,6 +90,15 @@
 }
 
 /*small mobile */
+/* @media (max-width: 430px) {
+  .store-infos {
+    width: 192px;
+}
+.store-name, .store-location, .store-location , .view-details-btn {
+  width: 160px  !important;
+  background-color: red;
+}
+} */
 @media (min-width: 320px) {
   .store-infos {
     padding-right: 5px;

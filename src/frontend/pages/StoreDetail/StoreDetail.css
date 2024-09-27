@@ -31,7 +31,7 @@
 
 .slick-dots {
 	position: absolute;
-	bottom: 5px !important;
+	bottom: 25px !important;
 }
 
 /* .slick-dots li button::before {
@@ -39,12 +39,12 @@
 	opacity: 0.9 !important;
 } */
 .slick-dots li button::before {
-	color: #bababa !important; 
+	color: #cfcfcf !important; 
 	font-size: 10px !important; 
   }
   
   .slick-dots li.slick-active button::before {
-	color: #3b3b3b !important; 
+	color: #5b5b5b !important; 
 	opacity: 1 !important;  
   }
   
@@ -446,6 +446,7 @@
 	align-items: start;
 	flex-direction: row;
 	white-space: nowrap;
+	padding-right: 30px;
 }
 
 .image-show img {
@@ -500,7 +501,7 @@
 	align-items: center;
 	justify-content: center;
 	gap: 5px;
-	bottom: 15px;
+	bottom: 40px;
 }
 
 .product-list {
@@ -548,6 +549,17 @@
 	flex-direction: column;
 	align-items: center;
 }
+
+.product-item {
+    text-align: center;
+    border: 1px solid #dedede;
+    padding: 4px;
+    border-radius: 8px;
+    margin-right: 5px;
+    margin-left: 5px;
+    margin-top: 20px;
+    width: auto
+  }
 
 .product-item img {
 	height: 100px;
@@ -753,7 +765,7 @@ textarea.input-area-custom {
 	margin: 15% auto;
 	padding: 20px;
 	border: 1px solid #888;
-	width: 90%;
+	width: 97%;
 	max-width: 500px;
 	z-index: 1000 !important;
 }
@@ -773,7 +785,7 @@ textarea.input-area-custom {
 	width: 100%;
 }
 .modal-content .social-link{
-	font-size: 10px;
+	font-size: 9px;
 	width: 100% !important;
 	color: #000;
 }
@@ -840,7 +852,7 @@ textarea.input-area-custom {
 		margin-bottom: 20px;
 	}
 
-	.sub-category {
+	.sub-category-inner {
 		display: none;
 	}
 }
@@ -860,13 +872,29 @@ textarea.input-area-custom {
 	margin-top: 50px;
 }
 
-.sub-category {
-	display: flex;
+.sub-category-inner {
+	/* old css  */
+	/* display: flex;
 	flex-direction: column;
 	align-items: center;
 	margin-bottom: 20px;
-	padding-bottom: 100px;
+	padding-bottom: 100px; */
+	
+	/* =Horizontal scroll css */
+	display: inline-flex;
+    align-items: start;
+    flex-direction: row;
+    white-space: nowrap;
+    padding-right: 30px;
 }
+.sub-category-wrapper{
+	overflow-x: scroll;
+    width: 100%;
+}
+
+/* .sub-category-card {
+	width: 360px;
+} */
 
 
 .loading-container,

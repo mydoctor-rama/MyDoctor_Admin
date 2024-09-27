@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HomeMobHeader.css';
-import brand_logo from '../../../components/Assets/Images/brand_logo.png';
+// import brand_logo from '../../../components/Assets/Images/brand_logo.png';
 import share_icon from '../../../components/Assets/Images/share_icon.png';
 import call_icon from '../../../components/Assets/Images/call_icon.png';
 import { config } from '../../../../config';
-import Spinner from 'react-bootstrap/Spinner'; // import Spinner for loading
+// import Spinner from 'react-bootstrap/Spinner'; // import Spinner for loading
 
 function HomeMobHeader() {
 
@@ -23,7 +23,7 @@ function HomeMobHeader() {
         } else {
             // Fallback for browsers that don't support the Web Share API
             copyToClipboard(window.location.href);
-            alert('Link copied to clipboard!');
+            // alert('Link copied to clipboard!');
         }
     };
 
