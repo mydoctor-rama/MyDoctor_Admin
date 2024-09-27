@@ -80,6 +80,10 @@ const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
 const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
 const VendorDashboard = lazy(() => import('./vendor/pages/Dashboard/Dashboard'));
 const VendorProductsList = lazy(() => import('./vendor/pages/StoreProducts/StoreProducts'))
+const UpdateProductVendor = lazy(() => import('./vendor/pages/StoreProducts/UpdateProduct/UpdateProductVendor'))
+const ProductImagesVendor = lazy(()=>import('./vendor/pages/StoreProducts/ProductImages/ProductImagesVendor'))
+const AddProductImageVendor = lazy(()=>import('./vendor/pages/StoreProducts/AddProductImage/AddProductImageVendor'))
+const UpdateProductImageVendor = lazy(()=>import('./vendor/pages/StoreProducts/UpdateProductImage/UpdateProductImageVendor'))
 const VendorAddProduct = lazy(() => import('./vendor/pages/StoreProducts/AddProduct/AddProduct'))
 const VendorSetting = lazy(() => import('./vendor/pages/AdminSetting/AdminSetting'))
 const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Notifications'))
@@ -92,6 +96,12 @@ const AddStoreBannerImageVendor = lazy(() => import('./vendor/pages/StoreImages/
 const AddStoreGallaryImageVendor = lazy(() => import('./vendor/pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImageVendor'))
 const AddLogoVendor = lazy(() => import('./vendor/pages/StoreImages/LogoImage/AddLogo/AddLogoVendor'))
 const UpdateStoreImageVendor = lazy(() => import('./vendor/pages/StoreImages/UpdateStoreImage/UpdateStoreImageVendor'))
+const OrdersVendor = lazy(()=> import('./vendor/pages/Orders/OrdersVendor'))
+const QueriesVendors = lazy(()=> import('./vendor/pages/Queries/QueriesVendor'))
+const StoreCommentsVendor = lazy(()=> import('./vendor/pages/StoreComments/StoreCommentsVendor'))
+
+
+
 
 function App() {
 	useEffect(() => {
@@ -586,6 +596,34 @@ function App() {
 					path: '/vendor/store/image/update/:uid',
 					element: <UpdateStoreImageVendor />
 				},
+				{
+					path: '/vendor/orders/:uid',
+					element: <OrdersVendor />
+				},
+				{
+					path: '/vendor/enquiries/:uid',
+					element: <QueriesVendors />
+				},
+				{
+					path: '/vendor/comments/:uid',
+					element: <StoreCommentsVendor />
+				},
+				{
+					path: '/vendor/product/images/:uid',
+					element: <ProductImagesVendor />
+				},
+				{
+					path: '/vendor/product/update/:uid',
+					element: <UpdateProductVendor />
+				},
+				{
+					path: '/vendor/store/product/image/add/:uid',
+					element: <AddProductImageVendor />
+				},
+				{
+					path : '/vendor/product/image/update/:uid',
+					element: <UpdateProductImageVendor />
+				}
 
 			],
 		},

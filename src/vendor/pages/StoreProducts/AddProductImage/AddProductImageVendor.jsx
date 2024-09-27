@@ -11,7 +11,7 @@ import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft
 import { useContext } from 'react';
 import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
 
-function AddProductImage() {
+function AddProductImageVendor() {
 
     const [images, setImages] = useState([]);
     const [imageDetails, setImageDetails] = useState([]);
@@ -87,7 +87,7 @@ function AddProductImage() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
-                    navigate(`/admin/product/images/${uid}`);
+                    navigate(`/vendor/product/images/${uid}`);
                     resetForm();
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
@@ -232,4 +232,4 @@ function AddProductImage() {
     )
 }
 
-export default AddProductImage
+export default AddProductImageVendor

@@ -190,7 +190,7 @@ function UpdateProductForm() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
-                navigate(`/admin/store/products/${storeId}`);
+                navigate(`/vendor/store/products/${storeId}`);
             }
         } catch (error) {
             console.error('Error adding data:', error);

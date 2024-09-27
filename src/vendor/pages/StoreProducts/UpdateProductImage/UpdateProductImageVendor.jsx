@@ -5,7 +5,7 @@ import { useContext } from 'react';
 import UpdateProductImageForm from './UpdateProductImageForm';
 
 
-function UpdateProductImage() {
+function UpdateProductImageVendor() {
     const { isSidebar } = useContext(AdminSidebarContext);
 
     return (
@@ -18,12 +18,8 @@ function UpdateProductImage() {
                     <div id="page" class="">
                         {/*layout-wrap */}
                         <div class="layout-wrap">
-
-
                             <SectionMenuLeft />
-
                             <div class="section-content-right">
-
                                 {/*main-content */}
                                 <div class="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/*main-content-wrap */}
@@ -43,12 +39,9 @@ function UpdateProductImage() {
                     {/*/#page */}
                 </div>
                 {/*/#wrapper */}
-
-
             </div>
-
         </>
     )
 }
 
-export default UpdateProductImage
+export default UpdateProductImageVendor

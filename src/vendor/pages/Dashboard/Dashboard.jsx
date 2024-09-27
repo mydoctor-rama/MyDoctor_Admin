@@ -60,7 +60,15 @@ function Dashboard() {
     const [storeDelCharge, setStoreDelCharge] = useState('')
     const [storeGstTitle, setStoreGstTitle] = useState('')
     const [storeGstCharge, setStoreGstCharge] = useState('')
-
+    const [orderCount, setOrderCount] = useState(0)
+    const [queriesCount, setQueriesCount] = useState(0)
+    const [commentsCount, setCommentsCount] = useState(0)
+    const [rating, setRating] = useState(0)
+    const [totalViews, setTotalViews] = useState(0)
+    const [followers, setFollowers] = useState(0)
+    const [calls, setCalls] = useState(0)
+    const [chats, setChats] = useState(0)
+    const [products, setProducts] = useState(0)
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -86,6 +94,73 @@ function Dashboard() {
 
             return item;
         });
+    };
+
+    const fetchOrders = async (storeId) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/order/list?s=${storeId}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            setOrderCount(result.data.length);
+        } catch (error) {
+            console.error('Fetching orders failed', error);
+        }
+    };
+
+	const fetchQueries = async (storeId) => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/queries?s=${storeId}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			setQueriesCount(result.data.length);
+		} catch (error) {
+			console.error('Fetching orders failed', error);
+		}
+	};
+
+    const getStoresComments = async (storeId) => {
+
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/comments/${storeId}?status=all`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            let comments = result.data
+        
+            setCommentsCount(comments.length);
+            setRating(calculateAverageRating(comments))
+        } catch (error) {
+            console.error('Fetching banners failed', error);
+        }
+    };
+
+    const calculateAverageRating = (comments) => {
+        if (comments.length === 0) return 0; // Avoid division by zero
+        const totalRating = comments.reduce((sum, comment) => sum + comment.rating, 0);
+        const averageRating = totalRating / comments.length;
+        return averageRating.toFixed(1);
     };
 
 
@@ -158,9 +233,14 @@ function Dashboard() {
                 setStoreDelCharge(store.delivery_charge)
                 setStoreGstTitle(store.gst_title)
                 setStoreGstCharge(store.gst_charge)
+                setTotalViews(store.total_views)
+                setFollowers(store.following_count)
+                setCalls(store.total_calls)
+                setChats(store.total_chats)
+                setProducts(store.products ? store.products.length : 0)
 
+            
                 const originalDate = store.valid_till;
-
                 let formattedDate;
                 if (originalDate === null) {
                     formattedDate = '0000-00-00'; // Preserve the original value
@@ -195,13 +275,22 @@ function Dashboard() {
 
 
 
+
+
     useEffect(() => {
         fetchVendorStore(vendor_id)
     }, [vendor_id])
 
     useEffect(() => {
-        fetchStore(storeId)
+        if (storeId != '') {
+            fetchOrders(storeId)
+            fetchStore(storeId)
+            fetchQueries(storeId)
+            getStoresComments(storeId)
+        }
     }, [storeId])
+
+
 
 
     // date filter section start
@@ -437,14 +526,14 @@ function Dashboard() {
                                                 </div>
 
                                                 <div className="analytics-data">
-                                                    <div className="box red">My Orders <div style={{ marginTop: '3px' }}>5</div></div>
-                                                    <div className="box red">Enquiry <div style={{ marginTop: '3px', }}>5</div></div>
-                                                    <div className="box red">
+                                                    <Link to={`/vendor/orders/${storeId}`} className="box red">My Orders <div style={{ marginTop: '3px' }}>{orderCount}</div></Link>
+                                                    <Link to={`/vendor/enquiries/${storeId}`} className="box red">Enquiry <div style={{ marginTop: '3px', }}>{queriesCount}</div></Link>
+                                                    <Link to={`/vendor/comments/${storeId}`} className="box red">
                                                         <div className='comments'>
-                                                            <span className='box green'> 4.9★ </span>
-                                                            Comments 5
+                                                            <span className='box green'> {rating} ★ </span>
+                                                            Comments {commentsCount}
                                                         </div>
-                                                    </div>
+                                                    </Link>
                                                 </div>
 
                                                 {/* Additional Data */}
@@ -465,11 +554,11 @@ function Dashboard() {
                                                             }
                                                         </div>
                                                     </div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaRegEye /></div>Total Views: 750</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><SlUserFollowing /></div>Followers: 750</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><IoCallOutline /></div>Call Received: 10</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp Count: 10</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services Count: 90</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><FaRegEye /></div>Total Views: {totalViews}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><SlUserFollowing /></div>Followers: {followers}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><IoCallOutline /></div>Call Received: {calls}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp Count: {chats}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services Count: {products}</div>
                                                 </div>
                                             </div>
                                         </div>

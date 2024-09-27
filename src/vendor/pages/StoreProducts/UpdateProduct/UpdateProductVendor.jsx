@@ -9,7 +9,7 @@ import AddKeyword from './AddKeyword';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 
-function UpdateProduct() {
+function UpdateProductVendor() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const { uid } = useParams();
 
@@ -49,4 +49,4 @@ function UpdateProduct() {
     )
 
 }
-export default UpdateProduct
+export default UpdateProductVendor

@@ -4,7 +4,7 @@ import './ToggleButton.css'
 import './EditableCell.css'
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { config } from '../../../../config';
+import { config } from '../../../../config.js';
 import { Link } from 'react-router-dom';
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
@@ -16,10 +16,10 @@ import CustomSelect from '../../../components/CustomSelect/CustomSelect.jsx';
 import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import { useParams } from 'react-router-dom';
 import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft.jsx';
-import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
+import { AdminSidebarContext } from '../../../../context/adminSidebarContext.js';
 import { useContext } from 'react';
 
-function ProductImages() {
+function ProductImagesVendor() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [productCount, setProductCount] = useState(0);
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
@@ -358,7 +358,7 @@ function ProductImages() {
                                 onClick={() => handleDelete(cell.row.original.uid)}>
                                 <FaRegTrashAlt />
                             </div>
-                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/product/image/update/${cell.row.original.uid}`}>
+                            <Link className='actionBtn btn btn-lg btn-dark text-light' to={`/vendor/product/image/update/${cell.row.original.uid}`}>
                                 <FaEdit />
                             </Link>
                         </>
@@ -399,7 +399,7 @@ function ProductImages() {
                                                     <span style={{ marginRight: 40 }}><Link to={`/admin/store/products/${productStoreUid}`} style={{color: 'blue', cursor: 'pointer'}}>{productName}</Link> Images Count : <b>{productCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
-                                                    <Link to={`/admin/store/product/image/add/${uid}`}>
+                                                    <Link to={`/vendor/store/product/image/add/${uid}`}>
                                                         <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                                             Add Product Image
                                                         </button>
@@ -465,4 +465,4 @@ function ProductImages() {
     )
 }
 
-export default ProductImages
+export default ProductImagesVendor
