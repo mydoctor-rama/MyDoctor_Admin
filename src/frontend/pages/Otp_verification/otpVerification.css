@@ -1,12 +1,13 @@
 .otp_container {
-  height: 100vh;
+  /* height: 100vh; */
   padding: 9.375rem 0;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   flex-direction: column;
-  background-color: #f7f7f7;
+  background-color: #ffffff;
+  position: relative;
 }
 
 .otp_container h3 {
@@ -34,6 +35,11 @@
   width: 20rem;
 }
 
+.helpCon  {
+  position: absolute;
+  bottom: 0px;
+  left: 15px;
+}
 .helpCon p {
   display: flex;
   align-items: center;

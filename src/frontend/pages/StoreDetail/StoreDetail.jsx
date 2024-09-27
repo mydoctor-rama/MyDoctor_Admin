@@ -205,7 +205,7 @@ const StoreDetail = () => {
 			// console.log('Success:', result);
 			if (result.status) {
 				toast.success('Enquiry Submitted', {
-				    position: 'top-center',
+					position: 'top-center',
 				});
 			}
 			handleClose()
@@ -657,7 +657,7 @@ const StoreDetail = () => {
 			<div className='store-detail'>
 				{
 					banners && banners.length <= 0 && (
-						<div className="top-header"><MobileHeader title={`Store Details`} shareCount={`${1}`}/></div>
+						<div className="top-header"><MobileHeader title={`Store Details`} shareCount={`${1}`} /></div>
 					)
 				}
 
@@ -840,7 +840,7 @@ const StoreDetail = () => {
 													case 'whatsapp':
 														icon = <AiOutlineWhatsApp className='icons' />
 														const message = `Hi, ${store.owner_name}, ${store.name}, seen on AdilabadApp. Link- *${config.frontEndBaseUrl}store/${store.uid}*.please reply...**Message from Adilabad**}`;
-														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`; 
+														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`;
 														break;
 													case 'facebook':
 														icon = <AiFillFacebook className='icons' />
@@ -1043,15 +1043,19 @@ const StoreDetail = () => {
 							</div>
 						) : (
 							<>
-								<div className='sub-category'>
-									{storeList.slice(0, 4).map((store, i) => (
-										<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
-									))}
-									{/* Only show EnquiryCard if there are 4 or more filtered stores */}
-									{storeList.length >= 4 && <EnquiryCard />}
-									{storeList.slice(4).map((store, i) => (
-										<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
-									))}
+								<div className='sub-category-wrapper'>
+									<div className='sub-category-inner'>
+										{storeList.slice(0, 4).map((store, i) => (
+											<div className='sub-category-card'>
+												<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+											</div>
+										))}
+										{/* Only show EnquiryCard if there are 4 or more filtered stores */}
+										{storeList.length >= 4 && <EnquiryCard />}
+										{storeList.slice(4).map((store, i) => (
+											<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+										))}
+									</div>
 								</div>
 								{/* Modify sub-category for desktop screen layout */}
 								<div className='sub-category-desktop-only'>

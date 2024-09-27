@@ -101,7 +101,7 @@
 
   .store-detail-des .description .location {
     margin-top: 20px;
-    font-size: 1.4em;
+    font-size: 1em;
   }
 
   .store-detail-des .description .location .location-icon {
@@ -136,12 +136,13 @@
 
   .discount {
     margin-top: -42px;
-    margin-bottom: 45px;
+    margin-bottom: 11px;
   }
 
   .discount-box {
+    font-size: 14px;
     padding: 10px 20px;
-    margin-top: 10px;
+    margin-top: 41px;
     border-radius: 10px;
     background-color: #ffcdcd;
     border: 1px solid #ffffff;
@@ -161,7 +162,10 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 10px;
   }
-
+  .icon-box-social .counting {
+    top: -2px;
+    right: 30px;
+}
   .icons-action .cols .icon-box-social img {
     width: 55px;
   }
