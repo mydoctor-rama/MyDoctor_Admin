@@ -1,9 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useContext } from 'react';
 import './Orders.css';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
-import { useContext } from 'react';
 import DatePicker from "react-datepicker"; // Import DatePicker component
 import "react-datepicker/dist/react-datepicker.css"; // Import DatePicker styles
 import { config } from '../../../config.js';
@@ -13,8 +12,10 @@ const Orders = () => {
 	const [orders, setOrders] = useState([]);
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
+	const [isLoading, setIsLoading] = useState(true); // Initialize loading state
 
 	const fetchOrders = async () => {
+		setIsLoading(true); // Set loading to true when fetching starts
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/order/list`, {
 				headers: {
@@ -29,12 +30,14 @@ const Orders = () => {
 			setOrders(result.data);
 		} catch (error) {
 			console.error('Fetching orders failed', error);
+		} finally {
+			setIsLoading(false); // Set loading to false when fetching ends
 		}
 	};
 
 	const updateOrderStatus = async (orderId, newStatus) => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/order/${orderId}`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/order/update/status/${orderId}`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -44,10 +47,9 @@ const Orders = () => {
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
-			// Update the order status in the local state
 			setOrders(prevOrders =>
 				prevOrders.map(order =>
-					order.id === orderId ? { ...order, status: newStatus } : order
+					order.uid === orderId ? { ...order, status: newStatus } : order
 				)
 			);
 		} catch (error) {
@@ -92,7 +94,8 @@ const Orders = () => {
 				Cell: ({ row }) => (
 					<select
 						value={row.original.status}
-						onChange={(e) => updateOrderStatus(row.original.id, e.target.value)}
+						onChange={(e) => updateOrderStatus(row.original.uid, e.target.value)}
+						className='border-success'
 					>
 						<option value="placed">Placed</option>
 						<option value="initiated">Initiated</option>
@@ -116,6 +119,7 @@ const Orders = () => {
 
 	return (
 		<>
+
 			<div className="body">
 				<div id="wrapper">
 					<div id="page" className="">
@@ -127,25 +131,32 @@ const Orders = () => {
 										<div className="flex items-center flex-wrap justify-between gap20 mb-27">
 											<h3>Orders</h3>
 										</div>
-										<div className="date-filter">
-											<DatePicker
-												selected={startDate}
-												onChange={(date) => setStartDate(date)}
-												placeholderText="From"
-												dateFormat="MM/dd/yyyy"
-												className="date-input"
-											/>
-											<DatePicker
-												selected={endDate}
-												onChange={(date) => setEndDate(date)}
-												placeholderText="To"
-												dateFormat="MM/dd/yyyy"
-												className="date-input"
-											/>
-										</div>
-
-										{/* Pass orders data to ReactTable */}
-										<ReactTable columns={columns} data={orders} />
+										{
+											isLoading ? (
+												<div className="preloader">
+													<div className="spinner"></div>
+												</div>
+											) : (
+												<>
+													<div className="date-filter">
+														<DatePicker
+															selected={startDate}
+															onChange={(date) => setStartDate(date)}
+															placeholderText="From"
+															dateFormat="MM/dd/yyyy"
+															className="date-input"
+														/>
+														<DatePicker
+															selected={endDate}
+															onChange={(date) => setEndDate(date)}
+															placeholderText="To"
+															dateFormat="MM/dd/yyyy"
+															className="date-input"
+														/>
+													</div>
+													<ReactTable columns={columns} data={orders} />
+												</>
+											)}
 									</div>
 								</div>
 							</div>
@@ -153,6 +164,7 @@ const Orders = () => {
 					</div>
 				</div>
 			</div>
+
 		</>
 	);
 };

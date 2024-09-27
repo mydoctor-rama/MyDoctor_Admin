@@ -22,7 +22,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { config } from '../../../config';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import Loading from '../../../Loading/Loading'
- 
+
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
     const [isBusinessOnline, setIsBusinessOnline] = useState(true);
@@ -48,6 +48,20 @@ function Dashboard() {
     const [isVerified, SetIsVerified] = useState(0)
     const [validityDate, setValidityDate] = useState('')
     const [amountPaid, setAmountPaid] = useState(0)
+    const [storeDetails, setStoreDetails] = useState([]);
+    const [storeImages, setStoreImages] = useState(null);
+    const [storeImagesLogo, setStoreImagesLogo] = useState(null);
+    const [storeImagesGallery, setStoreImagesGallery] = useState(null);
+    const [storeImagesBanner, setStoreImagesBanner] = useState(null);
+    const [storeImagesCover, setStoreImagesCover] = useState(null);
+    const [storeOffer, setStoreOffer] = useState(null)
+    const [storeProducts, setStoreProducts] = useState(null)
+    const [storeDelTitle, setStoreDelTitle] = useState('')
+    const [storeDelCharge, setStoreDelCharge] = useState('')
+    const [storeGstTitle, setStoreGstTitle] = useState('')
+    const [storeGstCharge, setStoreGstCharge] = useState('')
+
+
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
@@ -133,6 +147,18 @@ function Dashboard() {
                 SetIsVerified(store.is_verified)
                 setAmountPaid(store.amount_paid)
                 setStoreCreatedAt(store.created_at)
+                setStoreDetails(store.details)
+                setStoreImagesLogo(store.images.logo)
+                setStoreImagesGallery(store.images.gallery)
+                setStoreImagesBanner(store.images.banner)
+                setStoreImagesCover(store.images.cover)
+                setStoreOffer(store.offer)
+                setStoreProducts(store.products)
+                setStoreDelTitle(store.delivery_title)
+                setStoreDelCharge(store.delivery_charge)
+                setStoreGstTitle(store.gst_title)
+                setStoreGstCharge(store.gst_charge)
+
                 const originalDate = store.valid_till;
 
                 let formattedDate;
@@ -210,16 +236,16 @@ function Dashboard() {
     function calculateDaysLeft(date) {
         // Get today's date
         const today = new Date();
-    
+
         // Set the target date (December 31, 2024)
         const targetDate = new Date(date);
-    
+
         // Calculate the difference in milliseconds
         const differenceInTime = targetDate - today;
-    
+
         // Calculate the difference in days
         const differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
-    
+
         return differenceInDays
     }
 
@@ -302,7 +328,7 @@ function Dashboard() {
                                                 <div>
                                                     <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div>
                                                     <div className='days'>
-                                                        {validityDate == '0000-00-00' ? '' :  calculateDaysLeft(validityDate) + 'days left'} 
+                                                        {validityDate == '0000-00-00' ? '' : calculateDaysLeft(validityDate) + 'days left'}
                                                     </div>
                                                 </div>
                                             </div>
@@ -322,56 +348,56 @@ function Dashboard() {
                                                 <div className="button-section">
                                                     <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {/* <div className="disable-icons"></div> */}
                                                             <img src={search_file} alt="search_file" />
                                                         </div>
                                                         <span>Store Details</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=cd`}>
+                                                    <Link className="button-icon" to={storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {!storeName && !ownerName ? <div className="disable-icons"></div> : ''}
                                                             <img src={contact_card} alt="search_file" />
                                                         </div>
                                                         <span>Contact Details</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/images/${storeId}`}>
+                                                    <Link className="button-icon" to={storeDetails ? `/vendor/store/images/${storeId}` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {storeDetails ? '' : <div className="disable-icons"></div>}
                                                             <img src={camera} alt="search_file" />
                                                         </div>
                                                         <span>Add Photos</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=of`}>
+                                                    <Link className="button-icon" to={storeImagesLogo || storeImagesGallery || storeImagesBanner || storeImagesCover ? `/vendor/store/update/${storeId}?p=of` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {storeImagesLogo || storeImagesGallery || storeImagesBanner || storeImagesCover ? '' : <div className="disable-icons"></div>}
                                                             <img src={discount} alt="search_file" />
                                                         </div>
                                                         <span>Add Offers</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/products/${storeId}`}>
+                                                    <Link className="button-icon" to={storeOffer ? `/vendor/store/products/${storeId}` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {storeOffer ? '' : <div className="disable-icons"></div>}
                                                             <img src={order} alt="search_file" />
                                                         </div>
                                                         <span>Product / Services</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=dl`}>
+                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={motorbike} alt="search_file" />
                                                         </div>
                                                         <span>Delivery Charges</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=tx`}>
+                                                    <Link className="button-icon" to={storeDelTitle || storeDelCharge ? `/vendor/store/update/${storeId}?p=tx` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {storeDelTitle || storeDelCharge ? '' : <div className="disable-icons"></div>}
                                                             <img src={save} alt="search_file" />
                                                         </div>
                                                         <span>GST Charges</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sed`}>
+                                                    <Link className="button-icon" to={storeGstTitle || storeGstCharge ? `/vendor/store/update/${storeId}?p=sed` : ''}>
                                                         <div className='icons'>
-                                                            <div className="disable-icons"></div>
+                                                            {storeGstTitle || storeGstCharge ? '' : <div className="disable-icons"></div>}
                                                             <img src={seo} alt="search_file" />
                                                         </div>
                                                         <span>SEO Details</span>

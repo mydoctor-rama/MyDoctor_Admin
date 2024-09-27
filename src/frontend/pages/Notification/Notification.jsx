@@ -3,7 +3,7 @@ import MobileHeader from '../../components/MobileHeader/MobileHeader'
 import { sub_category_data } from '../../../ftdSubCatData.js'
 import NotiCard from './NotiCard/NotiCard.jsx'
 import chat from '../../components/Assets/Images/Chat.png'
-import './Notification.css'
+import './notification.css'
 import './mediaQuery.css'
 import { config } from '../../../config.js'
 

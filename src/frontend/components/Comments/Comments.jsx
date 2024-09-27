@@ -10,72 +10,82 @@ import { config } from '../../../config';
 const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => {
     const [selectedRating, setSelectedRating] = useState(0);
     const [comment, setComment] = useState("");
-    const [isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(false);
     const { id } = useParams();
-
-    console.log(comments)
+    const [commentList, setCommentList] = useState(comments); // Initialize with existing comments
 
     const handleRatingClick = (ratingValue) => {
         setSelectedRating(ratingValue);
     };
+
     const handleSubmit = async () => {
-        if (selectedRating == 0) {
+        if (selectedRating === 0) {
             toast.error('Rate Our Store', {
                 position: 'top-center',
             });
-            setIsLoading(false);
-            return
-        } else if (comment == '') {
+            return;
+        } else if (comment === '') {
             toast.error('Please add a comment', {
                 position: 'top-center',
             });
-            setIsLoading(false);
-            return
-        } else {
-            let user = JSON.parse(localStorage.getItem('user'))
-            let commentData = {
-                userId: user.uid,
-                comment: comment,
-                rating: selectedRating,
-            }
-
-            try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store/comment/add/${id}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(commentData),
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                if (!result.status) {
-                    toast.error(result.errors[0].msg, {
-                        position: 'top-center',
-                    });
-                } else {
-                    toast.success(result.message, {
-                        position: 'top-center',
-                    });
-                    setSelectedRating(0)
-                    setComment('')
-                }
-            } catch (error) {
-                console.error('Error adding data:', error);
-            } finally {
-                setIsLoading(false);
-            }
+            return;
         }
 
+        let user = JSON.parse(localStorage.getItem('user'));
+        let commentData = {
+            userId: user.uid,
+            comment: comment,
+            rating: selectedRating,
+        };
+
+        try {
+            setIsLoading(true); // Start loading
+            const response = await fetch(`${config.backEndBaseUrl}api/store/comment/add/${id}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(commentData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.status) {
+                toast.error(result.errors[0].msg, {
+                    position: 'top-center',
+                });
+            } else {
+                toast.success(result.message, {
+                    position: 'top-center',
+                });
+
+                // Create new comment object
+                const newComment = {
+                    user_name: JSON.parse(localStorage.getItem('user')).user_name || "Anonymous", // Assuming user name is available
+                    created_at: new Date().toISOString(), // Current date and time
+                    rating: selectedRating,
+                    comment: comment,
+                };
+
+                // Update the comments list with the new comment
+                setCommentList(prevComments => [...prevComments, newComment]);
+
+                // Reset form fields
+                setSelectedRating(0);
+                setComment('');
+            }
+        } catch (error) {
+            console.error('Error adding data:', error);
+        } finally {
+            setIsLoading(false); // End loading
+        }
     };
 
     return (
         <div className={`comment-section ${isShown ? 'show' : ''}`}>
-            <ToastContainer />
             <div className="feedback-header">
                 <div className='cross_con' onClick={onClose}>
                     <AiOutlineClose />
@@ -100,30 +110,30 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
                     onChange={(e) => setComment(e.target.value)}
                 ></textarea>
                 <button className="submit-button" onClick={handleSubmit}>
-                    {isLoading ? 'submitting...' : 'submit'}
+                    {isLoading ? 'Submitting...' : 'Submit'}
                 </button>
             </div>
 
             <div className="rating-display">
                 <span className="rating-score">{rating} <FaStar /></span>
-                <span className="rating-comments">{comments ? comments.length : 0} Reviews ▼</span>
+                <span className="rating-comments">{commentList.length} Reviews ▼</span>
             </div>
 
             <div className="comments-list">
-                {comments ? comments.map((comment, index) => (
+                {commentList.map((cmt, index) => (
                     <div key={index} className="comment-item">
                         <div className="comment-header">
-                            <span className="commenter-name">{comment.user_name}</span>
-                            <span className="comment-date">{comment.created_at}</span>
+                            <span className="commenter-name">{cmt.user_name}</span>
+                            <span className="comment-date">{new Date(cmt.created_at).toLocaleDateString()}</span>
                         </div>
                         <div className="comment-rating">
-                            {[...Array(comment.rating)].map((_, idx) => (
+                            {[...Array(cmt.rating)].map((_, idx) => (
                                 <FaStar key={idx} className="star-icon-comment selected user" />
                             ))}
                         </div>
-                        <div className="comment-text">{comment.comment}</div>
+                        <div className="comment-text">{cmt.comment}</div>
                     </div>
-                )): ''}
+                ))}
             </div>
         </div>
     );
