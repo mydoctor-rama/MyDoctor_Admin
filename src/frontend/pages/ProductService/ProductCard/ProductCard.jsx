@@ -335,8 +335,10 @@ const ProductCard = ({ product, store }) => {
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>
+					<p className="product-des">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus nemo aliquid cupiditate et reprehenderit ad minus doloremque in! Voluptate, expedita.</p>
 					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} <span>(- {product.discount}% oFF)</span> </p>
 					<p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p>
+					{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
 
 					<div className="cart-options">
 						<button onClick={handleCardClick}>
@@ -351,6 +353,7 @@ const ProductCard = ({ product, store }) => {
 								</div>
 							// ) 
 						}
+						<span className='out-of'>{/* Out of stock */}</span>
 					</div>
 					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
 				</div>

@@ -186,8 +186,8 @@ function OrderPlace() {
                                     <Link to={`/product/service/${id}`} onClick={handleClose} className='view-link'>View more Products/Services</Link>
                                 </div>
                             </Modal.Body>
-                            <Modal.Footer>
-                                Thank you!
+                            <Modal.Footer style={{fontStyle: 'italic'}}>
+                             Thank you!
                             </Modal.Footer>
                         </Modal>
                                 {/* modal end */}
