@@ -113,9 +113,9 @@
 }
 .product-service .product-types-btn button {
   outline: none;
-  padding: 2px 15px;
+  padding: 2px 8px;
   border-radius: 50px;
-  font-size: 14px;
+  font-size: 11.5px;
 }
 .product-service .product-types-btn .btn-on {
   background: red;
