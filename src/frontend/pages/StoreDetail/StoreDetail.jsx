@@ -289,7 +289,7 @@ const StoreDetail = () => {
 				setFollowingCount(store.following_count)
 				setComments(store.comments)
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
-				let averageRating = store.comments != null ? (totalRatings / store.comments.length).toFixed(1) : 0;
+				let averageRating = store.comments != null ? (totalRatings / store.comments ? store.comments.length : 0 ).toFixed(1) : 0;
 				setAvgComment(averageRating)
 			} else {
 				setStore([]);
@@ -531,7 +531,7 @@ const StoreDetail = () => {
 	}, []);
 
 	useEffect(() => {
-		if (followedStores.length > 0) {
+		if (followedStores && followedStores.length > 0) {
 			setIsFollowed(followedStores.includes(id));
 		} else {
 			setIsFollowed(false);
@@ -650,7 +650,14 @@ const StoreDetail = () => {
 	const CreateAt = store.created_at;
 	const UpdatedAt = store.updated_at;
 
-
+	const formatCount = (count) => {
+		if (count >= 1000000) {
+			return (count / 1000000).toFixed(1) + 'M'; // Format to millions
+		} else if (count >= 1000) {
+			return (count / 1000).toFixed(1) + 'K'; // Format to thousands
+		}
+		return count; // Return the original count if less than 1000
+	};
 	return (
 		<>
 			<ToastContainer />
@@ -805,19 +812,22 @@ const StoreDetail = () => {
 							</Modal>
 							{/* modal end */}
 
+
 							<div className="icons-action">
 								{Object.keys(groupedItems).map((type, index) => {
-									// console.log(type)
 									const imgSrc = iconMapping[type] || ''; // Use the icon mapping
+									const firstLeadCount = groupedItems[type][0]?.leads || 0; // Get leads from the first item, default to 0 if not available
+
 									return (
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
 											<p>{type}</p>
-											<div className="counting">0</div>
+											{firstLeadCount == 0 ? "": <div className="counting">{formatCount(firstLeadCount)}</div> } 
 										</div>
 									);
 								})}
 							</div>
+
 
 							{/* Modal for showing multiple items */}
 							{modalOpen && (
@@ -1069,7 +1079,7 @@ const StoreDetail = () => {
 									</div>
 									<div className='enquiry-card-container'>
 										{/* Only show EnquiryCard if there are 4 or more filtered stores */}
-										{storeList.length >= 4 && <EnquiryCard />}
+										{storeList && storeList.length >= 4 ? <EnquiryCard /> : ''}
 									</div>
 								</div>
 							</>

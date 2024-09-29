@@ -48,6 +48,18 @@ function UpdateProductForm() {
     const numericTaxPercent = parseFloat(taxPercent) || 0;
     const numericDelAmount = parseFloat(delAmount) || 0;
 
+
+
+    const [searchType, setSearchType] = useState('');
+    const [categoriesList, setTypeList] = useState([]);
+    const [isOpenTypeList, setIsOpenTypeList] = useState(false);
+    const CategoryMenuRef = useRef(null);
+    const [selectedType, setSelectedType] = useState('Select Product/Service Type ⮟');
+
+    useEffect(() => {
+        setTypeList(['product', 'service'])
+    }, [])
+
     const navigate = useNavigate();
     useEffect(() => {
         const numericPrice = parseFloat(price) || 0;
@@ -99,6 +111,7 @@ function UpdateProductForm() {
             setTaxPercent(product.gst)
             setStoreShortDesc(product.short_desc)
             setStoreId(product.store_id)
+            setSelectedType(product.type)
         }
 
     }
@@ -165,7 +178,8 @@ function UpdateProductForm() {
                 isActive: isActive,
                 stockStatus: stockStatus,
                 cartAction: cartAction,
-                storeShortDesc: storeShortDesc
+                storeShortDesc: storeShortDesc,
+                type: selectedType
             };
 
             const response = await fetch(`${config.backEndBaseUrl}api/product/update/${uid}`, {
@@ -284,6 +298,24 @@ function UpdateProductForm() {
     //     }
     // };
 
+    useOutsideClickListener(CategoryMenuRef, () => {
+        setIsOpenTypeList(false);
+    })
+
+    const handlefilteredTypeList = (itemName) => {
+        setSelectedType(itemName);
+        setIsOpenTypeList(false);
+    };
+
+    const handleSearchType = (event) => {
+        setSearchType(event.target.value);
+    };
+
+    const filteredTypeList = categoriesList.filter(item =>
+        item.toLowerCase().includes(searchType.toLowerCase())
+    );
+
+
     return (
         <>
 
@@ -329,6 +361,29 @@ function UpdateProductForm() {
                                     ))
                                 ) : ''}
                             </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset className="name">
+                        <div className="body-title">Product/Service Type: <span className="tf-color-1">*</span></div>
+                        <div className="custom-select-container" ref={CategoryMenuRef}>
+                            <div className="custom-selected-item" onClick={() => setIsOpenTypeList(!isOpenTypeList)}>
+                                <span>{selectedType}</span>
+                            </div>
+                            {isOpenTypeList && (
+                                <div className="custom-dropdown-menu">
+                                    <div className="custom-search-input-wrapper">
+                                        <input type="text" placeholder='search...' value={searchType} onChange={handleSearchType} className="custom-search-input" />
+                                    </div>
+                                    <ul className="custom-dropdown-list">
+                                        {filteredTypeList.map((item) => (
+                                            <li key={item} onClick={() => handlefilteredTypeList(item)} className="custom-dropdown-item">
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
                     </fieldset>
 

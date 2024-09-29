@@ -194,7 +194,7 @@ const ProductCard = ({ product, store }) => {
 			// console.log('Success:', result);
 			if (result.status) {
 				toast.success('Enquiry Submitted', {
-				    position: 'top-center',
+					position: 'top-center',
 				});
 			}
 			handleClose()
@@ -345,27 +345,29 @@ const ProductCard = ({ product, store }) => {
 							{getButtonText(product.cart_action)}
 						</button>
 						{
-							// normalizeAction(product.cart_action) === "Order Now" || normalizeAction(product.cart_action) === "Book Now" ? '': (
+							product.type == 'product' ? (
 								<div className="cart-change">
 									<button className='cart-quantity' onClick={decrementQuantity}>-</button>
 									<span>{quantity}</span>
 									<button className='cart-quantity' onClick={incrementQuantity}>+</button>
 								</div>
-							// ) 
+							) : ''
 						}
 						<span className='out-of'>{/* Out of stock */}</span>
 					</div>
+
+
 					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
 				</div>
 			</div>
 			<div className="lower-box">
 				<div className="lower-box-inner">
 					<div className="rows-action">
-						<button onClick={() => handleCallNow('phone')}> <IoIosCall className='call-svg'/> Call Now</button>
+						<button onClick={() => handleCallNow('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
 					</div>
 					<div className="rows-action">
-						<button onClick={() => handleChatNow('whatsapp')}> <FaWhatsapp className='chat-svg'/> Chat Now</button>
+						<button onClick={() => handleChatNow('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
 					</div>
 					<div className="rows-action">

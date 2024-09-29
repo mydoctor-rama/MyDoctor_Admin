@@ -116,11 +116,11 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
 
             <div className="rating-display">
                 <span className="rating-score">{rating} <FaStar /></span>
-                <span className="rating-comments">{commentList.length} Reviews ▼</span>
+                <span className="rating-comments">{commentList ? commentList.length : 0} Reviews ▼</span>
             </div>
 
             <div className="comments-list">
-                {commentList.map((cmt, index) => (
+                {commentList && commentList.length > 0 ? commentList.map((cmt, index) => (
                     <div key={index} className="comment-item">
                         <div className="comment-header">
                             <span className="commenter-name">{cmt.user_name}</span>
@@ -133,7 +133,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
                         </div>
                         <div className="comment-text">{cmt.comment}</div>
                     </div>
-                ))}
+                )) : ''}
             </div>
         </div>
     );

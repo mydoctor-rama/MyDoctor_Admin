@@ -19,6 +19,8 @@ const SubcategoryCardList = () => {
     const [searchSubCategory, setSearchSubCategory] = useState("");
     const { id } = useParams();
     const [bannerData, setBannerData] = useState({})
+    const [categoryName, setCategoryName] = useState();
+    const [leads, setLeads] = useState(0)
 
     const fetchCategories = async (uid) => {
         try {
@@ -55,7 +57,8 @@ const SubcategoryCardList = () => {
             const result = await response.json();
             setCategoryBanner(result.data.banners);
             setBannerData(result.data)
-
+            setCategoryName(result.data.name)
+            setLeads(result.data.leads)
         } catch (error) {
             console.error('Fetching banners failed', error);
         } finally {
@@ -74,11 +77,20 @@ const SubcategoryCardList = () => {
         const filterCat = allCategoryList.filter(cat => cat.name.toLowerCase().includes(searchSubCategory.toLowerCase()));
         setFilteredSubCategories(filterCat);
     }, [searchSubCategory, allCategoryList]);
-
+    
+    const formatCount = (count) => {
+        if (count >= 1000000) {
+            return (count / 1000000).toFixed(1) + 'M'; // Format to millions
+        } else if (count >= 1000) {
+            return (count / 1000).toFixed(1) + 'K'; // Format to thousands
+        }
+        return count; // Return the original count if less than 1000
+    };
 
     return (
         <>
-            <MobileHeader title={`Category Detail (${allCategoryList.length})`} shareCount={`${0}`} views={`${0}`} />
+            <MobileHeader title={`${categoryName ? categoryName : ''} (${allCategoryList ? formatCount(allCategoryList.length) : 0})`} shareCount={`${0}`} views={`${leads}`} />
+
             <div className='category-detail'>
                 {loadingBanner ? (
                     <div className='spinner-container'>

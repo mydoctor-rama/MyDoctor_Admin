@@ -689,7 +689,7 @@ function StoreDetailsForm() {
                             }}
                         />
                     </fieldset>
-                    <fieldset className="name">
+                    {/* <fieldset className="name">
                         <div className="body-title">Validity Date:</div>
                         <input
                             className="flex-grow"
@@ -711,7 +711,7 @@ function StoreDetailsForm() {
                     <fieldset className="name">
                         <div className="body-title">Amount Paid: </div>
                         <input className="flex-grow" type="number" placeholder="Amount Paid" name="text" tabIndex="0" value={amountPaid} onChange={(event) => setAmountPaid(event.target.value)} />
-                    </fieldset>
+                    </fieldset> */}
 
 
                     <div className="bot mx-auto">
