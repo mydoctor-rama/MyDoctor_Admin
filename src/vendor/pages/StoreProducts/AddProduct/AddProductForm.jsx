@@ -203,7 +203,7 @@ function AddProductForm() {
     const getKeywords = async () => {
 
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${uid}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

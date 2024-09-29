@@ -219,10 +219,10 @@ function UpdateProductForm() {
 
 
 
-    const getKeywords = async () => {
+    const getKeywords = async (storeId) => {
 
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${storeId}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -272,8 +272,10 @@ function UpdateProductForm() {
     useArrowKeyDisable(inputRef3);
 
     useEffect(() => {
-        getKeywords()
-    }, [])
+        if(storeId != ''){
+            getKeywords(storeId)
+        }
+    }, [storeId])
 
     useEffect(() => {
         fetchProduct(uid)

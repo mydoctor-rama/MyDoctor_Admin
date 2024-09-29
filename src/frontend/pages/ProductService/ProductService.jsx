@@ -127,9 +127,9 @@ const ProductService = () => {
     };
 
     // Fetch keywords
-    const fetchKeyWords = async () => {
+    const fetchKeyWords = async (id) => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${id}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -152,7 +152,7 @@ const ProductService = () => {
     };
 
     useEffect(() => {
-        fetchKeyWords();
+        fetchKeyWords(id);
         fetchStore(id);
     }, [id]);
 

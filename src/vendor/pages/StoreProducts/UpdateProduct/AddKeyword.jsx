@@ -3,16 +3,18 @@ import { AiOutlineClose } from "react-icons/ai";
 import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useParams } from 'react-router-dom';
 
-function AddKeyword() {
+function AddKeyword({storeId}) {
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
-    const [isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(false);
+    const { uid } = useParams();
+    console.log(storeId)
 
-    const getKeywords = async () =>{
-
+    const getKeywords = async (storeId) => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${storeId}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -24,49 +26,47 @@ function AddKeyword() {
             }
 
             const result = await response.json();
-            setKeywords(result.data); // Assuming response.data is the correct structure
-            //console.log(result.data)
-        
+            if (result.status) {
+                setKeywords(result.data);
+            }
+
         } catch (error) {
             console.error('Error fetching categories:', error);
-            // Handle error state or display error message
         }
-    }
+    };
 
-  
     useEffect(() => {
-        getKeywords()
-    }, []);
+        getKeywords(storeId);
+    }, [storeId]);
 
     const addKeyword = async () => {
         setIsLoading(true);
         try {
             let jsonData = {
                 keyword: keywordInput,
-            }
+            };
             let keywordExists = keywords.some(item => item.keyword === keywordInput);
-            if(keywordInput == ''){
+            if (keywordInput === '') {
                 toast.error('Please Add Keyword', {
                     position: 'top-center',
                 });
-            }else if(keywordExists){
-                toast.error('Key Word Allreday exists', {
+            } else if (keywordExists) {
+                toast.error('Key Word Already exists', {
                     position: 'top-center',
                 });
-            }else{
-                // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/keywords`, {
+            } else {
+                const response = await fetch(`${config.backEndBaseUrl}api/keywords/${storeId}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify(jsonData),
                 });
-    
+
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-    
+
                 const result = await response.json();
                 if (!result.status) {
                     toast.error(result.errors[0].msg, {
@@ -77,21 +77,20 @@ function AddKeyword() {
                         position: 'top-center',
                     });
                     setKeywordInput('');
-                    getKeywords()
+                    getKeywords(storeId);
                 }
             }
 
         } catch (error) {
             console.error('Error adding data:', error);
-        }finally {
+        } finally {
             setIsLoading(false);
         }
     };
 
-    const removeKeyword = async (uid) => {
-        
+    const removeKeyword = async (keywordUid) => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${uid}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${keywordUid}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
@@ -103,47 +102,57 @@ function AddKeyword() {
             }
 
             const result = await response.json();
-            if(result.status){
+            if (result.status) {
+                getKeywords(storeId);
                 toast.success(result.message, {
                     position: 'top-center',
                 });
             }
-            getKeywords()
 
         } catch (error) {
-            console.error('Error fetching categories:', error);
-            // Handle error state or display error message
+            console.error('Error deleting keyword:', error);
         }
-
-
     };
+
     return (
         <>
-            <div class="wg-box wg-box-container">
-                <ToastContainer/>
-                <form class="form-new-product form-style-1" >
+            <div className="wg-box wg-box-container">
+                <ToastContainer />
+                <form className="form-new-product form-style-1" >
 
                     <fieldset className="name">
-                        <div className="body-title">Product & Service Category :</div>
+                        <div className="body-title">Set Product & Service Category:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
-                                <input type="text" placeholder="Enter Update Product & Service Category " value={keywordInput} onChange={(e) => setKeywordInput(e.target.value)} />
-                                <button type="button" className="add-more-btn btn-success" onClick={addKeyword} disabled={isLoading}>{isLoading ? 'Saving...' : 'Add'}</button>
+                                <input
+                                    type="text"
+                                    placeholder="Enter Product & Service Category"
+                                    value={keywordInput}
+                                    onChange={(e) => setKeywordInput(e.target.value)}
+                                />
+                                <button
+                                    type="button"
+                                    className="add-more-btn btn-success"
+                                    onClick={addKeyword}
+                                    disabled={isLoading}
+                                >
+                                    {isLoading ? 'Saving...' : 'Add'}
+                                </button>
                             </div>
                             <div className="selected_categories">
-                                {keywords.map((keyword, index) => (
+                                {keywords && keywords.length > 0 ? keywords.map((keyword, index) => (
                                     <div key={index} className='selectedCats'>
                                         <span>{keyword.keyword}</span>
                                         <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword.uid)} />
                                     </div>
-                                ))}
+                                )) : ''}
                             </div>
                         </div>
                     </fieldset>
                 </form>
             </div>
         </>
-    )
+    );
 }
 
-export default AddKeyword
+export default AddKeyword;

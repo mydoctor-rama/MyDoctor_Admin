@@ -33,7 +33,7 @@ function AddProduct() {
                                                 <AddProductForm />
                                             </TabPanel>
                                             <TabPanel>
-                                                <AddKeyword     />
+                                                <AddKeyword />
                                             </TabPanel>
 
                                         </Tabs>

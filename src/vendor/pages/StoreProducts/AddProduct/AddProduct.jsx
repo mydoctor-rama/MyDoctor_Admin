@@ -6,6 +6,9 @@ import './AddProduct.css'
 import AddProductForm from './AddProductForm'
 import 'react-tabs/style/react-tabs.css';
 import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
+import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
+import AddKeyword from './AddKeyword';
+
 
 function AddProduct() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -21,10 +24,20 @@ function AddProduct() {
                             <div class="section-content-right">
                                 <div class="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
-                                        <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                                            <h3>Add Product</h3>
-                                        </div>
-                                        <AddProductForm />
+                                        <Tabs>
+                                            <TabList>
+                                                <Tab>Add Product</Tab>
+                                                <Tab>Add Product & Service Category</Tab>
+
+                                            </TabList>
+                                            <TabPanel>
+                                                <AddProductForm />
+                                            </TabPanel>
+                                            <TabPanel>
+                                                <AddKeyword />
+                                            </TabPanel>
+
+                                        </Tabs>
                                     </div>
                                 </div>
                             </div>

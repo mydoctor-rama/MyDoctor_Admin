@@ -1,4 +1,4 @@
-import React, { useState, useContext, useRef } from 'react';
+import React, { useState, useContext, useRef,useEffect } from 'react';
 import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
@@ -8,10 +8,37 @@ import UpdateProductForm from './UpdateProductForm'
 import AddKeyword from './AddKeyword';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
+import { config } from '../../../../config';
 
 function UpdateProduct() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const { uid } = useParams();
+
+    const [storeId, setStoreId] = useState('')
+    const fetchProduct = async (uid) => {
+
+        const response = await fetch(`${config.backEndBaseUrl}api/product/${uid}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (result.status) {
+            let product = result.data
+            setStoreId(product.store_id)
+        }
+
+    }
+
+    useEffect(() => {
+        fetchProduct(uid)
+    }, [uid])
+
 
     return (
         <>
@@ -33,7 +60,7 @@ function UpdateProduct() {
                                                 <UpdateProductForm />
                                             </TabPanel>
                                             <TabPanel>
-                                                <AddKeyword />
+                                                <AddKeyword storeId={`${storeId}`}/>
                                             </TabPanel>
 
                                         </Tabs>
