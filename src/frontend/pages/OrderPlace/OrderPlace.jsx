@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import "./OrderPlace.css";
 // import uparrow from '../../components/Assets/Images/up-arrow.png';
 import Banner1 from '../../components/Assets/Images/Banner5_1.jpeg';
-import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
-import call from '../../components/Assets/Images/call.png';
+// import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
+// import call from '../../components/Assets/Images/call.png';
 import { Link, useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
 // import MobileHeader from '../../components/MobileHeader/MobileHeader.jsx';
@@ -14,7 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { LiaRupeeSignSolid } from "react-icons/lia";
 import { TiTickOutline } from "react-icons/ti";
 import { IoArrowBack } from "react-icons/io5";
-import { Modal, Button } from 'react-bootstrap';
+// import { Modal, Button } from 'react-bootstrap';
 
 
 
@@ -26,7 +26,7 @@ function OrderPlace() {
     const [orderData, setOrderData] = useState(null);
     const [error, setError] = useState(null); // State to handle errors
 
-    const [showModal, setShowModal] = useState(false);
+    // const [showModal, setShowModal] = useState(false);
 
     const navigate = useNavigate();
 
@@ -86,13 +86,13 @@ function OrderPlace() {
             }
             const result = await response.json();
             if (result.status) {
-                // toast.success('Order Placed', {
-                //     position: 'top-center',
-                // });
-                setShowModal(true);
-                // setTimeout(() => {
-                //     window.location.href = '/order/history';
-                // }, 2000)
+                toast.success('Order Placed', {
+                    position: 'top-center',
+                });
+                // setShowModal(true);
+                setTimeout(() => {
+                    window.location.href = '/order/history';
+                }, 3000)
             } else {
                 throw new Error('Failed to fetch order data');
             }
@@ -113,7 +113,9 @@ function OrderPlace() {
     const handleBackClick = () => {
         navigate(-1);
     };
-    const handleClose = () => setShowModal(false);
+
+
+    // const handleClose = () => setShowModal(false);
     
 
     return (
@@ -158,7 +160,7 @@ function OrderPlace() {
                             <p>{orderData.product.name}: <span><LiaRupeeSignSolid />{subtotal.toFixed(2)}</span></p>
                             <p>Qty: <span>{orderData.qty}</span></p>
                             <p> Discount: <span><LiaRupeeSignSolid />-{discount.toFixed(2)}</span></p>
-                            <p>+ Other Taxes: <span>00</span></p>
+                            <p>+ Other Taxes: <span><LiaRupeeSignSolid />00</span></p>
                             <p>+ Delivery Title: <span><LiaRupeeSignSolid />{deliveryCharge.toFixed(2)}</span></p>
                             <p>GST Title: <span><LiaRupeeSignSolid />00</span></p>
                             <p className="total">Total Amount Payable: <span><LiaRupeeSignSolid />{total.toFixed(2)}</span></p>
@@ -166,14 +168,15 @@ function OrderPlace() {
                         </div>
 
                         <button onClick={() => { placeOrder(orderData.uid) }} className="track-order-btn mx-auto">Send _{/* Order/Booking */}_ Enquiry</button>
+                        
                         {/* Modal start */}
-                        <Modal show={showModal} onHide={handleClose} centered>
+                        {/* <Modal show={showModal} onHide={handleClose} centered>
                             <Modal.Header closeButton>
                             <button onClick={handleBackClick}> <IoArrowBack size={25}/></button>
                             </Modal.Header>
                             <Modal.Body>
                                 <div className="modal-step">
-                                    <p>Your _{/* Booking/Order */}_ Enquiry has been successfully sent to the _{/* business/store */}_ owners.</p>
+                                    <p>Your _Booking/Order_ Enquiry has been successfully sent to the _business/store_ owners.</p>
                                     <p><TiTickOutline size={40} color='green'/></p>
                                     <p>Contact store for confirmation.</p>
                                     <div className="contact-options">
@@ -189,8 +192,8 @@ function OrderPlace() {
                             <Modal.Footer style={{fontStyle: 'italic'}}>
                              Thank you!
                             </Modal.Footer>
-                        </Modal>
-                                {/* modal end */}
+                        </Modal> */}
+                        {/* modal end */}
                         <div className='btn-wrapper'>
                             <button onClick={handleBackClick}> <IoArrowBack /> Back</button>
                             <button onClick={handleBackClick}> Cancel </button>

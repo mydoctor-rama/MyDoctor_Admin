@@ -5,7 +5,12 @@ import MobileHeader from '../../components/MobileHeader/MobileHeader';
 import { ToastContainer } from 'react-toastify';
 import uparrow from '../../components/Assets/Images/up-arrow.png';
 import Banner1 from '../../components/Assets/Images/Banner5_1.jpeg';
+import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
+import call from '../../components/Assets/Images/call.png';
+import { LiaRupeeSignSolid } from "react-icons/lia";
 import { config } from '../../../config.js';
+import { Link } from 'react-router-dom';
+import { FaAngleRight } from 'react-icons/fa6';
 
 const OrderHistory = () => {
     const [expandedOrderId, setExpandedOrderId] = useState(null);
@@ -79,7 +84,7 @@ const OrderHistory = () => {
                 <div className="order-cards-container">
                     {loading ? (
                         <div className="spinnerCon">
-                            <div className="spinner"></div> {/* Spinner element */}
+                            <div className="spinner"></div>
                         </div>
                     ) : (
                         orders.map(order => (
@@ -107,20 +112,26 @@ const OrderHistory = () => {
                                             <img src={Banner1} alt="Product_Image" />
                                             <div className="product-info">
                                                 <h3>Product: {order.product.name}</h3>
+                                                <p className='store-details'>Store: Store  {/* Store name, whatsapp, call */}
+                                                    <img className='contact-options-icon' src={whatsapp_pnp} alt="what-app" />
+                                                    <img className='contact-options-icon' src={call} alt="call" />
+                                                </p>
                                                 <p>Shop: {order.user.user_name}</p>
                                                 <p>Date: {new Date(order.created_at).toLocaleDateString()}</p>
-                                                <p>Order Status: <b>{statusNames[order.status] || "Unknown Status"}</b></p> {/* Display status name */}
+                                                <p>Order Status: <b>{statusNames[order.status] || "Unknown Status"}</b></p>
                                             </div>
                                         </div>
 
 
                                         <div className="order-summary">
-                                            <p>Subtotal: <span>&#8377;{order.product.selling_price}</span></p>
+                                            <p>Subtotal: <span><LiaRupeeSignSolid/>{order.product.selling_price}</span></p>
                                             <p>Qty: <span>{order.qty}</span></p>
-                                            <p>Discount: <span>&#8377;{order.product.discount}</span></p>
-                                            <p>Delivery: <span>&#8377;0</span></p> {/* Assuming delivery is free */}
+                                            <p>Discount: <span><LiaRupeeSignSolid/>{order.product.discount}</span></p>
+                                            <p>Delivery: <span><LiaRupeeSignSolid />0</span></p>
+                                            <p>GST Title: <span><LiaRupeeSignSolid />00</span></p>
+                                            <p>Other Taxes: <span><LiaRupeeSignSolid />00</span></p>
                                             <p className="total">Total:
-                                                <span>&#8377;{(order.product.selling_price * order.qty - order.product.discount).toFixed(2)}</span>
+                                                <span><LiaRupeeSignSolid/>{(order.product.selling_price * order.qty - order.product.discount).toFixed(2)}</span>
                                             </p>
                                         </div>
 
@@ -130,6 +141,10 @@ const OrderHistory = () => {
                                                 className="progress-bar"
                                                 style={{ width: `${getProgressPercentage(order.status)}%` }}
                                             />
+                                        </div>
+
+                                        <div className="view-products-link">
+                                            <Link to={`/product/service/${order.product.store_id}`} className='view-link'>View more products of this store <FaAngleRight /></Link>
                                         </div>
 
                                     </div>
