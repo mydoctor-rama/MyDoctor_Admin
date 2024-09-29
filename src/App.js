@@ -73,6 +73,8 @@ const Leads = lazy(() => import('./admin/Pages/Leads/Leads'))
 const UserLeads = lazy(() => import('./admin/Pages/UserLeads/UserLeads'))
 const Search = lazy(() => import('./frontend/pages/Search/Search'))
 const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
+const UpdateComment = lazy(()=> import('./admin/Pages/StoreComments/UpdateComment/UpdateComment'))
+
 
 /// Lazy loaded components for vendor
 const VendorLogin = lazy(() => import('./vendor/pages/VendorLogin/VendorLogin'));
@@ -99,6 +101,7 @@ const UpdateStoreImageVendor = lazy(() => import('./vendor/pages/StoreImages/Upd
 const OrdersVendor = lazy(()=> import('./vendor/pages/Orders/OrdersVendor'))
 const QueriesVendors = lazy(()=> import('./vendor/pages/Queries/QueriesVendor'))
 const StoreCommentsVendor = lazy(()=> import('./vendor/pages/StoreComments/StoreCommentsVendor'))
+const UpdateCommentVendor = lazy(()=> import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
 
 
 
@@ -523,6 +526,10 @@ function App() {
 				{
 					path: '/admin/user/leads/:uid',
 					element: <UserLeads />
+				},
+				{
+					path: '/admin/store/comments/reply/:uid',
+					element: <UpdateComment />
 				}
 			],
 		},
@@ -623,6 +630,10 @@ function App() {
 				{
 					path : '/vendor/product/image/update/:uid',
 					element: <UpdateProductImageVendor />
+				},
+				{
+					path: '/vendor/store/comments/reply/:uid',
+					element: <UpdateCommentVendor />
 				}
 
 			],

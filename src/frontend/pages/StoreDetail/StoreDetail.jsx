@@ -289,7 +289,9 @@ const StoreDetail = () => {
 				setFollowingCount(store.following_count)
 				setComments(store.comments)
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
-				let averageRating = store.comments != null ? (totalRatings / store.comments ? store.comments.length : 0 ).toFixed(1) : 0;
+				let averageRating = store.comments != null ? (totalRatings / (store.comments && store.comments.length > 0 ? store.comments.length : 0)).toFixed(1) : 0;
+				console.log(averageRating)
+
 				setAvgComment(averageRating)
 			} else {
 				setStore([]);
@@ -1090,7 +1092,7 @@ const StoreDetail = () => {
 				</div>
 
 			</div >
-			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments} />
+			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments} averageRating={avgComment}/>
 		</>
 	);
 };

@@ -7,7 +7,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { config } from '../../../config';
 
-const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => {
+const Comments = ({ rating = '5', comments = [], isShown = false, onClose, averageRating = 0 }) => {
     const [selectedRating, setSelectedRating] = useState(0);
     const [comment, setComment] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -115,7 +115,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
             </div>
 
             <div className="rating-display">
-                <span className="rating-score">{rating} <FaStar /></span>
+                <span className="rating-score">{averageRating} <FaStar /></span>
                 <span className="rating-comments">{commentList ? commentList.length : 0} Reviews ▼</span>
             </div>
 
@@ -132,6 +132,12 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose }) => 
                             ))}
                         </div>
                         <div className="comment-text">{cmt.comment}</div>
+                        {cmt.reply && cmt.reply !== '' && (
+                            <div className="comment-reply">
+                                <span className="reply-label">Store: </span>
+                                <span className="reply-text">{cmt.reply}</span>
+                            </div>
+                        )}
                     </div>
                 )) : ''}
             </div>

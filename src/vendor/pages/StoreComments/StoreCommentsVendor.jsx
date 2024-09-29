@@ -4,7 +4,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext.js';
 import { useContext } from 'react';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { config } from '../../../config.js';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert';
@@ -17,6 +17,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import './StoreComments.css'
 import { FaStar } from 'react-icons/fa';
+import { AiFillMessage } from "react-icons/ai";
 
 
 function StoreCommentsVendor() {
@@ -28,6 +29,7 @@ function StoreCommentsVendor() {
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+
 
     const { uid } = useParams()
     const handleDelete = (uid) => {
@@ -61,6 +63,12 @@ function StoreCommentsVendor() {
             ]
         });
     };
+
+    let navigate = useNavigate()
+
+    const handleReply = (comment_id) => {
+        navigate(`/vendor/store/comments/reply/${comment_id}`)
+    } 
 
     const getStoresComments = async (status, dates) => {
 
@@ -196,6 +204,25 @@ function StoreCommentsVendor() {
                 header: 'Comment',
             },
             {
+                accessorKey: 'reply',
+                header: 'Reply',
+            },
+            {
+                accessorKey: 'uid',
+                header: 'Add Reply',
+                Cell: ({ row, cell }) => {
+                    return (
+                        <>
+                            <div
+                                className='actionBtn btn btn-lg btn-success text-light m-2'
+                                onClick={() => handleReply(cell.row.original.uid)}>
+                                <AiFillMessage />
+                            </div>
+                        </>
+                    );
+                },
+            },
+            {
                 accessorKey: 'created_at',
                 header: 'Created On',
             },
@@ -212,21 +239,21 @@ function StoreCommentsVendor() {
                     );
                 },
             },
-            {
-                accessorKey: 'uid',
-                header: 'Action',
-                Cell: ({ row, cell }) => {
-                    return (
-                        <>
-                            <div
-                                className='actionBtn btn btn-lg btn-danger m-2'
-                                onClick={() => handleDelete(cell.row.original.uid, row.original.position, row.original.posId)}>
-                                <FaRegTrashAlt />
-                            </div>
-                        </>
-                    );
-                },
-            }
+            // {
+            //     accessorKey: 'uid',
+            //     header: 'Action',
+            //     Cell: ({ row, cell }) => {
+            //         return (
+            //             <>
+            //                 <div
+            //                     className='actionBtn btn btn-lg btn-danger m-2'
+            //                     onClick={() => handleDelete(cell.row.original.uid, row.original.position, row.original.posId)}>
+            //                     <FaRegTrashAlt />
+            //                 </div>
+            //             </>
+            //         );
+            //     },
+            // }
         ],
         [selectedOption.value, storesCommentList]
     );

@@ -4,7 +4,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { config } from '../../../config';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert';
@@ -17,6 +17,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import './StoreComments.css'
 import { FaStar } from 'react-icons/fa';
+import { AiFillMessage } from "react-icons/ai";
 
 
 function StoreComments() {
@@ -25,10 +26,14 @@ function StoreComments() {
     const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
     const [storesCommentList, setStoresCommentList] = useState([]);
 
+    const navigate = useNavigate()
+
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
-
+    const handleReply = (comment_id) => {
+        navigate(`/admin/store/comments/reply/${comment_id}`)
+    } 
     const { uid } = useParams()
     const handleDelete = (uid) => {
         confirmAlert({
@@ -194,6 +199,25 @@ function StoreComments() {
             {
                 accessorKey: 'comment',
                 header: 'Comment',
+            },
+            {
+                accessorKey: 'reply',
+                header: 'Reply',
+            },
+            {
+                accessorKey: 'uid',
+                header: 'Add Reply',
+                Cell: ({ row, cell }) => {
+                    return (
+                        <>
+                            <div
+                                className='actionBtn btn btn-lg btn-success text-light m-2'
+                                onClick={() => handleReply(cell.row.original.uid)}>
+                                <AiFillMessage />
+                            </div>
+                        </>
+                    );
+                },
             },
             {
                 accessorKey: 'created_at',
