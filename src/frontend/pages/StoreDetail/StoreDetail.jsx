@@ -824,7 +824,7 @@ const StoreDetail = () => {
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
 											<p>{type}</p>
-											{firstLeadCount == 0 ? "": <div className="counting">{formatCount(firstLeadCount)}</div> } 
+											{store.details_is_show == 1 ? (firstLeadCount == 0 ? "": <div className="counting">{formatCount(firstLeadCount)}</div>): '' } 
 										</div>
 									);
 								})}

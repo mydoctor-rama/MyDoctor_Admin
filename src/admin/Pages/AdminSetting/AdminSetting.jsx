@@ -5,6 +5,7 @@ import AccountForm from './AdminAccount/AccountForm';
 import SocialAndContacts from './SocialAndContacts/SocialAndContacts';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import AboutUsAndSEO from './AboutUsAndSEO/AboutUsAndSEO';
+import VendorSettings from './VendorSettings/VendorSettings';
 import { config } from '../../../config';
 
 function AdminSetting() {
@@ -88,6 +89,7 @@ function AdminSetting() {
                                             <h3 onClick={() => handleTabClick('account_setting')} style={activeTab === 'account_setting' ? activeTabStyle : inactiveTabStyle}>Account Setting</h3>
                                             <h3 onClick={() => handleTabClick('contacts_&_social_media')} style={activeTab === 'contacts_&_social_media' ? activeTabStyle : inactiveTabStyle}>Contacts & Social Media Details</h3>
                                             <h3 onClick={() => handleTabClick('about_us')} style={activeTab === 'about_us' ? activeTabStyle : inactiveTabStyle}>About Us & SEO</h3>
+                                            <h3 onClick={() => handleTabClick('vendor_settings')} style={activeTab === 'vendor_settings' ? activeTabStyle : inactiveTabStyle}>Vendor Settings</h3>
                                             {/* <BreadCrumbs /> */}
                                         </div>
                                         {/*main-content-wrap */}
@@ -95,6 +97,7 @@ function AdminSetting() {
                                         {activeTab === 'account_setting' && <AccountForm user={userData}/>}
                                         {activeTab === 'contacts_&_social_media' && <SocialAndContacts user={userData}/>}
                                         {activeTab === 'about_us' && <AboutUsAndSEO user={userData}/>}
+                                        {activeTab === 'vendor_settings' && <VendorSettings />}
                                     </div>
                                     {/*/main-content-wrap */}
                                 </div>
