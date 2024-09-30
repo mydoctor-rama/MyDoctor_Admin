@@ -19,6 +19,7 @@ const StoresView = () => {
     const user = JSON.parse(localStorage.getItem('user'));
     const [savedStores, setSavedStores] = useState([]);
     const [categoryData, setCategoryData] = useState({})
+    const [leads,setLeads] = useState(0)
 
     const fetchUserSavedStores = async () => {
         try {
@@ -63,6 +64,7 @@ const StoresView = () => {
                 setStoreList(stores);
                 setFilteredStore(result.data);
                 setCategoryData(result.categoryData)
+                setLeads(result.categoryData.leadsSubCat)
             } else {
                 setStoreList([]);
             }
@@ -87,7 +89,7 @@ const StoresView = () => {
 
     return (
         <>
-            <MobileHeader title={`Store List (${filteredStore.length})`} shareCount={`${0}`} views={`${0}`} />
+            <MobileHeader title={`Store List (${filteredStore.length})`} shareCount={`${0}`} views={`${leads}`} />
             {loadingStores ? (
                 <div className='loading-container'>
                     <Spinner animation="border" />

@@ -58,7 +58,7 @@ const SubcategoryCardList = () => {
             setCategoryBanner(result.data.banners);
             setBannerData(result.data)
             setCategoryName(result.data.name)
-            setLeads(result.data.leads)
+            setLeads(result.data.leadsCat)
         } catch (error) {
             console.error('Fetching banners failed', error);
         } finally {

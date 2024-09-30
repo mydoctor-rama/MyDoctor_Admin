@@ -31,6 +31,7 @@ const ProductService = () => {
     const [filterProductList, setFilterProductList] = useState([]);
     const [keyWords, setKeyWords] = useState([]);
     const [selectedKeywords, setSelectedKeywords] = useState([]); // Array to store selected keywords
+    const [leads, setLeads] = useState(0)
 
     const handleToggleComments = () => {
         setShowComments(prevState => !prevState);
@@ -115,6 +116,7 @@ const ProductService = () => {
                 let store = result.data;
                 setStore(store);
                 setProducts(store.products);
+                setLeads(store.total_views)
             } else {
                 setProducts([]);
             }
@@ -195,7 +197,7 @@ const ProductService = () => {
                     <FaArrowLeft onClick={goBack} className='icons' />
                     <div className="title">
                         <h3>Product/Service ({products ? products.length : 0})</h3>
-                        <p> <FaEye /> 10 views </p>
+                        <p> <FaEye /> {leads} views </p>
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />

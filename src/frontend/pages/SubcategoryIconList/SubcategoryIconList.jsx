@@ -20,8 +20,8 @@ const SubcategoryIconList = () => {
     const [loadingBanner, setLoadingBanner] = useState(true);
     const [categoryBanner, setCategoryBanner] = useState([]);
     const [bannerData, setBannerData] = useState({})
-    const [categoryName , setCategoryName] = useState();
-    const [leads, setLeads] =useState(0)
+    const [categoryName, setCategoryName] = useState();
+    const [leads, setLeads] = useState(0)
 
     const fetchCategories = async (uid) => {
         try {
@@ -63,7 +63,7 @@ const SubcategoryIconList = () => {
             setCategoryBanner(result.data.banners);
             setBannerData(result.data)
             setCategoryName(result.data.name)
-            setLeads(result.data.leads)
+            setLeads(result.data.leadsCat)
         } catch (error) {
             console.error('Fetching banners failed', error);
         } finally {
@@ -91,9 +91,10 @@ const SubcategoryIconList = () => {
         return count; // Return the original count if less than 1000
     };
 
+
     return (
         <>
-           <MobileHeader title={`${categoryName ? categoryName : ''} (${allCategoryList ? formatCount(allCategoryList.length) : 0})`} shareCount={`${0}`} views={`${leads}`} />
+            <MobileHeader title={`${categoryName ? categoryName : ''} (${allCategoryList ? formatCount(allCategoryList.length) : 0})`} shareCount={`${0}`} views={`${leads}`} />
 
             {loadingBanner ? (
                 <div className='spinner-container'>
@@ -120,7 +121,7 @@ const SubcategoryIconList = () => {
                     </Carousel>
                 </div>
             )}
-            <div className='search' style={{marginTop: categoryBanner.length > 0 ? '7px': '65px'}}>
+            <div className='search' style={{ marginTop: categoryBanner.length > 0 ? '7px' : '65px' }}>
                 <SearchBar searchItem={searchSubCategory} setSearchItem={setSearchSubCategory} />
             </div>
             <div className='category'>
@@ -141,3 +142,13 @@ const SubcategoryIconList = () => {
 }
 
 export default SubcategoryIconList;
+
+
+
+
+
+
+
+
+
+

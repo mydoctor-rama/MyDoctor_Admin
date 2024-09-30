@@ -26,6 +26,7 @@ function OrderPlace() {
     const [orderData, setOrderData] = useState(null);
     const [error, setError] = useState(null); // State to handle errors
 
+
     // const [showModal, setShowModal] = useState(false);
 
     const navigate = useNavigate();
@@ -162,12 +163,12 @@ function OrderPlace() {
                             <p> Discount: <span><LiaRupeeSignSolid />-{discount.toFixed(2)}</span></p>
                             <p>+ Other Taxes: <span><LiaRupeeSignSolid />00</span></p>
                             <p>+ Delivery Title: <span><LiaRupeeSignSolid />{deliveryCharge.toFixed(2)}</span></p>
-                            <p>GST Title: <span><LiaRupeeSignSolid />00</span></p>
+                            {orderData.store.gst_charge ? <p>+ {orderData.store.gst_title}: <span><LiaRupeeSignSolid />(%{orderData.store.gst_charge})</span></p> : '' }
                             <p className="total">Total Amount Payable: <span><LiaRupeeSignSolid />{total.toFixed(2)}</span></p>
                             <p className='cod'> <TiTickOutline className='cod-tick' /> Cash On Delivery</p>
                         </div>
 
-                        <button onClick={() => { placeOrder(orderData.uid) }} className="track-order-btn mx-auto">Send _{/* Order/Booking */}_ Enquiry</button>
+                        <button onClick={() => { placeOrder(orderData.uid) }} className="track-order-btn mx-auto">Place Order</button>
                         
                         {/* Modal start */}
                         {/* <Modal show={showModal} onHide={handleClose} centered>
