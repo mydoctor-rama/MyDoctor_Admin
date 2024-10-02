@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import "./OrderPlace.css";
 // import uparrow from '../../components/Assets/Images/up-arrow.png';
 import Banner1 from '../../components/Assets/Images/Banner5_1.jpeg';
-// import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
-// import call from '../../components/Assets/Images/call.png';
+import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
+import call from '../../components/Assets/Images/call.png';
 import { Link, useParams } from 'react-router-dom';
 import { config } from '../../../config.js';
 // import MobileHeader from '../../components/MobileHeader/MobileHeader.jsx';
@@ -14,7 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { LiaRupeeSignSolid } from "react-icons/lia";
 import { TiTickOutline } from "react-icons/ti";
 import { IoArrowBack } from "react-icons/io5";
-// import { Modal, Button } from 'react-bootstrap';
+import { Modal, Button } from 'react-bootstrap';
 
 
 
@@ -27,7 +27,7 @@ function OrderPlace() {
     const [error, setError] = useState(null); // State to handle errors
 
 
-    // const [showModal, setShowModal] = useState(false);
+    const [showModal, setShowModal] = useState(false);
 
     const navigate = useNavigate();
 
@@ -90,7 +90,7 @@ function OrderPlace() {
                 toast.success('Order Placed', {
                     position: 'top-center',
                 });
-                // setShowModal(true);
+                setShowModal(true);
                 setTimeout(() => {
                     window.location.href = '/order/history';
                 }, 3000)
@@ -116,7 +116,7 @@ function OrderPlace() {
     };
 
 
-    // const handleClose = () => setShowModal(false);
+    const handleClose = () => setShowModal(false);
     
 
     return (
@@ -171,13 +171,13 @@ function OrderPlace() {
                         <button onClick={() => { placeOrder(orderData.uid) }} className="track-order-btn mx-auto">Place Order</button>
                         
                         {/* Modal start */}
-                        {/* <Modal show={showModal} onHide={handleClose} centered>
+                        <Modal show={showModal} onHide={handleClose} centered>
                             <Modal.Header closeButton>
                             <button onClick={handleBackClick}> <IoArrowBack size={25}/></button>
                             </Modal.Header>
                             <Modal.Body>
                                 <div className="modal-step">
-                                    <p>Your _Booking/Order_ Enquiry has been successfully sent to the _business/store_ owners.</p>
+                                    <p>Your Booking/Order Enquiry has been successfully sent to the business/store owners.</p>
                                     <p><TiTickOutline size={40} color='green'/></p>
                                     <p>Contact store for confirmation.</p>
                                     <div className="contact-options">
@@ -193,7 +193,7 @@ function OrderPlace() {
                             <Modal.Footer style={{fontStyle: 'italic'}}>
                              Thank you!
                             </Modal.Footer>
-                        </Modal> */}
+                        </Modal>
                         {/* modal end */}
                         <div className='btn-wrapper'>
                             <button onClick={handleBackClick}> <IoArrowBack /> Back</button>
