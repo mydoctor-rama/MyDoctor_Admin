@@ -28,8 +28,9 @@ import { AiOutlineHeart } from "react-icons/ai";
 import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
 import { AiOutlineClockCircle } from "react-icons/ai";
-import { AiFillFacebook, AiFillPhone, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
+import { AiOutlineClose, AiFillFacebook, AiFillPhone, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
 import { CiImageOn } from "react-icons/ci";
+
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -824,7 +825,7 @@ const StoreDetail = () => {
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
 											<p>{type}</p>
-											{store.details_is_show == 1 ? (firstLeadCount == 0 ? "": <div className="counting">{formatCount(firstLeadCount)}</div>): '' } 
+											{store.details_is_show == 1 ? (firstLeadCount == 0 ? "" : <div className="counting">{formatCount(firstLeadCount)}</div>) : ''}
 										</div>
 									);
 								})}
@@ -973,8 +974,8 @@ const StoreDetail = () => {
 									}
 								</Slider>
 								<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
-								<div onClick={() => toggleImage()} className="header-image ">
-									X
+								<div onClick={() => toggleImage()} className="header-image">
+									<AiOutlineClose />
 								</div>
 							</div>
 						</div>
@@ -1092,7 +1093,7 @@ const StoreDetail = () => {
 				</div>
 
 			</div >
-			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments} averageRating={avgComment}/>
+			<Comments isShown={showComments} onClose={handleToggleComments} comments={comments} averageRating={avgComment} />
 		</>
 	);
 };

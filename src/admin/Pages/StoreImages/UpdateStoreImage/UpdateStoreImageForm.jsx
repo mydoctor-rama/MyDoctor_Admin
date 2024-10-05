@@ -64,19 +64,7 @@ function UpdateStoreImageForm() {
         event.preventDefault();
         setIsLoading(true);
 
-        if (bannerImageTitle === '') {
-            toast.error('Please add a banner title', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (bannerImageLink === '') {
-            toast.error('Please add a banner Link', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (!isValidURL(bannerImageLink)) {
-            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (images.length === 0 && !prefetchedImage) {
+        if (images.length === 0 && !prefetchedImage) {
             toast.error('Please select banner images', { position: 'top-center' });
             setIsLoading(false);
             return;
@@ -113,7 +101,7 @@ function UpdateStoreImageForm() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
-                    navigate(`/admin/store/images/${uid}`);
+                    navigate(-1);
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

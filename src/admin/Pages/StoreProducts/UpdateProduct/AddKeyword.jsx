@@ -4,8 +4,11 @@ import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useParams } from 'react-router-dom';
+import { confirmAlert } from 'react-confirm-alert';
+import 'react-confirm-alert/src/react-confirm-alert.css';
 
-function AddKeyword({storeId}) {
+
+function AddKeyword({ storeId }) {
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -88,29 +91,45 @@ function AddKeyword({storeId}) {
     };
 
     const removeKeyword = async (keywordUid) => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${keywordUid}`, {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
+        confirmAlert({
+            title: 'Confirm to delete',
+            message: 'Are you sure you want to delete this keyword ?',
+            buttons: [
+                {
+                    label: 'Yes',
+                    onClick: async () => {
+                        try {
+                            const response = await fetch(`${config.backEndBaseUrl}api/keywords/${keywordUid}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                            });
+
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! status: ${response.status}`);
+                            }
+
+                            const result = await response.json();
+                            if (result.status) {
+                                getKeywords(storeId);
+                                toast.success(result.message, {
+                                    position: 'top-center',
+                                });
+                            }
+
+                        } catch (error) {
+                            console.error('Error deleting keyword:', error);
+                        }
+                    }
                 },
-            });
+                {
+                    label: 'No',
+                    onClick: () => { }
+                }
+            ]
+        });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (result.status) {
-                getKeywords(storeId);
-                toast.success(result.message, {
-                    position: 'top-center',
-                });
-            }
-
-        } catch (error) {
-            console.error('Error deleting keyword:', error);
-        }
     };
 
     return (
