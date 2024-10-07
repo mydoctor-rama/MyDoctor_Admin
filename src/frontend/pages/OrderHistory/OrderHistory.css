@@ -67,7 +67,16 @@
   line-height: 24px;
   padding: 18px 0 18px 5px;
 }
-
+.order-id{
+  width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 15px;
+}
+.order-id .view{
+  color: #ee2e31;
+}
 .order-summary-collapsed {
   display: flex;
   align-items: center;
@@ -138,10 +147,10 @@
     line-height: 18px !important;
 }
 .store-details .contact-options-icon {
-  height: 20px;
-  width: 20px;
+  height: 30px;
+  width: 30px;
   border-radius: 50%;
-  margin: 0px 8px;
+  margin: 0px 20px 0px 0px;
 }
 .store-details .contact-options-icon img {
   height: 100%;

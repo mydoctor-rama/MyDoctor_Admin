@@ -15,7 +15,7 @@ import { FaAngleRight } from 'react-icons/fa6';
 const OrderHistory = () => {
     const [expandedOrderId, setExpandedOrderId] = useState(null);
     const [orders, setOrders] = useState([]);
-    const [loading, setLoading] = useState(true); // Loading state
+    const [loading, setLoading] = useState(true);
 
     const toggleCard = (orderId) => {
         setExpandedOrderId(prevId => (prevId === orderId ? null : orderId));
@@ -24,7 +24,7 @@ const OrderHistory = () => {
     const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
     const fetchUserOrders = async (user_id) => {
-        setLoading(true); // Set loading to true before fetching
+        setLoading(true);
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/orders/${user_id}`, {
                 method: 'GET',
@@ -44,7 +44,7 @@ const OrderHistory = () => {
         } catch (error) {
             console.error('Error:', error);
         } finally {
-            setLoading(false); // Set loading to false after fetching
+            setLoading(false);
         }
     };
 
@@ -59,21 +59,32 @@ const OrderHistory = () => {
         placed: 'Placed',
         processing: 'Processing',
         delivered: 'Delivered',
-        cancelled: 'Cancelled', // Add more statuses as needed
+        cancelled: 'Cancelled',
     };
 
     // Function to determine the progress percentage based on order status
     const getProgressPercentage = (status) => {
         switch (status) {
             case 'placed':
-                return 33; // 1/3
+                return 33;
             case 'processing':
-                return 66; // 2/3
+                return 66;
             case 'delivered':
-                return 100; // Completed
+                return 100;
             default:
-                return 0; // Unknown status
+                return 0;
         }
+    };
+
+    // Handle phone and WhatsApp actions
+    const handlePhone = (store) => {
+        const phoneNumbers = store?.details?.filter(detail => detail.type === 'phone').map(detail => detail.value);
+        window.open(`tel:${phoneNumbers[0] ? phoneNumbers[0] : ''}`);
+    };
+
+    const handleWhatsapp = (store) => {
+        const whatsappNumbers = store?.details?.filter(detail => detail.type === 'whatsapp').map(detail => detail.value);
+        window.open(`https://wa.me/${whatsappNumbers[0] ? whatsappNumbers[0] : ''}`, '_blank');
     };
 
     return (
@@ -95,13 +106,14 @@ const OrderHistory = () => {
                                             <img src={uparrow} alt="arrow" style={{ transform: expandedOrderId === order.uid ? 'rotate(180deg)' : 'rotate(0deg)' }} />
                                         </div>
                                         <div className="order-id">
-                                            <span>ORDER ID &nbsp; #{order.uid}</span>
+                                            <span>&nbsp; #{order.uid}</span>
+                                            <span className='view'> View Details</span>
                                         </div>
                                     </div>
                                     {expandedOrderId === order.uid && (
                                         <div className="order-summary-collapsed">
                                             <img src={Banner1} alt="Product_Image" />
-                                            <span className="product-name">{order.product.name}</span>
+                                            <span className="product-name">{order.product?.name || "Product Name"}</span>
                                         </div>
                                     )}
                                 </div>
@@ -111,31 +123,30 @@ const OrderHistory = () => {
                                         <div className="order-details">
                                             <img src={Banner1} alt="Product_Image" />
                                             <div className="product-info">
-                                                <h3>Product: {order.product.name}</h3>
-                                                <p className='store-details'>Store: Store  {/* Store name, whatsapp, call */}
-                                                    <img className='contact-options-icon' src={whatsapp_pnp} alt="what-app" />
-                                                    <img className='contact-options-icon' src={call} alt="call" />
-                                                </p>
-                                                <p>Shop: {order.user.user_name}</p>
-                                                <p>Date: {new Date(order.created_at).toLocaleDateString()}</p>
+                                                <p>Product: <b>{order.product?.name || "Unknown Product"}</b></p>
+                                                <p>Store:  <b>{order.store?.name || "Unknown Store"}</b></p>
+                                                <p>Shop: <b>{order.user?.user_name || "Unknown User"}</b></p>
+                                                <p>Date: <b>{new Date(order.created_at).toLocaleDateString()}</b></p>
                                                 <p>Order Status: <b>{statusNames[order.status] || "Unknown Status"}</b></p>
+                                                <p className='store-details'>
+                                                    <img onClick={() => handleWhatsapp(order.store)} className='contact-options-icon' src={whatsapp_pnp} alt="whatsapp" />
+                                                    <img onClick={() => handlePhone(order.store)} className='contact-options-icon' src={call} alt="call" />
+                                                </p>
                                             </div>
                                         </div>
 
-
                                         <div className="order-summary">
-                                            <p>Subtotal: <span><LiaRupeeSignSolid/>{order.product.selling_price}</span></p>
+                                            <p>Subtotal: <span><LiaRupeeSignSolid />{order.product?.selling_price || 0}</span></p>
                                             <p>Qty: <span>{order.qty}</span></p>
-                                            <p>Discount: <span><LiaRupeeSignSolid/>{order.product.discount}</span></p>
+                                            <p>Discount: <span><LiaRupeeSignSolid />{order.product?.discount || 0}</span></p>
                                             <p>Delivery: <span><LiaRupeeSignSolid />0</span></p>
                                             <p>GST Title: <span><LiaRupeeSignSolid />00</span></p>
                                             <p>Other Taxes: <span><LiaRupeeSignSolid />00</span></p>
                                             <p className="total">Total:
-                                                <span><LiaRupeeSignSolid/>{(order.product.selling_price * order.qty - order.product.discount).toFixed(2)}</span>
+                                                <span><LiaRupeeSignSolid />{(order.product?.selling_price * order.qty - order.product?.discount).toFixed(2)}</span>
                                             </p>
                                         </div>
 
-                                        {/* Progress Bar */}
                                         <div className="progress-container">
                                             <div
                                                 className="progress-bar"
@@ -144,7 +155,7 @@ const OrderHistory = () => {
                                         </div>
 
                                         <div className="view-products-link">
-                                            <Link to={`/product/service/${order.product.store_id}`} className='view-link'>View more products of this store <FaAngleRight /></Link>
+                                            <Link to={`/product/service/${order.product?.store_id}`} className='view-link'>View more products of this store <FaAngleRight /></Link>
                                         </div>
 
                                     </div>
@@ -155,20 +166,19 @@ const OrderHistory = () => {
                 </div>
             </div>
 
-            {/* Add some styles for the spinner and progress bar */}
             <style jsx>{`
                 .spinnerCon {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    height: 100px; /* Adjust height as needed */
+                    height: 100px;
                 }
                 .spinner {
-                    border: 8px solid #f3f3f3; /* Light grey */
-                    border-top: 8px solid #ee2e31; /* Blue */
+                    border: 8px solid #f3f3f3;
+                    border-top: 8px solid #ee2e31;
                     border-radius: 50%;
-                    width: 40px; /* Size of the spinner */
-                    height: 40px; /* Size of the spinner */
+                    width: 40px;
+                    height: 40px;
                     animation: spin 1s linear infinite;
                 }
                 @keyframes spin {
@@ -183,14 +193,14 @@ const OrderHistory = () => {
                     overflow: hidden;
                 }
                 .progress-bar {
-                    background-color: #4caf50; /* Green color for progress */
+                    background-color: #4caf50;
                     height: 100%;
-                    transition: width 0.4s ease; /* Smooth transition */
+                    transition: width 0.4s ease;
                 }
             `}</style>
 
         </>
     );
-}
+};
 
 export default OrderHistory;

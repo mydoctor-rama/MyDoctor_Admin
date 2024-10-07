@@ -773,6 +773,9 @@ textarea.input-area-custom {
 }
 .modal-content ul li{
 	list-style: none !important;
+	padding: 10px 0px 10px 0px;
+	margin: 10px 0px 10px 0px;
+    border-bottom: 1px solid lightgrey;
 }
 .modal-content .modal-content-social{
 	padding-left: 0px !important;
@@ -787,7 +790,7 @@ textarea.input-area-custom {
 	width: 100%;
 }
 .modal-content .social-link{
-	font-size: 9px;
+	font-size: 16px;
 	width: 100% !important;
 	color: #000;
 }

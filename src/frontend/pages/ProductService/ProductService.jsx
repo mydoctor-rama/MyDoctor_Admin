@@ -158,20 +158,15 @@ const ProductService = () => {
         fetchStore(id);
     }, [id]);
 
-    // Handle keyword selection (multi-select)
+    // Handle keyword selection (single-select)
     const toggleKeywordSelection = (keyword) => {
-        setSelectedKeywords(prevSelected => {
-            if (keyword === "All") {
-                // If "All" is selected, clear all selected keywords
-                return [];
-            } else if (prevSelected.includes(keyword)) {
-                // Deselect keyword
-                return prevSelected.filter(k => k !== keyword);
-            } else {
-                // Select keyword
-                return [...prevSelected, keyword];
-            }
-        });
+        if (keyword === "All") {
+            // If "All" is selected, clear all selected keywords
+            setSelectedKeywords([]);
+        } else {
+            // Select the new keyword and deselect the previous one
+            setSelectedKeywords([keyword]);
+        }
     };
 
     const navigate = useNavigate();
@@ -201,7 +196,7 @@ const ProductService = () => {
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />
-                        <span><CiShare2 className='icons' /> <span className='share-count' style={{fontSize:'12px', color:'#fff', marginBottom:'4px'}}>0</span></span>
+                        <span><CiShare2 className='icons' /> <span className='share-count' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px' }}>0</span></span>
                     </div>
                 </div>
 
