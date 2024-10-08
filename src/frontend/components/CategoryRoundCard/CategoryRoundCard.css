@@ -42,7 +42,7 @@
   z-index: 111;
   right: -10px;
   top: -10px;
-  width: 30px;
+  /* width: 30px; */
   height: 30px;
   padding: 7px;
   overflow: hidden;

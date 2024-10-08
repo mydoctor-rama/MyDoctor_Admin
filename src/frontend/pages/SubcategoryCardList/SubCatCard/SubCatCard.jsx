@@ -25,10 +25,10 @@ const SubCatCard = ({ category }) => {
             />
             <div className="detail">
                 <p className="title">{category.name} ({category.store_count})</p>
+                {
+                    category.new_tag == 1 ? <p className='new-tag'>{category.new_tag_text}</p> : ''
+                }
             </div>
-            {
-                category.new_tag == 1 ? <p className='new-tag'>{category.new_tag_text}</p> : ''
-            }
         </Link>
     );
 }

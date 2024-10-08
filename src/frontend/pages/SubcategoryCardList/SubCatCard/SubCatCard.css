@@ -38,6 +38,10 @@
     border-radius: 100px;
     background: #ee2e31;
     color: white;
-    margin-top: 10px;
+    /* margin-top: 10px; */
     text-align: center;
+    font-size: 10px;
+    position: absolute;
+    bottom: 0px;
+    width: -webkit-fill-available;
 }

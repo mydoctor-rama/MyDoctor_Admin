@@ -4,6 +4,7 @@ import arrow_back from '../Assets/Images/arrow_back.png';
 import share from '../Assets/Images/share.png';
 import { useNavigate } from 'react-router-dom';
 import { FaEye } from 'react-icons/fa6';
+import { RiShareFill } from "react-icons/ri";
 
 
 const MobileHeader = ({ title, shareCount, views }) => {
@@ -52,7 +53,7 @@ const MobileHeader = ({ title, shareCount, views }) => {
                 </span>
             </div>
             <div className="header-right">
-                <img src={share} alt="Share" onClick={handleShareClick} style={{ cursor: 'pointer' }} />
+                <RiShareFill  onClick={handleShareClick} style={{ cursor: 'pointer',fontSize: '30px', color: '#fff' }} />
                 {(onlyPages && (shareCount > 0)) ? <span style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '5px' }}>{shareCount}</span> : ''}
             </div>
         </div>
