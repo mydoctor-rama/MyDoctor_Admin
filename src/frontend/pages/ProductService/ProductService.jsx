@@ -174,6 +174,23 @@ const ProductService = () => {
         navigate(-1);
     };
 
+    const handleShareClick = () => {
+        const shareData = {
+            title: 'Check out this app!',
+            text: 'I found this amazing app that you might like!',
+            url: 'https://play.google.com/store/apps/details?id=com.adilabad.app&hl=en_IN', // Replace with your app's URL
+        };
+
+        if (navigator.share) {
+            navigator.share(shareData)
+                .then(() => console.log('Share successful'))
+                .catch((error) => console.error('Error sharing:', error));
+        } else {
+            // Fallback for browsers that do not support the Web Share API
+            alert('Sharing is not supported in this browser. Copy the link: ' + shareData.url);
+        }
+    };
+
     if (loadingStores) {
         return (
             <>
@@ -196,7 +213,10 @@ const ProductService = () => {
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />
-                        <span><CiShare2 className='icons' /> <span className='share-count' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px' }}>0</span></span>
+                        <span  onClick={handleShareClick}>
+                            <CiShare2 className='icons' />
+                            {/* <span className='share-count' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px' }}>0</span> */}
+                        </span>
                     </div>
                 </div>
 

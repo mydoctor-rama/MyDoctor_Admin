@@ -59,6 +59,7 @@ const StoreDetail = () => {
 	const [savedStores, setSavedStores] = useState([])
 	const [selectedType, setSelectedType] = useState(null); // For tracking selected type (e.g., 'phone', 'whatsapp')
 	const [modalOpen, setModalOpen] = useState(false); // For tracking modal state
+	const [selectedImage, setSelectedImage] = useState(null);
 
 	const [isExpended, SetIsExpended] = useState(false);
 	const [isLongExpended, SetIsLongExpended] = useState(false);
@@ -98,7 +99,9 @@ const StoreDetail = () => {
 			const result = await response.json();
 			if (result.status) {
 				let stores = result.data;
-				setStoreList(stores);
+				const filteredStores = stores.filter(store => store.uid !== id);
+
+				setStoreList(filteredStores);
 			} else {
 				setStoreList([]);
 			}
@@ -397,10 +400,18 @@ const StoreDetail = () => {
 
 	// end
 
-	const toggleImage = () => {
+	// const toggleImage = (image) => {
+	// 	setSelectedImage(image);
+	// 	setShowImage(prevShowImage => !prevShowImage);
+	// };
+
+	const toggleImage = (imagePath = null) => {
+		if (imagePath) {
+			setSelectedImage(imagePath);
+			setCurrentIndex(gallery.findIndex(item => item.path === imagePath));
+		}
 		setShowImage(prevShowImage => !prevShowImage);
 	};
-
 	const goBack = () => {
 		navigate(-1);
 	};
@@ -415,9 +426,9 @@ const StoreDetail = () => {
 
 	const handleScrollGallery = (direction) => {
 		if (direction === 'left') {
-			listRefGallery.current.scrollBy({ left: -300, behavior: 'smooth' });
+			setCurrentIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : gallery.length - 1));
 		} else {
-			listRefGallery.current.scrollBy({ left: 300, behavior: 'smooth' });
+			setCurrentIndex(prevIndex => (prevIndex < gallery.length - 1 ? prevIndex + 1 : 0));
 		}
 	};
 
@@ -487,8 +498,8 @@ const StoreDetail = () => {
 		speed: 500,
 		slidesToShow: 1,
 		slidesToScroll: 1,
-		arrows: true,
-		afterChange: (current) => setCurrentIndex(current),
+		initialSlide: currentIndex,
+		afterChange: index => setCurrentIndex(index),
 	};
 
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -882,12 +893,12 @@ const StoreDetail = () => {
 												}
 
 												return (
-													<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
-														{icon}
-														<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
+													<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
+														<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
+															{icon}
 															{item.value}
-														</a>
-													</li>
+														</li>
+													</a>
 												);
 											})}
 										</ul>
@@ -933,51 +944,47 @@ const StoreDetail = () => {
 						{/* Gallery section start */}
 						<div className="gallery blurry-eff-sm-cards">
 							<div className='title'>
-								{
-									gallery && gallery.length > 0 ? <p>Gallery ({gallery ? gallery.length : 0})</p> : ''
-								}
-								{
-									gallery && gallery.length > 0 ? <Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link> : ''
-								}
+								{gallery && gallery.length > 0 && (
+									<>
+										<p>Gallery ({gallery.length})</p>
+										<Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link>
+									</>
+								)}
 							</div>
 							<div className="gallery-box" ref={listRefGallery}>
 								<div className="gallery-images">
-									{
-										gallery && gallery.length > 0 ?
-											gallery.map((item, index) => (
-												<div key={index} onClick={() => toggleImage()} className="image-show">
-													<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-												</div>
-											)) :
-											null
-									}
+									{gallery && gallery.length > 0 ? gallery.map((item, index) => (
+										<div key={index} onClick={() => toggleImage(item.path)} className="image-show">
+											<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Gallery image ${index + 1}`} />
+										</div>
+									)) : null}
 								</div>
 							</div>
-							{
-								gallery && gallery.length > 0 ? <div className="navigation-buttons">
+							{gallery && gallery.length > 0 && (
+								<div className="navigation-buttons">
 									<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
-									<button className="button" onClick={() => handleScrollGallery('right')}>< HiArrowNarrowRight /></button>
-								</div> : ''
-							}
-						</div>
-						<div className={`image-showing ${showImage ? '' : 'db-none'}`}>
-							<div className="slider gallery-slider">
-								<Slider {...settings2}>
-									{
-										gallery && gallery.length > 0 ?
-											gallery.map((item, index) => (
-												<div>
-													<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-												</div>
-											)) :
-											null
-									}
-								</Slider>
-								<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
-								<div onClick={() => toggleImage()} className="header-image">
-									<AiOutlineClose />
+									<button className="button" onClick={() => handleScrollGallery('right')}><HiArrowNarrowRight /></button>
 								</div>
-							</div>
+							)}
+
+							{/* Image Viewer */}
+							{showImage && (
+								<div className="image-showing">
+									<div className="slider gallery-slider">
+										<Slider {...settings2}>
+											{gallery.map((item, index) => (
+												<div key={index}>
+													<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Large view ${index + 1}`} />
+												</div>
+											))}
+										</Slider>
+										<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
+										<div onClick={() => toggleImage()} className="header-image">
+											<AiOutlineClose />
+										</div>
+									</div>
+								</div>
+							)}
 						</div>
 						{/* Gallery section end */}
 
