@@ -71,7 +71,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                 };
 
                 // Update the comments list with the new comment
-                setCommentList(prevComments => [...prevComments, newComment]);
+                setCommentList(prevComments => [newComment, ...prevComments]);
 
                 // Reset form fields
                 setSelectedRating(0);
@@ -123,7 +123,13 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                 {commentList && commentList.length > 0 ? commentList.map((cmt, index) => (
                     <div key={index} className="comment-item">
                         <div className="comment-header">
-                            <span className="commenter-name">{cmt.user_name}</span>
+                            <div>
+                                <img
+                                    src={cmt.gender == 'male' ? 'https://e7.pngegg.com/pngimages/163/442/png-clipart-computer-icons-user-profile-icon-design-avatar-face-heroes.png' : 'https://e7.pngegg.com/pngimages/1017/542/png-clipart-computer-icons-female-user-icon-design-female-hat-people.png'}
+                                    className="user-image"
+                                />
+                                <span className="commenter-name">{cmt.user_name}</span>
+                            </div>
                             <span className="comment-date">{new Date(cmt.created_at).toLocaleDateString()}</span>
                         </div>
                         <div className="comment-rating">

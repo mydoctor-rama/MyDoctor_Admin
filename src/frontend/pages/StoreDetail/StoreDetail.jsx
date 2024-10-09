@@ -488,7 +488,7 @@ const StoreDetail = () => {
 		speed: 500,
 		slidesToShow: 1,
 		slidesToScroll: 1,
-		autoplay: true,
+		autoplay: false,
 		autoplaySpeed: 2000,
 		afterChange: (current) => setCurrentBIndex(current),
 	};
@@ -689,8 +689,9 @@ const StoreDetail = () => {
 							<Slider {...settings}>
 								{
 									banners && banners.length > 0 ? banners.map((item, index) => (
-										<Link className="image" key={index} to={item.link}>
+										<Link className="image image-container" key={index} to={item.link}>
 											<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+											<span className='img-title'>{item.title}</span>
 										</Link>
 									)) :
 										<div className="image">
@@ -751,7 +752,7 @@ const StoreDetail = () => {
 									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '' : ''}` }}></div>
 									{store.short_desc && desLenghtCheck1 >= 22 && (
 										<span className='view-des-btn' onClick={toggleDes}>
-											{isExpended ? 'View Less ▲' : 'View More...▼'}
+											{isExpended ? 'Read Less ▲' : 'Read More...▼'}
 										</span>
 									)}
 								</div>
@@ -909,6 +910,8 @@ const StoreDetail = () => {
 
 						</div>
 						{/* Products/Services section start */}
+
+
 						<div className="product-list blurry-eff-sm-cards">
 							<div className='title'>
 								{
@@ -1037,64 +1040,74 @@ const StoreDetail = () => {
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Update on: <span className='time'>{UpdatedAt}</span></span>
+								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getDaysSince(UpdatedAt) }</span> Ago</span>
 							</div>
 						</div>
 						{/* Timing section end */}
 					</div>
 
 					{/* Similar store section start */}
-					<div className="similar-store-wrap">
-						<div className="heading">
-							<h4>Similar Store</h4>
-							<Link to={`/stores/view/${cat_id}`} className='see-all'>See all <FaAngleRight /></Link>
-						</div>
-						{loadingStores ? (
-							<div className='loading-container'>
-								<Spinner animation="border" />
-							</div>
-						) : error ? (
-							<div className='error-container'>
-								<p>{error}</p>
-							</div>
-						) : storeList.length === 0 ? (
-							<div className='no-data-container'>
-								<p>No stores found.</p>
-							</div>
-						) : (
-							<>
-								<div className='sub-category-wrapper'>
-									<div className='sub-category-inner'>
-										{storeList.slice(0, 4).map((store, i) => (
-											<div className='sub-category-card'>
-												<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+
+					{
+						storeList.length != 0
+							?
+							<div className="similar-store-wrap">
+								<div className="heading">
+									<h4>Similar Store</h4>
+									<Link to={`/stores/view/${cat_id}`} className='see-all'>See all <FaAngleRight /></Link>
+								</div>
+								{loadingStores ? (
+									<div className='loading-container'>
+										<Spinner animation="border" />
+									</div>
+								) : error ? (
+									<div className='error-container'>
+										<p>{error}</p>
+									</div>
+								) : storeList.length === 0 ? (
+									<div className='no-data-container'>
+										<p>No stores found.</p>
+									</div>
+								) : (
+									<>
+										<div className='sub-category-wrapper'>
+											<div className='sub-category-inner'>
+												{storeList.slice(0, 4).map((store, i) => (
+													<div className='sub-category-card'>
+														<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+													</div>
+												))}
+												{/* Only show EnquiryCard if there are 4 or more filtered stores */}
+												{storeList.length >= 4 && <EnquiryCard />}
+												{storeList.slice(4).map((store, i) => (
+													<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+												))}
 											</div>
-										))}
-										{/* Only show EnquiryCard if there are 4 or more filtered stores */}
-										{storeList.length >= 4 && <EnquiryCard />}
-										{storeList.slice(4).map((store, i) => (
-											<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
-										))}
-									</div>
-								</div>
-								{/* Modify sub-category for desktop screen layout */}
-								<div className='sub-category-desktop-only'>
-									<div className='card1-container'>
-										{storeList.slice(0, 4).map((store, i) => (
-											<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
-										))}
-										{storeList.slice(4).map((store, i) => (
-											<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
-										))}
-									</div>
-									<div className='enquiry-card-container'>
-										{/* Only show EnquiryCard if there are 4 or more filtered stores */}
-										{storeList && storeList.length >= 4 ? <EnquiryCard /> : ''}
-									</div>
-								</div>
-							</>
-						)}
-					</div>
+										</div>
+										{/* Modify sub-category for desktop screen layout */}
+										<div className='sub-category-desktop-only'>
+											<div className='card1-container'>
+												{storeList.slice(0, 4).map((store, i) => (
+													<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+												))}
+												{storeList.slice(4).map((store, i) => (
+													<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+												))}
+											</div>
+											<div className='enquiry-card-container'>
+												{/* Only show EnquiryCard if there are 4 or more filtered stores */}
+												{storeList && storeList.length >= 4 ? <EnquiryCard /> : ''}
+											</div>
+										</div>
+									</>
+								)}
+							</div>
+							:
+							''
+
+
+					}
+
 					{/* Similar store section end */}
 
 				</div>

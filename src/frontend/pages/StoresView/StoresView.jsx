@@ -76,6 +76,8 @@ const StoresView = () => {
         }
     };
 
+
+
     useEffect(() => {
         fetchStores(id);
         fetchUserSavedStores();

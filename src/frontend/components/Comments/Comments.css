@@ -138,6 +138,13 @@
   font-weight: 700;
   position: fixed;
   margin-top: -25px !important;
+  right: 20px;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ccc;
 }
 .comment-reply {
   margin-top: 10px;
@@ -146,7 +153,13 @@
   border-left: 4px solid #0d7377;
   border-radius: 5px;
 }
-
+.user-image {
+  width: 40px; /* Adjust size as needed */
+  height: 40px; /* Adjust size as needed */
+  border-radius: 50%; /* Makes the image circular */
+  margin-right: 10px; /* Space between image and text */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+}
 .reply-label {
   font-weight: bold;
   color: #0b8e92;

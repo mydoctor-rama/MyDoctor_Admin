@@ -403,7 +403,7 @@ function UpdateProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Discount Amount ({numericPrice * numericDiscount / 100}):</div>
+                        <div className="body-title">Discount Percentage ({numericPrice * numericDiscount / 100} ₹):</div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
                                 ref={inputRef2}
@@ -425,7 +425,7 @@ function UpdateProductForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Tax ({parseInt(taxAmount)}): </div>
+                        <div className="body-title">Tax ({parseInt(taxAmount)} ₹): </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                             <input
                                 className="flex-grow"
