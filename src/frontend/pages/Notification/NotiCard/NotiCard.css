@@ -58,3 +58,14 @@
         font-size: 1em;
     }
 }
+
+.remove-button {
+    background-color: transparent;
+    border: none;
+    color: red; /* Change color as needed */
+    cursor: pointer;
+}
+
+.remove-button:hover {
+    text-decoration: underline; /* Add hover effect */
+}
