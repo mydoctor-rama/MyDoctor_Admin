@@ -36,6 +36,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
             userId: user.uid,
             comment: comment,
             rating: selectedRating,
+            gender: user.gender
         };
 
         try {
@@ -62,16 +63,23 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                     position: 'top-center',
                 });
 
+
+
                 // Create new comment object
                 const newComment = {
                     user_name: JSON.parse(localStorage.getItem('user')).user_name || "Anonymous", // Assuming user name is available
                     created_at: new Date().toISOString(), // Current date and time
                     rating: selectedRating,
                     comment: comment,
+                    gender: user.gender
                 };
-
+                console.log(newComment)
                 // Update the comments list with the new comment
-                setCommentList(prevComments => [newComment, ...prevComments]);
+                setCommentList(prevComments => {
+                    // Ensure prevComments is an array
+                    const currentComments = Array.isArray(prevComments) ? prevComments : [];
+                    return [newComment, ...currentComments];
+                });
 
                 // Reset form fields
                 setSelectedRating(0);

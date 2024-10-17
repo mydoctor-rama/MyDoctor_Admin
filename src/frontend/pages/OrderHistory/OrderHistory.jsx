@@ -103,7 +103,7 @@ const OrderHistory = () => {
                                 <div className="order-header" onClick={() => toggleCard(order.uid)}>
                                     <div className="order-header-top-sec">
                                         <div className="arrow">
-                                            <img src={uparrow} alt="arrow" style={{ transform: expandedOrderId === order.uid ? 'rotate(-360deg)' : 'rotate(0deg)' }} />
+                                            <img src={uparrow} alt="arrow" style={{ transform: expandedOrderId === order.uid ? 'rotate(0deg)' : 'rotate(360deg)' }} />
                                         </div>
                                         <div className="order-id">
                                             <span>{order.product?.name || "Unknown Product"}</span>

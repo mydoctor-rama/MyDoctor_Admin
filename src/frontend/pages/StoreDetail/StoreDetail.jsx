@@ -733,7 +733,7 @@ const StoreDetail = () => {
 							<div className="actions">
 								<span className='countBx'>
 									<IoShareSocialSharp onClick={handleShare} />
-									<span className='count'>{store.total_share}</span>
+									<span className='count'>{store.total_share == 0 ? '' : store.total_share}</span>
 								</span>
 								<span className='countBx'>
 									{
@@ -741,7 +741,7 @@ const StoreDetail = () => {
 											<FaHeart className='heart' onClick={() => handleSave()} />
 										) : <AiOutlineHeart onClick={() => handleSave()} />
 									}
-									<span className='count'>{store.total_saves}</span>
+									<span className='count'>{store.total_saves == 0 ? '' : store.total_saves}</span>
 								</span>
 							</div>
 						</div>
@@ -1040,7 +1040,7 @@ const StoreDetail = () => {
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getDaysSince(UpdatedAt) }</span> Ago</span>
+								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getDaysSince(UpdatedAt) }</span>day's Ago</span>
 							</div>
 						</div>
 						{/* Timing section end */}
