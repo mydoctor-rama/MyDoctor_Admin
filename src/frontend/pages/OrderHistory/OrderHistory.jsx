@@ -103,11 +103,11 @@ const OrderHistory = () => {
                                 <div className="order-header" onClick={() => toggleCard(order.uid)}>
                                     <div className="order-header-top-sec">
                                         <div className="arrow">
-                                            <img src={uparrow} alt="arrow" style={{ transform: expandedOrderId === order.uid ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+                                            <img src={uparrow} alt="arrow" style={{ transform: expandedOrderId === order.uid ? 'rotate(-360deg)' : 'rotate(0deg)' }} />
                                         </div>
                                         <div className="order-id">
-                                            <span>&nbsp; #{order.uid}</span>
-                                            <span className='view'> View Details</span>
+                                            <span>{order.product?.name || "Unknown Product"}</span>
+                                            <span className='view'> View</span>
                                         </div>
                                     </div>
                                     {expandedOrderId === order.uid && (
@@ -123,6 +123,7 @@ const OrderHistory = () => {
                                         <div className="order-details">
                                             <img src={Banner1} alt="Product_Image" />
                                             <div className="product-info">
+                                                <p>Order Id : <b>#{order.uid}</b></p>
                                                 <p>Product: <b>{order.product?.name || "Unknown Product"}</b></p>
                                                 <p>Store:  <b>{order.store?.name || "Unknown Store"}</b></p>
                                                 <p>Shop: <b>{order.user?.user_name || "Unknown User"}</b></p>
