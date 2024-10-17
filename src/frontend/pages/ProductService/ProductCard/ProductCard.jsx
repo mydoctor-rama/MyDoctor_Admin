@@ -216,7 +216,7 @@ const ProductCard = ({ product, store }) => {
 		} else if (cartAction === 'addToCart') {
 			return 'Add to Cart';
 		}
-		return ''; // Default case if none match
+		return 'Add to Cart'; // Default case if none match
 	};
 
 
@@ -335,15 +335,21 @@ const ProductCard = ({ product, store }) => {
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>
-					<p className="product-des">Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus nemo aliquid cupiditate et reprehenderit ad minus doloremque in! Voluptate, expedita.</p>
+					<p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}>{ }</p>
 					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} <span>(- {product.discount}% oFF)</span> </p>
 					<p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p>
 					{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
 
 					<div className="cart-options">
-						<button onClick={handleCardClick}>
-							{getButtonText(product.cart_action)}
-						</button>
+						{
+							product.stock_status == 'outOfStock' ?
+								<button>Out Of Stock</button> 
+								:
+								<button onClick={handleCardClick}>
+									{getButtonText(product.cart_action)}
+								</button>
+						}
+
 						{
 							product.type == 'product' ? (
 								<div className="cart-change">

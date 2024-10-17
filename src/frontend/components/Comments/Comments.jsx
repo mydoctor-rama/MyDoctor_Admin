@@ -36,7 +36,6 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
             userId: user.uid,
             comment: comment,
             rating: selectedRating,
-            gender: user.gender
         };
 
         try {
@@ -71,9 +70,10 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                     created_at: new Date().toISOString(), // Current date and time
                     rating: selectedRating,
                     comment: comment,
-                    gender: user.gender
+                    gender: user.gender,
+                    profile_image: user.profile_image
                 };
-                console.log(newComment)
+                console.log(user)
                 // Update the comments list with the new comment
                 setCommentList(prevComments => {
                     // Ensure prevComments is an array
@@ -133,7 +133,15 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                         <div className="comment-header">
                             <div>
                                 <img
-                                    src={cmt.gender == 'male' ? 'https://e7.pngegg.com/pngimages/163/442/png-clipart-computer-icons-user-profile-icon-design-avatar-face-heroes.png' : 'https://e7.pngegg.com/pngimages/1017/542/png-clipart-computer-icons-female-user-icon-design-female-hat-people.png'}
+                                    src={
+                                        cmt.profile_image != '' ? config.backEndBaseUrl + cmt.profile_image : (
+                                            cmt.gender == 'male'
+                                                ?
+                                                'https://e7.pngegg.com/pngimages/163/442/png-clipart-computer-icons-user-profile-icon-design-avatar-face-heroes.png'
+                                                :
+                                                'https://e7.pngegg.com/pngimages/1017/542/png-clipart-computer-icons-female-user-icon-design-female-hat-people.png'
+                                        )
+                                    }
                                     className="user-image"
                                 />
                                 <span className="commenter-name">{cmt.user_name}</span>

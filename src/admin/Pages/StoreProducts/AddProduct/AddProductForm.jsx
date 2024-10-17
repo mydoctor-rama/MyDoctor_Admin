@@ -74,7 +74,7 @@ function AddProductForm() {
         setTaxAmount(calculatedTaxAmount);
 
         // Calculate the final selling price
-        const finalSellingPrice = discountedPrice + numericDelAmount + calculatedTaxAmount;
+        const finalSellingPrice = discountedPrice + numericDelAmount;
 
         // Set the selling price state
         setSellingPrice(finalSellingPrice);
@@ -124,6 +124,12 @@ function AddProductForm() {
                 storeShortDesc: storeShortDesc,
                 type : selectedType
             };
+
+            // console.log(price)
+            // console.log(discount)
+            // console.log(sellingPrice)
+            // console.log(taxPercent)
+            // return
 
             const response = await fetch(`${config.backEndBaseUrl}api/product/add/${uid}`, {
                 method: 'POST',

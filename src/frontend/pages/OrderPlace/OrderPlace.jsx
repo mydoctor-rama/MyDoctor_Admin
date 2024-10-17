@@ -151,12 +151,6 @@ function OrderPlace() {
                             </div>
                         </div>
                         <div className="order-summary">
-                            {/* <p>Subtotal: <span><LiaRupeeSignSolid />{subtotal.toFixed(2)}</span></p>
-                            <p>Qty: <span>{orderData.qty}</span></p>
-                            <p>Discount: <span><LiaRupeeSignSolid />-{discount.toFixed(2)}</span></p>
-                            <p>Delivery: <span><LiaRupeeSignSolid />{deliveryCharge.toFixed(2)}</span></p>
-                            <p className="total">Total: <span><LiaRupeeSignSolid />{total.toFixed(2)}</span></p> */}
-
                             {/* New list */}
                             <p>{orderData.product.name}: <span><LiaRupeeSignSolid />{subtotal.toFixed(2)}</span></p>
                             <p>Qty: <span>{orderData.qty}</span></p>

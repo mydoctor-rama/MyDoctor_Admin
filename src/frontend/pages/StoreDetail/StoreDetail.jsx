@@ -230,7 +230,7 @@ const StoreDetail = () => {
 		website: 'https://icons.veryicon.com/png/o/miscellaneous/smart-icon-library/internet-61.png',
 		upi: 'https://cdn.iconscout.com/icon/free/png-256/free-upi-logo-icon-download-in-svg-png-gif-file-formats--unified-payments-interface-payment-money-transfer-logos-icons-1747946.png?f=webp&w=256',
 		mail: 'https://www.freeiconspng.com/uploads/email-icon--circle-iconset--martz90-8.png',
-		youtube: 'https://www.pngitem.com/pimgs/m/11-114700_youtube-red-circle-youtube-circle-icon-png-transparent.png',
+		youtube: 'https://static.vecteezy.com/system/resources/thumbnails/023/986/480/small_2x/youtube-logo-youtube-logo-transparent-youtube-icon-transparent-free-free-png.png',
 		map: 'https://cdn-icons-png.flaticon.com/512/235/235861.png',
 		phone: 'https://cdn-icons-png.freepik.com/512/5585/5585856.png',
 		whatsapp: 'https://cdn2.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-whatsapp-circle-512.png',
