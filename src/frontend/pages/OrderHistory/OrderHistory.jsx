@@ -11,6 +11,7 @@ import { LiaRupeeSignSolid } from "react-icons/lia";
 import { config } from '../../../config.js';
 import { Link } from 'react-router-dom';
 import { FaAngleRight } from 'react-icons/fa6';
+import { TiTickOutline } from "react-icons/ti";
 
 const OrderHistory = () => {
     const [expandedOrderId, setExpandedOrderId] = useState(null);
@@ -87,6 +88,19 @@ const OrderHistory = () => {
         window.open(`https://wa.me/${whatsappNumbers[0] ? whatsappNumbers[0] : ''}`, '_blank');
     };
 
+        // Calculate total amount
+        const calculateTotalAmount = (orderData) => {
+            const basePrice = orderData.product.price * orderData.qty; // Base price
+            const discountAmount = (orderData.product.discount / 100) * basePrice; // Calculate discount based on percentage
+            const gst = orderData.product.gst || 0; // GST
+            const deliveryCharge = orderData.store.delivery_charge || 0; // Delivery charge
+            const gstCharge = orderData.store.gst_charge ? (basePrice * (orderData.store.gst_charge / 100)) : 0; // GST charge if applicable
+    
+            return basePrice - discountAmount + gst + deliveryCharge + gstCharge;
+        };
+    
+
+
     return (
         <>
             <MobileHeader title={"My Orders"} />
@@ -137,17 +151,34 @@ const OrderHistory = () => {
                                         </div>
 
                                         <div className="order-summary">
-                                            <p>Subtotal: <span><LiaRupeeSignSolid />{order.product?.selling_price || 0}</span></p>
-                                            <p>Qty: <span>{order.qty}</span></p>
-                                            <p>Discount: <span><LiaRupeeSignSolid />{order.product?.discount || 0}</span></p>
-                                            <p>Delivery: <span><LiaRupeeSignSolid />0</span></p>
-                                            <p>GST Title: <span><LiaRupeeSignSolid />00</span></p>
-                                            <p>Other Taxes: <span><LiaRupeeSignSolid />00</span></p>
-                                            <p className="total">Total:
-                                                <span><LiaRupeeSignSolid />{(order.product?.selling_price * order.qty - order.product?.discount).toFixed(2)}</span>
+                                            {/* New list */}
+                                            <p>
+                                                {order.product.name}: <span><LiaRupeeSignSolid />{order.product.price}</span>
+                                            </p>
+                                            <p>
+                                                Qty: <span>{order.qty}</span>
+                                            </p>
+                                            <p>
+                                                Discount: <span>{order.product.discount}%</span> {/* Display percentage */}
+                                            </p>
+                                            <p>
+                                                + Other Taxes: <span><LiaRupeeSignSolid />{order.product.gst}</span>
+                                            </p>
+                                            <p>
+                                                + {order.store.delivery_title}: <span><LiaRupeeSignSolid />{order.store.delivery_charge}</span>
+                                            </p>
+                                            {
+                                                order.store.gst_charge ?
+                                                    <p>
+                                                        + {order.store.gst_title}: <span><LiaRupeeSignSolid />({order.store.gst_charge}%)</span>
+                                                    </p>
+                                                    : ''
+                                            }
+                                            {/* Display Total Amount Payable */}
+                                            <p className="total">
+                                                Total Amount : <span><LiaRupeeSignSolid />{calculateTotalAmount(order).toFixed(2)}</span> {/* Display total amount */}
                                             </p>
                                         </div>
-
                                         <div className="progress-container">
                                             <div
                                                 className="progress-bar"

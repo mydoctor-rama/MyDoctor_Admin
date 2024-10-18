@@ -73,7 +73,7 @@ function AddProductForm() {
         setTaxAmount(calculatedTaxAmount);
 
         // Calculate the final selling price
-        const finalSellingPrice = discountedPrice + numericDelAmount + calculatedTaxAmount;
+        const finalSellingPrice = discountedPrice + numericDelAmount;
 
         // Set the selling price state
         setSellingPrice(finalSellingPrice);
