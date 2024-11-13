@@ -32,6 +32,8 @@ const ProductCard = ({ product, store }) => {
 	const [state, setState] = useState('');
 	const [pincode, setPincode] = useState('');
 	const [orderId, setOrderId] = useState('')
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+
 
 	const navigate = useNavigate();
 
@@ -50,7 +52,30 @@ const ProductCard = ({ product, store }) => {
 
 
 	// query form modal
-	const handleShow = () => setShow(true);
+	const handleShow = async () => {
+		setShow(true)
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${user_id}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				let user = result.data
+				setName(user.user_name)
+				setPhone(user.phone)
+			}
+		} catch (error) {
+			console.error('Error:', error);
+		}
+	};
 	const handleClose = () => setShow(false);
 	const handleCloseAddress = () => setShowAddress(false);
 
@@ -64,7 +89,6 @@ const ProductCard = ({ product, store }) => {
 		arrows: false,
 		autoplay: true
 	};
-	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
 	const handleAddressSubmit = async (event) => {
 		event.preventDefault();
@@ -225,11 +249,94 @@ const ProductCard = ({ product, store }) => {
 	const phoneNumbers = store.details.filter(item => item.type === 'phone').map(item => item.value);
 	const whatsappNumbers = store.details.filter(item => item.type === 'whatsapp').map(item => item.value);
 
-	const handleCallNow = async (type) => {
+	const handleContactAction = (type) => {
+		const contactsList = type === 'phone' ? phoneNumbers : whatsappNumbers;
+
+		if (contactsList.length > 0) {
+			setContactType(type);
+			setContacts(contactsList);
+			setIsModalOpen(true);
+		} else {
+			alert(`No ${type === 'phone' ? 'phone' : 'WhatsApp'} number available`);
+		}
+	};
+
+	// const handleCallNow = async (type) => {
+	// 	const leadsData = {
+	// 		userId: user_id,
+	// 		storeId: store.uid,
+	// 		type: type
+	// 	};
+
+	// 	try {
+	// 		const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
+	// 			method: 'POST',
+	// 			headers: {
+	// 				'Content-Type': 'application/json',
+	// 			},
+	// 			body: JSON.stringify(leadsData),
+	// 		});
+
+	// 		if (!response.ok) {
+	// 			throw new Error('Network response was not ok');
+	// 		}
+
+	// 	} catch (error) {
+	// 		console.error('Error:', error);
+	// 		//alert('There was an error sending your enquiry. Please try again later.');
+	// 	} finally {
+	// 		if (phoneNumbers.length > 0) {
+	// 			setContactType('phone');
+	// 			setContacts(phoneNumbers);
+	// 			setIsModalOpen(true);
+	// 		} else {
+	// 			alert('No phone number available');
+	// 		}
+	// 	}
+	// };
+
+	// const handleChatNow = async (type) => {
+
+	// 	const leadsData = {
+	// 		userId: user_id,
+	// 		storeId: store.uid,
+	// 		type: type
+	// 	};
+
+	// 	try {
+	// 		const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
+	// 			method: 'POST',
+	// 			headers: {
+	// 				'Content-Type': 'application/json',
+	// 			},
+	// 			body: JSON.stringify(leadsData),
+	// 		});
+
+	// 		if (!response.ok) {
+	// 			throw new Error('Network response was not ok');
+	// 		}
+
+	// 	} catch (error) {
+	// 		console.error('Error:', error);
+	// 		//alert('There was an error sending your enquiry. Please try again later.');
+	// 	} finally {
+	// 		if (whatsappNumbers.length > 0) {
+	// 			setContactType('whatsapp');
+	// 			setContacts(whatsappNumbers);
+	// 			setIsModalOpen(true);
+	// 		} else {
+	// 			alert('No WhatsApp number available');
+	// 		}
+	// 	}
+
+	// };
+
+	const handleContactSelect = async (contact, contactType) => {
+		// Record the lead in the backend
 		const leadsData = {
 			userId: user_id,
 			storeId: store.uid,
-			type: type
+			type: contactType,
 		};
 
 		try {
@@ -244,66 +351,23 @@ const ProductCard = ({ product, store }) => {
 			if (!response.ok) {
 				throw new Error('Network response was not ok');
 			}
-
+			console.log(`Lead recorded for ${contactType} contact: ${contact}`);
 		} catch (error) {
 			console.error('Error:', error);
-			//alert('There was an error sending your enquiry. Please try again later.');
-		} finally {
-			if (phoneNumbers.length > 0) {
-				setContactType('phone');
-				setContacts(phoneNumbers);
-				setIsModalOpen(true);
-			} else {
-				alert('No phone number available');
-			}
-		}
-	};
-
-	const handleChatNow = async (type) => {
-
-		const leadsData = {
-			userId: user_id,
-			storeId: store.uid,
-			type: type
-		};
-
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				body: JSON.stringify(leadsData),
-			});
-
-			if (!response.ok) {
-				throw new Error('Network response was not ok');
-			}
-
-		} catch (error) {
-			console.error('Error:', error);
-			//alert('There was an error sending your enquiry. Please try again later.');
-		} finally {
-			if (whatsappNumbers.length > 0) {
-				setContactType('whatsapp');
-				setContacts(whatsappNumbers);
-				setIsModalOpen(true);
-			} else {
-				alert('No WhatsApp number available');
-			}
+			console.error('There was an error recording the lead. Please try again later.');
 		}
 
-	};
-
-	const handleContactSelect = (contact) => {
+		// Open the appropriate contact method
 		if (contactType === 'phone') {
 			window.open(`tel:${contact}`);
 		} else if (contactType === 'whatsapp') {
 			const message = `Hello ${store.owner_name}, I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*. Looking forward to your response. Best regards.`;
 			window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`);
 		}
+
 		setIsModalOpen(false); // Close the modal after selection
 	};
+
 
 	// const normalizeAction = (cartAction) => {
 	// 	if (cartAction.toLowerCase().includes("order")) {
@@ -335,15 +399,15 @@ const ProductCard = ({ product, store }) => {
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>
-					<p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}>{ }</p>
-					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} <span>(- {product.discount}% oFF)</span> </p>
-					<p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p>
+					{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p> }
+					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount ? <span>(- {product.discount}% oFF)</span> : ''} </p>
+					{product.discount? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
 					{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
 
 					<div className="cart-options">
 						{
 							product.stock_status == 'outOfStock' ?
-								<button>Out Of Stock</button> 
+								<button>Out Of Stock</button>
 								:
 								<button onClick={handleCardClick}>
 									{getButtonText(product.cart_action)}
@@ -363,17 +427,17 @@ const ProductCard = ({ product, store }) => {
 					</div>
 
 
-					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people enquired </h6>
+					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people ordered </h6>
 				</div>
 			</div>
 			<div className="lower-box">
 				<div className="lower-box-inner">
 					<div className="rows-action">
-						<button onClick={() => handleCallNow('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
+						<button onClick={() => handleContactAction('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
 					</div>
 					<div className="rows-action">
-						<button onClick={() => handleChatNow('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
+						<button onClick={() => handleContactAction('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
 						<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
 					</div>
 					<div className="rows-action">
@@ -393,7 +457,7 @@ const ProductCard = ({ product, store }) => {
 							<h3>Select a Contact</h3>
 							<ul>
 								{contacts.map((contact, index) => (
-									<li key={index} onClick={() => handleContactSelect(contact)}>
+									<li key={index} onClick={() => handleContactSelect(contact, contactType)}>
 										{contact}
 									</li>
 								))}
@@ -432,12 +496,14 @@ const ProductCard = ({ product, store }) => {
 							className='input-area-custom'
 							type="text"
 							placeholder='Enter your Name'
+							value={name}
 							onChange={(e) => setName(e.target.value)}
 						/>
 						<input
 							className='input-area-custom'
 							type="number"
 							placeholder='Enter your Phone'
+							value={phone}
 							onChange={(e) => setPhone(e.target.value)}
 						/>
 						<textarea

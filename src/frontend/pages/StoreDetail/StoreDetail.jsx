@@ -465,18 +465,34 @@ const StoreDetail = () => {
 		} finally {
 			if (navigator.share) {
 				try {
-					await navigator.share({
-						title: 'Adilabad store',
-						text: 'Shop Now',
-						url: `/store/${id}`,
-					});
-					// console.log('Content shared successfully');
+					// Fetch the image and convert it to a blob
+					const imageResponse = await fetch(
+						banners ? config.backEndBaseUrl + banners[0].path : config.backEndBaseUrl + config.placeHolderImage
+					);
+					const imageBlob = await imageResponse.blob();
+
+					// Define the imageFile from the blob
+					const imageFile = new File([imageBlob], 'store-image.jpg', { type: imageBlob.type });
+
+					// Check if the device supports sharing files with the imageFile
+					if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+						await navigator.share({
+							title: 'Adilabad Store',
+							text: 'Shop Now',
+							url: `${config.frontEndBaseUrl}/store/${id}`,
+							files: [imageFile]
+						});
+						console.log('Content shared successfully with image');
+					} else {
+						alert('Your device does not support sharing files or images.');
+					}
 				} catch (error) {
 					console.error('Error sharing:', error);
 				}
 			} else {
-				alert('Cannot Share .');
+				alert('Your device does not support the Web Share API.');
 			}
+
 		}
 
 
@@ -488,7 +504,7 @@ const StoreDetail = () => {
 		speed: 500,
 		slidesToShow: 1,
 		slidesToScroll: 1,
-		autoplay: false,
+		autoplay: true,
 		autoplaySpeed: 2000,
 		afterChange: (current) => setCurrentBIndex(current),
 	};
@@ -691,7 +707,7 @@ const StoreDetail = () => {
 									banners && banners.length > 0 ? banners.map((item, index) => (
 										<Link className="image image-container" key={index} to={item.link}>
 											<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
-											<span className='img-title'>{item.title}</span>
+											{item.title == '' ? '' : <span className='img-title'>{item.title}</span>}
 										</Link>
 									)) :
 										<div className="image">
@@ -728,7 +744,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; {getDaysSince(store.created_at)} days </p>
+								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; {getDaysSince(store.created_at)} days ago</p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
@@ -864,7 +880,14 @@ const StoreDetail = () => {
 														break;
 													case 'whatsapp':
 														icon = <AiOutlineWhatsApp className='icons' />
-														const message = `Hi, ${store.owner_name}, ${store.name}, seen on AdilabadApp. Link- *${config.frontEndBaseUrl}store/${store.uid}*.please reply...**Message from Adilabad**}`;
+														// const message = `Hi, ${store.owner_name}, ${store.name}, seen on AdilabadApp. Link- *${config.frontEndBaseUrl}store/${store.uid}*.please reply...**Message from Adilabad**}`;
+														const message = `Hi,${store.owner_name}
+
+${store.name}
+Link- ${config.frontEndBaseUrl}store/${store.uid}
+Please reply ...
+
+*Message from Adilabad App*`
 														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`;
 														break;
 													case 'facebook':
@@ -909,89 +932,90 @@ const StoreDetail = () => {
 							)}
 
 						</div>
-						{/* Products/Services section start */}
 
+						{
+							products && products.length > 0 ?
+								<div className="product-list blurry-eff-sm-cards">
+									<div className='title'>
+										{
+											products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
+										}
+										{
+											products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
+										}
+									</div>
+									<div className="products" ref={listRefProducts}>
+										{
+											products && products.length > 0 ?
+												products.map((item, index) => (
+													<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
+														<span className='product_name'>{item.name}</span>
+														<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
+														<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount ? `(${item.discount}% OFF)` : ''}</p>
+													</Link>
+												)) :
+												null
+										}
+									</div>
+									{
+										products && products.length > 0 ? <div className="navigation-buttons">
+											<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
+											<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
+										</div> : ''
+									}
 
-						<div className="product-list blurry-eff-sm-cards">
-							<div className='title'>
-								{
-									products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
-								}
-								{
-									products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
-								}
-							</div>
-							<div className="products" ref={listRefProducts}>
-								{
-									products && products.length > 0 ?
-										products.map((item, index) => (
-											<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
-												<span className='product_name'>{item.name}</span>
-												<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-												<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount ? `(${item.discount}% OFF)` : ''}</p>
-											</Link>
-										)) :
-										null
-								}
-							</div>
-							{
-								products && products.length > 0 ? <div className="navigation-buttons">
-									<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>
-									<button className="button" onClick={() => handleScrollProducts('right')}>< HiArrowNarrowRight /></button>
-								</div> : ''
-							}
-
-						</div>
-						{/* Products/Services end */}
-
-						{/* Gallery section start */}
-						<div className="gallery blurry-eff-sm-cards">
-							<div className='title'>
-								{gallery && gallery.length > 0 && (
-									<>
-										<p>Gallery ({gallery.length})</p>
-										<Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link>
-									</>
-								)}
-							</div>
-							<div className="gallery-box" ref={listRefGallery}>
-								<div className="gallery-images">
-									{gallery && gallery.length > 0 ? gallery.map((item, index) => (
-										<div key={index} onClick={() => toggleImage(item.path)} className="image-show">
-											<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Gallery image ${index + 1}`} />
-										</div>
-									)) : null}
 								</div>
-							</div>
-							{gallery && gallery.length > 0 && (
-								<div className="navigation-buttons">
-									<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
-									<button className="button" onClick={() => handleScrollGallery('right')}><HiArrowNarrowRight /></button>
-								</div>
-							)}
-
-							{/* Image Viewer */}
-							{showImage && (
-								<div className="image-showing">
-									<div className="slider gallery-slider">
-										<Slider {...settings2}>
-											{gallery.map((item, index) => (
-												<div key={index}>
-													<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Large view ${index + 1}`} />
+								: null
+						}
+						{
+							gallery && gallery.length > 0 ?
+								<div className="gallery blurry-eff-sm-cards">
+									<div className='title'>
+										{gallery && gallery.length > 0 && (
+											<>
+												<p>Gallery ({gallery.length})</p>
+												<Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link>
+											</>
+										)}
+									</div>
+									<div className="gallery-box" ref={listRefGallery}>
+										<div className="gallery-images">
+											{gallery && gallery.length > 0 ? gallery.map((item, index) => (
+												<div key={index} onClick={() => toggleImage(item.path)} className="image-show">
+													<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Gallery image ${index + 1}`} />
 												</div>
-											))}
-										</Slider>
-										<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
-										<div onClick={() => toggleImage()} className="header-image">
-											<AiOutlineClose />
+											)) : null}
 										</div>
 									</div>
-								</div>
-							)}
-						</div>
-						{/* Gallery section end */}
+									{gallery && gallery.length > 0 && (
+										<div className="navigation-buttons">
+											<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
+											<button className="button" onClick={() => handleScrollGallery('right')}><HiArrowNarrowRight /></button>
+										</div>
+									)}
 
-						{/* Timing section start */}
+									{/* Image Viewer */}
+									{showImage && (
+										<div className="image-showing">
+											<div className="slider gallery-slider">
+												<Slider {...settings2}>
+													{gallery.map((item, index) => (
+														<div key={index}>
+															<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Large view ${index + 1}`} />
+														</div>
+													))}
+												</Slider>
+												<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
+												<div onClick={() => toggleImage()} className="header-image">
+													<AiOutlineClose />
+												</div>
+											</div>
+										</div>
+									)}
+								</div>
+								:
+								null
+						}
 						<div className="opening-hours">
 							{time && time.length > 0 ? (
 								<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
@@ -1040,16 +1064,14 @@ const StoreDetail = () => {
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getDaysSince(UpdatedAt) }</span>day's Ago</span>
+								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getDaysSince(UpdatedAt)}</span>day's Ago</span>
 							</div>
 						</div>
-						{/* Timing section end */}
 					</div>
 
-					{/* Similar store section start */}
 
 					{
-						storeList.length != 0
+						storeList.length > 0
 							?
 							<div className="similar-store-wrap">
 								<div className="heading">

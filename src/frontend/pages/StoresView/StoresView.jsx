@@ -19,7 +19,7 @@ const StoresView = () => {
     const user = JSON.parse(localStorage.getItem('user'));
     const [savedStores, setSavedStores] = useState([]);
     const [categoryData, setCategoryData] = useState({})
-    const [leads,setLeads] = useState(0)
+    const [leads, setLeads] = useState(0)
 
     const fetchUserSavedStores = async () => {
         try {
@@ -85,8 +85,10 @@ const StoresView = () => {
 
     // Filter search category name from category list
     useEffect(() => {
-        const filterCat = storeList.filter(cat => cat.name.toLowerCase().includes(searchStore.toLowerCase()));
-        setFilteredStore(filterCat);
+        if (searchStore) {
+            const filterCat = storeList.filter(cat => cat.name.toLowerCase().includes(searchStore.toLowerCase()));
+            setFilteredStore(filterCat);
+        }
     }, [searchStore, storeList]);
 
     return (
@@ -111,27 +113,27 @@ const StoresView = () => {
                     </div>
                     <div className='sub-category'>
                         {filteredStore.slice(0, 4).map((store, i) => (
-                            <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id}/>
+                            <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
                         ))}
                         {/* Only show EnquiryCard if there are 4 or more filtered stores */}
-                        {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name}/>}
+                        {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name} />}
                         {filteredStore.slice(4).map((store, i) => (
-                            <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id}/>
+                            <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
                         ))}
                     </div>
                     {/* Modify sub-category for desktop screen layout */}
                     <div className='sub-category-desktop-only'>
                         <div className='card1-container'>
                             {filteredStore.slice(0, 4).map((store, i) => (
-                                <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id}/>
+                                <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
                             ))}
                             {filteredStore.slice(4).map((store, i) => (
-                                <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id}/>
+                                <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
                             ))}
                         </div>
                         <div className='enquiry-card-container'>
                             {/* Only show EnquiryCard if there are 4 or more filtered stores */}
-                            {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name}/>}
+                            {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name} />}
                         </div>
                     </div>
                 </>

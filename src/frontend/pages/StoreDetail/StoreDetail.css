@@ -449,7 +449,7 @@
 	align-items: start;
 	flex-direction: column;
 	width: 100%;
-	margin: 20px 10px 0px 10px;
+	margin: 10px 10px 0px 10px !important;
 }
 
 .gallery p {
@@ -539,6 +539,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	margin-top: 0px !important;
 }
 
 .title .see-more {
