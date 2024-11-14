@@ -70,9 +70,9 @@ const EnquiryCard = ({ title }) => {
 			const result = await response.json();
 			console.log('Success:', result);
 			if(result.status){
-				// toast.success('Enquiry Submitted', {
-                //     position: 'top-center',
-                // });
+				toast.success('Your Enquiry Sent Successfully to Stores Owners', {
+                    position: 'top-center',
+                });
 			}
 			setName('');
 			setPhone('');

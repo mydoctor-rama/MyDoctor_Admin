@@ -254,7 +254,13 @@ const StoreDetail = () => {
 			if (result.status) {
 				if (result.type === 'added') {
 					setSavedStores(prevStores => [...prevStores, id]);
+					toast.success('Store saved successfully! It will be featured on the homepage shortly.', {
+						position: 'top-center',
+					});
 				} else if (result.type === 'removed') {
+					toast.info('Store has been removed from your saved list.', {
+						position: 'top-center',
+					});
 					setSavedStores(prevStores => prevStores.filter(storeId => storeId !== id));
 				}
 			}
@@ -308,14 +314,37 @@ const StoreDetail = () => {
 		}
 	};
 
-	function getDaysSince(dateString) {
+	function getTimeSince(dateString) {
 		const today = new Date();
 		const targetDate = new Date(dateString);
 
-		const oneDay = 24 * 60 * 60 * 1000; // Hours * Minutes * Seconds * Milliseconds
-		const diffDays = Math.round(Math.abs((today - targetDate) / oneDay));
+		const diffMs = today - targetDate;
+		const oneMinute = 60 * 1000;
+		const oneHour = 60 * oneMinute;
+		const oneDay = 24 * oneHour;
+		const oneWeek = 7 * oneDay;
+		const oneMonth = 30 * oneDay;
+		const oneYear = 365 * oneDay;
 
-		return diffDays;
+		if (diffMs < oneHour) {
+			const minutes = Math.floor(diffMs / oneMinute);
+			return `${minutes} minutes ago`;
+		} else if (diffMs < oneDay) {
+			const hours = Math.floor(diffMs / oneHour);
+			return `${hours} hours ago`;
+		} else if (diffMs < oneWeek) {
+			const days = Math.floor(diffMs / oneDay);
+			return `${days} days ago`;
+		} else if (diffMs < oneMonth) {
+			const weeks = Math.floor(diffMs / oneWeek);
+			return `${weeks} weeks ago`;
+		} else if (diffMs < oneYear) {
+			const months = Math.floor(diffMs / oneMonth);
+			return `${months} months ago`;
+		} else {
+			const years = Math.floor(diffMs / oneYear);
+			return `${years} years ago`;
+		}
 	}
 
 	const fetchUserSavedStores = async () => {
@@ -744,7 +773,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; {getDaysSince(store.created_at)} days ago</p>
+								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; {getTimeSince(store.created_at)}</p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
@@ -852,7 +881,7 @@ const StoreDetail = () => {
 									return (
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
-											<p>{type}</p>
+											<p>{type == 'phone' ? 'call' : (type == 'map' ? 'location' : type ) }</p>
 											{store.details_is_show == 1 ? (firstLeadCount == 0 ? "" : <div className="counting">{formatCount(firstLeadCount)}</div>) : ''}
 										</div>
 									);
@@ -920,7 +949,7 @@ Please reply ...
 													<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
 														<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 															{icon}
-															{item.value}
+															<span style={{color: 'blue'}}>{item.value}</span>
 														</li>
 													</a>
 												);
@@ -1064,7 +1093,7 @@ Please reply ...
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getDaysSince(UpdatedAt)}</span>day's Ago</span>
+								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getTimeSince(UpdatedAt)}</span></span>
 							</div>
 						</div>
 					</div>

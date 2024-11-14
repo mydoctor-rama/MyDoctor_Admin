@@ -21,7 +21,7 @@ function CategoryRoundCard({ category }) {
         <div className="category">
             <Link 
                 className="img-wrapper" 
-                to={category.list_type === 'List_type' ? `/sub-categories/list/${category.uid}` : `/sub-categories/${category.uid}`} 
+                to={category.is_store_only == 1 ? `/stores/view/${category.uid}` : (category.list_type === 'List_type' ? `/sub-categories/list/${category.uid}` : `/sub-categories/${category.uid}`)} 
                 onClick={handleCardClick} // Call the function on click
             >
                 {category.new_tag ? <span className='tag-text'>{category.new_tag_text}</span> : ''}

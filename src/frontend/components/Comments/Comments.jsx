@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaStar } from 'react-icons/fa';
 import { AiOutlineClose } from "react-icons/ai";
 import './Comments.css';
@@ -91,6 +91,25 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
             setIsLoading(false); // End loading
         }
     };
+
+    // Prevent back navigation and close modal when back button is pressed
+    useEffect(() => {
+        const handlePopState = (event) => {
+            if (isShown) {
+                // Prevent the default action (going back)
+                event.preventDefault();
+                // Close the modal
+                onClose();
+            }
+        };
+
+        window.addEventListener('popstate', handlePopState);
+
+        // Return a cleanup function to remove the event listener
+        return () => {
+            window.removeEventListener('popstate', handlePopState);
+        };
+    }, [isShown, onClose]);
 
     return (
         <div className={`comment-section ${isShown ? 'show' : ''}`}>

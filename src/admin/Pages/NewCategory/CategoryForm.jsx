@@ -11,6 +11,7 @@ function CategoryForm() {
 
     const [isActive, setIsActive] = useState(0);
     const [isNewTag, setIsNewTag] = useState(0);
+    const [isStoreOnly, setIsStoreOnly] = useState(0);
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [categoryName, setCategoryName] = useState('');
@@ -51,7 +52,8 @@ function CategoryForm() {
                 meta_title: metaTitle,
                 meta_description: metaDescription,
                 new_tag: isNewTag,
-                status: isActive
+                status: isActive,
+                isStoreOnly: isStoreOnly
             }
 
 
@@ -150,10 +152,15 @@ function CategoryForm() {
         setIsNewTag(isNewTag == 1 ? 0 : 1);
     };
 
+    const handleIsStoreOnlyChange = () => {
+        setIsStoreOnly(isStoreOnly == 1 ? 0 : 1);
+    }
 
     const handleIsNewTagTextChange = (event) => {
         setNewTagText(event.target.value);
     }
+
+   
     const handleListTypeChange = (type) => {
         setSelectedListType(type);
         setIsOpenListType(false);
@@ -220,6 +227,13 @@ function CategoryForm() {
                         </div>
                     </fieldset>
 
+                    <fieldset>
+                        <div className="body-title">Store Only:</div>
+                        <label className="switch">
+                            <input type="checkbox" checked={isStoreOnly} onChange={handleIsStoreOnlyChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
 
                     <fieldset>
                         <div className="body-title">Category Disable/Enable:</div>

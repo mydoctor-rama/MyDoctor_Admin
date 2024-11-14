@@ -24,19 +24,19 @@ function StoreOffersAddForm() {
         setIsLoading(true);
 
         try {
-            if (discountTitle == '') {
-                toast.error('Please discount title', {
-                    position: 'top-center',
-                });
-                setIsLoading(false);
-                return;
-            } else if (discountPercentage == '') {
-                toast.error('Please discount percentage', {
-                    position: 'top-center',
-                });
-                setIsLoading(false);
-                return;
-            } else {
+            // if (discountTitle == '') {
+            //     toast.error('Please discount title', {
+            //         position: 'top-center',
+            //     });
+            //     setIsLoading(false);
+            //     return;
+            // } else if (discountPercentage == '') {
+            //     toast.error('Please discount percentage', {
+            //         position: 'top-center',
+            //     });
+            //     setIsLoading(false);
+            //     return;
+            // } else {
                 let jsonData = {
                     discountTitle: discountTitle,
                     discountPercentage: discountPercentage
@@ -67,7 +67,7 @@ function StoreOffersAddForm() {
                     navigate('/admin/store/list');
 
                 }
-            }
+            // }
 
         } catch (error) {
             console.error('Error adding data:', error);

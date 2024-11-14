@@ -239,7 +239,7 @@ function StoreDetailsForm() {
             });
             setIsLoading(false);
             return;
-        } else if (!filteredSubCategoriesList || subCategoriesList.length == 0) {
+        } else if (!filteredSubCategoriesList ) {
             toast.error('Please Select a category', {
                 position: 'top-center',
             });
