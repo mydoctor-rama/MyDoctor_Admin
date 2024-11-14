@@ -49,6 +49,11 @@ const Login = () => {
                 } else {
                     navigate(`/sign-in/verify-otp/${data.user_id}?s=n`)
                 }
+
+                // console.log(data)
+
+
+
                 // Uncomment and implement the following lines as needed
                 // let user = json.data.user;
                 // let token = json.data.token;
