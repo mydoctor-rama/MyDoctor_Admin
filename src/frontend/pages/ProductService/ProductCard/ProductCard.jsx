@@ -94,7 +94,7 @@ const ProductCard = ({ product, store }) => {
 		event.preventDefault();
 
 		// Validate input fields
-		if (!localArea || !city || !state || !pincode) {
+		if (!localArea || !city || !pincode) {
 			toast.error('Please fill in all fields.', {
 				position: 'top-center',
 			});
@@ -113,7 +113,6 @@ const ProductCard = ({ product, store }) => {
 		const profileData = {
 			localArea,
 			city,
-			state,
 			pincode,
 			userId: user_id
 		};
@@ -478,7 +477,7 @@ const ProductCard = ({ product, store }) => {
 					<form >
 						<input className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
 						<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
-						<input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
+						{/* <input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} /> */}
 						<input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
 						<Button variant="danger" onClick={handleAddressSubmit} className='submit-button-custom'> Submit </Button>
 					</form>

@@ -85,7 +85,8 @@ function CategoryForm() {
                     meta_title: metaTitle,
                     meta_description: metaDescription,
                     new_tag: isNewTag,
-                    status: isActive
+                    status: isActive,
+                    isStoreOnly: 0,
                 };
 
 
