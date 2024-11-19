@@ -323,29 +323,34 @@ const StoreDetail = () => {
 		const oneHour = 60 * oneMinute;
 		const oneDay = 24 * oneHour;
 		const oneWeek = 7 * oneDay;
-		const oneMonth = 30 * oneDay;
-		const oneYear = 365 * oneDay;
 
-		if (diffMs < oneHour) {
-			const minutes = Math.floor(diffMs / oneMinute);
-			return `${minutes} minutes ago`;
-		} else if (diffMs < oneDay) {
-			const hours = Math.floor(diffMs / oneHour);
-			return `${hours} hours ago`;
-		} else if (diffMs < oneWeek) {
-			const days = Math.floor(diffMs / oneDay);
-			return `${days} days ago`;
-		} else if (diffMs < oneMonth) {
-			const weeks = Math.floor(diffMs / oneWeek);
-			return `${weeks} weeks ago`;
-		} else if (diffMs < oneYear) {
-			const months = Math.floor(diffMs / oneMonth);
-			return `${months} months ago`;
-		} else {
-			const years = Math.floor(diffMs / oneYear);
-			return `${years} years ago`;
-		}
+		let remainingTime = diffMs;
+
+		// Calculate weeks
+		const weeks = Math.floor(remainingTime / oneWeek);
+		remainingTime %= oneWeek;
+
+		// Calculate days
+		const days = Math.floor(remainingTime / oneDay);
+		remainingTime %= oneDay;
+
+		// Calculate hours
+		const hours = Math.floor(remainingTime / oneHour);
+		remainingTime %= oneHour;
+
+		// Calculate minutes
+		const minutes = Math.floor(remainingTime / oneMinute);
+
+		// Build the result string
+		const parts = [];
+		if (weeks > 0) parts.push(`${weeks} week${weeks > 1 ? 's' : ''}`);
+		if (days > 0) parts.push(`${days} day${days > 1 ? 's' : ''}`);
+		if (hours > 0) parts.push(`${hours} hour${hours > 1 ? 's' : ''}`);
+		if (minutes > 0) parts.push(`${minutes} minute${minutes > 1 ? 's' : ''}`);
+
+		return parts.length > 0 ? `${parts.join(' ')} ago` : 'just now';
 	}
+
 
 	const fetchUserSavedStores = async () => {
 		try {
@@ -773,7 +778,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; {getTimeSince(store.created_at)}</p>
+								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; <span style={{fontSize: "8px"}}>{getTimeSince(store.created_at)}</span></p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
@@ -881,7 +886,7 @@ const StoreDetail = () => {
 									return (
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
-											<p>{type == 'phone' ? 'call' : (type == 'map' ? 'location' : type ) }</p>
+											<p>{type == 'phone' ? 'call' : (type == 'map' ? 'location' : type)}</p>
 											{store.details_is_show == 1 ? (firstLeadCount == 0 ? "" : <div className="counting">{formatCount(firstLeadCount)}</div>) : ''}
 										</div>
 									);
@@ -949,7 +954,7 @@ Please reply ...
 													<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
 														<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 															{icon}
-															<span style={{color: 'blue'}}>{item.value}</span>
+															<span style={{ color: 'blue' }}>{item.value}</span>
 														</li>
 													</a>
 												);
@@ -980,7 +985,7 @@ Please reply ...
 													<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
 														<span className='product_name'>{item.name}</span>
 														<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-														<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount ? `(${item.discount}% OFF)` : ''}</p>
+														<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount > 0 ? `(${item.discount}% OFF)` : ''}</p>
 													</Link>
 												)) :
 												null

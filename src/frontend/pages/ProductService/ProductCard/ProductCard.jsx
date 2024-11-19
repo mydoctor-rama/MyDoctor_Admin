@@ -399,8 +399,8 @@ const ProductCard = ({ product, store }) => {
 				<div className="product-details">
 					<h5>{product.name}</h5>
 					{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p> }
-					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount ? <span>(- {product.discount}% oFF)</span> : ''} </p>
-					{product.discount? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
+					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount > 0 ? <span>(- {product.discount}% oFF)</span> : ''} </p>
+					{product.discount > 0? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
 					{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
 
 					<div className="cart-options">

@@ -14,7 +14,7 @@ import HomeBanner5 from "./HomeBanners/HomeBanner5/HomeBanner5";
 import HomeBanner7 from "./HomeBanners/HomeBanner7/HomeBanner7";
 import { useEffect, useState } from "react";
 import Spinner from 'react-bootstrap/Spinner';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -30,8 +30,22 @@ function Home() {
     const [searchParams] = useSearchParams();
     const userType = searchParams.get('s');
 
-	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+    const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        if (params.has("s")) {
+            params.delete("s");
+            // Update the URL without the query string
+            navigate({
+                pathname: location.pathname,
+                search: params.toString(), // Will be empty if "s" was the only query
+            }, { replace: true });
+        }
+    }, [location, navigate]);
 
     const fetchBanners = async () => {
         try {
@@ -83,25 +97,25 @@ function Home() {
 
     // saved stores
     const fetchSaveStores = async () => {
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/list/${user_id}`, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				method: 'GET',
-			});
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/stores/list/${user_id}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-			const result = await response.json();
-			if (result.status) {
-				setSaveStores(result.data);
-			} 
-		} catch (error) {
-			console.error('Fetching stores failed', error);
-		}
-	};
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                setSaveStores(result.data);
+            }
+        } catch (error) {
+            console.error('Fetching stores failed', error);
+        }
+    };
     useEffect(() => {
         fetchBanners();
         fetchCategories();
@@ -137,7 +151,7 @@ function Home() {
                 <Navbar />
                 <HomeMobHeader />
                 {heroBannerList.length ? <HomeBannerHero bannerData={heroBannerList} /> : ''}
-                    <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
+                <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
                 {/* <Link to={'/search'}>
                     <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
                 </Link> */}

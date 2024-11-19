@@ -61,19 +61,7 @@ function UpdateProductImageForm() {
         event.preventDefault();
         setIsLoading(true);
 
-        if (bannerImageTitle === '') {
-            toast.error('Please add a title', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (bannerImageLink === '') {
-            toast.error('Please add a Link', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (!isValidURL(bannerImageLink)) {
-            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (images.length === 0 && !prefetchedImage) {
+        if (images.length === 0 && !prefetchedImage) {
             toast.error('Please select image', { position: 'top-center' });
             setIsLoading(false);
             return;
@@ -140,11 +128,11 @@ function UpdateProductImageForm() {
             <div className="wg-box">
                 <form className="form-new-product form-style-1" onSubmit={updateBannerImage}>
                     <fieldset className="name">
-                        <div className="body-title"> Image Title<span className="tf-color-1">*</span></div>
+                        <div className="body-title"> Image Title</div>
                         <input className="flex-grow" type="text" placeholder="Banner Image Title" value={bannerImageTitle} onChange={titleChange} />
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title"> Image Link<span className="tf-color-1">*</span></div>
+                        <div className="body-title"> Image Link</div>
                         <input className="flex-grow" type="text" placeholder="Banner Image Link" value={bannerImageLink} onChange={LinkChange} />
                     </fieldset>
                     <fieldset>

@@ -25,11 +25,11 @@ const MobileHeader = ({ title, shareCount, views }) => {
 
     const handleShareClick = () => {
         const shareData = {
-            title: 'Check out this app!',
-            text: 'I found this amazing app that you might like!',
-            url: 'https://play.google.com/store/apps/details?id=com.adilabad.app&hl=en_IN', // Replace with your app's URL
+            title: 'Check out this page!',
+            text: 'I found this amazing page that you might like!',
+            url: window.location.href, // Dynamically use the current page's URL
         };
-
+    
         if (navigator.share) {
             navigator.share(shareData)
                 .then(() => console.log('Share successful'))
@@ -39,6 +39,7 @@ const MobileHeader = ({ title, shareCount, views }) => {
             alert('Sharing is not supported in this browser. Copy the link: ' + shareData.url);
         }
     };
+    
 
     return (
         <div className='mob_header'>

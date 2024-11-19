@@ -60,11 +60,17 @@ const StoresView = () => {
             }
             const result = await response.json();
             if (result.status) {
-                let stores = result.data;
+                // Sort stores by updated_at in descending order
+                let stores = result.data.sort((a, b) => {
+                    const dateA = new Date(a.updated_at);
+                    const dateB = new Date(b.updated_at);
+                    return dateB - dateA; // Descending order
+                });
+
                 setStoreList(stores);
-                setFilteredStore(result.data);
-                setCategoryData(result.categoryData)
-                setLeads(result.categoryData.leadsSubCat)
+                setFilteredStore(stores);
+                setCategoryData(result.categoryData);
+                setLeads(result.categoryData.leadsSubCat);
             } else {
                 setStoreList([]);
             }
@@ -75,6 +81,7 @@ const StoresView = () => {
             setLoadingStores(false);
         }
     };
+
 
 
 
