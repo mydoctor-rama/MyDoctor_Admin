@@ -522,6 +522,8 @@ function StoreList() {
 		getStores(selectedOption.value)
 	};
 
+	
+
 	return (
 		<>
 			<div className="body">
@@ -542,6 +544,11 @@ function StoreList() {
 													<Link to="/admin/store/add">
 														<button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
 															Add Stores
+														</button>
+													</Link>
+													<Link to="/admin/store/keywords/add">
+														<button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
+															Add Key Words
 														</button>
 													</Link>
 													<CustomSelect

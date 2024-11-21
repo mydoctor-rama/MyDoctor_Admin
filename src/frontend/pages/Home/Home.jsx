@@ -151,7 +151,9 @@ function Home() {
                 <Navbar />
                 <HomeMobHeader />
                 {heroBannerList.length ? <HomeBannerHero bannerData={heroBannerList} /> : ''}
-                <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
+                <Link to={`/store/search`}>
+                    <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory}/>
+                </Link>
                 {/* <Link to={'/search'}>
                     <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
                 </Link> */}

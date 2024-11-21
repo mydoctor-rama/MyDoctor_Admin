@@ -33,6 +33,7 @@ const AdminFooter = lazy(() => import('./admin/components/Footer/Footer'));
 const Dashboard = lazy(() => import('./admin/Pages/Dashboard/Dashboard'));
 const AdminComponents = lazy(() => import('./admin/Pages/AdminComponents/AdminComponents'));
 const AddStore = lazy(() => import('./admin/Pages/AddStore/AddStore'));
+const AddStoreKeywords = lazy(() => import('./admin/Pages/AddStoreKeywords/AddStoreKeywords'));
 const StoreList = lazy(() => import('./admin/Pages/StoreList/StoreList'));
 const CategoryList = lazy(() => import('./admin/Pages/CategoryList/CategoryList'));
 const NewCategory = lazy(() => import('./admin/Pages/NewCategory/NewCategory'));
@@ -72,6 +73,7 @@ const StoreComments = lazy(() => import('./admin/Pages/StoreComments/StoreCommen
 const Leads = lazy(() => import('./admin/Pages/Leads/Leads'))
 const UserLeads = lazy(() => import('./admin/Pages/UserLeads/UserLeads'))
 const Search = lazy(() => import('./frontend/pages/Search/Search'))
+const StoreSearch = lazy(() => import('./frontend/pages/StoreSearch/StoreSearch'))
 const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
 const UpdateComment = lazy(()=> import('./admin/Pages/StoreComments/UpdateComment/UpdateComment'))
 
@@ -260,6 +262,14 @@ function App() {
 					),
 				},
 				{
+					path: '/store/search',
+					element: (
+						<ProtectedRouteFrontend>
+							<StoreSearch />
+						</ProtectedRouteFrontend>
+					),
+				},
+				{
 					path: '/store/:id',
 					element: (
 						<ProtectedRouteFrontend>
@@ -358,6 +368,10 @@ function App() {
 				{
 					path: '/admin/store/add',
 					element: <AddStore />,
+				},
+				{
+					path: '/admin/store/keywords/add',
+					element: <AddStoreKeywords />,
 				},
 				{
 					path: '/admin/store/update/:uid',

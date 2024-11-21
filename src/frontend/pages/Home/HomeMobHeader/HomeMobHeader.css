@@ -36,13 +36,14 @@
 }
 
 .brand_name {
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 700;
   /* line-height: 2.25rem; */
   margin-left: 5px;
   padding-top: 8px;
   color: var(--black-color);
   font-family: "Poppins", sans-serif;
+  width: -webkit-fill-available;
 }
 
 .col_right {
@@ -151,8 +152,9 @@ button.contact-option {
   }
 
   .brand_name {
-    font-size: 1.3rem;
+    font-size: 1rem;
     font-weight: 600;
+    width: -webkit-fill-available;
   }
 
   .icon {

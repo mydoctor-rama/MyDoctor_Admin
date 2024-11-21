@@ -11,6 +11,7 @@ import AddFilterForm from './AddFilterForm'
 import ContactDetailsForm from './ContactDetailsForm';
 import DeliveryCharges from './DeliveryCharges'
 import GstCharges from './GstCharges'
+import StoreKeywords from './StoreKeywords'
 
 function UpdateStore() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -104,6 +105,11 @@ function UpdateStore() {
                                                     <i className="icon-search"></i>
                                                 </span> GST Charges
                                             </h3>
+                                            <h3 onClick={() => handleTabClick('keyWords')} style={activeTab === 'keyWords' ? activeTabStyle : inactiveTabStyle}>
+                                                <span className="icon">
+                                                    <i className="icon-search"></i>
+                                                </span> key words
+                                            </h3>
                                             {/* <h3 onClick={() => handleTabClick('Store_filters')} style={activeTab === 'Store_filters' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-filter"></i>
@@ -121,6 +127,7 @@ function UpdateStore() {
                                         {activeTab === 'Store_seo_details_Form' && <StoreSEODetailsForm />}
                                         {activeTab === 'Delivery_charges' && <DeliveryCharges />}
                                         {activeTab === 'Gst_charges' && <GstCharges />}
+                                        {activeTab === 'keyWords' && <StoreKeywords />}
                                         {/* {activeTab === 'Store_filters' && <AddFilterForm />} */}
                                     </div>
 

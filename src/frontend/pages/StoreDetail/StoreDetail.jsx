@@ -778,7 +778,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_unique_views} views &#8226; <span style={{fontSize: "8px"}}>{getTimeSince(store.created_at)}</span></p>
+								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; <span style={{fontSize: "8px"}}>{getTimeSince(store.created_at)}</span></p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
@@ -1098,7 +1098,7 @@ Please reply ...
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time'>{getTimeSince(UpdatedAt)}</span></span>
+								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time' style={{fontSize: '8px'}}>{getTimeSince(UpdatedAt)}</span></span>
 							</div>
 						</div>
 					</div>

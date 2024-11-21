@@ -391,3 +391,7 @@ fieldset .custom-selected-item {
         display: block;
     }
 }
+.css-qbdosj-Input input {
+    outline: 0px  !important;
+    border: 0px !important;
+}
