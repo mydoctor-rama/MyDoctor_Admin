@@ -1,5 +1,6 @@
 .search {
     margin-top: 70px;
+    flex-direction: column !important;
 }
 
 .search-bar {

@@ -546,11 +546,11 @@ function StoreList() {
 															Add Stores
 														</button>
 													</Link>
-													<Link to="/admin/store/keywords/add">
+													{/* <Link to="/admin/store/keywords/add">
 														<button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
 															Add Key Words
 														</button>
-													</Link>
+													</Link> */}
 													<CustomSelect
 														options={options}
 														onChange={handleChange}

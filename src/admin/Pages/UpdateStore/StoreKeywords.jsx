@@ -10,15 +10,14 @@ import { useParams } from 'react-router-dom';
 
 function StoreKeywords() {
     const { uid } = useParams();
-    const [keywordInput, setKeywordInput] = useState(null);
-    const [keywords, setKeywords] = useState([]); // Selected keywords
-    const [keywordOptions, setKeywordOptions] = useState([]); // Available keywords for dropdown
-    const [isLoading, setIsLoading] = useState(false);
-    const [storeKeywords, setStoreKeywords] = useState([]);
 
-    const getKeywords = async (store_id) => {
+    const [keywordInput, setKeywordInput] = useState('');
+    const [keywords, setKeywords] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
+
+    const getKeywords = async () => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/keywords${store_id ? `?s_id=${store_id}` : ''}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/keywords/${uid}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -31,72 +30,63 @@ function StoreKeywords() {
 
             const result = await response.json();
 
-            if (store_id) {
-                // Set keywords already added to the store
-                setStoreKeywords(result.data);
-            } else {
-                // Set general keywords
-                setKeywords(result.data);
+            setKeywords(result.data);
 
-                // Prepare dropdown options excluding already selected keywords
-                const filteredOptions = result.data
-                    .filter((keyword) => !storeKeywords.some((storeKeyword) => storeKeyword.keyword_id === keyword.keyword_id))
-                    .map((item) => ({
-                        value: item.keyword,
-                        label: item.keyword,
-                        uid: item.uid,
-                    }));
 
-                setKeywordOptions(filteredOptions);
-            }
         } catch (error) {
-            console.error('Error fetching keywords:', error);
+            console.error('Error fetching categories:', error);
         }
     };
+
     useEffect(() => {
-        const fetchKeywords = async () => {
-            await getKeywords(uid); // Fetch store keywords first
-            await getKeywords();   // Fetch general keywords and filter them
-        };
+        getKeywords();
+    }, []);
 
-        fetchKeywords();
-    }, [uid]);
-
-    const handleAddKeyword = async (selectedOption) => {
-        if (!selectedOption) return;
-
-        console.log(selectedOption)
+    const addKeyword = async () => {
         setIsLoading(true);
-
         try {
-            const jsonData = { keyword_id: selectedOption.uid };
-            const response = await fetch(`${config.backEndBaseUrl}api/store/keywords/add?s_id=${uid}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(jsonData),
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (!result.status) {
-                toast.error(result.errors[0].msg, { position: 'top-center' });
+            let jsonData = {
+                keyword: keywordInput,
+                storeId: uid
+            };
+            let keywordExists = keywords.some(item => item.keyword === keywordInput);
+            if (keywordInput === '') {
+                toast.error('Please Add Keyword', {
+                    position: 'top-center',
+                });
+            } else if (keywordExists) {
+                toast.error('Key Word Already exists', {
+                    position: 'top-center',
+                });
             } else {
-                toast.success(result.message, { position: 'top-center' });
+                const response = await fetch(`${config.backEndBaseUrl}api/store/keywords/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData),
+                });
 
-                // Update keywords state
-                setStoreKeywords([...storeKeywords, { keyword: selectedOption.value, uid: result.data.uid }]);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
 
-                // Remove the added keyword from dropdown options
-                setKeywordOptions(keywordOptions.filter(option => option.value !== selectedOption.value));
+                const result = await response.json();
+                if (!result.status) {
+                    toast.error(result.errors[0].msg, {
+                        position: 'top-center',
+                    });
+                } else {
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    setKeywordInput('');
+                    getKeywords();
+                }
             }
+
         } catch (error) {
-            console.error('Error adding keyword:', error);
-            toast.error('Failed to add keyword', { position: 'top-center' });
+            console.error('Error adding data:', error);
         } finally {
             setIsLoading(false);
         }
@@ -105,7 +95,7 @@ function StoreKeywords() {
     const removeKeyword = async (keywordUid) => {
         confirmAlert({
             title: 'Confirm to delete',
-            message: 'Are you sure you want to delete this keyword?',
+            message: 'Are you sure you want to delete this keyword ?',
             buttons: [
                 {
                     label: 'Yes',
@@ -124,14 +114,10 @@ function StoreKeywords() {
 
                             const result = await response.json();
                             if (result.status) {
-                                toast.success(result.message, { position: 'top-center' });
-                                const fetchKeywords = async () => {
-                                    await getKeywords(uid); // Fetch store keywords first
-                                    await getKeywords();   // Fetch general keywords and filter them
-                                };
-
-                                fetchKeywords();
-
+                                getKeywords();
+                                toast.success(result.message, {
+                                    position: 'top-center',
+                                });
                             }
 
                         } catch (error) {
@@ -145,64 +131,38 @@ function StoreKeywords() {
                 }
             ]
         });
+
     };
-    const customStyles = {
-        control: (provided, state) => ({
-            ...provided,
-            borderColor: state.isFocused ? '#007BFF' : '#ced4da', // Change border color on focus
-            boxShadow: state.isFocused ? '0 0 0 2px rgba(0, 123, 255, 0.25)' : 'none', // Add a light shadow on focus
-            borderRadius: '4px', // Rounded corners
-            padding: '2px', // Adjust padding
-            fontSize: '14px', // Adjust font size
-            height: '40px', // Set a consistent height
-        }),
-        menu: (provided) => ({
-            ...provided,
-            zIndex: 5, // Ensure the dropdown appears above other elements
-        }),
-        placeholder: (provided) => ({
-            ...provided,
-            color: '#6c757d', // Muted placeholder color
-            fontSize: '14px',
-        }),
-        singleValue: (provided) => ({
-            ...provided,
-            fontSize: '14px',
-        }),
-        dropdownIndicator: (provided) => ({
-            ...provided,
-            color: '#6c757d', // Customize dropdown icon color
-        }),
-        indicatorSeparator: () => ({
-            display: 'none', // Remove the separator line between the dropdown and clear icons
-        }),
-    };
+
 
     return (
         <>
             <div className="wg-box wg-box-container">
                 <ToastContainer />
-                <form className="form-new-product form-style-1">
+                <form className="form-new-product form-style-1" >
+
                     <fieldset className="name">
-                        <div className="body-title">Set Store Keywords:</div>
+                        <div className="body-title">Set Store Key words:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
-                                <Select
-                                    options={keywordOptions}
+                                <input
+                                    type="text"
+                                    placeholder="Enter Store Key words"
                                     value={keywordInput}
-                                    onChange={(selectedOption) => {
-                                        setKeywordInput(selectedOption);
-                                        handleAddKeyword(selectedOption);
-                                    }}
-                                    placeholder="Search or select a keyword"
-                                    isSearchable
-                                    isDisabled={isLoading}
-                                    styles={customStyles}
-                                />;
+                                    onChange={(e) => setKeywordInput(e.target.value)}
+                                />
+                                <button
+                                    type="button"
+                                    className="add-more-btn btn-success"
+                                    onClick={addKeyword}
+                                    disabled={isLoading}
+                                >
+                                    {isLoading ? 'Saving...' : 'Add'}
+                                </button>
                             </div>
                             <div className="selected_categories">
-                                {storeKeywords && storeKeywords.length > 0 ? storeKeywords.map((keyword) => (
-                                    <div key={keyword.uid} className='selectedCats'>
+                                {keywords && keywords.length > 0 ? keywords.map((keyword, index) => (
+                                    <div key={index} className='selectedCats'>
                                         <span>{keyword.keyword}</span>
                                         <AiOutlineClose className='icon' onClick={() => removeKeyword(keyword.uid)} />
                                     </div>

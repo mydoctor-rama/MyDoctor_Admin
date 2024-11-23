@@ -24,7 +24,7 @@ const StoreSearch = () => {
         if (searchTerm.trim()) {
             setLoading(true); // Set loading to true when search starts
             try {
-                const response = await fetch(`${config.backEndBaseUrl}api/store/search?q=${encodeURIComponent(searchTerm)}&status=1`, {
+                const response = await fetch(`${config.backEndBaseUrl}api/store/search/keywords?q=${encodeURIComponent(searchTerm)}`, {
                     headers: {
                         'Content-Type': 'application/json',
                     },
