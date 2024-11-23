@@ -14,6 +14,7 @@ import CoverImages from './CoverImages/CoverImages'
 import BannerImages from './BannerImages/BannerImages';
 import GallaryImages from './GallaryImages/GallaryImages';
 import LogoImage from './LogoImage/LogoImage';
+import ToutubeVideos from './YoutubeVideos/YoutubeVideos';
 import { useLocation, useParams } from 'react-router-dom';
 import { config } from '../../../config';
 
@@ -77,6 +78,7 @@ function StoreImages() {
                                                 <Tab>Banner Images</Tab>
                                                 <Tab>Gallery Images</Tab>
                                                 <Tab>Logo</Tab>
+                                                <Tab>Youtube Videos</Tab>
                                             </TabList>
                                             <TabPanel>
                                                 <CoverImages category={category}/>
@@ -89,6 +91,9 @@ function StoreImages() {
                                             </TabPanel>
                                             <TabPanel>
                                                 <LogoImage category={category}/>
+                                            </TabPanel>
+                                            <TabPanel>
+                                                <ToutubeVideos category={category}/>
                                             </TabPanel>
                                         </Tabs>
 

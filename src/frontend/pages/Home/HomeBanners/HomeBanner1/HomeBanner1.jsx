@@ -7,7 +7,7 @@ import { FaAngleRight } from "react-icons/fa6";
 import Spinner from 'react-bootstrap/Spinner';
 import { leadsAdd } from '../../../../../utils/apiCall'; // Import leadsAdd function
 
-const HomeBanner1 = ({ banner }) => {
+const   HomeBanner1 = ({ banner }) => {
     const listRef = useRef(null);
     const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 

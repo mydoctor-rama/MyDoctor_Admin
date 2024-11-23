@@ -31,7 +31,6 @@ import { AiOutlineClockCircle } from "react-icons/ai";
 import { AiOutlineClose, AiFillFacebook, AiFillPhone, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
 import { CiImageOn } from "react-icons/ci";
 
-
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
 	const navigate = useNavigate();
@@ -46,6 +45,7 @@ const StoreDetail = () => {
 	const [banners, setBanners] = useState([])
 	const [logo, setLogo] = useState([])
 	const [gallery, setGallery] = useState([])
+	const [videos, setVideo] = useState([]);
 	const [products, setProducts] = useState([])
 	const [offer, setOffers] = useState(null)
 	const [address, setAddress] = useState(null)
@@ -82,6 +82,30 @@ const StoreDetail = () => {
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 	const cat_id = localStorage.getItem('cat_uid');
 
+	const getYoutubeEmbedUrl = (youtubeLink) => {
+		let videoId;
+
+		// Check if the link is a standard YouTube link
+		if (youtubeLink.includes("youtube.com/watch?v=")) {
+			videoId = youtubeLink.split('v=')[1].split('&')[0]; // Get the video ID and remove any additional parameters
+		}
+		// Check if the link is a shortened YouTube link
+		else if (youtubeLink.includes("youtu.be/")) {
+			videoId = youtubeLink.split('youtu.be/')[1].split('?')[0]; // Get the video ID and remove any additional parameters
+		} else {
+			// throw new Error("Invalid YouTube link");
+		}
+
+		return `https://www.youtube.com/embed/${videoId}`;
+	};
+
+	const settingsVid = {
+		dots: true,
+		infinite: true,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+	};
 
 
 	const fetchStores = async (uid) => {
@@ -296,6 +320,7 @@ const StoreDetail = () => {
 				setBanners(images.banner == null ? [] : images.banner)
 				setLogo(images.logo == null ? [] : images.logo)
 				setGallery(images.gallery == null ? [] : images.gallery)
+				setVideo(images.video == null ? [] : images.video)
 				setFollowingCount(store.following_count)
 				setComments(store.comments)
 				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
@@ -341,15 +366,23 @@ const StoreDetail = () => {
 		// Calculate minutes
 		const minutes = Math.floor(remainingTime / oneMinute);
 
-		// Build the result string
-		const parts = [];
-		if (weeks > 0) parts.push(`${weeks} week${weeks > 1 ? 's' : ''}`);
-		if (days > 0) parts.push(`${days} day${days > 1 ? 's' : ''}`);
-		if (hours > 0) parts.push(`${hours} hour${hours > 1 ? 's' : ''}`);
-		if (minutes > 0) parts.push(`${minutes} minute${minutes > 1 ? 's' : ''}`);
+		// Return only the first relevant time unit
+		if (weeks > 0) {
+			return `${weeks} week${weeks > 1 ? 's' : ''} ago`;
+		}
+		if (days > 0) {
+			return `${days} day${days > 1 ? 's' : ''} ago`;
+		}
+		if (hours > 0) {
+			return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+		}
+		if (minutes > 0) {
+			return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+		}
 
-		return parts.length > 0 ? `${parts.join(' ')} ago` : 'just now';
+		return 'just now';
 	}
+
 
 
 	const fetchUserSavedStores = async () => {
@@ -778,7 +811,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; <span style={{fontSize: "8px"}}>{getTimeSince(store.created_at)}</span></p>
+								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; <span>{getTimeSince(store.created_at)}</span></p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
@@ -1050,6 +1083,31 @@ Please reply ...
 								:
 								null
 						}
+
+						{
+
+							videos && videos.length > 0 ?
+								<div className="video-slider-container">
+									<p>Youtube Video ({videos.length})</p>
+									<div className="video-slider">
+										{videos.map((video) => (
+											<div key={video.id} className="video-item">
+												<iframe
+													width="100%"
+													height="315"
+													src={getYoutubeEmbedUrl(video.link)}
+													frameBorder="0"
+													allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+													allowFullScreen
+													title={video.title}
+												></iframe>
+											</div>
+										))}
+									</div>
+								</div> : null
+						}
+
+
 						<div className="opening-hours">
 							{time && time.length > 0 ? (
 								<h5 onClick={toggleDropdown} style={{ fontSize: '16px' }}>
@@ -1098,7 +1156,7 @@ Please reply ...
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time' style={{fontSize: '8px'}}>{getTimeSince(UpdatedAt)}</span></span>
+								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time' >{getTimeSince(UpdatedAt)}</span></span>
 							</div>
 						</div>
 					</div>

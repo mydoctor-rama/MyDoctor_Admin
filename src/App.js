@@ -56,6 +56,7 @@ const StoreImages = lazy(() => import('./admin/Pages/StoreImages/StoreImages'))
 const AddCoverImage = lazy(() => import('./admin/Pages/StoreImages/CoverImages/AddCoverImage/AddCoverImage'))
 const AddStoreBannerImage = lazy(() => import('./admin/Pages/StoreImages/BannerImages/AddStoreBannerImage/AddStoreBannerImage'))
 const AddStoreGallaryImage = lazy(() => import('./admin/Pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImage'))
+const YoutubeVideosAdd = lazy(() => import('./admin/Pages/StoreImages/YoutubeVideos/YoutubeVideosAdd/YoutubeVideosAdd'))
 const AddLogo = lazy(() => import('./admin/Pages/StoreImages/LogoImage/AddLogo/AddLogo'))
 const StoreProducts = lazy(() => import('./admin/Pages/StoreProducts/StoreProducts'))
 const AddProduct = lazy(() => import('./admin/Pages/StoreProducts/AddProduct/AddProduct'))
@@ -464,6 +465,10 @@ function App() {
 				{
 					path: '/admin/store/logo/add/:uid',
 					element: <AddLogo />
+				},
+				{
+					path: '/admin/store/video/add/:uid',
+					element: <YoutubeVideosAdd />
 				},
 				{
 					path: '/admin/store/banner/add/:uid',
