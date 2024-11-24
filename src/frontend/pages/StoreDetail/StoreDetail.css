@@ -816,11 +816,14 @@ textarea.input-area-custom {
 .modal-content ul li .icons {
 	margin: 0px 10px 0px 0px;
 	font-size: 22px;
-	color: blue;
 }
-
-.modal-content .social-link-wrapper {
-	width: 100%;
+.modal-content .social-link-wrapper button{
+	padding: 0px 20px 0px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: fit-content;
+	gap: 10px;
 }
 
 .modal-content .social-link {

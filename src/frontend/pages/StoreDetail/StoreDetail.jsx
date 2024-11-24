@@ -28,7 +28,7 @@ import { AiOutlineHeart } from "react-icons/ai";
 import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
 import { AiOutlineClockCircle } from "react-icons/ai";
-import { AiOutlineClose, AiFillFacebook, AiFillPhone, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
+import { AiOutlineClose, AiFillFacebook, AiFillPhone,AiOutlineArrowRight, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
 import { CiImageOn } from "react-icons/ci";
 
 const StoreDetail = () => {
@@ -984,12 +984,31 @@ Please reply ...
 												}
 
 												return (
-													<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
-														<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
-															{icon}
-															<span style={{ color: 'blue' }}>{item.value}</span>
-														</li>
-													</a>
+													<>
+
+														{
+															item.type == 'phone' || item.type == 'whatsapp' || item.type == 'mail' ?
+																<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
+																	<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
+																		{icon}
+																		<span style={{ color: 'blue' }}>{item.value}</span>
+																	</li>
+																</a>
+																:
+																<a href={link} target="_blank" rel="noopener noreferrer" className='social-link '>
+																	<li key={index} className='social-link-wrapper btn btn-sm btn-primary' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
+																		<button>
+																			{icon}
+																			View 
+																			<AiOutlineArrowRight />
+																		</button>
+																	</li>
+																</a>
+
+														}
+
+
+													</>
 												);
 											})}
 										</ul>

@@ -31,12 +31,13 @@ const UserProfile = () => {
 	const [photo, setPhoto] = useState('');
 	const [localArea, setLocalArea] = useState('');
 	const [saveStores, setSaveStores] = useState([]);
+	const [followStores, setFollowStores] = useState([]);
 	const [city, setCity] = useState('');
 	const [state, setState] = useState('');
 	const [pincode, setPincode] = useState('');
 	const [show, setShow] = useState(false);
 	const [path, setPath] = useState('')
-	const [gender,setGender] = useState('')
+	const [gender, setGender] = useState('')
 
 	// const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
 	// const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
@@ -113,7 +114,28 @@ const UserProfile = () => {
 			const result = await response.json();
 			if (result.status) {
 				setSaveStores(result.data);
-			} 
+			}
+		} catch (error) {
+			console.error('Fetching stores failed', error);
+		}
+	};
+
+	const fetchFollowedStores = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/followes/${user_id}`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+			const result = await response.json();
+			if (result.status) {
+				setFollowStores(result.stores)
+			}
 		} catch (error) {
 			console.error('Fetching stores failed', error);
 		}
@@ -165,8 +187,9 @@ const UserProfile = () => {
 	};
 	useEffect(() => {
 		fetchSaveStores();
+		fetchFollowedStores();
 	}, []);
-	
+
 
 	const fetchUser = async (user_id) => {
 		try {
@@ -269,30 +292,13 @@ const UserProfile = () => {
 				{/* modal end */}
 
 				{
-					saveStores.length ? <SaveCard storeData={saveStores} setStoreData={setSaveStores}/> : ''
+					saveStores.length ? <SaveCard storeData={saveStores} setStoreData={setSaveStores} /> : ''
 				}
 
-				{/* <div className='search-history'>
-					<div className='title'>
-						<p className='product-tit'>Product Save (5)</p>
-					</div>
-					<div className='search-list' ref={listRefHistory}>
-						{sub_category_data.map((e) => (
-							<div className='searched-box' key={e.id}>
-								<img src={image} alt='' />
-								<p>Product Name</p>
-							</div>
-						))}
-					</div>
-					<div className='navigation-buttons'>
-						<button className='button' onClick={() => handleScrollHistory('left')}>
-							<HiArrowNarrowLeft />
-						</button>
-						<button className='button' onClick={() => handleScrollHistory('right')}>
-							<HiArrowNarrowRight />
-						</button>
-					</div>
-				</div> */}
+				{
+					followStores.length ? <SaveCard storeData={followStores} follow={true} /> : ''
+				}
+
 
 
 				<Link to={'/order/history'}>

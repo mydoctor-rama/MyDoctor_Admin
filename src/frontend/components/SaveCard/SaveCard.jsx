@@ -6,7 +6,7 @@ import { config } from '../../../config';
 import { FaHeart } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 
-function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a prop
+function SaveCard({ storeData, setStoreData, follow }) { // Accept setStoreData as a prop
     const listRefSaved = useRef(null);
 
     const handleScrollSaved = (direction) => {
@@ -48,7 +48,10 @@ function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a pro
             {storeData.length > 0 ? (
                 <div className='saved save-history'>
                     <div className='title'>
-                        <p className='save-til'>Saved Stores {`(${storeData.length})`} <span className='heart-icon'> <FaHeart /></span></p>
+                        <p className='save-til'>
+                            {follow ? 'Followed Stores' : 'Saved Stores'} {`(${storeData.length})`}
+                            {follow ? null : <span className='heart-icon'> <FaHeart /></span>}
+                        </p>
                     </div>
 
                     <div className='save-list' ref={listRefSaved}>
@@ -56,13 +59,13 @@ function SaveCard({ storeData, setStoreData }) { // Accept setStoreData as a pro
                             <Link className='saved-box' to={`/store/${store.uid}`} key={store.uid}>
                                 <div>
                                     <img
-                                        src={store.img != null ? config.backEndBaseUrl + store.img : config.backEndBaseUrl + config.placeHolderImage} 
+                                        src={store.img != null ? config.backEndBaseUrl + store.img : config.backEndBaseUrl + config.placeHolderImage}
                                     />
                                 </div>
                                 <div className='details pf-dts'>
                                     <h5 className='name'>{store.name}</h5>
                                 </div>
-                                <FaHeart className='heart' onClick={() => handleSave(store.uid)} style={{color: 'red'}}/>
+                                {follow ? null : <FaHeart className='heart' onClick={() => handleSave(store.uid)} style={{ color: 'red' }} />}
                             </Link>
                         ))}
                     </div>
