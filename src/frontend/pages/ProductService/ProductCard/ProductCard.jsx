@@ -32,6 +32,7 @@ const ProductCard = ({ product, store }) => {
 	const [state, setState] = useState('');
 	const [pincode, setPincode] = useState('');
 	const [orderId, setOrderId] = useState('')
+	const [landMark , setLandMark] =useState('')
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
 
@@ -94,7 +95,7 @@ const ProductCard = ({ product, store }) => {
 		event.preventDefault();
 
 		// Validate input fields
-		if (!localArea || !city || !pincode) {
+		if (!localArea || !city || !landMark) {
 			toast.error('Please fill in all fields.', {
 				position: 'top-center',
 			});
@@ -102,19 +103,21 @@ const ProductCard = ({ product, store }) => {
 		}
 
 		// Additional validation for pincode (assuming it's a 6-digit number)
-		const pincodeRegex = /^\d{6}$/;
-		if (!pincodeRegex.test(pincode)) {
-			toast.error('Pincode must be a 6-digit number.', {
-				position: 'top-center',
-			});
-			return; // Exit the function if validation fails
-		}
+		// const pincodeRegex = /^\d{6}$/;
+		// if (!pincodeRegex.test(pincode)) {
+		// 	toast.error('Pincode must be a 6-digit number.', {
+		// 		position: 'top-center',
+		// 	});
+		// 	return; // Exit the function if validation fails
+		// }
 
 		const profileData = {
 			localArea,
 			city,
 			pincode,
-			userId: user_id
+			landMark,
+			userId: user_id,
+			state: ''
 		};
 
 		try {
@@ -475,10 +478,11 @@ const ProductCard = ({ product, store }) => {
 				</Modal.Header>
 				<Modal.Body>
 					<form >
-						<input className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
+						<input className='input-area-custom' name="" id="area" placeholder='Enter area/Colony Name' onChange={(e) => setLocalArea(e.target.value)} />
 						<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
 						{/* <input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} /> */}
-						<input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
+						{/* <input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} /> */}
+						<input className='input-area-custom' name="" id="area" placeholder='Enter Near by landmark' onChange={(e) => setLandMark(e.target.value)} />
 						<Button variant="danger" onClick={handleAddressSubmit} className='submit-button-custom'> Submit </Button>
 					</form>
 				</Modal.Body>
@@ -518,7 +522,6 @@ const ProductCard = ({ product, store }) => {
 					</form>
 				</Modal.Body>
 			</Modal>
-			{/* modal end */}
 		</div>
 	)
 }

@@ -116,7 +116,7 @@ const ProductService = () => {
                 let store = result.data;
                 setStore(store);
                 setProducts(store.products);
-                setLeads(store.total_views)
+                setLeads(store.total_product_views)
             } else {
                 setProducts([]);
             }

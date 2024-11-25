@@ -6,6 +6,8 @@ import share_icon from '../../../components/Assets/Images/share_icon.png';
 import call_icon from '../../../components/Assets/Images/call_icon.png';
 import { config } from '../../../../config';
 // import Spinner from 'react-bootstrap/Spinner'; // import Spinner for loading
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';
 
 function HomeMobHeader() {
 
@@ -84,6 +86,33 @@ function HomeMobHeader() {
     useEffect(() => {
         fetchSiteDetails();
     }, []);
+    const handleLinkShare = (url) => {
+        if (navigator.share) {
+            // Use the Web Share API
+            navigator.share({
+                title: 'Check this out!',
+                url: url,
+            })
+                .then(() => console.log('Successfully shared'))
+                .catch((error) => console.error('Error sharing:', error));
+        } else {
+            // Fallback: Copy to clipboard
+            navigator.clipboard
+                .writeText(url)
+                .then(() => {
+                    toast.success('Link copied to clipboard!', {
+                        position: 'top-center',
+                    });
+                })
+                .catch((error) => {
+                    console.error('Error copying link to clipboard:', error);
+                    toast.error('Failed to copy the link.', {
+                        position: 'top-center',
+                    });
+                });
+        }
+    };
+
 
 
 
@@ -136,18 +165,36 @@ function HomeMobHeader() {
                             {showShareModal && (
                                 <div className="modal-overlay" onClick={toggleShareModal}>
                                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-                                        {/* <h3>Share Options</h3> */}
-                                        <div className='btnBx'>
-                                            <button onClick={() => window.open('https://play.google.com/store', '_blank')}>
-                                                <img src={'https://static-00.iconduck.com/assets.00/google-play-icon-512x512-ejjbqcw6.png'} alt="Play Store" className="contact-icon" />
+                                        {/* Modal Content */}
+                                        <div className="btnBx">
+                                            <button
+                                                onClick={() => handleLinkShare('https://play.google.com/store')}
+                                            >
+                                                <img
+                                                    src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
+                                                    alt="Play Store"
+                                                    className="contact-icon"
+                                                />
                                                 Play Store
                                             </button>
-                                            <button onClick={() => window.open('https://www.apple.com/app-store/', '_blank')}>
-                                                <img src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'} alt="App Store" className="contact-icon" />
+                                            <button
+                                                onClick={() => handleLinkShare('https://www.apple.com/app-store/')}
+                                            >
+                                                <img
+                                                    src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
+                                                    alt="App Store"
+                                                    className="contact-icon"
+                                                />
                                                 App Store
                                             </button>
-                                            <button onClick={handleShare}>
-                                                <img src={'https://cdn-icons-png.flaticon.com/512/5339/5339184.png'} alt="Share Website" className="contact-icon" />
+                                            <button
+                                                onClick={() => handleLinkShare(window.location.href)}
+                                            >
+                                                <img
+                                                    src={'https://cdn-icons-png.flaticon.com/512/5339/5339184.png'}
+                                                    alt="Share Website"
+                                                    className="contact-icon"
+                                                />
                                                 Website
                                             </button>
                                         </div>
@@ -155,6 +202,7 @@ function HomeMobHeader() {
                                     </div>
                                 </div>
                             )}
+
                         </div>
                     </div>
                 </div>

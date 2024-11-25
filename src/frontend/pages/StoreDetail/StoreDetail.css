@@ -984,7 +984,7 @@ textarea.input-area-custom {
 	flex-shrink: 0;
 	width: 300px;
 	/* Width of each video item */
-	height: 200px;
+	/* height: 200px; */
 	/* Height of each video item */
 }
 

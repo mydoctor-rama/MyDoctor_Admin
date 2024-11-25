@@ -34,6 +34,7 @@ const UserProfile = () => {
 	const [followStores, setFollowStores] = useState([]);
 	const [city, setCity] = useState('');
 	const [state, setState] = useState('');
+	const [landMark, setLandMark] = useState('');
 	const [pincode, setPincode] = useState('');
 	const [show, setShow] = useState(false);
 	const [path, setPath] = useState('')
@@ -150,6 +151,7 @@ const UserProfile = () => {
 			phone,
 			localArea,
 			city,
+			landMark,
 			state,
 			pincode,
 			gender
@@ -180,6 +182,7 @@ const UserProfile = () => {
 					position: 'top-center',
 				});
 			}
+			fetchUser(user_id)
 			handleClose();
 		} catch (error) {
 			console.error('Error updating profile:', error);
@@ -215,6 +218,7 @@ const UserProfile = () => {
 				setPincode(user.address.pin)
 				setPath(user.profile_image)
 				setGender(user.gender)
+				setLandMark(user.address.landmark)
 			}
 		} catch (error) {
 			console.error('Error:', error);
@@ -244,8 +248,8 @@ const UserProfile = () => {
 		<div className='profile'>
 			<MobileHeader title={'Profile'} />
 
-			<div className='body-profile'>
-				<div className='profile-card'>
+			<div className='body-profile' >
+				<div className='profile-card' onClick={handleShow}>
 					<div className='details'>
 						<p className='pf-detail'>Name = {name}</p>
 						<p className='pf-detail'>Phone = {phone}</p>
@@ -265,21 +269,94 @@ const UserProfile = () => {
 					</Modal.Header>
 					<Modal.Body>
 						<form>
-							<input value={name} className='input-area-custom' type="text" placeholder='Enter your name' onChange={(e) => setName(e.target.value)} />
-							<input value={phone} className='input-area-custom' type="number" placeholder='Enter your phone no.' readOnly onChange={(e) => setPhone(e.target.value)} />
-							<input className='input-area-custom' type="file" accept="image/*" onChange={handleFileChange} />
-							<input value={localArea} className='input-area-custom' name="" id="area" placeholder='Enter local area' onChange={(e) => setLocalArea(e.target.value)} />
-							<input value={city} className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
-							<input value={state} className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} />
-							<input value={pincode} className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} />
+							{/* Display current profile picture if available */}
+							{path && (
+								<>
+									<p>profile picture</p>
+									<div className="current-profile-pic">
+										<img
+											src={`${config.backEndBaseUrl}${path}`}
+											alt="Current Profile"
+											className="profile-img-preview"
+										/>
+									</div>
+								</>
+							)}
 
-							<div className='gender-container'>
+							{/* Allow file upload */}
+
+							<input
+								className="input-area-custom"
+								type="file"
+								accept="image/*"
+								onChange={handleFileChange}
+							/>
+							{/* Other fields */}
+							<input
+								value={name}
+								className="input-area-custom"
+								type="text"
+								placeholder="Enter your name"
+								onChange={(e) => setName(e.target.value)}
+							/>
+							<input
+								value={phone}
+								className="input-area-custom"
+								type="number"
+								placeholder="Enter your phone no."
+								readOnly
+								onChange={(e) => setPhone(e.target.value)}
+							/>
+							<input
+								value={localArea}
+								className="input-area-custom"
+								placeholder="Enter local area"
+								onChange={(e) => setLocalArea(e.target.value)}
+							/>
+							<input
+								value={landMark}
+								className="input-area-custom"
+								placeholder="Enter Landmark"
+								onChange={(e) => setLandMark(e.target.value)}
+							/>
+							<input
+								value={city}
+								className="input-area-custom"
+								placeholder="Enter your city"
+								onChange={(e) => setCity(e.target.value)}
+							/>
+							<input
+								value={state}
+								className="input-area-custom"
+								placeholder="Enter your state"
+								onChange={(e) => setState(e.target.value)}
+							/>
+							<input
+								value={pincode}
+								className="input-area-custom"
+								type="number"
+								placeholder="Enter area pin code"
+								onChange={(e) => setPincode(e.target.value)}
+							/>
+
+							{/* Gender Selection */}
+							<div className="gender-container">
 								<label>
-									<input type="radio" value="male" checked={gender === 'male'} onChange={(e) => setGender(e.target.value)} />
+									<input
+										type="radio"
+										value="male"
+										checked={gender === "male"}
+										onChange={(e) => setGender(e.target.value)}
+									/>
 									Male
 								</label>
 								<label>
-									<input type="radio" value="female" checked={gender === 'female'} onChange={(e) => setGender(e.target.value)} />
+									<input
+										type="radio"
+										value="female"
+										checked={gender === "female"}
+										onChange={(e) => setGender(e.target.value)}
+									/>
 									Female
 								</label>
 							</div>

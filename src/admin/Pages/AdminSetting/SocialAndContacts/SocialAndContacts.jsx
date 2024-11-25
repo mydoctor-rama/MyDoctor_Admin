@@ -20,7 +20,9 @@ function SocialAndContacts({ user }) {
 		twitter: '',
 		call: '',
 		address: '',
-		mapLink: ''
+		mapLink: '',
+		appstore: '',
+		playstore: ''
 	});
 
 	useEffect(() => {
@@ -137,6 +139,16 @@ function SocialAndContacts({ user }) {
 					<fieldset className="name">
 						<div className="body-title input_label">Website :</div>
 						<input className="flex-grow input_field" type="text" name="website" placeholder="Enter website link" value={formData.website} onChange={onInputChange} />
+					</fieldset>
+					{/* App Store */}
+					<fieldset className="name">
+						<div className="body-title input_label">App Store :</div>
+						<input className="flex-grow input_field" type="text" name="appstore" placeholder="Enter App Store link" value={formData.appstore} onChange={onInputChange} />
+					</fieldset>
+					{/* Play Store */}
+					<fieldset className="name">
+						<div className="body-title input_label">Play Store :</div>
+						<input className="flex-grow input_field" type="text" name="playstore" placeholder="Enter Play Store link" value={formData.playstore} onChange={onInputChange} />
 					</fieldset>
 
 					{/* Email */}

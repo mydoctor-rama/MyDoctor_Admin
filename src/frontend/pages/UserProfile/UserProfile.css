@@ -1,18 +1,20 @@
-.profile{
+.profile {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 55px;
     padding-bottom: 55px;
 }
-.body-profile{
+
+.body-profile {
     width: 100%;
     padding: 20px;
 }
-.profile-card{
+
+.profile-card {
     width: 100%;
     /* background: #F4C095; */
-    background: linear-gradient( #f3b787, #ffffff);
+    background: linear-gradient(#f3b787, #ffffff);
     box-shadow: 0px 5px 13px rgb(234, 234, 234);
     border-radius: 20px;
     padding: 25px;
@@ -34,21 +36,24 @@
     overflow: hidden;
 }
 
-.profile-pic img{
+.profile-pic img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.details .pf-detail{
+
+.details .pf-detail {
     font-size: 0.7em;
     font-weight: 700;
     margin-bottom: 0px;
 }
-.details h5{
+
+.details h5 {
     font-size: 0.8em;
     font-weight: 600;
 }
-.pf-edit-btn{
+
+.pf-edit-btn {
     background-color: #fbd4b4;
     outline: none;
     position: absolute;
@@ -59,129 +64,135 @@
     border-top-left-radius: 15px;
     box-shadow: 0px 4px 5px 0px #b86f01d2;
 }
-.pf-edit-btn:hover{
+
+.pf-edit-btn:hover {
     background-color: #feaf6f;
 }
 
 /* Modal styles */
 .modal {
-	display: block;
-	position: fixed;
-	z-index: 1;
-	left: 0;
-	top: 0;
-	width: 100%;
-	height: 100%;
-	background-color: rgba(0, 0, 0, 0.4);
+    display: block;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
 }
 
 .modal-content {
-	background-color: #fff;
-	margin: 15% auto;
-	padding: 20px;
-	border: 1px solid #888;
-	width: 100%;
-	max-width: 500px;
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 100%;
+    max-width: 500px;
 }
 
 .close {
-	color: #aaa;
-	float: right;
-	font-size: 28px;
-	font-weight: bold;
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
 }
 
 .close:hover,
 .close:focus {
-	color: black;
-	text-decoration: none;
-	cursor: pointer;
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .fade.modal-backdrop.show {
-	display: none;
+    display: none;
 }
 
-.actions .countBx{
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 5px;
+.actions .countBx {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
-.actions .countBx .count{
-	font-size: 14px;
+
+.actions .countBx .count {
+    font-size: 14px;
 }
+
 /* Profile update modal */
 .modal-title-custom {
-	font-size: 1.5rem;
-	font-weight: bold;
-	text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
 }
 
 .input-area-custom {
-	width: 100%;
-	padding: 10px 15px;
-	margin: 10px 0;
-	outline: none;
-	border-radius: 8px;
-	border: 2px solid #ee2e31;
-	font-size: 1rem;
+    width: 100%;
+    padding: 10px 15px;
+    margin: 10px 0;
+    outline: none;
+    border-radius: 8px;
+    border: 2px solid #ee2e31;
+    font-size: 1rem;
 }
 
 .submit-button-custom {
-	display: block;
-	margin: 0 auto;
-	width: 90%;
-	padding: 10px;
-	margin-top: 15px;
-	font-size: 1rem;
-	font-weight: bold;
-	color: white;
-	background-color: #ee2e31;
-	border: none;
-	border-radius: 8px;
-	text-align: center;
+    display: block;
+    margin: 0 auto;
+    width: 90%;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    background-color: #ee2e31;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
 }
 
 .submit-button-custom:hover {
-	background-color: #d02528;
+    background-color: #d02528;
 }
 
 textarea.input-area-custom {
-	resize: none;
+    resize: none;
 }
 
 .store-create {
-	font-size: 12px;
-	margin-top: 10px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
+    font-size: 12px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .store-create .time {
-	font-size: 10px;
+    font-size: 10px;
 }
 
 .store-create .store-listing {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
 }
+
 /* end */
 
-.title{
+.title {
     margin-top: 10px;
     margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
-.title .product-tit{
+
+.title .product-tit {
     margin-bottom: 5px;
 }
-.title span{
+
+.title span {
     background: #e6e6e6;
     border-radius: 50px;
     height: 1.5em;
@@ -190,7 +201,7 @@ textarea.input-area-custom {
     color: #ccc;
 }
 
-.search-list{
+.search-list {
     display: flex;
     flex-direction: row;
     overflow-x: scroll;
@@ -198,7 +209,7 @@ textarea.input-area-custom {
     justify-content: space-evenly;
 }
 
-.searched-box{
+.searched-box {
     background: #fcddc3;
     border-radius: 10px;
     display: flex;
@@ -209,24 +220,28 @@ textarea.input-area-custom {
     padding: 15px 10px;
     gap: 10px;
 }
-.searched-box img{
+
+.searched-box img {
     width: 2em;
     height: 2em;
     object-fit: cover;
 }
-.searched-box p{
+
+.searched-box p {
     font-size: 0.8em;
     margin-bottom: 0px;
     font-weight: 600;
 }
-.list-profile{
+
+.list-profile {
     display: flex;
     align-items: center;
     justify-content: start;
     gap: 15px;
     padding: 5px;
 }
-.list-profile-shadow{
+
+.list-profile-shadow {
     background: linear-gradient(to left, #ffffff, #eaeaea);
     border: 10px;
     border-radius: 10px;
@@ -234,17 +249,19 @@ textarea.input-area-custom {
     transition: all 1s ease;
     cursor: pointer;
 }
-.list-profile-shadow:hover{
+
+.list-profile-shadow:hover {
     background: linear-gradient(to left, #cbcbcb, #ffffff);
 }
-.my-order-history{
+
+.my-order-history {
     margin-top: 30px;
     margin-bottom: 10px;
     border-top: 2px solid #000;
     border-bottom: 2px solid #1d1d1d;
 }
 
-.list-profile .icon{
+.list-profile .icon {
     margin: 5px 0;
     background: #ef8989;
     padding: 5px;
@@ -253,7 +270,8 @@ textarea.input-area-custom {
     color: #fff;
     border-radius: 50%;
 }
-.my-order-history .icon{
+
+.my-order-history .icon {
     margin: 5px 0;
     color: #fff;
     background: #0471ff;
@@ -263,20 +281,20 @@ textarea.input-area-custom {
     border-radius: 50%;
 }
 
-.my-order-history p{
+.my-order-history p {
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 0px;
     color: #525252;
 }
 
-.list-profile-wrapper .list-profile p{
+.list-profile-wrapper .list-profile p {
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 0px;
 }
 
-.search-history{
+.search-history {
     padding-left: 10px;
 }
 
@@ -291,58 +309,70 @@ textarea.input-area-custom {
     border-radius: 5px;
     font-size: 16px;
     box-sizing: border-box;
-  }
-  
-  .input-area-custom:focus {
+}
+
+.input-area-custom:focus {
     outline: none;
     border-color: #007bff;
-  }
-  
-  
-  .profile-pic img {
+}
+
+
+.profile-pic img {
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 10px;
-  }
-  
-  /* Modal styling */
-  .modal-title-custom {
+}
+
+/* Modal styling */
+.modal-title-custom {
     font-size: 20px;
     font-weight: bold;
     color: #333;
-  }
-  
-  .pf-edit-btn-modal {
+}
+
+.pf-edit-btn-modal {
     background-color: #007bff;
     border: none;
     padding: 10px 20px;
     color: #fff;
     border-radius: 5px;
     cursor: pointer;
-  }
-  
-  .pf-edit-btn-modal:hover {
+}
+
+.pf-edit-btn-modal:hover {
     background-color: #0056b3;
-  }
-  
-  /* Gender container styling */
-  .gender-container {
+}
+
+/* Gender container styling */
+.gender-container {
     display: flex;
     justify-content: space-evenly;
     margin: 20px 0;
-  }
-  
-  .gender-container label {
+}
+
+.gender-container label {
     font-size: 16px;
     color: #333;
-  }
-  
-  .gender-container input {
-    margin-right: 10px;
-  }
-  
-  /* Style for the gender radio buttons */
-  .gender-container label input[type="radio"] {
-    accent-color: #007bff;
-  }
+}
 
+.gender-container input {
+    margin-right: 10px;
+}
+
+/* Style for the gender radio buttons */
+.gender-container label input[type="radio"] {
+    accent-color: #007bff;
+}
+
+.current-profile-pic {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-img-preview {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+}

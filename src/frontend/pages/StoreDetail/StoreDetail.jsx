@@ -30,6 +30,7 @@ import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
 import { AiOutlineClockCircle } from "react-icons/ai";
 import { AiOutlineClose, AiFillFacebook, AiFillPhone,AiOutlineArrowRight, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
 import { CiImageOn } from "react-icons/ci";
+import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -77,10 +78,21 @@ const StoreDetail = () => {
 	const [currentBIndex, setCurrentBIndex] = useState(0);
 
 
+
 	let user = JSON.parse(localStorage.getItem('user'));
 
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 	const cat_id = localStorage.getItem('cat_uid');
+
+	const handleLeads = async () => {
+        try {
+            const result = await leadsAdd(user.uid, id, 'product'); // Assuming id is the store_id
+            console.log('Lead added:', result);
+        } catch (error) {
+            console.error('Error adding lead:', error);
+        }
+        // navigate(`/store/${id}`);
+    };
 
 	const getYoutubeEmbedUrl = (youtubeLink) => {
 		let videoId;
@@ -1021,20 +1033,20 @@ Please reply ...
 
 						{
 							products && products.length > 0 ?
-								<div className="product-list blurry-eff-sm-cards">
+								<div className="product-list blurry-eff-sm-cards" >
 									<div className='title'>
 										{
 											products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
 										}
 										{
-											products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`}>See all <FaAngleRight /></Link> : ''
+											products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`} onClick={()=>handleLeads()}>See all <FaAngleRight /></Link> : ''
 										}
 									</div>
 									<div className="products" ref={listRefProducts}>
 										{
 											products && products.length > 0 ?
 												products.map((item, index) => (
-													<Link key={index} to={`/product/service/${id}`} onClick={() => toggleImage()} className="product-item">
+													<Link key={index} to={`/product/service/${id}`} onClick={() => {toggleImage(); handleLeads()}}className="product-item">
 														<span className='product_name'>{item.name}</span>
 														<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
 														<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount > 0 ? `(${item.discount}% OFF)` : ''}</p>
@@ -1107,16 +1119,15 @@ Please reply ...
 
 							videos && videos.length > 0 ?
 								<div className="video-slider-container">
-									<p>Youtube Video ({videos.length})</p>
+									<p>Watch Video ({videos.length})</p>
 									<div className="video-slider">
 										{videos.map((video) => (
 											<div key={video.id} className="video-item">
 												<iframe
 													width="100%"
-													height="315"
+													height="150"
 													src={getYoutubeEmbedUrl(video.link)}
-													frameBorder="0"
-													allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+													allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
 													allowFullScreen
 													title={video.title}
 												></iframe>
