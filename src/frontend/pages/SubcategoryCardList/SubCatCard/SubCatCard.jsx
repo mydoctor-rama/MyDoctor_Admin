@@ -19,15 +19,30 @@ const SubCatCard = ({ category }) => {
 
     return (
         <Link to={`/stores/view/${category.uid}`} className='Sub-Cat-Card' onClick={handleCardClick}>
-            <img
-                src={category.cover_img_path ? config.backEndBaseUrl + category.cover_img_path : config.backEndBaseUrl + config.placeHolderImage}
-                alt=""
-            />
-            <div className="detail">
-                <p className="title">{category.name} ({category.store_count})</p>
-                {
-                    category.new_tag == 1 ? <p className='new-tag'>{category.new_tag_text}</p> : ''
-                }
+            <div className="subcategory-card">
+                {/* Image Section */}
+                <div className="subcategory-image">
+                    <img
+                        src={category.cover_img_path ? config.backEndBaseUrl + category.cover_img_path : config.backEndBaseUrl + config.placeHolderImage}
+                        alt={category.name}
+                        className="subcategory-img"
+                    />
+                </div>
+
+                {/* Content Section */}
+                <div className="subcategory-content">
+                    <div className="subcategory-info">
+                        <p className="subcategory-name">{category.name}</p>
+                        <p className="subcategory-count">Stores: {category.store_count}</p>
+                    </div>
+
+                    {/* New Tag */}
+                    {category.new_tag === 1 && (
+                        <div className="new-tag">
+                            <span>{category.new_tag_text}</span>
+                        </div>
+                    )}
+                </div>
             </div>
         </Link>
     );

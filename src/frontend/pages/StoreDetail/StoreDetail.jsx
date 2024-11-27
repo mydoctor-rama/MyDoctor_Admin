@@ -1107,6 +1107,7 @@ Please reply ...
 												<div onClick={() => toggleImage()} className="header-image">
 													<AiOutlineClose />
 												</div>
+												<button onClick={() => toggleImage()} className='btn btn-sm btn-danger w-100'>close</button>
 											</div>
 										</div>
 									)}
