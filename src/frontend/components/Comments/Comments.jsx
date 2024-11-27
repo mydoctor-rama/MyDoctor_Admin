@@ -62,8 +62,6 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                     position: 'top-center',
                 });
 
-
-
                 // Create new comment object
                 const newComment = {
                     user_name: JSON.parse(localStorage.getItem('user')).user_name || "Anonymous", // Assuming user name is available
@@ -73,7 +71,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                     gender: user.gender,
                     profile_image: user.profile_image
                 };
-                console.log(user)
+
                 // Update the comments list with the new comment
                 setCommentList(prevComments => {
                     // Ensure prevComments is an array
@@ -111,13 +109,15 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
         };
     }, [isShown, onClose]);
 
+    const isSubmitDisabled = selectedRating === 0 || comment.trim() === '';
+
     return (
         <div className={`comment-section ${isShown ? 'show' : ''}`}>
             <div className="feedback-header">
                 <div className='cross_con' onClick={onClose}>
                     <AiOutlineClose />
                 </div>
-                <div className="title-text">Your Feedback Matters.</div>
+                <div className="title-text">Select Rating.</div>
                 <div className="c_stars">
                     {[...Array(5)].map((star, index) => {
                         const ratingValue = index + 1;
@@ -130,13 +130,18 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                         );
                     })}
                 </div>
+                <div style={{textAlign: 'left'}}>Type Your Comment</div>
                 <textarea
                     className="comment-box"
                     placeholder="Comment..."
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                 ></textarea>
-                <button className="submit-button" onClick={handleSubmit}>
+                <button 
+                    className={`submit-button ${isSubmitDisabled ? 'disabled' : ''}`} 
+                    onClick={handleSubmit} 
+                    disabled={isSubmitDisabled}
+                >
                     {isLoading ? 'Submitting...' : 'Submit'}
                 </button>
             </div>
@@ -155,10 +160,8 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                                     src={
                                         cmt.profile_image != '' ? config.backEndBaseUrl + cmt.profile_image : (
                                             cmt.gender == 'male'
-                                                ?
-                                                'https://e7.pngegg.com/pngimages/163/442/png-clipart-computer-icons-user-profile-icon-design-avatar-face-heroes.png'
-                                                :
-                                                'https://e7.pngegg.com/pngimages/1017/542/png-clipart-computer-icons-female-user-icon-design-female-hat-people.png'
+                                                ? 'https://e7.pngegg.com/pngimages/163/442/png-clipart-computer-icons-user-profile-icon-design-avatar-face-heroes.png'
+                                                : 'https://e7.pngegg.com/pngimages/1017/542/png-clipart-computer-icons-female-user-icon-design-female-hat-people.png'
                                         )
                                     }
                                     className="user-image"

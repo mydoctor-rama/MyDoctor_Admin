@@ -73,7 +73,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
     // const getClosingTime = (storeTime) => {
     //     const currentTime = new Date();
     //     const currentDay = currentTime.toLocaleString('en-US', { weekday: 'long' });
-        
+
     //     const todayHours = storeTime.find(item => item.day === currentDay);
 
     //     if (todayHours) {
@@ -89,8 +89,8 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                 <div className="store-image">
                     <img
                         src={
-                            covers.length > 0 ? 
-                                (covers[0].path ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage) 
+                            covers.length > 0 ?
+                                (covers[0].path ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage)
                                 : config.backEndBaseUrl + config.placeHolderImage
                         }
                         alt="Store"
@@ -106,10 +106,10 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                     <h2 className="store-name">{store.name}</h2>
                     <p className="store-location">
                         <img src={location} alt="" className='icon-location' />
-                        {store.address.area}, {store.address.near_by}, {store.address.city}
+                        {store.address.area},<br /> {store.address.near_by},<br /> {store.address.city}
                     </p>
                     <div className="store-rating">
-                        <div style={{ display: "flex", alignItems: "start", justifyContent: "center"}}>
+                        <div style={{ display: "flex", alignItems: "start", justifyContent: "center" }}>
                             <span className="rating-score">
                                 {averageRating} <FaStar />
                             </span>
@@ -128,11 +128,13 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                     </div>
                     <div className="store-offers">
                         {store.offer && (
-                            <span className="offer-discount">
-                                ✅ {store.offer.title} <span className="discount">{store.offer.discount}%</span>
-                            </span>
+                            store.offer.title && store.offer.discount ? (
+                                <span className="offer-discount">
+                                    ✅ {store.offer.title} <span className="discount">{store.offer.discount}%</span>
+                                </span>
+                            ) : null
                         )}
- {store.product_count > 0 && (
+                        {store.product_count > 0 && (
                             <span className="offer-products">🛒 {store.product_count} Products Available</span>
                         )}
                     </div>
