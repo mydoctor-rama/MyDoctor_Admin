@@ -28,6 +28,7 @@ function Footer() {
 			const result = await response.json();
 			if (result.status) {
 				setSiteDetails(result.data);
+				console.log(result.data)
 			} else {
 				console.log('Internal server error');
 			}
@@ -89,11 +90,16 @@ function Footer() {
 						</div>
 						<div className="footer_social_links">
 							<div className="social">
-								<a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
-								<a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
-								<a href={getSocialLink('facebook')}><img src={facebook_png} alt="facebook_icon" /></a>
-								<a href={getSocialLink('instagram')}><img src={insta_png} alt="insta_icon" /></a>
-								<a href={getSocialLink('twitter')}><img src={twitter_png} alt="twitter_icon" /></a>
+								<a href={getSocialLink('playstore')}><img src={`https://cdn.iconscout.com/icon/free/png-256/free-googleplay-logo-icon-download-in-svg-png-gif-file-formats--technology-brand-social-media-company-logos-pack-icons-6297224.png?f=webp&w=256`} alt="youtube" /></a>
+								<a href={getSocialLink('appstore')}><img src={`https://files.softicons.com/download/application-icons/round-app-icons-by-ampeross/png/512x512/App%20store.png`} alt="youtube" /></a>
+								<a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call" /></a>
+								<a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp" /></a>
+								<a href={getSocialLink('facebook')}><img src={facebook_png} alt="facebook" /></a>
+								<a href={getSocialLink('instagram')}><img src={insta_png} alt="insta" /></a>
+								<a href={getSocialLink('twitter')}><img src={twitter_png} alt="twitter" /></a>
+								<a href={getSocialLink('youtube')}><img src={`https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/120px-YouTube_social_red_circle_%282024%29.svg.png`} alt="youtube" /></a>
+								<a href={getSocialLink('mapLink')}><img src={`https://cdn-icons-png.freepik.com/512/235/235861.png`} alt="youtube" /></a>
+								<a href={getSocialLink('email')}><img src={`https://upload.wikimedia.org/wikipedia/commons/5/5d/Email_icon.png`} alt="youtube" /></a>
 							</div>
 							<div>
 								<p>Copyright &copy; {seoDetails?.copywrite} {new Date().getFullYear()}  </p>
