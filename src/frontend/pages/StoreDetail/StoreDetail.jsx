@@ -28,7 +28,7 @@ import { AiOutlineHeart } from "react-icons/ai";
 import StoreViewCard from '../../components/StoreViewCard/StoreViewCard.jsx';
 import EnquiryCard from '../StoresView/EnquiryCard/EnquiryCard.jsx';
 import { AiOutlineClockCircle } from "react-icons/ai";
-import { AiOutlineClose, AiFillFacebook, AiFillPhone,AiOutlineArrowRight, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
+import { AiOutlineClose, AiFillFacebook, AiFillPhone, AiOutlineArrowRight, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
 import { CiImageOn } from "react-icons/ci";
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
@@ -85,14 +85,14 @@ const StoreDetail = () => {
 	const cat_id = localStorage.getItem('cat_uid');
 
 	const handleLeads = async () => {
-        try {
-            const result = await leadsAdd(user.uid, id, 'product'); // Assuming id is the store_id
-            console.log('Lead added:', result);
-        } catch (error) {
-            console.error('Error adding lead:', error);
-        }
-        // navigate(`/store/${id}`);
-    };
+		try {
+			const result = await leadsAdd(user.uid, id, 'product'); // Assuming id is the store_id
+			console.log('Lead added:', result);
+		} catch (error) {
+			console.error('Error adding lead:', error);
+		}
+		// navigate(`/store/${id}`);
+	};
 
 	const getYoutubeEmbedUrl = (youtubeLink) => {
 		let videoId;
@@ -1011,7 +1011,7 @@ Please reply ...
 																	<li key={index} className='social-link-wrapper btn btn-sm btn-primary' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 																		<button>
 																			{icon}
-																			View 
+																			View
 																			<AiOutlineArrowRight />
 																		</button>
 																	</li>
@@ -1039,22 +1039,38 @@ Please reply ...
 											products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
 										}
 										{
-											products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`} onClick={()=>handleLeads()}>See all <FaAngleRight /></Link> : ''
+											products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`} onClick={() => handleLeads()}>See all <FaAngleRight /></Link> : ''
 										}
 									</div>
 									<div className="products" ref={listRefProducts}>
-										{
-											products && products.length > 0 ?
-												products.map((item, index) => (
-													<Link key={index} to={`/product/service/${id}`} onClick={() => {toggleImage(); handleLeads()}}className="product-item">
-														<span className='product_name'>{item.name}</span>
-														<img src={item.images && item.images.length > 0 ? config.backEndBaseUrl + item.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="" />
-														<p className='pt-discount'><LiaRupeeSignSolid /> {item.price} {item.discount > 0 ? `(${item.discount}% OFF)` : ''}</p>
-													</Link>
-												)) :
-												null
-										}
+										{products && products.length > 0 ? (
+											products.map((item, index) => (
+												<Link
+													key={index}
+													to={`/product/service/${id}`}
+													onClick={() => { toggleImage(); handleLeads() }}
+													className="product-item"
+												>
+													<img
+														src={item.images && item.images.length > 0
+															? config.backEndBaseUrl + item.images[0].path
+															: config.backEndBaseUrl + config.placeHolderImage}
+														alt={item.name}
+													/>
+													<span className="product-name">{item.name}</span>
+													<div className='ptBx'>
+														<p className="pt-discount">
+															<LiaRupeeSignSolid /> {item.price}
+														</p>
+														<p className="pt-discount-amount">
+															{item.discount > 0 ? `(${item.discount}% OFF)` : ''}
+														</p>
+													</div>
+												</Link>
+											))
+										) : null}
 									</div>
+
 									{
 										products && products.length > 0 ? <div className="navigation-buttons">
 											<button className="button" onClick={() => handleScrollProducts('left')}><HiArrowNarrowLeft /></button>

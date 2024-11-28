@@ -32,8 +32,8 @@ const SubCatCard = ({ category }) => {
                 {/* Content Section */}
                 <div className="subcategory-content">
                     <div className="subcategory-info">
-                        <p className="subcategory-name">{category.name}</p>
-                        <p className="subcategory-count">Stores: {category.store_count}</p>
+                        <p className="subcategory-name">{category.name} ({category.store_count})</p>
+                        {/* <p className="subcategory-count">Stores: </p> */}
                     </div>
 
                     {/* New Tag */}

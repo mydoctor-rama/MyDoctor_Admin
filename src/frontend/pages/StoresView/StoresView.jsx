@@ -90,13 +90,31 @@ const StoresView = () => {
         fetchUserSavedStores();
     }, [id]);
 
-    // Filter search category name from category list
     useEffect(() => {
         if (searchStore) {
-            const filterCat = storeList.filter(cat => cat.name.toLowerCase().includes(searchStore.toLowerCase()));
+            const filterCat = storeList.filter((store) => {
+                // Check if store name matches
+                const nameMatch = store.name?.toLowerCase().includes(searchStore.toLowerCase());
+
+                // Check if any product name or keyword matches (ensure products is not null or undefined)
+                const productMatch = store.products?.some((product) => {
+                    const productNameMatch = product.name?.toLowerCase().includes(searchStore.toLowerCase());
+                    const keywordMatch = product.keywords?.some((keyword) =>
+                        keyword.keyword?.toLowerCase().includes(searchStore.toLowerCase())
+                    );
+                    return productNameMatch || keywordMatch;
+                });
+
+                return nameMatch || productMatch;
+            });
+
             setFilteredStore(filterCat);
+        } else {
+            setFilteredStore(storeList);
         }
     }, [searchStore, storeList]);
+
+
 
     return (
         <>

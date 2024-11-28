@@ -331,6 +331,6 @@
   }
   .product-item .pt-discount {
     font-size: 10px;
-    padding: 0 25px;
+    /* padding: 0 25px; */
 }
 }

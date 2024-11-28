@@ -63,15 +63,17 @@
 }
 
 .new-tag {
-    background-color: #ff4081;
+    background-color: #ee2e31;
     /* Pink color for the 'New' tag */
     color: white;
     font-size: 12px;
-    padding: 6px 12px;
+    font-weight: 700;
+    padding: 6px 12px !important;
+    margin: 0px !important;
     border-radius: 20px;
     text-align: center;
     width: max-content;
     align-self: flex-start;
-    margin-top: auto;
+    /* margin-top: auto; */
     width: 100%;
 }

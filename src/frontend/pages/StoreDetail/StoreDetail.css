@@ -506,7 +506,7 @@
 .image-showing img {
 	width: 100%;
 	height: 300px;
-    object-fit: contain;
+	object-fit: contain;
 	background-color: #ffffff;
 }
 
@@ -540,14 +540,6 @@
 	bottom: 40px;
 }
 
-.product-list {
-	display: flex;
-	align-items: start;
-	flex-direction: column;
-	margin-top: 10px;
-	width: 100%;
-	margin: 0px 10px 0px 10px;
-}
 
 .title {
 	width: 95%;
@@ -567,51 +559,104 @@
 	gap: 5px;
 }
 
-.product-list p {
-	padding-left: 10px;
+.Products-title{
 	margin-bottom: 0px;
 }
 
-.products {
-	display: inline-flex;
-	overflow-x: scroll;
+.product-list {
+	display: flex;
 	align-items: start;
-	flex-direction: row;
-	white-space: nowrap;
+	flex-direction: column;
+	margin-top: 10px;
 	width: 100%;
+	margin: 0px 10px 0px 10px;
+}
+
+.product-list {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	margin-top: 10px;
+	width: 100%;
+	margin: 0 10px;
+}
+
+.products {
+	display: flex;
+	overflow-x: auto; /* Ensure horizontal scrolling */
+	align-items: flex-start;
+	flex-wrap: nowrap;
+	width: 100%;
+	padding: 0px 20px 10px 0px;
+	scroll-behavior: smooth; /* Smooth scrolling */
 }
 
 .product-item {
 	display: inline-flex;
 	flex-direction: column;
 	align-items: center;
-}
-
-.product-item {
 	text-align: center;
 	border: 1px solid #dedede;
-	padding: 4px;
 	border-radius: 8px;
-	margin-right: 5px;
-	margin-left: 5px;
-	margin-top: 20px;
-	width: auto;
-	min-width: max-content;
+	padding: 16px;
+	margin-right: 15px;
+	width: 180px;
+	min-width: 180px;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	background-color: #fff0f1;
+}
+
+.product-item:hover {
+	transform: scale(1.05); /* Slight zoom effect on hover */
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Add shadow on hover */
 }
 
 .product-item img {
-	height: 100px;
-	border-radius: 8px;
-	margin: 10px;
-	margin-right: 5px;
+	height: 150px; /* Increased size for better visual presentation */
 	width: 150px;
+	border-radius: 8px;
+	object-fit: contain; /* Ensure the image fits within the dimensions */
+	margin-bottom: 12px;
 }
 
-.product-item p {
-	font-size: 0.8em;
-	color: red;
+.product-name {
+	position: relative;
+	width: 100%;
+	/* background: rgba(0, 0, 0, 0.5); */
+	color: #000;
+	padding: 0px 10px;
+	border-radius: 20px;
+	font-size: 14px;
+	text-align: center;
+	/* white-space: nowrap; */
+	overflow: hidden;
+	/* text-overflow: ellipsis; */
+	bottom: 10px;
+}
+
+.pt-discount {
+	text-align: left ;
+	font-size: 20px !important;
+	color: #d86275; 
+	margin: 0px;
+}
+
+.pt-discount-amount {
+	font-size: 15px !important; /* Larger font size for the price */
+	color: #d86275; 
+	margin-bottom: 0px !important;	
 	font-weight: 700;
-	padding-left: 0px;
+}
+
+.ptBx{
+	display: flex;
+	width: 100%;
+    align-items: center;
+    justify-content: space-between;
+	padding: 0px 10px 0px 10px !important;
+	background-color: rgba(150, 0, 0, 0.2);
+	border-radius: 5px;
 }
 
 .opening-hours {
@@ -704,26 +749,7 @@
 	justify-content: space-between;
 }
 
-.product-item {
-	position: relative;
-	overflow: hidden;
-}
 
-.product_name {
-	position: absolute;
-	bottom: 38px;
-	border-radius: 30px;
-	/* left: 20px; */
-	padding: 2px 10px 2px 10px;
-	color: white;
-	background: rgba(0, 0, 0, 0.4);
-	width: 90px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	text-align: center;
-	font-size: 9px;
-}
 
 /* send query modal */
 .modal-title-custom {
@@ -825,7 +851,8 @@ textarea.input-area-custom {
 	margin: 0px 10px 0px 0px;
 	font-size: 22px;
 }
-.modal-content .social-link-wrapper button{
+
+.modal-content .social-link-wrapper button {
 	padding: 0px 20px 0px 20px;
 	display: flex;
 	align-items: center;
