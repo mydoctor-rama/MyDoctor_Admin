@@ -111,7 +111,7 @@ const StoreSearch = () => {
                         ref={searchInputRef} // Assign ref to input
                         onChange={handleSearchChange} // Handle input change
                     />
-                    <img src={search_icon} alt="search_icon" />
+                    {/* <img src={search_icon} alt="search_icon" /> */}
                     {searchTerm && (
                         <button className="clear-btn" onClick={handleClear}>
                             Clear

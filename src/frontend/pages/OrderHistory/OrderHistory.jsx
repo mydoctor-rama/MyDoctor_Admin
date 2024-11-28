@@ -89,16 +89,24 @@ const OrderHistory = () => {
         window.open(`https://wa.me/${whatsappNumbers[0] ? whatsappNumbers[0] : ''}`, '_blank');
     };
 
-    // Calculate total amount
     const calculateTotalAmount = (orderData) => {
-        const basePrice = orderData.product.price * orderData.qty; // Base price
-        const discountAmount = (orderData.product.discount / 100) * basePrice; // Calculate discount based on percentage
-        const gst = orderData.product.gst || 0; // GST
-        const deliveryCharge = orderData.store.delivery_charge || 0; // Delivery charge
-        const gstCharge = orderData.store.gst_charge ? (basePrice * (orderData.store.gst_charge / 100)) : 0; // GST charge if applicable
-
-        return basePrice - discountAmount + gst + deliveryCharge + gstCharge;
+        // Convert all values to integers or default to 0 if not provided
+        const basePrice = (parseInt(orderData.product.price) || 0) * (parseInt(orderData.qty) || 1);
+        const discountAmount = ((parseInt(orderData.product.discount) || 0) / 100) * basePrice;
+        const gst = parseInt(orderData.product.gst) || 0;
+        const deliveryCharge = parseInt(orderData.store.delivery_charge) || 0;
+        const gstCharge = orderData.store.gst_charge 
+            ? basePrice * (parseInt(orderData.store.gst_charge) / 100) 
+            : 0;
+    
+        // Perform the total calculation
+        const total = basePrice - discountAmount + gst + deliveryCharge + gstCharge;
+    
+        // Return the calculated total or 0 if it's invalid
+        return isNaN(total) ? 0 : total;
     };
+
+   
 
     return (
         <>
