@@ -785,12 +785,12 @@ const StoreDetail = () => {
 								{
 									banners && banners.length > 0 ? banners.map((item, index) => (
 										<Link className="image image-container" key={index} to={item.link}>
-											<img src={item.path ? config.backEndBaseUrl + item.path : config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+											<img src={item.path != config.placeHolderImage ? config.backEndBaseUrl + item.path : `https://st2.depositphotos.com/51474876/47758/i/450/depositphotos_477583906-stock-photo-texture-plastic-folder-cover-white.jpg`} alt="banner_img" />
 											{item.title == '' ? '' : <span className='img-title'>{item.title}</span>}
 										</Link>
 									)) :
 										<div className="image">
-											<img src={config.backEndBaseUrl + config.placeHolderImage} alt="banner_img" />
+											<img src={`https://st2.depositphotos.com/51474876/47758/i/450/depositphotos_477583906-stock-photo-texture-plastic-folder-cover-white.jpg`} alt="banner_img" />
 										</div>
 								}
 
