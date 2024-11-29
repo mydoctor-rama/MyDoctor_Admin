@@ -30,12 +30,16 @@
 }
 .view-all-button{
   width: -webkit-fill-available;
-  outline: 1px solid #ffd5b2;
+  outline: 1px solid #fff;
   text-align: center;
   padding: 5px 0px;
+  color: #fff;
+  font-size: larger;
+  font-weight: 500;
   border-radius: 5px;
   margin-top: 10px;
   transition: all 0.2s ease;
+  background-color: #ff6d6d;
 }
 .view-all-button:hover{
   outline: 2px solid #ff9c9c;

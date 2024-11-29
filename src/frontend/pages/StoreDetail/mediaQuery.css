@@ -321,8 +321,9 @@
 @media (max-width: 430px) {
   .product-item {
     text-align: center;
-    border: 1px solid #dedede;
-    padding: 4px;
+    /* border: 1px solid #dedede; */
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    padding: 5px;
     border-radius: 8px;
     margin-right: 5px;
     margin-left: 5px;

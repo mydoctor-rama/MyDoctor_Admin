@@ -118,7 +118,7 @@ const StoresView = () => {
 
     return (
         <>
-            <MobileHeader title={`${categoryData.name ? categoryData.name : ''} (${storeList.length})`} shareCount={`${0}`} views={`${leads}`} />
+            <MobileHeader title={`${categoryData.name ? categoryData.name : ''} (${storeList.length})`} shareCount={`${0}`} views={`${categoryData.leadsCat}`} />
             {loadingStores ? (
                 <div className='loading-container'>
                     <Spinner animation="border" />
@@ -141,7 +141,7 @@ const StoresView = () => {
                             <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
                         ))}
                         {/* Only show EnquiryCard if there are 4 or more filtered stores */}
-                        {filteredStore.length >= 4 && <EnquiryCard title={categoryData.name} />}
+                        {filteredStore.length >= 4 && <EnquiryCard title={`Are you looking for (${categoryData.name}) Send Your Enquiry`} />}
                         {filteredStore.slice(4).map((store, i) => (
                             <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
                         ))}

@@ -1082,67 +1082,110 @@ Please reply ...
 								: null
 						}
 						{
-							gallery && gallery.length > 0 ?
+							gallery && gallery.length > 0 ? (
 								<div className="gallery blurry-eff-sm-cards">
-									<div className='title'>
+									<div className="title">
 										{gallery && gallery.length > 0 && (
 											<>
 												<p>Gallery ({gallery.length})</p>
-												<Link className='see-more' onClick={() => toggleImage()}>See all <FaAngleRight /></Link>
+												<Link className="see-more" onClick={() => toggleImage()}>
+													See all <FaAngleRight />
+												</Link>
 											</>
 										)}
 									</div>
 									<div className="gallery-box" ref={listRefGallery}>
 										<div className="gallery-images">
-											{gallery && gallery.length > 0 ? gallery.map((item, index) => (
-												<div key={index} onClick={() => toggleImage(item.path)} className="image-show">
-													<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Gallery image ${index + 1}`} />
-												</div>
-											)) : null}
+											{gallery && gallery.length > 0 ? (
+												gallery.map((item, index) => (
+													<div
+														key={index}
+														onClick={() => toggleImage(index)} // Pass index for the selected image
+														className="image-show"
+													>
+														{item.path !== config.placeHolderImage ? (
+															<img
+																src={`${config.backEndBaseUrl}${item.path}`}
+																alt={`Gallery image ${index + 1}`}
+															/>
+														) : (
+															<div className="title-card">
+																<span>{item.title || "No Title Available"}</span>
+															</div>
+														)}
+													</div>
+												))
+											) : null}
 										</div>
 									</div>
+
 									{gallery && gallery.length > 0 && (
 										<div className="navigation-buttons">
-											<button className="button" onClick={() => handleScrollGallery('left')}><HiArrowNarrowLeft /></button>
-											<button className="button" onClick={() => handleScrollGallery('right')}><HiArrowNarrowRight /></button>
+											<button className="button" onClick={() => handleScrollGallery("left")}>
+												<HiArrowNarrowLeft />
+											</button>
+											<button className="button" onClick={() => handleScrollGallery("right")}>
+												<HiArrowNarrowRight />
+											</button>
 										</div>
 									)}
 
-									{/* Image Viewer */}
+									{/* Image Viewer Modal */}
 									{showImage && (
 										<div className="image-showing">
 											<div className="slider gallery-slider">
-												<Slider {...settings2}>
+												<Slider {...settings2} initialSlide={currentIndex}>
 													{gallery.map((item, index) => (
-														<div key={index}>
-															<img src={item.path ? `${config.backEndBaseUrl}${item.path}` : `${config.backEndBaseUrl}${config.placeHolderImage}`} alt={`Large view ${index + 1}`} />
+														<div key={index} className="modal-content">
+															{item.path !== "uploads/placeholder/placeholder.jpg" ? (
+																<>
+																	<img
+																		src={`${config.backEndBaseUrl}${item.path}`}
+																		alt={`Large view ${index + 1}`}
+																	/>
+																	{item.title && <p className="modal-title">{item.title}</p>}
+																</>
+															) : (
+																<div className="placeholder-title">
+																	<p>{item.title || "No Title Available"}</p>
+																</div>
+															)}
 														</div>
 													))}
 												</Slider>
-												<span className='bannerCount galleryCount'>{currentIndex + 1}/{gallery.length} <span><CiImageOn /></span></span>
+												<span className="bannerCount galleryCount">
+													{currentIndex + 1}/{gallery.length}{" "}
+													<span>
+														<CiImageOn />
+													</span>
+												</span>
 												<div onClick={() => toggleImage()} className="header-image">
 													<AiOutlineClose />
 												</div>
-												<button onClick={() => toggleImage()} className='btn btn-sm btn-danger w-100'>close</button>
+												<button onClick={() => toggleImage()} className="btn btn-sm btn-danger w-100">
+													Close
+												</button>
 											</div>
 										</div>
+
 									)}
 								</div>
-								:
-								null
+							) : null
 						}
 
-						{
 
-							videos && videos.length > 0 ?
+						{
+							videos && videos.length > 0 ? (
 								<div className="video-slider-container">
 									<p>Watch Video ({videos.length})</p>
-									<div className="video-slider">
+									<div
+										className={`video-slider ${videos.length === 1 ? "single-video" : "multiple-videos"}`}
+									>
 										{videos.map((video) => (
-											<div key={video.id} className="video-item">
+											<div key={video.id} className={`video-item ${videos.length === 1 ? "full-cover" : ""}`}>
 												<iframe
-													width="100%"
-													height="150"
+													width={videos.length === 1 ? "100%" : "100%"}
+													height={videos.length === 1 ? "100%" : "150"}
 													src={getYoutubeEmbedUrl(video.link)}
 													allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
 													allowFullScreen
@@ -1151,8 +1194,10 @@ Please reply ...
 											</div>
 										))}
 									</div>
-								</div> : null
+								</div>
+							) : null
 						}
+
 
 
 						<div className="opening-hours">

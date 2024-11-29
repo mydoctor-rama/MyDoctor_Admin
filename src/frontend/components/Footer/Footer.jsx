@@ -99,7 +99,14 @@ function Footer() {
 								<a href={getSocialLink('twitter')}><img src={twitter_png} alt="twitter" /></a>
 								<a href={getSocialLink('youtube')}><img src={`https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/120px-YouTube_social_red_circle_%282024%29.svg.png`} alt="youtube" /></a>
 								<a href={getSocialLink('mapLink')}><img src={`https://cdn-icons-png.freepik.com/512/235/235861.png`} alt="youtube" /></a>
-								<a href={getSocialLink('email')}><img src={`https://upload.wikimedia.org/wikipedia/commons/5/5d/Email_icon.png`} alt="youtube" /></a>
+								<a href={`mailto:${getSocialLink('email')}?subject=Inquiry&body=Hi, I would like to get in touch...`} title="Send an Email">
+									<img
+										src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Email_icon.png"
+										alt="Email"
+										loading="lazy"
+									/>
+								</a>
+								<a href={getSocialLink('website')}><img src={`https://cdn-icons-png.flaticon.com/512/5339/5339184.png`} alt="youtube" /></a>
 							</div>
 							<div>
 								<p>Copyright &copy; {seoDetails?.copywrite} {new Date().getFullYear()}  </p>

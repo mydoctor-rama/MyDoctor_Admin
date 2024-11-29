@@ -88,7 +88,7 @@ const EnquiryCard = ({ title }) => {
 		<div className='enquiry-card'>
 			<ToastContainer />
 			<div className="card">
-				<h5>{title ? title : "Are you looking for an AC Store?"}</h5>
+				<h5>{title ? title : "Send Enquiry?"}</h5>
 				<form onSubmit={handleSubmit}>
 					<input
 						className='input-area'

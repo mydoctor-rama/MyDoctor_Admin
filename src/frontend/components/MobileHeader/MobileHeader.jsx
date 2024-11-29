@@ -16,7 +16,7 @@ const MobileHeader = ({ title, shareCount, views }) => {
             setOnlyPages(false);
         };
     }, []);
-    
+
     const navigate = useNavigate();
 
     const handleBackClick = () => {
@@ -24,22 +24,28 @@ const MobileHeader = ({ title, shareCount, views }) => {
     };
 
     const handleShareClick = () => {
+        // Customize the message format
+        const shareTitle = title || "Adilabad";
+        const shareUrl = window.location.href; // Use the current page's URL
+        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from Adilabad App`;
+
         const shareData = {
-            title: 'Check out this page!',
-            text: 'I found this amazing page that you might like!',
-            url: window.location.href, // Dynamically use the current page's URL
+            title: shareTitle,
+            text: customMessage,
+            url: shareUrl,
         };
-    
+
         if (navigator.share) {
             navigator.share(shareData)
                 .then(() => console.log('Share successful'))
                 .catch((error) => console.error('Error sharing:', error));
         } else {
             // Fallback for browsers that do not support the Web Share API
-            alert('Sharing is not supported in this browser. Copy the link: ' + shareData.url);
+            alert('Sharing is not supported in this browser. Copy the link: ' + customMessage);
         }
     };
-    
+
+
 
     return (
         <div className='mob_header'>
@@ -48,12 +54,12 @@ const MobileHeader = ({ title, shareCount, views }) => {
                     <img src={arrow_back} alt="back_arrow" />
                 </button>
                 <span>
-                    <h3 className='header-left-title' style={{ marginBottom: (onlyPages && (views > 0)) ? '-8px': '0px' }}>{title ? title : "Category"}</h3>
+                    <h3 className='header-left-title' style={{ marginBottom: (onlyPages && (views > 0)) ? '-8px' : '0px' }}>{title ? title : "Category"}</h3>
                     {(onlyPages && (views > 0)) ? <span className='views' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '8px' }}> <FaEye /> {views} views </span> : ""}
                 </span>
             </div>
             <div className="header-right">
-                <img src={share} alt="Share" onClick={handleShareClick} style={{ cursor: 'pointer', height: '30px', width : '30px' }} />
+                <img src={share} alt="Share" onClick={handleShareClick} style={{ cursor: 'pointer', height: '30px', width: '30px' }} />
                 {(onlyPages && (shareCount > 0)) ? <span style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '5px' }}>{shareCount}</span> : ''}
             </div>
         </div>
