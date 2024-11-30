@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HomeMobHeader.css';
 // import brand_logo from '../../../components/Assets/Images/brand_logo.png';
-import share_icon from '../../../components/Assets/Images/share_icon.png';
-import call_icon from '../../../components/Assets/Images/call_icon.png';
+import share_icon from '../../../components/Assets/Images/share.png';
+import call_icon from '../../../components/Assets/Images/phone.png';
 import { config } from '../../../../config';
 // import Spinner from 'react-bootstrap/Spinner'; // import Spinner for loading
 import 'react-toastify/dist/ReactToastify.css';
@@ -140,7 +140,7 @@ function HomeMobHeader() {
 
                             {/* Call icon functionality */}
                             <button onClick={handleModal}>
-                                <img src={call_icon} className='icon call_icon' alt="call_icon" />
+                                <img src={call_icon} className='icon' alt="call_icon" />
                             </button>
                             {/* Modal for WhatsApp or Call options */}
                             {showModal && (

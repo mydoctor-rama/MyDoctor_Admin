@@ -13,7 +13,7 @@ const ReactTable = ({ columns, data }) => {
     });
 
     return (
-        <div className='data_table'>
+        <div className="data_table">
             <MaterialReactTable table={table} />
         </div>
     );
