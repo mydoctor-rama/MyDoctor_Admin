@@ -123,7 +123,7 @@ const StoresView = () => {
 
     return (
         <>
-            <MobileHeader title={`${categoryData.name ? categoryData.name : ''} (${storeList.length})`} shareCount={`${0}`} views={`${categoryData.leadsCat}`} />
+            <MobileHeader title={`${categoryData.name ? categoryData.name : ''} (${storeList.length})`} shareCount={`${0}`} views={`${categoryData.leadsSubCat}`} />
             {loadingStores ? (
                 <div className='loading-container'>
                     <Spinner animation="border" />

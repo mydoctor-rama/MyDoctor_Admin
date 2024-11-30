@@ -19,7 +19,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
         } catch (error) {
             console.error('Error adding lead:', error);
         }
-        navigate(`/store/${id}`);
+        window.location.href = `/store/${id}`;
     };
 
     const handleCardClick = (e) => {

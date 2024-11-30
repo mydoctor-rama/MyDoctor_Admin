@@ -367,34 +367,37 @@ const StoreDetail = () => {
 		}
 	};
 
-
 	function getTimeSince(dateString) {
 		const today = new Date();
 		const targetDate = new Date(dateString);
-
+	
+		// Adjust targetDate by adding 20 hours to compensate for the server time difference
+		targetDate.setHours(targetDate.getHours() + 20);
+		targetDate.setMinutes(targetDate.getMinutes() + 22);
+	
 		const diffMs = today - targetDate;
 		const oneMinute = 60 * 1000;
 		const oneHour = 60 * oneMinute;
 		const oneDay = 24 * oneHour;
 		const oneWeek = 7 * oneDay;
-
+	
 		let remainingTime = diffMs;
-
+	
 		// Calculate weeks
 		const weeks = Math.floor(remainingTime / oneWeek);
 		remainingTime %= oneWeek;
-
+	
 		// Calculate days
 		const days = Math.floor(remainingTime / oneDay);
 		remainingTime %= oneDay;
-
+	
 		// Calculate hours
 		const hours = Math.floor(remainingTime / oneHour);
 		remainingTime %= oneHour;
-
+	
 		// Calculate minutes
 		const minutes = Math.floor(remainingTime / oneMinute);
-
+	
 		// Return only the first relevant time unit
 		if (weeks > 0) {
 			return `${weeks} week${weeks > 1 ? 's' : ''} ago`;
@@ -408,9 +411,10 @@ const StoreDetail = () => {
 		if (minutes > 0) {
 			return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
 		}
-
+	
 		return 'just now';
 	}
+	
 
 
 
@@ -1323,7 +1327,7 @@ Please reply ...
 
 							<div className='store-create'>
 								<span className='store-listing'><LuCalendarClock /> Listed on: <span className='time'>{CreateAt}</span></span>
-								<span className='store-listing'><LuCalendarClock /> Updated: <span className='time' >{getTimeSince(UpdatedAt)}</span></span>
+								<span className='store-listing'><LuCalendarClock /> last  Update: <span className='time' >{getTimeSince(UpdatedAt)}</span></span>
 							</div>
 						</div>
 					</div>
@@ -1355,13 +1359,13 @@ Please reply ...
 											<div className='sub-category-inner'>
 												{storeList.slice(0, 4).map((store, i) => (
 													<div className='sub-category-card'>
-														<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+														<StoreViewCard store={store} key={i} saved={savedStores} categoryId={cat_id} />
 													</div>
 												))}
 												{/* Only show EnquiryCard if there are 4 or more filtered stores */}
 												{storeList.length >= 4 && <EnquiryCard />}
 												{storeList.slice(4).map((store, i) => (
-													<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+													<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={cat_id} />
 												))}
 											</div>
 										</div>
@@ -1369,10 +1373,10 @@ Please reply ...
 										<div className='sub-category-desktop-only'>
 											<div className='card1-container'>
 												{storeList.slice(0, 4).map((store, i) => (
-													<StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
+													<StoreViewCard store={store} key={i} saved={savedStores} categoryId={cat_id} />
 												))}
 												{storeList.slice(4).map((store, i) => (
-													<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
+													<StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={cat_id} />
 												))}
 											</div>
 											<div className='enquiry-card-container'>
