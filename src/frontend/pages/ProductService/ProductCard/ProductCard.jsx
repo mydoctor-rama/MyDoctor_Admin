@@ -363,7 +363,13 @@ const ProductCard = ({ product, store }) => {
 		if (contactType === 'phone') {
 			window.open(`tel:${contact}`);
 		} else if (contactType === 'whatsapp') {
-			const message = `Hello ${store.owner_name}, I came across your business, ${store.name}, on AdilabadApp. You can view it here: *${config.frontEndBaseUrl}store/${store.uid}*. Looking forward to your response. Best regards.`;
+			const message = `Hi,${store.owner_name}
+
+${store.name}
+Link- ${config.frontEndBaseUrl}store/${store.uid}
+Please reply ...
+
+*Message from Adilabad App*`;
 			window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`);
 		}
 
@@ -488,11 +494,11 @@ const ProductCard = ({ product, store }) => {
 				</Modal.Body>
 			</Modal>
 			<Modal show={show} onHide={handleClose} centered>
-				<Modal.Header closeButton>
+				{/* <Modal.Header closeButton> */}
 					<Modal.Title className="modal-title-custom">
 						Send your queries
 					</Modal.Title>
-				</Modal.Header>
+				{/* </Modal.Header> */}
 				<Modal.Body>
 					<form >
 						<input

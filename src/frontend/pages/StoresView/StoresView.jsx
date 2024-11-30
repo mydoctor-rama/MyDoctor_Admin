@@ -58,10 +58,14 @@ const StoresView = () => {
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
+
             const result = await response.json();
             if (result.status) {
+                // Filter out stores where status is 0
+                let filteredStores = result.data.filter(store => store.status == 1);
+
                 // Sort stores by updated_at in descending order
-                let stores = result.data.sort((a, b) => {
+                let stores = filteredStores.sort((a, b) => {
                     const dateA = new Date(a.updated_at);
                     const dateB = new Date(b.updated_at);
                     return dateB - dateA; // Descending order
@@ -81,6 +85,7 @@ const StoresView = () => {
             setLoadingStores(false);
         }
     };
+
 
 
 

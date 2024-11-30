@@ -22,7 +22,11 @@
 	border-radius: 4px;
 	/* Optional: rounded corners */
 }
-
+.img-title.center{
+	bottom: 50% !important;
+	left: 50% !important;
+	transform: translateX(-50%) !important;
+}
 
 .store-detail {
 	display: flex;
@@ -615,7 +619,7 @@
 
 .product-item img {
 	width: 100%;
-	max-height: 160px;
+	height: 140px;
 	border-radius: 5px;
 	/* overflow: hidden; */
 	object-fit: contain;
@@ -849,10 +853,15 @@ textarea.input-area-custom {
 	padding: 10px 0px 10px 0px;
 	margin: 10px 0px 10px 0px;
 	border-bottom: 1px solid lightgrey;
+	width: 100%;
+	color: blue;
 }
-
+.modal-content ul li button {
+	color: #fff !important;
+}
 .modal-content .modal-content-social {
 	padding-left: 0px !important;
+	display: contents;
 
 }
 

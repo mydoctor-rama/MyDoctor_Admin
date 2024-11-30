@@ -113,7 +113,7 @@ const StoreSearch = () => {
                     />
                     {/* <img src={search_icon} alt="search_icon" /> */}
                     {searchTerm && (
-                        <button className="clear-btn" onClick={handleClear}>
+                        <button className="clear-btn" onClick={handleClear} style={{marginRight: '20px'}}>
                             Clear
                         </button>
                     )}

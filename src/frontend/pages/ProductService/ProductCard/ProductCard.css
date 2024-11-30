@@ -280,12 +280,14 @@ textarea.input-area-custom {
 .modal-content ul {
   list-style: none;
   padding: 0;
+  width: 100% !important;
 }
 
 .modal-content li {
   cursor: pointer;
   padding: 10px;
   border-bottom: 1px solid #ccc;
+  width: 100% !important;
 }
 
 .modal-content li:hover {
@@ -294,4 +296,5 @@ textarea.input-area-custom {
 
 .modal-content button {
   margin-top: 10px;
+  width: 100% !important;
 }

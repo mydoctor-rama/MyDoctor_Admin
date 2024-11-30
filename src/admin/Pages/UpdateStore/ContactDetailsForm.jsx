@@ -336,7 +336,7 @@ function ContactDetailsForm() {
 
                     {gmails.map((gmail, index) => (
                         <fieldset key={index}>
-                            <div className="body-title">Gmail {index + 1}: </div>
+                            <div className="body-title">Email {index + 1}: </div>
 
                             <button className='remove-field' type="button" onClick={() => handleRemoveField(setGmails, gmails, index)}> X </button>
 

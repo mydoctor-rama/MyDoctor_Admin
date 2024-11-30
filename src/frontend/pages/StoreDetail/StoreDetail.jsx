@@ -31,6 +31,8 @@ import { AiOutlineClockCircle } from "react-icons/ai";
 import { AiOutlineClose, AiFillFacebook, AiFillPhone, AiOutlineArrowRight, AiOutlineMail, AiOutlineWhatsApp, AiFillYoutube, AiFillPushpin, AiFillInstagram, AiOutlineWifi, AiFillDollarCircle, AiFillTwitterCircle } from "react-icons/ai";
 import { CiImageOn } from "react-icons/ci";
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
+import { AiOutlineShop } from "react-icons/ai";
+
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -132,10 +134,14 @@ const StoreDetail = () => {
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
+
 			const result = await response.json();
+
 			if (result.status) {
 				let stores = result.data;
-				const filteredStores = stores.filter(store => store.uid !== id);
+
+				// Filter stores where status is 1 and uid is not equal to the given id
+				const filteredStores = stores.filter(store => store.status == 1 && store.uid !== id);
 
 				setStoreList(filteredStores);
 			} else {
@@ -145,6 +151,7 @@ const StoreDetail = () => {
 			console.error('Fetching stores failed', error);
 		}
 	};
+
 
 	useEffect(() => {
 		fetchStores(cat_id);
@@ -302,6 +309,7 @@ const StoreDetail = () => {
 			}
 		} catch (error) {
 			setError('Failed to load stores. Please try again later.');
+			console.log(error)
 		} finally {
 			setLoadingStores(false);
 		}
@@ -319,37 +327,46 @@ const StoreDetail = () => {
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
+
 			const result = await response.json();
 			if (result.status) {
 				let store = result.data;
-				let images = store.images
-				setStore(store);
-				setDetails(store.details)
-				setTime(store.time)
-				setAddress(store.address)
-				setOffers(store.offer)
-				setProducts(store.products)
-				setBanners(images.banner == null ? [] : images.banner)
-				setLogo(images.logo == null ? [] : images.logo)
-				setGallery(images.gallery == null ? [] : images.gallery)
-				setVideo(images.video == null ? [] : images.video)
-				setFollowingCount(store.following_count)
-				setComments(store.comments)
-				let totalRatings = store.comments.reduce((sum, comment) => sum + comment.rating, 0);
-				let averageRating = store.comments != null ? (totalRatings / (store.comments && store.comments.length > 0 ? store.comments.length : 0)).toFixed(1) : 0;
-				console.log(averageRating)
+				let images = store.images || {}; // Default to empty object if images is null/undefined
 
-				setAvgComment(averageRating)
+				setStore(store);
+				setDetails(store.details || null);
+				setTime(store.time || null);
+				setAddress(store.address || null);
+				setOffers(store.offer || []);
+				setProducts(store.products || []);
+				setBanners(images.banner || []);
+				setLogo(images.logo || []);
+				setGallery(images.gallery || []);
+				setVideo(images.video || []);
+				setFollowingCount(store.following_count || 0);
+				setComments(store.comments || []);
+
+				// Safely calculate the average rating
+				const totalRatings = (store.comments || []).reduce((sum, comment) => sum + (comment.rating || 0), 0);
+				const averageRating =
+					store.comments && store.comments.length > 0
+						? (totalRatings / store.comments.length).toFixed(1)
+						: "0.0";
+
+				console.log(averageRating);
+
+				setAvgComment(averageRating);
 			} else {
-				setStore([]);
+				setStore(null); // Set store to null if the response status is false
 			}
 		} catch (error) {
-			console.error('Fetching stores failed', error);
-			setError('Failed to load stores. Please try again later.');
+			console.error("Fetching stores failed", error);
+			setError("Failed to load stores. Please try again later.");
 		} finally {
 			setLoadingStores(false);
 		}
 	};
+
 
 	function getTimeSince(dateString) {
 		const today = new Date();
@@ -544,10 +561,14 @@ const StoreDetail = () => {
 		} finally {
 			if (navigator.share) {
 				try {
+					// Determine the image path safely
+					const imagePath =
+						banners && banners.length > 0 && banners[0].path
+							? config.backEndBaseUrl + banners[0].path
+							: config.backEndBaseUrl + config.placeHolderImage;
+
 					// Fetch the image and convert it to a blob
-					const imageResponse = await fetch(
-						banners ? config.backEndBaseUrl + banners[0].path : config.backEndBaseUrl + config.placeHolderImage
-					);
+					const imageResponse = await fetch(imagePath);
 					const imageBlob = await imageResponse.blob();
 
 					// Define the imageFile from the blob
@@ -558,8 +579,8 @@ const StoreDetail = () => {
 						await navigator.share({
 							title: 'Adilabad Store',
 							text: 'Shop Now',
-							url: `${config.frontEndBaseUrl}/store/${id}`,
-							files: [imageFile]
+							url: `${config.frontEndBaseUrl}store/${id}`,
+							files: [imageFile],
 						});
 						console.log('Content shared successfully with image');
 					} else {
@@ -573,9 +594,23 @@ const StoreDetail = () => {
 			}
 
 		}
-
-
 	};
+
+	useEffect(() => {
+		// Set the page title
+		document.title = store.metaData ? store.metaData.title : 'Adilabad Store';
+
+		// Set meta description
+		const metaDescription = document.querySelector("meta[name='description']");
+		if (metaDescription) {
+			metaDescription.setAttribute("content", store.metaData ? store.metaData.desc : '');
+		} else {
+			const meta = document.createElement("meta");
+			meta.name = store.metaData ? store.metaData.title : 'Adilabad Store';;
+			meta.content = store.metaData ? store.metaData.desc : '';
+			document.head.appendChild(meta);
+		}
+	}, []);
 
 	const settings = {
 		dots: true,
@@ -767,6 +802,31 @@ const StoreDetail = () => {
 		}
 		return count; // Return the original count if less than 1000
 	};
+
+	if (!store.status) {
+		return (
+			<>
+				<MobileHeader title={`Store`} />
+				<div style={{
+					display: "flex",
+					flexDirection: "column",
+					alignItems: "center",
+					justifyContent: "center",
+					height: "80vh",
+					textAlign: "center",
+					color: "#555",
+				}}>
+					<AiOutlineShop size={80} color="#ccc" />
+					<h2 style={{ marginTop: "20px", fontSize: "24px", color: "#333" }}>
+						Store is Currently Offline
+					</h2>
+					<p style={{ marginTop: "10px", fontSize: "16px", color: "#777" }}>
+						The store is unavailable right now. Please check back later.
+					</p>
+				</div>
+			</>
+		);
+	}
 	return (
 		<>
 			<ToastContainer />
@@ -786,7 +846,7 @@ const StoreDetail = () => {
 									banners && banners.length > 0 ? banners.map((item, index) => (
 										<Link className="image image-container" key={index} to={item.link}>
 											<img src={item.path != config.placeHolderImage ? config.backEndBaseUrl + item.path : `https://st2.depositphotos.com/51474876/47758/i/450/depositphotos_477583906-stock-photo-texture-plastic-folder-cover-white.jpg`} alt="banner_img" />
-											{item.title == '' ? '' : <span className='img-title'>{item.title}</span>}
+											{item.title == '' ? '' : <span className={`img-title ${item.path == config.placeHolderImage ? 'center' : ''}`}>{item.title}</span>}
 										</Link>
 									)) :
 										<div className="image">
@@ -985,8 +1045,23 @@ Please reply ...
 														icon = <AiOutlineWifi className='icons' />
 														break;
 													case 'upi':
-														icon = <AiFillDollarCircle className='icons' />
-														break;
+														icon = <AiFillDollarCircle className='icons' />;
+														return (
+															<li key={index} className="social-link-wrapper btn btn-sm btn-primary" style={{ listStyle: 'disc' }}>
+																<button onClick={() => {
+																	navigator.clipboard.writeText(item.value)
+																		.then(() => toast.success(`UPI ID copied to clipboard: ${item.value}`, {
+																			position: 'top-center',
+																		}))
+																		.catch(err => alert('Failed to copy UPI ID. Please try again.'));
+																}}>
+																	{icon}
+																	Copy UPI ID
+																	<AiOutlineArrowRight />
+																</button>
+															</li>
+														);
+														break
 													case 'twitter':
 														icon = <AiFillTwitterCircle className='icons' />
 														break;
@@ -1024,7 +1099,7 @@ Please reply ...
 												);
 											})}
 										</ul>
-										<button className='btn btn-danger btn-sm' onClick={handleCloseModal}>Close</button>
+										<button className='btn btn-danger btn-sm' onClick={handleCloseModal} style={{ width: '100%', marginTop: '10px' }}>Close</button>
 									</div>
 								</div>
 							)}
@@ -1270,7 +1345,7 @@ Please reply ...
 									<div className='error-container'>
 										<p>{error}</p>
 									</div>
-								) : storeList.length === 0 ? (
+								) : storeList.length == 0 ? (
 									<div className='no-data-container'>
 										<p>No stores found.</p>
 									</div>

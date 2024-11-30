@@ -106,7 +106,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                     <h2 className="store-name">{store.name}</h2>
                     <p className="store-location">
                         <img src={location} alt="" className='icon-location' />
-                        {store.address.area},<br /> {store.address.near_by},<br /> {store.address.city}
+                        {store.address.area}, {store.address.city}
                     </p>
                     <div className="store-rating">
                         <div style={{ display: "flex", alignItems: "start", justifyContent: "center" }}>
