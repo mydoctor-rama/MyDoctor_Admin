@@ -133,9 +133,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: red;
-  background: red;
-  color: #fff;
+  /* border: red; */
+  /* background: red; */
+  color: black;
   margin: 0 -10px;
   font-size: 10px;
 }
@@ -297,4 +297,92 @@ textarea.input-area-custom {
 .modal-content button {
   margin-top: 10px;
   width: 100% !important;
+}
+
+/* Base style for the button */
+.out-of-stock {
+  background-color: #f44336; /* Red background for Out of Stock */
+  color: #fff; /* White text */
+  padding: 10px 20px; /* Padding for a comfortable click area */
+  border: none; /* Remove default border */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  cursor: pointer; /* Pointer cursor for active buttons */
+  transition: opacity 0.3s ease; /* Smooth transition for dimming */
+}
+
+/* Disabled state */
+.out-of-stock:disabled {
+  background-color: #888888; /* Light gray background for disabled button */
+  color: #ffffff; /* Darker gray text for readability */
+  cursor: not-allowed; /* Change cursor to indicate non-clickable state */
+  opacity: 0.6; /* Dim the button */
+}
+
+/* Optional: Add hover effect for enabled buttons */
+.out-of-stock:not(:disabled):hover {
+  opacity: 0.9; /* Slight dimming on hover */
+}
+
+.in-stock{
+  padding: 10px 20px; /* Padding for a comfortable click area */
+  border: none; /* Remove default border */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  cursor: pointer; /* Pointer cursor for active buttons */
+  transition: opacity 0.3s ease; /* Smooth transition for dimming */
+}
+
+.cart-change span {
+  font-size: 12px;
+  font-weight: 700px;
+  height: fit-content;
+  font-family: sans-serif;
+  transition: transform 0.5s ease; /* Smooth transition for animation */
+}
+
+.cart-change{
+  width: 100px;
+}
+
+.product-card .cart-change .cart-quantity{
+  font-weight: 700;
+  font-size: 20px;
+  border: 3px solid red;
+}
+.add{
+  border: 3px solid darkgreen !important;
+  color: green !important;
+}
+
+
+/* Base styling for the quantity */
+.qBx {
+  overflow: hidden;
+  /* width: ; */
+  /* background-color: #000; */
+  width: 20px;
+  margin: 0px 0px 0px 8px;
+
+  /* ba */
+}
+
+/* Scroll animation class */
+.scroll-animate {
+  animation: scrollUp 0.5s ease-out;
+}
+
+/* Keyframes for the scroll-up effect */
+@keyframes scrollUp {
+  0% {
+      transform: translateY(20px); /* Start below */
+      opacity: 0.5; /* Semi-transparent */
+  }
+  50% {
+      transform: translateY(-10px); /* Move upward */
+      opacity: 1; /* Fully visible */
+  }
+  100% {
+      transform: translateY(0); /* Settle in place */
+  }
 }

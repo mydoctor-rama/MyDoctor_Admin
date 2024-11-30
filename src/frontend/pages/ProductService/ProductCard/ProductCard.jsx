@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import './ProductCard.css'
 import './MediaQuery.css';
 import { MdOutlinePeopleOutline } from 'react-icons/md'
@@ -32,8 +32,9 @@ const ProductCard = ({ product, store }) => {
 	const [state, setState] = useState('');
 	const [pincode, setPincode] = useState('');
 	const [orderId, setOrderId] = useState('')
-	const [landMark , setLandMark] =useState('')
+	const [landMark, setLandMark] = useState('')
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
+	const [isAnimating, setIsAnimating] = useState(false);
 
 
 	const navigate = useNavigate();
@@ -50,7 +51,17 @@ const ProductCard = ({ product, store }) => {
 	let images = product.images
 	let imageQuantities = product.images.length
 	// console.log(store);
+	useEffect(() => {
+		// Trigger animation on quantity change
+		setIsAnimating(true);
 
+		// Remove animation class after it completes
+		const timeout = setTimeout(() => {
+			setIsAnimating(false);
+		}, 500); // Match the CSS animation duration
+
+		return () => clearTimeout(timeout); // Cleanup timeout
+	}, [quantity]);
 
 	// query form modal
 	const handleShow = async () => {
@@ -407,27 +418,29 @@ Please reply ...
 				</div>
 				<div className="product-details">
 					<h5>{product.name}</h5>
-					{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p> }
+					{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p>}
 					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount > 0 ? <span>(- {product.discount}% oFF)</span> : ''} </p>
-					{product.discount > 0? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
+					{product.discount > 0 ? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
 					{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
 
 					<div className="cart-options">
 						{
 							product.stock_status == 'outOfStock' ?
-								<button>Out Of Stock</button>
+								<button class="out-of-stock" disabled>Out Of Stock</button>
 								:
-								<button onClick={handleCardClick}>
+								<button class="in-stock" onClick={handleCardClick}>
 									{getButtonText(product.cart_action)}
 								</button>
 						}
 
 						{
-							product.type == 'product' ? (
+							product.type == 'product' && product.stock_status != 'outOfStock' ? (
 								<div className="cart-change">
-									<button className='cart-quantity' onClick={decrementQuantity}>-</button>
-									<span>{quantity}</span>
-									<button className='cart-quantity' onClick={incrementQuantity}>+</button>
+									<button className='cart-quantity sub' onClick={decrementQuantity}>-</button>
+									<div className='qBx'>
+										<span className={`quantity ${isAnimating ? "scroll-animate" : ""}`} >{quantity}</span>
+									</div>
+									<button className='cart-quantity add' onClick={incrementQuantity}>+</button>
 								</div>
 							) : ''
 						}
@@ -495,9 +508,9 @@ Please reply ...
 			</Modal>
 			<Modal show={show} onHide={handleClose} centered>
 				{/* <Modal.Header closeButton> */}
-					<Modal.Title className="modal-title-custom">
-						Send your queries
-					</Modal.Title>
+				<Modal.Title className="modal-title-custom">
+					Send your queries
+				</Modal.Title>
 				{/* </Modal.Header> */}
 				<Modal.Body>
 					<form >
