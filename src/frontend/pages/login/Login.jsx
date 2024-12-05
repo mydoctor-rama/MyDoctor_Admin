@@ -61,7 +61,7 @@ const Login = () => {
                 // localStorage.setItem('user', JSON.stringify(user));
             } else {
                 console.log('Login failed:', json.message); // Debug log
-                toast.error('Wrong Phone Number or Password', {
+                toast.error('Wrong Phone Number', {
                     position: 'top-center',
                 });
             }
