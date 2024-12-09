@@ -45,7 +45,20 @@ function Footer() {
 	if (!siteDetails) {
 		return <p>Loading...</p>;
 	}
-
+	const getPhoneNumberWithCountryCode = (phoneNumber) => {
+		if (phoneNumber) {
+		  // Check if the phone number starts with '91' but not '+91'
+		  if (phoneNumber.startsWith('91') && !phoneNumber.startsWith('+91')) {
+			return `+${phoneNumber}`;
+		  }
+		  // Check if the phone number doesn't start with '+91' at all
+		  if (!phoneNumber.startsWith('+91')) {
+			return `+91${phoneNumber}`;
+		  }
+		}
+		return phoneNumber;
+	  };
+	  
 	const { socialDetails, seoDetails } = siteDetails;
 
 	// Helper to get the social link value
@@ -92,7 +105,7 @@ function Footer() {
 							<div className="social">
 								<a href={getSocialLink('playstore')}><img src={`https://cdn.iconscout.com/icon/free/png-256/free-googleplay-logo-icon-download-in-svg-png-gif-file-formats--technology-brand-social-media-company-logos-pack-icons-6297224.png?f=webp&w=256`} alt="youtube" /></a>
 								<a href={getSocialLink('appstore')}><img src={`https://files.softicons.com/download/application-icons/round-app-icons-by-ampeross/png/512x512/App%20store.png`} alt="youtube" /></a>
-								<a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call" /></a>
+								<a href={`tel:${getPhoneNumberWithCountryCode(getSocialLink('call'))}`}><img src={contact_call_png} className='call_icon' alt="call" /></a>
 								<a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp" /></a>
 								<a href={getSocialLink('facebook')}><img src={facebook_png} alt="facebook" /></a>
 								<a href={getSocialLink('instagram')}><img src={insta_png} alt="insta" /></a>

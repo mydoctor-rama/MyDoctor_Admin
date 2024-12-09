@@ -370,34 +370,34 @@ const StoreDetail = () => {
 	function getTimeSince(dateString) {
 		const today = new Date();
 		const targetDate = new Date(dateString);
-	
+
 		// Adjust targetDate by adding 20 hours to compensate for the server time difference
 		targetDate.setHours(targetDate.getHours() + 20);
 		targetDate.setMinutes(targetDate.getMinutes() + 22);
-	
+
 		const diffMs = today - targetDate;
 		const oneMinute = 60 * 1000;
 		const oneHour = 60 * oneMinute;
 		const oneDay = 24 * oneHour;
 		const oneWeek = 7 * oneDay;
-	
+
 		let remainingTime = diffMs;
-	
+
 		// Calculate weeks
 		const weeks = Math.floor(remainingTime / oneWeek);
 		remainingTime %= oneWeek;
-	
+
 		// Calculate days
 		const days = Math.floor(remainingTime / oneDay);
 		remainingTime %= oneDay;
-	
+
 		// Calculate hours
 		const hours = Math.floor(remainingTime / oneHour);
 		remainingTime %= oneHour;
-	
+
 		// Calculate minutes
 		const minutes = Math.floor(remainingTime / oneMinute);
-	
+
 		// Return only the first relevant time unit
 		if (weeks > 0) {
 			return `${weeks} week${weeks > 1 ? 's' : ''} ago`;
@@ -411,10 +411,10 @@ const StoreDetail = () => {
 		if (minutes > 0) {
 			return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
 		}
-	
+
 		return 'just now';
 	}
-	
+
 
 
 
@@ -752,16 +752,19 @@ const StoreDetail = () => {
 
 
 	// Sort the details array based on the sequence order
-	const sortedDetails = [...details].sort((a, b) => {
-		const indexA = sequenceOrder.indexOf(a.type);
-		const indexB = sequenceOrder.indexOf(b.type);
+	const sortedDetails = details
+		? [...details].sort((a, b) => {
+			const indexA = sequenceOrder.indexOf(a.type);
+			const indexB = sequenceOrder.indexOf(b.type);
 
-		// If type is not found in sequenceOrder, push to the end
-		const finalIndexA = indexA === -1 ? sequenceOrder.length : indexA;
-		const finalIndexB = indexB === -1 ? sequenceOrder.length : indexB;
+			// If type is not found in sequenceOrder, push to the end
+			const finalIndexA = indexA === -1 ? sequenceOrder.length : indexA;
+			const finalIndexB = indexB === -1 ? sequenceOrder.length : indexB;
 
-		return finalIndexA - finalIndexB;
-	});
+			return finalIndexA - finalIndexB;
+		})
+		: []; // Return an empty array if details is null or undefined
+
 	// Group items by type
 	const groupedItems = sortedDetails
 		.filter(item => item.status !== 0) // Filter out items with status 0
@@ -772,11 +775,22 @@ const StoreDetail = () => {
 		}, {});
 
 	// Store Description handle section
-	const StoreDefault4LineDes1 = store.short_desc.split(' ').splice(0, 22).join(" ");
-	const desLenghtCheck1 = store.short_desc.split(' ').filter(word => word !== '').length;
+	const StoreDefault4LineDes1 = store?.short_desc
+		? store.short_desc.split(' ').slice(0, 22).join(" ")
+		: "";
 
-	const StoreDefault4LineDes2 = store.long_desc.split(' ').splice(0, 27).join(" ");
-	const desLenghtCheck2 = store.long_desc.split(' ').filter(word => word !== '').length;
+	const desLenghtCheck1 = store?.short_desc
+		? store.short_desc.split(' ').filter(word => word !== '').length
+		: 0;
+
+	const StoreDefault4LineDes2 = store?.long_desc
+		? store.long_desc.split(' ').slice(0, 27).join(" ")
+		: "";
+
+	const desLenghtCheck2 = store?.long_desc
+		? store.long_desc.split(' ').filter(word => word !== '').length
+		: 0;
+
 
 	const toggleDes = () => {
 		SetIsExpended(!isExpended);
@@ -795,8 +809,9 @@ const StoreDetail = () => {
 	const handleShow = () => setShow(true);
 
 	// Create & Update
-	const CreateAt = store.created_at;
-	const UpdatedAt = store.updated_at;
+	const CreateAt = store?.created_at || "N/A";
+	const UpdatedAt = store?.updated_at || "N/A";
+
 
 	const formatCount = (count) => {
 		if (count >= 1000000) {
@@ -807,7 +822,7 @@ const StoreDetail = () => {
 		return count; // Return the original count if less than 1000
 	};
 
-	if (!store.status) {
+	if (!store?.status || Object.keys(store || {}).length === 0) {
 		return (
 			<>
 				<MobileHeader title={`Store`} />

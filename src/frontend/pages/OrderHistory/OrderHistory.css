@@ -65,18 +65,21 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 24px;
-  padding: 18px 0 18px 5px;
+
 }
-.order-id{
+
+.order-id {
   width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 15px;
 }
-.order-id .view{
+
+.order-id .view {
   color: #ee2e31;
 }
+
 .order-summary-collapsed {
   display: flex;
   align-items: center;
@@ -143,15 +146,21 @@
   border-radius: 8px;
   flex-shrink: 0;
 }
-.store-details{
-    line-height: 18px !important;
+
+.store-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
 }
+
 .store-details .contact-options-icon {
   height: 30px;
   width: 30px;
   border-radius: 50%;
   margin: 0px 20px 0px 0px;
 }
+
 .store-details .contact-options-icon img {
   height: 100%;
   width: 100%;
@@ -235,20 +244,24 @@
 .order-card.collapsed .arrow {
   transform: rotate(0deg);
 }
-.view-products-link{
-    text-align: center;
-    margin: 0 auto;
-    margin-top: 8px;
+
+.view-products-link {
+  text-align: center;
+  margin: 0 auto;
+  margin-top: 8px;
 }
+
 .view-link {
   color: #4343ff !important;
   cursor: pointer;
   font-size: 12px;
- 
+
 }
+
 .view-link:hover {
   text-decoration: underline;
 }
+
 /* ++++++Responsive+++++++*/
 /* tab screen */
 @media (min-width: 426px) and (max-width: 1023px) {
@@ -269,6 +282,26 @@
     margin: 20px auto;
     max-width: 750px;
   }
+}
+
+.orderDt {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0 12px 5px;
+}
+
+.orderDt .date {
+  color: darkcyan;
+}
+
+.oStatus {
+  border: 2px solid #e65b50;
+  color: #e65b50 !important;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Larger screen */
@@ -385,4 +418,44 @@
     width: 80px;
     height: 80px;
   }
+}
+
+.spinnerCon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #ee2e31;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.progress-container {
+  background-color: #eee;
+  border-radius: 5px;
+  height: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background-color: #4caf50;
+  height: 100%;
+  transition: width 0.4s ease;
 }

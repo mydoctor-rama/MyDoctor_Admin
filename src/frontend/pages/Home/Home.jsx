@@ -17,6 +17,7 @@ import Spinner from 'react-bootstrap/Spinner';
 import { Link, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
+import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
 function Home() {
     const [allBannerList, setAllBannerList] = useState([]);
@@ -142,6 +143,14 @@ function Home() {
         }
     }, [])
 
+    const handleSearchClick = async () => {
+        try {
+            const result = await leadsAdd(user_id, '', 'search'); // Assuming item.id is the item_id
+            console.log('Lead added:', result);
+        } catch (error) {
+            console.error('Error adding lead:', error);
+        }
+    };
 
 
     return (
@@ -151,8 +160,8 @@ function Home() {
                 <Navbar />
                 <HomeMobHeader />
                 {heroBannerList.length ? <HomeBannerHero bannerData={heroBannerList} /> : ''}
-                <Link to={`/store/search`}>
-                    <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory}/>
+                <Link to={`/store/search`} onClick={() => handleSearchClick()}>
+                    <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
                 </Link>
                 {/* <Link to={'/search'}>
                     <SearchBar searchItem={searchCategory} setSearchItem={setSearchCategory} />
@@ -162,7 +171,7 @@ function Home() {
                     filteredCategories.length > 0 ? (
                         <HomeSomeCategory category={filteredCategories} />
                     ) : (
-                        <p className="display-msg">No categories found!</p>
+                        <p></p>
                     )
                 }
 

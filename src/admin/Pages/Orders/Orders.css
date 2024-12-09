@@ -67,3 +67,9 @@ p {
     margin-top: 10px; /* Space between spinner and text */
     font-size: 16px; /* Font size for loading text */
 }
+
+.react-datepicker__input-container input {
+    padding: 10px;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+  }

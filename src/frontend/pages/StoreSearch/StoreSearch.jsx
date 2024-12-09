@@ -13,6 +13,7 @@ const StoreSearch = () => {
     const [loading, setLoading] = useState(false); // State for loading indicator
     const [storeList, setStoresList] = useState([]); // State to store the list of stores
     const searchInputRef = useRef(null); // Ref for search input
+    const [leadsCount, setLeadsCount] = useState(0);
 
     // Focus the input when the component mounts
     useEffect(() => {
@@ -21,6 +22,7 @@ const StoreSearch = () => {
         }
         // Fetch all stores initially when the component mounts
         fetchAllStores();
+        fetchSearchLeads();
     }, []);
 
     // Fetch stores based on the search term
@@ -98,10 +100,38 @@ const StoreSearch = () => {
         fetchAllStores(); // Fetch all stores again
     };
 
+    const fetchSearchLeads = async () => {
+        setLoading(true); // Show loading indicator
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/leads/search`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            setLeadsCount(data.data); // Update state with all stores
+        } catch (error) {
+            console.error('Error:', error);
+            toast.error('An error occurred while fetching all stores.', {
+                position: 'top-center',
+            });
+        } finally {
+            setLoading(false); // Hide loading indicator
+        }
+    };
+
+
+
     return (
         <>
             <ToastContainer />
-            <MobileHeader title="Search Stores" />
+            <MobileHeader title="Search Stores" searchCount={leadsCount}/>
             <div className="search">
                 <div id="myHeader" className="search-bar">
                     <input
@@ -113,7 +143,7 @@ const StoreSearch = () => {
                     />
                     {/* <img src={search_icon} alt="search_icon" /> */}
                     {searchTerm && (
-                        <button className="clear-btn" onClick={handleClear} style={{marginRight: '20px'}}>
+                        <button className="clear-btn" onClick={handleClear} style={{ marginRight: '20px' }}>
                             Clear
                         </button>
                     )}
