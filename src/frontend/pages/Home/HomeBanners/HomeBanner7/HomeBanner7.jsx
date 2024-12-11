@@ -30,7 +30,7 @@ const HomeBanner7 = ({ banner }) => {
             <div className="home-banner7-inner">
                 <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false} autoPlay={true}>
                     {
-                        banner && banner.banners.length > 0 ? banner.banners.map((image, index) => (
+                        banner && banner.banners.length > 0 ? banner.banners.filter((image) => {return image.status !== 0}).map((image, index) => (
                             <div className='Home-banner7' key={index} onClick={() => handleBannerClick(image)}>
                                 <img src={`${config.backEndBaseUrl}${image.path}`} alt={image.alt || "Banner Image"} />
                             </div>

@@ -43,7 +43,7 @@ const HomeBanner2 = ({ banner }) => {
                 <div className="home-banner2">
                     {
                         banner.banners && banner.banners.length > 0 ? (
-                            banner.banners.map((image, index) => (
+                            banner.banners.filter((image) => {return image.status !== 0}).map((image, index) => (
                                 <div key={image.id} className="banner2-item" onClick={() => handleBannerClick(image)}>
                                     <img src={config.backEndBaseUrl + image.path} alt={image.title || "Banner Image"} />
                                     <div className='banner-title'>{image.title}</div>

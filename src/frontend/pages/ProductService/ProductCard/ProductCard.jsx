@@ -16,6 +16,7 @@ import { LiaRupeeSignSolid } from "react-icons/lia";
 import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
+import { AiOutlineClose } from "react-icons/ai";
 
 const ProductCard = ({ product, store }) => {
 	const [show, setShow] = useState(false);
@@ -507,11 +508,11 @@ Please reply ...
 				</Modal.Body>
 			</Modal>
 			<Modal show={show} onHide={handleClose} centered>
-				{/* <Modal.Header closeButton> */}
-				<Modal.Title className="modal-title-custom">
-					Send your queries
-				</Modal.Title>
-				{/* </Modal.Header> */}
+				<Modal.Header closeButton>
+					<Modal.Title className="modal-title-custom">
+						Send your queries
+					</Modal.Title>
+				</Modal.Header>
 				<Modal.Body>
 					<form >
 						<input

@@ -127,13 +127,12 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                         ) : null}
                     </div>
                     <div className="store-offers">
-                        {store.offer && (
-                            store.offer.title && store.offer.discount ? (
+                        
+                            {store.offer && store.offer ? (
                                 <span className="offer-discount">
-                                    ✅ {store.offer.title} <span className="discount">{store.offer.discount}%</span>
+                                    ✅ {store.offer.title ? store.offer.title : ''} <span className="discount">{store.offer.discount ? store.offer.discount+' % ' : ''}</span>
                                 </span>
-                            ) : null
-                        )}
+                            ) : null}
                         {store.product_count > 0 && (
                             <span className="offer-products">🛒 {store.product_count} Products Available</span>
                         )}

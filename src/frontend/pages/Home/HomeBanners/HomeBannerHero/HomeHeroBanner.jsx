@@ -22,7 +22,7 @@ const HomeHeroBanner = ({ bannerData }) => {
         <>
             <Carousel infiniteLoop showThumbs={false} showArrows={false} showStatus={false} autoPlay={true}>
                 {
-                    bannerData && bannerData.length > 0 ? bannerData.map((image, index) => (
+                    bannerData && bannerData.length > 0 ? bannerData.filter((image) => {return image.status !== 0}).map((image, index) => (
                         <div className='Home-banner' key={index} onClick={() => handleBannerClick(user_id, image.uid, 'banner', image.link)}>
                             <img src={`${config.backEndBaseUrl}${image.path}`} alt={image.alt || "Banner Image"} />
                         </div>

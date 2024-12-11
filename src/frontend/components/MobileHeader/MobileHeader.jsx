@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { FaEye } from 'react-icons/fa6';
 
 
-const MobileHeader = ({ title, shareCount, views , searchCount,ordersCount}) => {
+const MobileHeader = ({ title, shareCount, views, searchCount, ordersCount }) => {
     const [onlyPages, setOnlyPages] = useState(true);
 
     useEffect(() => {
@@ -28,12 +28,12 @@ const MobileHeader = ({ title, shareCount, views , searchCount,ordersCount}) => 
         const shareTitle = title || "Adilabad";
         const shareUrl = window.location.href; // Use the current page's URL
         const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from Adilabad App`;
-    
+
         const shareData = {
             title: shareTitle,
             text: customMessage,
         };
-    
+
         if (navigator.share) {
             navigator.share(shareData)
                 .then(() => console.log('Share successful'))
@@ -43,7 +43,7 @@ const MobileHeader = ({ title, shareCount, views , searchCount,ordersCount}) => 
             alert('Sharing is not supported in this browser. Copy the link: ' + customMessage);
         }
     };
-    
+
 
 
 

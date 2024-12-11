@@ -846,6 +846,24 @@ const StoreDetail = () => {
 			</>
 		);
 	}
+
+
+	const formatPhoneNumber = (phoneNumber) => {
+		// Trim whitespace
+		phoneNumber = phoneNumber.trim();
+
+		// Check if it starts with "+91" or "91"
+		if (!phoneNumber.startsWith('+91')) {
+			if (phoneNumber.startsWith('91')) {
+				// Add "+" if it starts with "91"
+				phoneNumber = '+' + phoneNumber;
+			} else {
+				// Add "+91" if it doesn't start with either
+				phoneNumber = '+91' + phoneNumber;
+			}
+		}
+		return phoneNumber;
+	}
 	return (
 		<>
 			<ToastContainer />
@@ -936,14 +954,14 @@ const StoreDetail = () => {
 								</p>
 							</div>
 							{
-								offer && offer.title && offer.discount ? (
+								offer ? (
 									<div className="discount">
 										<div className="discount-box">
 											{/* <div className="border-style-wrapper">
 												<span className="border-style"></span>
 												<span className="border-style"></span>
 											</div> */}
-											<p>✅ {offer.title} <span>{offer.discount}%</span></p>
+											<p>✅ {offer.title ? offer.title : ''} <span>{offer.discount ? offer.discount+ ' %' : ''}</span></p>
 										</div>
 									</div>
 								) : null
@@ -1010,7 +1028,7 @@ const StoreDetail = () => {
 									return (
 										<div key={index} className="icon-box-social" onClick={() => handleIconClick(type)}>
 											<img src={imgSrc} alt={type} />
-											<p>{type == 'phone' ? 'call' : (type == 'map' ? 'location' : type)}</p>
+											<p>{type == 'phone' ? 'call' : (type == 'map' ? 'location' : (type == 'youtube' ? 'video' : type))}</p>
 											{store.details_is_show == 1 ? (firstLeadCount == 0 ? "" : <div className="counting">{formatCount(firstLeadCount)}</div>) : ''}
 										</div>
 									);
@@ -1030,7 +1048,7 @@ const StoreDetail = () => {
 												switch (item.type) {
 													case 'phone':
 														icon = <AiFillPhone className='icons' />
-														link = `tel:${item.value}`;
+														link = `tel:${formatPhoneNumber(item.value)}`;
 														break;
 													case 'mail':
 														icon = <AiOutlineMail className='icons' />
@@ -1097,7 +1115,7 @@ Please reply ...
 																<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
 																	<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 																		{icon}
-																		<span style={{ color: 'blue' }}>{item.value}</span>
+																		<span style={{ color: 'blue' }}>{item.value == 'youtube' ? 'video' : (item.value != 'phone' ? formatPhoneNumber(item.value) : item.value)}</span>
 																	</li>
 																</a>
 																:
