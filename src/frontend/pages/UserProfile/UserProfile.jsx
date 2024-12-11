@@ -114,12 +114,15 @@ const UserProfile = () => {
 			}
 			const result = await response.json();
 			if (result.status) {
-				setSaveStores(result.data);
+				// Sort by created_at in descending order (recent first)
+				const sortedStores = result.data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+				setSaveStores(sortedStores);
 			}
 		} catch (error) {
 			console.error('Fetching stores failed', error);
 		}
 	};
+
 
 	const fetchFollowedStores = async () => {
 		try {
@@ -129,18 +132,21 @@ const UserProfile = () => {
 				},
 				method: 'GET',
 			});
-
+	
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
 			const result = await response.json();
 			if (result.status) {
-				setFollowStores(result.stores)
+				// Sort by created_at in descending order (recent first)
+				const sortedStores = result.stores.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+				setFollowStores(sortedStores);
 			}
 		} catch (error) {
 			console.error('Fetching stores failed', error);
 		}
 	};
+	
 
 	// Handle form submission
 	const handleSubmit = async (event) => {

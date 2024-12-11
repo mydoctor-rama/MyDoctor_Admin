@@ -196,7 +196,7 @@ const OrderHistory = () => {
                                                 <p>Store: <b>{order.store?.name || "Unknown Store"}</b></p>
                                                 <p>Shop: <b>{order.user?.user_name || "Unknown User"}</b></p>
                                                 <p>Date: <b>{new Date(order.created_at).toLocaleDateString()}</b></p>
-                                                <p className='oStatus'>Order Status : <b> {order.status.toUpperCase()} </b></p>
+                                                <p className='oStatus'>Order Status :&nbsp;<b>{order.status.toUpperCase()}</b></p>
                                                 <p className='store-details'>
                                                     <div>
                                                         Store Contact :

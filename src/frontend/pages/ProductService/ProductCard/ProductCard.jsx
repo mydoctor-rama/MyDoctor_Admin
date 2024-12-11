@@ -49,6 +49,23 @@ const ProductCard = ({ product, store }) => {
 		}
 	};
 
+	const formatPhoneNumber = (phoneNumber) => {
+		// Trim whitespace
+		phoneNumber = phoneNumber.trim();
+
+		// Check if it starts with "+91" or "91"
+		if (!phoneNumber.startsWith('+91')) {
+			if (phoneNumber.startsWith('91')) {
+				// Add "+" if it starts with "91"
+				phoneNumber = '+' + phoneNumber;
+			} else {
+				// Add "+91" if it doesn't start with either
+				phoneNumber = '+91' + phoneNumber;
+			}
+		}
+		return phoneNumber;
+	}
+
 	let images = product.images
 	let imageQuantities = product.images.length
 	// console.log(store);
@@ -156,9 +173,9 @@ const ProductCard = ({ product, store }) => {
 			}
 		} catch (error) {
 			console.error('Error:', error);
-			toast.error('Failed to add address. Please try again.', {
-				position: 'top-center',
-			});
+			// toast.error('Failed to add address. Please try again.', {
+			// 	position: 'top-center',
+			// });
 		}
 	};
 
@@ -189,9 +206,9 @@ const ProductCard = ({ product, store }) => {
 				setOrderId(id)
 				if (result.data.isAddress) {
 					navigate(`/order/place/${id}`);
-					toast.success('Enquiry Submitted', {
-						position: 'top-center',
-					});
+					// toast.success('Enquiry Submitted', {
+					// 	position: 'top-center',
+					// });
 				} else {
 					setShowAddress(true)
 				}
@@ -230,11 +247,11 @@ const ProductCard = ({ product, store }) => {
 
 			const result = await response.json();
 			// console.log('Success:', result);
-			if (result.status) {
-				toast.success('Enquiry Submitted', {
-					position: 'top-center',
-				});
-			}
+			// if (result.status) {
+			// 	toast.success('Enquiry Submitted', {
+			// 		position: 'top-center',
+			// 	});
+			// }
 			handleClose()
 			setName('');
 			setPhone('');
@@ -480,7 +497,7 @@ Please reply ...
 							<ul>
 								{contacts.map((contact, index) => (
 									<li key={index} onClick={() => handleContactSelect(contact, contactType)}>
-										{contact}
+										{formatPhoneNumber(contact)}
 									</li>
 								))}
 							</ul>

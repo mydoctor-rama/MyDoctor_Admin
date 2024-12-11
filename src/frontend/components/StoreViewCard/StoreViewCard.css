@@ -10,6 +10,7 @@
   height: fit-content;
   /* position: relative; */
 }
+
 .card-1 .card-details {
   display: flex;
   align-items: center;
@@ -17,6 +18,7 @@
   margin-top: 7px;
   margin-bottom: -4px;
 }
+
 .card-1 .card-details p {
   font-size: 0.8em;
   display: flex;
@@ -24,6 +26,7 @@
   justify-content: center;
   gap: 3px;
 }
+
 .store-card {
   padding: 10px;
   display: flex;
@@ -36,6 +39,7 @@
   border-radius: 20px;
   position: relative;
 }
+
 .store-image {
   flex-basis: 40%;
   margin: 10px 0;
@@ -43,12 +47,13 @@
   width: 130px;
   height: 130px;
 }
+
 .store-image img {
   width: 100%;
   height: 100%;
   border-radius: 20px;
   object-fit: cover;
-  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2  );
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
 
 }
 
@@ -69,16 +74,20 @@
   color: #333;
   font-weight: bold;
 }
-
 .store-location {
   display: flex;
   align-items: center;
-  justify-content: left;
+  justify-content: flex-start; /* Align content to the start */
   color: #e74c3c;
   font-size: 10px;
   font-weight: 700;
   margin-bottom: 10px;
+  max-width: 160px !important;
+  word-break: break-word; /* Break words if needed */
+  white-space: normal; /* Allow text to wrap to multiple lines */
+  overflow-wrap: break-word; /* Ensure breaking in case of long words */
 }
+
 
 .store-infos .icon-location {
   height: 22px;
@@ -125,6 +134,7 @@
   font-weight: 700;
   margin: 5px 0;
 }
+
 .offer-products {
   display: block;
   font-size: 0.6em;
@@ -147,6 +157,7 @@
   color: #ffffff;
   font-weight: 700;
 }
+
 .store-verified .icon-shield {
   height: 20px;
   width: 20px;
@@ -179,6 +190,7 @@
   border-radius: 50%;
   background-color: #cccccc;
 }
+
 .card-details .bottom_dets {
   margin-bottom: 0px;
   font-weight: 500;
@@ -212,7 +224,7 @@
   font-weight: bold;
 }
 
-.open-close{
+.open-close {
   padding: 3px;
   color: #fff;
   border-radius: 7px;
@@ -221,4 +233,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.store-name{
+  display: -webkit-box !important;
+	-webkit-line-clamp: 3 !important; /* Number of lines to show */
+	-webkit-box-orient: vertical !important;
+	overflow: hidden !important; /* Hide the overflowed text */
+	text-overflow: ellipsis !important; /* Add ellipsis (...) */
+  max-width: 150px;
 }

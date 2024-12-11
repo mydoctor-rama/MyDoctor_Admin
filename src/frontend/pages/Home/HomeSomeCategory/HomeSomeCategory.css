@@ -16,6 +16,9 @@
 .view-all-button-container{
   width: 100%;
   padding: 0px 20px 0px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .view-more-btn {
   width: 65px;
@@ -30,16 +33,17 @@
 }
 .view-all-button{
   width: -webkit-fill-available;
-  outline: 1px solid #fff;
+  outline: 1px solid #ff6d6d;
   text-align: center;
   padding: 5px 0px;
-  color: #fff;
+  color: #ff6d6d;
   font-size: larger;
   font-weight: 500;
   border-radius: 5px;
   margin-top: 10px;
   transition: all 0.2s ease;
-  background-color: #ff6d6d;
+  /* background-color: #ff6d6d; */
+  width: 300px;
 }
 .view-all-button:hover{
   outline: 2px solid #ff9c9c;

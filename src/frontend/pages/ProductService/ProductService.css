@@ -103,6 +103,11 @@
 .product-service .store-title h3 {
   font-size: 1.2em;
   font-weight: 400;
+  display: -webkit-box;
+	-webkit-line-clamp: 2; /* Number of lines to show */
+	-webkit-box-orient: vertical;
+	overflow: hidden; /* Hide the overflowed text */
+	text-overflow: ellipsis; /* Add ellipsis (...) */
 }
 .product-service .product-types-btn {
   display: flex;

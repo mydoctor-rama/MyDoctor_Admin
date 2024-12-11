@@ -72,3 +72,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+.saved-box h5{
+    font-size: 10px;
+    display: -webkit-box;
+	-webkit-line-clamp: 1; /* Number of lines to show */
+	-webkit-box-orient: vertical;
+	overflow: hidden; /* Hide the overflowed text */
+	text-overflow: ellipsis; /* Add ellipsis (...) */
+    max-width: 120px;
+}

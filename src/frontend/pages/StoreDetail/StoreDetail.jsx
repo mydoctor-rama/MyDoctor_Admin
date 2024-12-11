@@ -79,7 +79,47 @@ const StoreDetail = () => {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [currentBIndex, setCurrentBIndex] = useState(0);
 
+	const [zoomed, setZoomed] = useState(false);
+	const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 });
+	const imgRef = useRef(null);
+	const [lastTap, setLastTap] = useState(0);
 
+	const toggleZoom = () => {
+		setZoomed(!zoomed);
+	};
+
+	// To handle the zoom position based on mouse or touch position
+	const handleMouseMove = (e) => {
+		if (!zoomed || !imgRef.current) return;
+
+		const { top, left, width, height } = imgRef.current.getBoundingClientRect();
+		const x = ((e.clientX - left) / width) * 100;
+		const y = ((e.clientY - top) / height) * 100;
+		setZoomPosition({ x, y });
+	};
+
+	const handleTouchMove = (e) => {
+		if (!zoomed || !imgRef.current) return;
+
+		const { top, left, width, height } = imgRef.current.getBoundingClientRect();
+		const touch = e.touches[0];
+		const x = ((touch.clientX - left) / width) * 100;
+		const y = ((touch.clientY - top) / height) * 100;
+		setZoomPosition({ x, y });
+	};
+
+	const handleDoubleTap = (e) => {
+		const currentTime = new Date().getTime();
+		const timeDiff = currentTime - lastTap;
+
+		if (timeDiff < 300 && timeDiff > 0) {
+			// Double tap detected, toggle zoom
+			toggleZoom();
+		} else {
+			// Single tap, update the lastTap time
+			setLastTap(currentTime);
+		}
+	};
 
 	let user = JSON.parse(localStorage.getItem('user'));
 
@@ -619,11 +659,11 @@ const StoreDetail = () => {
 	const settings = {
 		dots: true,
 		infinite: banners && banners.length > 1, // Disable infinite loop if there's only one slide
-		speed: 500,
+		speed: 1000,
 		slidesToShow: 1,
 		slidesToScroll: 1,
 		autoplay: true,
-		autoplaySpeed: 2000,
+		autoplaySpeed: 4000,
 		afterChange: (current) => setCurrentBIndex(current),
 	};
 	const settings2 = {
@@ -954,14 +994,14 @@ const StoreDetail = () => {
 								</p>
 							</div>
 							{
-								offer ? (
+								offer.title ? (
 									<div className="discount">
 										<div className="discount-box">
 											{/* <div className="border-style-wrapper">
 												<span className="border-style"></span>
 												<span className="border-style"></span>
 											</div> */}
-											<p>✅ {offer.title ? offer.title : ''} <span>{offer.discount ? offer.discount+ ' %' : ''}</span></p>
+											<p>✅ {offer.title ? offer.title : ''} <span>{offer.discount ? offer.discount + ' %' : ''}</span></p>
 										</div>
 									</div>
 								) : null
@@ -1251,10 +1291,24 @@ Please reply ...
 														<div key={index} className="modal-content">
 															{item.path !== "uploads/placeholder/placeholder.jpg" ? (
 																<>
-																	<img
-																		src={`${config.backEndBaseUrl}${item.path}`}
-																		alt={`Large view ${index + 1}`}
-																	/>
+																	<div
+																		className={`zoom-container ${zoomed ? 'zoomed' : ''}`}
+																		onClick={toggleZoom}
+																		onMouseMove={handleMouseMove}
+																		onTouchMove={handleTouchMove}
+																		onDoubleClick={handleDoubleTap}  // Handle double tap
+																	>
+																		<img
+																			ref={imgRef}
+																			src={`${config.backEndBaseUrl}${item.path}`}
+																			alt={`Large view ${index + 1}`}
+																			style={{
+																				transform: zoomed ? 'scale(2)' : 'scale(1)',
+																				transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
+																				transition: 'transform 0.3s ease-in-out', // Smooth zoom
+																			}}
+																		/>
+																	</div>
 																	{item.title && <p className="modal-title">{item.title}</p>}
 																</>
 															) : (
@@ -1279,7 +1333,6 @@ Please reply ...
 												</button>
 											</div>
 										</div>
-
 									)}
 								</div>
 							) : null
@@ -1350,10 +1403,15 @@ Please reply ...
 										: null}
 								</ul>
 							)}
-							<div dangerouslySetInnerHTML={{ __html: isLongExpended ? store.long_desc : StoreDefault4LineDes2 + `${desLenghtCheck1 >= 22 ? '...' : ''}` }}></div>
+							<div dangerouslySetInnerHTML={{
+								__html: isLongExpended
+									? store.long_desc
+									: (store.long_desc ? StoreDefault4LineDes2 + (desLenghtCheck1 >= 22 ? '...' : '') : StoreDefault4LineDes2)
+							}}></div>
+
 							{store.long_desc && desLenghtCheck2 >= 27 && (
 								<span className='view-des-btn' onClick={toggleLongDes}>
-									{isLongExpended ? 'View Less ▲' : 'View More...▼'}
+									{isLongExpended ? 'Read Less ▲' : 'Read More...▼'}
 								</span>
 							)}
 

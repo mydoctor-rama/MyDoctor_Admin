@@ -110,6 +110,10 @@ const Orders = () => {
 				header: 'Product Name',
 			},
 			{
+				accessorKey: 'store.name',
+				header: 'Store Name',
+			},
+			{
 				accessorKey: 'user.user_name',
 				header: 'Customer Name',
 			},
@@ -151,7 +155,17 @@ const Orders = () => {
 			{
 				accessorKey: 'product.selling_price',
 				header: 'Selling Price',
-				Cell: ({ cell }) => `₹${cell.getValue()}`,
+				Cell: ({ cell }) => `₹ ${cell.getValue()}`,
+			},
+			{
+				accessorKey: 'product',
+				header: 'Total Price',
+				Cell: ({ row }) => {
+					const sellingPrice = row.original.product.selling_price;
+					const qty = row.original.qty;
+					const totalPrice = sellingPrice * qty;
+					return `₹ ${totalPrice}`;
+				},
 			},
 		],
 		[]

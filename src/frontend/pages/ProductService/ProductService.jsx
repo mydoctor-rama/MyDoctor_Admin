@@ -114,9 +114,16 @@ const ProductService = () => {
             const result = await response.json();
             if (result.status) {
                 let store = result.data;
+                const sortedProducts = store.products.sort((a, b) => {
+                    // Null values first
+                    if (!a.updated_at) return -1;
+                    if (!b.updated_at) return 1;
+                    // Sort by date, recent first
+                    return new Date(b.updated_at) - new Date(a.updated_at);
+                });
                 setStore(store);
-                setProducts(store.products);
-                setLeads(store.total_product_views)
+                setProducts(sortedProducts);
+                setLeads(store.total_product_views);
             } else {
                 setProducts([]);
             }
@@ -127,6 +134,8 @@ const ProductService = () => {
             setLoadingStores(false);
         }
     };
+
+
 
     // Fetch keywords
     const fetchKeyWords = async (id) => {
@@ -175,10 +184,14 @@ const ProductService = () => {
     };
 
     const handleShareClick = () => {
+        // Customize the message format
+        const shareTitle = "Adilabad";
+        const shareUrl = window.location.href; // Use the current page's URL
+        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from Adilabad App`;
+
         const shareData = {
-            title: 'Check out this app!',
-            text: 'I found this amazing app that you might like!',
-            url: 'https://play.google.com/store/apps/details?id=com.adilabad.app&hl=en_IN', // Replace with your app's URL
+            title: shareTitle,
+            text: customMessage,
         };
 
         if (navigator.share) {
@@ -187,7 +200,7 @@ const ProductService = () => {
                 .catch((error) => console.error('Error sharing:', error));
         } else {
             // Fallback for browsers that do not support the Web Share API
-            alert('Sharing is not supported in this browser. Copy the link: ' + shareData.url);
+            alert('Sharing is not supported in this browser. Copy the link: ' + customMessage);
         }
     };
 
@@ -213,7 +226,7 @@ const ProductService = () => {
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />
-                        <span  onClick={handleShareClick}>
+                        <span onClick={handleShareClick}>
                             <CiShare2 className='icons' />
                             {/* <span className='share-count' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px' }}>0</span> */}
                         </span>

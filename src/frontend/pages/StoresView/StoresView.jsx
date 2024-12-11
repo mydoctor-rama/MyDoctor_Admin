@@ -73,11 +73,12 @@ const StoresView = () => {
 
                 setStoreList(stores);
                 setFilteredStore(stores);
-                setCategoryData(result.categoryData);
-                setLeads(result.categoryData.leadsSubCat);
+                console.log(categoryData.name)
             } else {
                 setStoreList([]);
             }
+            setCategoryData(result.categoryData);
+            setLeads(result.categoryData.leadsSubCat);
         } catch (error) {
             console.error('Fetching stores failed', error);
             setError('Failed to load stores. Please try again later.');
@@ -123,7 +124,7 @@ const StoresView = () => {
 
     return (
         <>
-            <MobileHeader title={`${categoryData.name ? categoryData.name : ''} (${storeList.length})`} shareCount={`${0}`} views={`${categoryData.leadsCat}`} />
+            <MobileHeader title={`${categoryData.name} (${storeList.length})`} shareCount={`${0}`} views={`${categoryData.leadsCat ? categoryData.leadsCat : categoryData.leadsSubCat}`} />
             {loadingStores ? (
                 <div className='loading-container'>
                     <Spinner animation="border" />
