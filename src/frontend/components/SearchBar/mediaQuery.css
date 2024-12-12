@@ -1,7 +1,7 @@
 /* Desktop styles */
 @media (min-width: 768px) {
     .search-bar {
-        width: 60%;
+        width: 90%;
         height: 55px;
         justify-content: center;
         border-radius: 25px;

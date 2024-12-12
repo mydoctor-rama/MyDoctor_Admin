@@ -972,7 +972,7 @@ const StoreDetail = () => {
 												<span className="border-style"></span>
 												<span className="border-style"></span>
 											</div> */}
-											<p>✅ {offer.title ? offer.title : ''} <span>{offer.discount ? offer.discount + ' %' : ''}</span></p>
+											<p>✅ {offer.title ? offer.title : ''} <span>{offer.discount ? offer.discount + '%' : ''}</span></p>
 										</div>
 									</div>
 								) : null

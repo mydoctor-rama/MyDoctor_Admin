@@ -497,7 +497,7 @@ Please reply ...
 								<h3>Select a Contact</h3>
 								<ul>
 									{contacts.map((contact, index) => (
-										<li key={index} onClick={() => handleContactSelect(contact, contactType)}>
+										<li key={index} onClick={() => handleContactSelect(formatPhoneNumber(contact), contactType)}>
 											{formatPhoneNumber(contact)}
 										</li>
 									))}
