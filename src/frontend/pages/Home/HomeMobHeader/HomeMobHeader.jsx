@@ -130,7 +130,7 @@ function HomeMobHeader() {
                                     <img src={logo} className='brand_logo' alt="Brand Logo" />
                                 )}
                             </Link>
-                            <h1 className='brand_name'>{title}</h1>
+                            <h1 className='brand_name' id={'brand_name'}>{title}</h1>
                         </div>
                         <div className="col_right">
                             {/* Share icon functionality */}

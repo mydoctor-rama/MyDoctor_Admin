@@ -9,18 +9,16 @@ import { config } from '../../../config.js';
 const Notification = () => {
     const [notification, setNotification] = useState([]);
 
+    // Fetch notifications and filter out deleted ones
     const getNotification = () => {
-        // Retrieve stored notification IDs
         const deletedIds = JSON.parse(localStorage.getItem('deletedNotifications')) || [];
-        
-        // Attempt to retrieve notifications from local storage
         const storedNotifications = JSON.parse(localStorage.getItem('notifications')) || [];
-        
-        // Filter out deleted notifications
+
         const filteredNotifications = storedNotifications.filter(noti => !deletedIds.includes(noti.uid));
         setNotification(filteredNotifications);
     };
 
+    // Fetch notifications from API
     const fetchNotificationsFromAPI = async () => {
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/notifications`, {
@@ -36,24 +34,22 @@ const Notification = () => {
 
             const result = await response.json();
             if (result.status) {
-                // Store notifications in local storage
+                // Store notifications in local storage and fetch them
                 localStorage.setItem('notifications', JSON.stringify(result.data));
-                getNotification(); // Refresh notifications after fetching
+                getNotification(); // Refresh notifications after API fetch
             }
         } catch (error) {
             console.error('Fetching notifications failed', error);
         }
     };
 
+    // Remove notification and update state and localStorage
     const removeNotification = (uid) => {
-        // Remove the notification from the state and local storage
         setNotification((prevNotifications) => {
             const updatedNotifications = prevNotifications.filter(notification => notification.uid !== uid);
-            
-            // Update local storage for notifications
+
             localStorage.setItem('notifications', JSON.stringify(updatedNotifications));
 
-            // Update deleted notification IDs in local storage
             const deletedIds = JSON.parse(localStorage.getItem('deletedNotifications')) || [];
             deletedIds.push(uid);
             localStorage.setItem('deletedNotifications', JSON.stringify(deletedIds));
@@ -62,9 +58,10 @@ const Notification = () => {
         });
     };
 
+    // Initialize data fetching on component mount
     useEffect(() => {
         getNotification();
-        fetchNotificationsFromAPI(); // Initial fetch
+        fetchNotificationsFromAPI(); // Fetch data initially
     }, []);
 
     return (
@@ -73,21 +70,21 @@ const Notification = () => {
             {notification.length > 0 ? (
                 <div className="notification-body">
                     {notification.map((e) => (
-                        <NotiCard 
+                        <NotiCard
                             key={e.uid}
-                            image={e.img_path} 
-                            title={e.title} 
-                            message={e.message} 
-                            url={e.url} 
-                            time={e.created_at} 
+                            image={e.img_path}
+                            title={e.title}
+                            message={e.message}
+                            url={e.url}
+                            time={e.created_at}
                             uid={e.uid}
-                            onRemove={() => removeNotification(e.uid)} // Pass remove function
+                            onRemove={() => removeNotification(e.uid)} // Pass remove function to NotiCard
                         />
                     ))}
                 </div>
             ) : (
                 <div className="no-Notification">
-                    <img src={chat} alt="" />
+                    <img src={chat} alt="No notifications" />
                     <h4>No Notifications</h4>
                     <p>We’ll let you know when there will be something to update you.</p>
                 </div>

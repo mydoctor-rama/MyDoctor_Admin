@@ -122,7 +122,7 @@ function Footer() {
 								<a href={getSocialLink('website')}><img src={`https://cdn-icons-png.flaticon.com/512/5339/5339184.png`} alt="youtube" /></a>
 							</div>
 							<div>
-								<p>Copyright &copy; {seoDetails?.copywrite} {new Date().getFullYear()}  </p>
+								<p>Copyright &copy; {new Date().getFullYear()} {seoDetails?.copywrite}   </p>
 							</div>
 						</div>
 					</div>

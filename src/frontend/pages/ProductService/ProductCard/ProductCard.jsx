@@ -247,11 +247,11 @@ const ProductCard = ({ product, store }) => {
 
 			const result = await response.json();
 			// console.log('Success:', result);
-			// if (result.status) {
-			// 	toast.success('Enquiry Submitted', {
-			// 		position: 'top-center',
-			// 	});
-			// }
+			if (result.status) {
+				toast.success('Enquiry Submitted', {
+					position: 'top-center',
+				});
+			}
 			handleClose()
 			setName('');
 			setPhone('');
@@ -416,150 +416,152 @@ Please reply ...
 	// }
 
 	return (
-		<div className='product-card'>
-			<ToastContainer />
-			<div className="upper-box">
-				<div className="image-box">
-					<Slider {...settings}>
-						{
-							images.map((img, index) => (
-								<div key={index}>
-									<img src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage} alt="img" />
-								</div>
-
-							))
-						}
-					</Slider>
-					<span className='images-count'>{imageQuantities} images</span>
-					{/* <span className='pt-icon'><IoMdShare /></span>
-					<span className='pt-icon2'><FaHeart /></span> */}
-				</div>
-				<div className="product-details">
-					<h5>{product.name}</h5>
-					{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p>}
-					<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount > 0 ? <span>(- {product.discount}% oFF)</span> : ''} </p>
-					{product.discount > 0 ? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
-					{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
-
-					<div className="cart-options">
-						{
-							product.stock_status == 'outOfStock' ?
-								<button class="out-of-stock" disabled>Out Of Stock</button>
-								:
-								<button class="in-stock" onClick={handleCardClick}>
-									{getButtonText(product.cart_action)}
-								</button>
-						}
-
-						{
-							product.type == 'product' && product.stock_status != 'outOfStock' ? (
-								<div className="cart-change">
-									<button className='cart-quantity sub' onClick={decrementQuantity}>-</button>
-									<div className='qBx'>
-										<span className={`quantity ${isAnimating ? "scroll-animate" : ""}`} >{quantity}</span>
+		<>
+			{/* <ToastContainer /> */}
+			<div className='product-card'>
+				<div className="upper-box">
+					<div className="image-box">
+						<Slider {...settings}>
+							{
+								images.map((img, index) => (
+									<div key={index}>
+										<img src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage} alt="img" />
 									</div>
-									<button className='cart-quantity add' onClick={incrementQuantity}>+</button>
-								</div>
-							) : ''
-						}
-						<span className='out-of'>{/* Out of stock */}</span>
+
+								))
+							}
+						</Slider>
+						<span className='images-count'>{imageQuantities} images</span>
+						{/* <span className='pt-icon'><IoMdShare /></span>
+					<span className='pt-icon2'><FaHeart /></span> */}
 					</div>
+					<div className="product-details">
+						<h5>{product.name}</h5>
+						{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p>}
+						<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount > 0 ? <span>(- {product.discount}% oFF)</span> : ''} </p>
+						{product.discount > 0 ? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
+						{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
+
+						<div className="cart-options">
+							{
+								product.stock_status == 'outOfStock' ?
+									<button class="out-of-stock" disabled>Out Of Stock</button>
+									:
+									<button class="in-stock" onClick={handleCardClick}>
+										{getButtonText(product.cart_action)}
+									</button>
+							}
+
+							{
+								product.type == 'product' && product.stock_status != 'outOfStock' ? (
+									<div className="cart-change">
+										<button className='cart-quantity sub' onClick={decrementQuantity}>-</button>
+										<div className='qBx'>
+											<span className={`quantity ${isAnimating ? "scroll-animate" : ""}`} >{quantity}</span>
+										</div>
+										<button className='cart-quantity add' onClick={incrementQuantity}>+</button>
+									</div>
+								) : ''
+							}
+							<span className='out-of'>{/* Out of stock */}</span>
+						</div>
 
 
-					<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people ordered </h6>
+						<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people ordered </h6>
+					</div>
 				</div>
-			</div>
-			<div className="lower-box">
-				<div className="lower-box-inner">
-					<div className="rows-action">
-						<button onClick={() => handleContactAction('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
-						<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
-					</div>
-					<div className="rows-action">
-						<button onClick={() => handleContactAction('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
-						<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
-					</div>
-					<div className="rows-action">
-						<button onClick={handleShow}>Send Enquiry</button>
-						<p> <MdOutlinePeopleOutline /> {store.total_enquiries}</p>
-					</div>
-					{/* <div className="rows-action">
+				<div className="lower-box">
+					<div className="lower-box-inner">
+						<div className="rows-action">
+							<button onClick={() => handleContactAction('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
+							<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
+						</div>
+						<div className="rows-action">
+							<button onClick={() => handleContactAction('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
+							<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
+						</div>
+						<div className="rows-action">
+							<button onClick={handleShow}>Send Enquiry</button>
+							<p> <MdOutlinePeopleOutline /> {store.total_enquiries}</p>
+						</div>
+						{/* <div className="rows-action">
 						<button>Similar ▼</button>
 						<p> 0 products</p>
 					</div> */}
-				</div>
-
-				{/* Inline Modal for selecting contact */}
-				{isModalOpen && (
-					<div className="modal-overlay">
-						<div className="modal-content">
-							<h3>Select a Contact</h3>
-							<ul>
-								{contacts.map((contact, index) => (
-									<li key={index} onClick={() => handleContactSelect(contact, contactType)}>
-										{formatPhoneNumber(contact)}
-									</li>
-								))}
-							</ul>
-							<button className='btn btn-sm btn-danger' onClick={() => setIsModalOpen(false)}>Close</button>
-						</div>
 					</div>
-				)}
+
+					{/* Inline Modal for selecting contact */}
+					{isModalOpen && (
+						<div className="modal-overlay">
+							<div className="modal-content">
+								<h3>Select a Contact</h3>
+								<ul>
+									{contacts.map((contact, index) => (
+										<li key={index} onClick={() => handleContactSelect(contact, contactType)}>
+											{formatPhoneNumber(contact)}
+										</li>
+									))}
+								</ul>
+								<button className='btn btn-sm btn-danger' onClick={() => setIsModalOpen(false)}>Close</button>
+							</div>
+						</div>
+					)}
+				</div>
+				{/* Modal */}
+				<Modal show={showAddress} onHide={handleCloseAddress} centered>
+					<Modal.Header closeButton>
+						<Modal.Title className="modal-title-custom">
+							Add a Biling Address
+						</Modal.Title>
+					</Modal.Header>
+					<Modal.Body>
+						<form >
+							<input className='input-area-custom' name="" id="area" placeholder='Enter area/Colony Name' onChange={(e) => setLocalArea(e.target.value)} />
+							<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
+							{/* <input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} /> */}
+							{/* <input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} /> */}
+							<input className='input-area-custom' name="" id="area" placeholder='Enter Near by landmark' onChange={(e) => setLandMark(e.target.value)} />
+							<Button variant="danger" onClick={handleAddressSubmit} className='submit-button-custom'> Submit </Button>
+						</form>
+					</Modal.Body>
+				</Modal>
+				<Modal show={show} onHide={handleClose} centered>
+					<Modal.Header closeButton>
+						<Modal.Title className="modal-title-custom">
+							Send your queries
+						</Modal.Title>
+					</Modal.Header>
+					<Modal.Body>
+						<form >
+							<input
+								className='input-area-custom'
+								type="text"
+								placeholder='Enter your Name'
+								value={name}
+								onChange={(e) => setName(e.target.value)}
+							/>
+							<input
+								className='input-area-custom'
+								type="number"
+								placeholder='Enter your Phone'
+								value={phone}
+								onChange={(e) => setPhone(e.target.value)}
+							/>
+							<textarea
+								className='input-area-custom'
+								name=""
+								id="message"
+								placeholder='Enter your Message'
+								onChange={(e) => setMessage(e.target.value)}
+							></textarea>
+							<Button variant="danger" onClick={handleQuerySubmit} className='submit-button-custom'>
+								Send Enquiry
+							</Button>
+						</form>
+					</Modal.Body>
+				</Modal>
 			</div>
-			{/* Modal */}
-			<Modal show={showAddress} onHide={handleCloseAddress} centered>
-				<Modal.Header closeButton>
-					<Modal.Title className="modal-title-custom">
-						Add a Biling Address
-					</Modal.Title>
-				</Modal.Header>
-				<Modal.Body>
-					<form >
-						<input className='input-area-custom' name="" id="area" placeholder='Enter area/Colony Name' onChange={(e) => setLocalArea(e.target.value)} />
-						<input className='input-area-custom' name="" id="city" placeholder='Enter your city' onChange={(e) => setCity(e.target.value)} />
-						{/* <input className='input-area-custom' name="" id="state" placeholder='Enter your state' onChange={(e) => setState(e.target.value)} /> */}
-						{/* <input className='input-area-custom' name="" id="pincode" type="number" placeholder='Enter area pin code' onChange={(e) => setPincode(e.target.value)} /> */}
-						<input className='input-area-custom' name="" id="area" placeholder='Enter Near by landmark' onChange={(e) => setLandMark(e.target.value)} />
-						<Button variant="danger" onClick={handleAddressSubmit} className='submit-button-custom'> Submit </Button>
-					</form>
-				</Modal.Body>
-			</Modal>
-			<Modal show={show} onHide={handleClose} centered>
-				<Modal.Header closeButton>
-					<Modal.Title className="modal-title-custom">
-						Send your queries
-					</Modal.Title>
-				</Modal.Header>
-				<Modal.Body>
-					<form >
-						<input
-							className='input-area-custom'
-							type="text"
-							placeholder='Enter your Name'
-							value={name}
-							onChange={(e) => setName(e.target.value)}
-						/>
-						<input
-							className='input-area-custom'
-							type="number"
-							placeholder='Enter your Phone'
-							value={phone}
-							onChange={(e) => setPhone(e.target.value)}
-						/>
-						<textarea
-							className='input-area-custom'
-							name=""
-							id="message"
-							placeholder='Enter your Message'
-							onChange={(e) => setMessage(e.target.value)}
-						></textarea>
-						<Button variant="danger" onClick={handleQuerySubmit} className='submit-button-custom'>
-							Send Enquiry
-						</Button>
-					</form>
-				</Modal.Body>
-			</Modal>
-		</div>
+		</>
 	)
 }
 

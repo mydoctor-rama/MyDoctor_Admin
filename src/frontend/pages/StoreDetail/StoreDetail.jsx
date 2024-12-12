@@ -32,7 +32,8 @@ import { AiOutlineClose, AiFillFacebook, AiFillPhone, AiOutlineArrowRight, AiOut
 import { CiImageOn } from "react-icons/ci";
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 import { AiOutlineShop } from "react-icons/ai";
-
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
 
 const StoreDetail = () => {
 	const [showImage, setShowImage] = useState(false);
@@ -79,47 +80,6 @@ const StoreDetail = () => {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [currentBIndex, setCurrentBIndex] = useState(0);
 
-	const [zoomed, setZoomed] = useState(false);
-	const [zoomPosition, setZoomPosition] = useState({ x: 0, y: 0 });
-	const imgRef = useRef(null);
-	const [lastTap, setLastTap] = useState(0);
-
-	const toggleZoom = () => {
-		setZoomed(!zoomed);
-	};
-
-	// To handle the zoom position based on mouse or touch position
-	const handleMouseMove = (e) => {
-		if (!zoomed || !imgRef.current) return;
-
-		const { top, left, width, height } = imgRef.current.getBoundingClientRect();
-		const x = ((e.clientX - left) / width) * 100;
-		const y = ((e.clientY - top) / height) * 100;
-		setZoomPosition({ x, y });
-	};
-
-	const handleTouchMove = (e) => {
-		if (!zoomed || !imgRef.current) return;
-
-		const { top, left, width, height } = imgRef.current.getBoundingClientRect();
-		const touch = e.touches[0];
-		const x = ((touch.clientX - left) / width) * 100;
-		const y = ((touch.clientY - top) / height) * 100;
-		setZoomPosition({ x, y });
-	};
-
-	const handleDoubleTap = (e) => {
-		const currentTime = new Date().getTime();
-		const timeDiff = currentTime - lastTap;
-
-		if (timeDiff < 300 && timeDiff > 0) {
-			// Double tap detected, toggle zoom
-			toggleZoom();
-		} else {
-			// Single tap, update the lastTap time
-			setLastTap(currentTime);
-		}
-	};
 
 	let user = JSON.parse(localStorage.getItem('user'));
 
@@ -373,12 +333,23 @@ const StoreDetail = () => {
 				let store = result.data;
 				let images = store.images || {}; // Default to empty object if images is null/undefined
 
+				const sortedProducts = store.products && store.products.length > 0
+					? store.products.sort((a, b) => {
+						// Null values first
+						if (!a.updated_at) return -1;
+						if (!b.updated_at) return 1;
+						// Sort by date, recent first
+						return new Date(b.updated_at) - new Date(a.updated_at);
+					})
+					: []; // Return an empty array if store.products is null or empty
+
+
 				setStore(store);
 				setDetails(store.details || null);
 				setTime(store.time || null);
 				setAddress(store.address || null);
 				setOffers(store.offer || []);
-				setProducts(store.products || []);
+				setProducts(sortedProducts || []);
 				setBanners(images.banner || []);
 				setLogo(images.logo || []);
 				setGallery(images.gallery || []);
@@ -1291,24 +1262,13 @@ Please reply ...
 														<div key={index} className="modal-content">
 															{item.path !== "uploads/placeholder/placeholder.jpg" ? (
 																<>
-																	<div
-																		className={`zoom-container ${zoomed ? 'zoomed' : ''}`}
-																		onClick={toggleZoom}
-																		onMouseMove={handleMouseMove}
-																		onTouchMove={handleTouchMove}
-																		onDoubleClick={handleDoubleTap}  // Handle double tap
-																	>
+																	<Zoom>
 																		<img
-																			ref={imgRef}
 																			src={`${config.backEndBaseUrl}${item.path}`}
 																			alt={`Large view ${index + 1}`}
-																			style={{
-																				transform: zoomed ? 'scale(2)' : 'scale(1)',
-																				transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
-																				transition: 'transform 0.3s ease-in-out', // Smooth zoom
-																			}}
+																			style={{ width: '100%', height: 'auto', cursor: 'pointer' }}
 																		/>
-																	</div>
+																	</Zoom>
 																	{item.title && <p className="modal-title">{item.title}</p>}
 																</>
 															) : (
@@ -1334,6 +1294,7 @@ Please reply ...
 											</div>
 										</div>
 									)}
+
 								</div>
 							) : null
 						}

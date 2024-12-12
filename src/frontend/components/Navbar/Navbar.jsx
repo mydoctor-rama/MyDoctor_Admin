@@ -6,20 +6,60 @@ import notification from '../Assets/icons/Notification.svg';
 import order from '../Assets/icons/MyOrders.svg';
 import profile from '../Assets/icons/MyProfile.svg';
 import profile_img from '../Assets/Images/profile_img.png';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import { config } from '../../../config';
-import Spinner from 'react-bootstrap/Spinner'; // Import Spinner for loading
 
 function Navbar() {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [logo, setLogo] = useState('');
 	const [title, setTitle] = useState('');
 	const [loading, setLoading] = useState(true); // Loading state for logo
+	const [newNotifications, setNewNotifications] = useState(false); // Track new notifications
+
+	const fetchNotificationsFromAPI = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/notifications`, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				method: 'GET',
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				// Store notifications in local storage
+				const notifications = result.data;
+				const oldNotifications = JSON.parse(localStorage.getItem('notifications')) || [];
+
+				// Compare new notifications with the old ones in local storage
+				const newNotificationIds = notifications.map(noti => noti.uid);
+				const oldNotificationIds = oldNotifications.map(noti => noti.uid);
+
+				// If there are new notifications, set the newNotifications state to true
+				const unreadNotifications = notifications.filter(noti => !oldNotificationIds.includes(noti.uid));
+				if (unreadNotifications.length > 0) {
+					setNewNotifications(true);
+					// alert(1)
+				} else {
+					setNewNotifications(false);
+					// alert(0)
+				}
+
+				// Store the updated notifications in localStorage
+				localStorage.setItem('notifications', JSON.stringify(notifications));
+
+				// Optionally, you can update localStorage based on read status
+			}
+		} catch (error) {
+			console.error('Fetching notifications failed', error);
+		}
+	};
 
 	const fetchSiteDetails = async (uid) => {
 		try {
-			// Send the request
 			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
 				method: 'GET',
 				headers: {
@@ -44,12 +84,13 @@ function Navbar() {
 		} catch (error) {
 			console.error('Error fetching data:', error);
 		} finally {
-			setLoading(false); // Stop loading after fetching data
+			setLoading(false);
 		}
 	};
 
 	useEffect(() => {
 		fetchSiteDetails();
+		fetchNotificationsFromAPI(); // Fetch notifications when component loads
 	}, []);
 
 	useEffect(() => {
@@ -62,97 +103,103 @@ function Navbar() {
 	}, []);
 
 	return (
-		<>
-			<header className={`${'desktop_mobile_navbar'} ${isScrolled ? 'onScroll' : ''}`} id="desktop_mobile_navbar">
-				{/* DESKTOP NAVBAR */}
-				<nav className="desktop_navbar">
-					<div>
-						<Link to="/" className="brand_logo header_brand_logo">
-							<div className="brand">
-								{/* Conditional rendering based on loading state */}
-								{loading ? (
-									<img src={config.backEndBaseUrl + config.placeHolderImage} className="brand_logo" alt="brand_logo" />
-								) : (
-									<img src={logo} className="brand_logo" alt="brand_logo" />
-								)}
-								<span>{title}</span>
-							</div>
-						</Link>
-					</div>
+		<header className={`${'desktop_mobile_navbar'} ${isScrolled ? 'onScroll' : ''}`} id="desktop_mobile_navbar">
+			{/* DESKTOP NAVBAR */}
+			<nav className="desktop_navbar">
+				<div>
+					<Link to="/" className="brand_logo header_brand_logo">
+						<div className="brand">
+							{loading ? (
+								<img src={config.backEndBaseUrl + config.placeHolderImage} className="brand_logo" alt="brand_logo" />
+							) : (
+								<img src={logo} className="brand_logo" alt="brand_logo" />
+							)}
+							<span>{title}</span>
+						</div>
+					</Link>
+				</div>
 
-					<div className="nav__menu">
-						<ul className="nav__list">
-							<li className="nav__item">
-								<NavLink to="/" className="nav__link">
-									<img src={home} className="nav_logo" alt='nav_logo' />
-									<span>Home</span>
-								</NavLink>
-							</li>
-							<li className="nav__item">
-								<NavLink to="/notifications" className="nav__link">
-									<img src={notification} className="nav_logo" alt='nav_logo' />
-									<div className='Notification'>
-										<span>Notification</span>
-									</div>
-								</NavLink>
-							</li>
-							<li className="nav__item">
-								<NavLink to="/stores/view/:id" className="nav__link">
-									<span className='desktop_only'>Store</span>
-								</NavLink>
-							</li>
-							<li className="nav__item">
-								<NavLink to="/all-categories" className="nav__link">
-									<span className='desktop_only'>Category</span>
-								</NavLink>
-							</li>
-						</ul>
-					</div>
-
-					<div className='contact_btn'>
-						<button>Contact Us</button>
-					</div>
-
-					<div>
-						<Link to="/profile">
-							<img src={profile_img} className="profile_img" alt="profile_img" />
-						</Link>
-					</div>
-				</nav>
-
-				{/* MOBILE NAVBAR */}
-				<nav className="mobile_navbar">
-					<div className="nav__menu">
-						<ul className="nav__list">
-							<li className="nav__item">
-								<NavLink to="/" className="nav__link">
-									<img src={home} className="nav_logo" alt='nav_logo' />
-									<span>Home</span>
-								</NavLink>
-							</li>
-							<li className="nav__item">
-								<NavLink to="/notifications" className="nav__link">
-									<img src={notification} className="nav_logo notification_logo" alt='nav_logo' />
+				<div className="nav__menu">
+					<ul className="nav__list">
+						<li className="nav__item">
+							<NavLink to="/" className="nav__link">
+								<img src={home} className="nav_logo" alt='nav_logo' />
+								<span>Home</span>
+							</NavLink>
+						</li>
+						<li className="nav__item">
+							<NavLink to="/notifications" className="nav__link" onClick={() => setNewNotifications(false)}>
+								<img src={notification} className="nav_logo" alt='nav_logo' />
+								<div className='Notification'>
 									<span>Notification</span>
-								</NavLink>
-							</li>
-							<li className="nav__item">
-								<NavLink to="/order/history" className="nav__link">
-									<img src={order} className="nav_logo" alt='nav_logo' />
-									<span className="mob_only">My Orders</span>
-								</NavLink>
-							</li>
-							<li className="nav__item">
-								<NavLink to="/profile" className="nav__link">
-									<img src={profile} className="nav_logo" alt='nav_logo' />
-									<span className="mob_only">My Profile</span>
-								</NavLink>
-							</li>
-						</ul>
-					</div>
-				</nav>
-			</header>
-		</>
+									{newNotifications && <span className="badge">New</span>} {/* Badge display */}
+								</div>
+							</NavLink>
+						</li>
+						<li className="nav__item">
+							<NavLink to="/stores/view/:id" className="nav__link">
+								<span className='desktop_only'>Store</span>
+							</NavLink>
+						</li>
+						<li className="nav__item">
+							<NavLink to="/all-categories" className="nav__link">
+								<span className='desktop_only'>Category</span>
+							</NavLink>
+						</li>
+					</ul>
+				</div>
+
+				<div className='contact_btn'>
+					<button>Contact Us</button>
+				</div>
+
+				<div>
+					<Link to="/profile">
+						<img src={profile_img} className="profile_img" alt="profile_img" />
+					</Link>
+				</div>
+			</nav>
+
+			{/* MOBILE NAVBAR */}
+			<nav className="mobile_navbar">
+				<div className="nav__menu">
+					<ul className="nav__list">
+						<li className="nav__item">
+							<NavLink to="/" className="nav__link">
+								<img src={home} className="nav_logo" alt='nav_logo' />
+								<span>Home</span>
+							</NavLink>
+						</li>
+						<li className="nav__item">
+							<NavLink
+								to="/notifications"
+								className="nav__link"
+								onClick={() => setNewNotifications(false)}
+							>
+								{newNotifications && <span className="badgeNoti">new</span>}
+								<img src={notification} className="nav_logo notification_logo" alt="nav_logo" />
+								<div className="Notification">
+									<span>Notification</span>
+								</div>
+							</NavLink>
+						</li>
+
+						<li className="nav__item">
+							<NavLink to="/order/history" className="nav__link">
+								<img src={order} className="nav_logo" alt='nav_logo' />
+								<span className="mob_only">My Orders</span>
+							</NavLink>
+						</li>
+						<li className="nav__item">
+							<NavLink to="/profile" className="nav__link">
+								<img src={profile} className="nav_logo" alt='nav_logo' />
+								<span className="mob_only">My Profile</span>
+							</NavLink>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
 	);
 }
 

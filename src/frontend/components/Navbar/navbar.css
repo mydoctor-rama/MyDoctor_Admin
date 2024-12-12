@@ -31,7 +31,8 @@
   align-items: center;
   font-family: "Poppins", sans-serif;
 }
-.brand > span {
+
+.brand>span {
   font-size: 2.5rem;
   font-weight: 700;
   margin-left: 15px;
@@ -124,7 +125,9 @@
     display: none;
   }
 }
+
 @media (min-width: 768px) {
+
   .nav_logo,
   .mob_only {
     display: none;
@@ -135,7 +138,7 @@
     margin: 0 auto;
   }
 
-  .brand > span {
+  .brand>span {
     font-size: 1.7rem;
     font-weight: 700;
   }
@@ -166,22 +169,24 @@
   .brand {
     width: 200px;
   }
-  .brand > span {
+
+  .brand>span {
     font-size: 2rem;
     margin-left: 6px;
   }
+
   .nav__list .nav__item span {
     margin-left: 2.5rem;
   }
 }
 
 /* =====Mobile Navbar css with responsive===== */
-.mobile_navbar .nav__item .nav__link.active{
+.mobile_navbar .nav__item .nav__link.active {
   background-color: #f0b1b1;
 }
 
 @media screen and (max-width: 768px) {
-  
+
   .nav__link span {
     font-size: 10px !important;
     font-weight: 600;
@@ -198,12 +203,14 @@
     /* padding: 8px 0; */
     box-shadow: 0 0 20px rgba(46, 46, 46, 0.147);
   }
+
   .nav__list {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0px 15px;
   }
+
   .nav__link {
     color: var(--black-color);
     display: grid;
@@ -232,8 +239,22 @@
     font-size: 11px;
   }
 }
+
 @media (min-width: 768px) {
   .mobile_navbar span {
     display: none;
   }
+}
+
+/* Ensure badge is positioned correctly */
+.badgeNoti {
+  background-color: red;
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 50%;
+  position: absolute;
+  top: -5px;
+  /* right: -10px; */
+  z-index: 10;
 }

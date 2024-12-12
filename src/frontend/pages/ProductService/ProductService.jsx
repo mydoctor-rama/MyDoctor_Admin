@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './ProductService.css';
 import './MediaQuery.css';
 import { FaArrowLeft, FaEye, FaStar } from 'react-icons/fa6';
@@ -14,7 +14,8 @@ import Spinner from 'react-bootstrap/Spinner';
 import MobileHeader from '../../components/MobileHeader/MobileHeader';
 import Comments from '../../components/Comments/Comments.jsx';
 import SearchBar from "../../components/SearchBar/SearchBar";
-
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'
 
 const ProductService = () => {
     let { id } = useParams();
@@ -183,11 +184,29 @@ const ProductService = () => {
         navigate(-1);
     };
 
+    const selectDocumentTitle = () => {
+        // Create a temporary input element to copy the title
+        const tempInput = document.createElement('input');
+        tempInput.value = document.title; // Set the input's value to the document's title
+        document.body.appendChild(tempInput); // Append to the DOM
+    
+        // Select and copy the title
+        tempInput.select();
+        document.execCommand('copy'); // Copy to clipboard
+    
+        // Remove the temporary element
+        document.body.removeChild(tempInput);
+    
+        // Return the document title
+        return document.title;
+    };
+    
+
     const handleShareClick = () => {
         // Customize the message format
-        const shareTitle = "Adilabad";
+        const shareTitle = selectDocumentTitle();
         const shareUrl = window.location.href; // Use the current page's URL
-        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from Adilabad App`;
+        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from ${selectDocumentTitle()}`;
 
         const shareData = {
             title: shareTitle,
@@ -217,6 +236,7 @@ const ProductService = () => {
 
     return (
         <>
+            <ToastContainer />
             <div className='product-service'>
                 <div className="product-header">
                     <FaArrowLeft onClick={goBack} className='icons' />
