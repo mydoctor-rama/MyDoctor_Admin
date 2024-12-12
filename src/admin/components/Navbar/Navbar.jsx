@@ -281,8 +281,8 @@ function Header() {
 											<img src={`${userImage}`} class="userImage" alt="avatar_img" />
 										</span>
 										<span className="flex flex-column">
-											<span className="body-title mb-2">Quantum Brize</span>
-											<span className="text-tiny">Admin</span>
+											<span className="body-title mb-2">Admin</span>
+											{/* <span className="text-tiny">Admin</span> */}
 										</span>
 									</span>
 								</button>

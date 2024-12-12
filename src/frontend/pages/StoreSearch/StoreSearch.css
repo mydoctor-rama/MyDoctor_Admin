@@ -289,10 +289,10 @@
         cursor: pointer;
     }
 }
-.clear-btn{
+/* .clear-btn{
     position: absolute;
     right: 0px;
-}
+} */
 /* mobile screen */
 @media (max-width: 767px) {
     .navigation-buttons {
