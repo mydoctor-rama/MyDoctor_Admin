@@ -4,10 +4,11 @@ import arrow_back from '../Assets/Images/arrow_back.png';
 import share from '../Assets/Images/share1.png';
 import { useNavigate } from 'react-router-dom';
 import { FaEye } from 'react-icons/fa6';
-
+import { config } from '../../../config';
 
 const MobileHeader = ({ title, shareCount, views, searchCount, ordersCount }) => {
     const [onlyPages, setOnlyPages] = useState(true);
+    const [siteTitle,setSiteTitle] = useState('')
 
     useEffect(() => {
         const urlKeywords = ['notifications', 'profile', 'history'];
@@ -23,29 +24,35 @@ const MobileHeader = ({ title, shareCount, views, searchCount, ordersCount }) =>
         navigate(-1); // Go back to the previous page
     };
 
-    const selectDocumentTitle = () => {
-        // Create a temporary input element to copy the title
-        const tempInput = document.createElement('input');
-        tempInput.value = document.title; // Set the input's value to the document's title
-        document.body.appendChild(tempInput); // Append to the DOM
-    
-        // Select and copy the title
-        tempInput.select();
-        document.execCommand('copy'); // Copy to clipboard
-    
-        // Remove the temporary element
-        document.body.removeChild(tempInput);
-    
-        // Return the document title
-        return document.title;
-    };
+    const fetchSiteDetails = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
 
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSiteTitle(result.data.seoDetails.name);
+            } else {
+                console.log('Internal server error');
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        } 
+    };
 
     const handleShareClick = () => {
         // Customize the message format
-        const shareTitle = selectDocumentTitle();
+        const shareTitle = siteTitle;
         const shareUrl = window.location.href; // Use the current page's URL
-        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from ${selectDocumentTitle()}`;
+        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from ${siteTitle}`;
 
         const shareData = {
             title: shareTitle,
@@ -62,6 +69,10 @@ const MobileHeader = ({ title, shareCount, views, searchCount, ordersCount }) =>
         }
     };
 
+
+    useEffect(()=>{
+        fetchSiteDetails()
+    },[])
 
 
 

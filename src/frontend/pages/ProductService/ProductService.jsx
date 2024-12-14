@@ -33,6 +33,8 @@ const ProductService = () => {
     const [keyWords, setKeyWords] = useState([]);
     const [selectedKeywords, setSelectedKeywords] = useState([]); // Array to store selected keywords
     const [leads, setLeads] = useState(0)
+    const [siteTitle,setSiteTitle] = useState('')
+    
 
     const handleToggleComments = () => {
         setShowComments(prevState => !prevState);
@@ -184,29 +186,37 @@ const ProductService = () => {
         navigate(-1);
     };
 
-    const selectDocumentTitle = () => {
-        // Create a temporary input element to copy the title
-        const tempInput = document.createElement('input');
-        tempInput.value = document.title; // Set the input's value to the document's title
-        document.body.appendChild(tempInput); // Append to the DOM
-    
-        // Select and copy the title
-        tempInput.select();
-        document.execCommand('copy'); // Copy to clipboard
-    
-        // Remove the temporary element
-        document.body.removeChild(tempInput);
-    
-        // Return the document title
-        return document.title;
+
+    const fetchSiteDetails = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSiteTitle(result.data.seoDetails.name);
+            } else {
+                console.log('Internal server error');
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        } 
     };
     
 
     const handleShareClick = () => {
         // Customize the message format
-        const shareTitle = selectDocumentTitle();
+        const shareTitle = siteTitle
         const shareUrl = window.location.href; // Use the current page's URL
-        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from ${selectDocumentTitle()}`;
+        const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from ${siteTitle}`;
 
         const shareData = {
             title: shareTitle,
@@ -223,6 +233,11 @@ const ProductService = () => {
         }
     };
 
+    useEffect(()=>{
+        fetchSiteDetails()
+
+    },[])
+
     if (loadingStores) {
         return (
             <>
@@ -233,6 +248,7 @@ const ProductService = () => {
             </>
         );
     }
+
 
     return (
         <>

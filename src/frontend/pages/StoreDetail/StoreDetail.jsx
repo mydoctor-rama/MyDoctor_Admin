@@ -79,6 +79,7 @@ const StoreDetail = () => {
 
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [currentBIndex, setCurrentBIndex] = useState(0);
+	const [siteTitle,setSiteTitle] = useState('')
 
 
 	let user = JSON.parse(localStorage.getItem('user'));
@@ -456,6 +457,7 @@ const StoreDetail = () => {
 
 	useEffect(() => {
 		fetchUserSavedStores()
+		fetchSiteDetails()
 	}, []);
 
 	// timing section
@@ -823,6 +825,30 @@ const StoreDetail = () => {
 	const CreateAt = store?.created_at || "N/A";
 	const UpdatedAt = store?.updated_at || "N/A";
 
+	const fetchSiteDetails = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setSiteTitle(result.data.seoDetails.name);
+			} else {
+				console.log('Internal server error');
+			}
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		}
+	};
+
 
 	const formatCount = (count) => {
 		if (count >= 1000000) {
@@ -1074,7 +1100,7 @@ ${store.name}
 Link- ${config.frontEndBaseUrl}store/${store.uid}
 Please reply ...
 
-*Message from Adilabad App*`
+*Message from ${siteTitle}*`
 														link = `https://wa.me/${item.value}?text=${encodeURIComponent(message)}`;
 														break;
 													case 'facebook':
