@@ -79,8 +79,36 @@ const StoreDetail = () => {
 
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [currentBIndex, setCurrentBIndex] = useState(0);
-	const [siteTitle,setSiteTitle] = useState('')
+	const [siteTitle, setSiteTitle] = useState('')
 
+
+	const fetchSiteDetails = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setSiteTitle(result.data.seoDetails.name);
+			} else {
+				console.log('Internal server error');
+			}
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		}
+	};
+
+	useEffect(() => {
+		fetchSiteDetails();
+	}, [])
 
 	let user = JSON.parse(localStorage.getItem('user'));
 
@@ -457,7 +485,7 @@ const StoreDetail = () => {
 
 	useEffect(() => {
 		fetchUserSavedStores()
-		fetchSiteDetails()
+
 	}, []);
 
 	// timing section
@@ -594,7 +622,7 @@ const StoreDetail = () => {
 					// Check if the device supports sharing files with the imageFile
 					if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
 						await navigator.share({
-							title: 'Adilabad Store',
+							title: siteTitle,
 							text: 'Shop Now',
 							url: `${config.frontEndBaseUrl}store/${id}`,
 							files: [imageFile],
@@ -825,29 +853,6 @@ const StoreDetail = () => {
 	const CreateAt = store?.created_at || "N/A";
 	const UpdatedAt = store?.updated_at || "N/A";
 
-	const fetchSiteDetails = async () => {
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
-				method: 'GET',
-				headers: {
-					'Content-Type': 'application/json',
-				},
-			});
-
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-
-			const result = await response.json();
-			if (result.status) {
-				setSiteTitle(result.data.seoDetails.name);
-			} else {
-				console.log('Internal server error');
-			}
-		} catch (error) {
-			console.error('Error fetching data:', error);
-		}
-	};
 
 
 	const formatCount = (count) => {
