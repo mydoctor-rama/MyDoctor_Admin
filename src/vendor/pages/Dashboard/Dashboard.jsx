@@ -114,23 +114,23 @@ function Dashboard() {
         }
     };
 
-	const fetchQueries = async (storeId) => {
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/queries?s=${storeId}`, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				method: 'GET',
-			});
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-			const result = await response.json();
-			setQueriesCount(result.data.length);
-		} catch (error) {
-			console.error('Fetching orders failed', error);
-		}
-	};
+    const fetchQueries = async (storeId) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/queries?s=${storeId}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            setQueriesCount(result.data.length);
+        } catch (error) {
+            console.error('Fetching orders failed', error);
+        }
+    };
 
     const getStoresComments = async (storeId) => {
 
@@ -148,7 +148,7 @@ function Dashboard() {
 
             const result = await response.json();
             let comments = result.data
-        
+
             setCommentsCount(comments.length);
             setRating(calculateAverageRating(comments))
         } catch (error) {
@@ -239,7 +239,7 @@ function Dashboard() {
                 setChats(store.total_chats)
                 setProducts(store.products ? store.products.length : 0)
 
-            
+
                 const originalDate = store.valid_till;
                 let formattedDate;
                 if (originalDate === null) {
@@ -341,6 +341,21 @@ function Dashboard() {
     if (isLoading) {
         return (
             <Loading />
+        )
+    }
+
+    if (true) {
+        return (
+            <>
+                <div className="custom-alert">
+                    <div className="custom-alert-content">
+                        <p>After adding your store, Please contact Adlibadapp</p>
+                        <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
+                    </div>
+                </div>
+
+            </>
+
         )
     }
 
