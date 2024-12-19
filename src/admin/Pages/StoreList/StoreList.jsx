@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useContext } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
-import { useContext } from 'react';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { config } from '../../../config';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -9,27 +8,27 @@ import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import { FaEdit, FaRegTrashAlt } from "react-icons/fa";
 import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css';
-import './ToggleButton.css'
-import './EditableCell.css'
+import './ToggleButton.css';
+import './EditableCell.css';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import './StoreList.css'
-import { BsWhatsapp } from "react-icons/bs";
-import { BsTelephone } from "react-icons/bs";
+import './StoreList.css';
+import { BsWhatsapp, BsTelephone } from "react-icons/bs";
+
 function StoreList() {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [storesCount, setStoresCount] = useState(0);
 	const [selectedOption, setSelectedOption] = useState({ value: 'all', label: 'All' });
 	const [storesList, setStoresList] = useState([]);
-
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
-	const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+	const [isClearBtnShown, setIsClearBtnShown] = useState(false);
 	const [searchParams] = useSearchParams();
 	const cid = searchParams.get('cid');
-	const [categoryName, setCategoryName] = useState('All')
+	const storeId = searchParams.get('store_id');
+	const [categoryName, setCategoryName] = useState('All');
 
 	const handleDelete = (uid, pos, posId) => {
 		confirmAlert({
@@ -63,8 +62,7 @@ function StoreList() {
 		});
 	};
 
-	const getStores = async (status, dates) => {
-
+	const getStores = async (status, dates, storeId) => {
 		let params = '';
 		if (status !== 'all') {
 			params += `?status=${status}`;
@@ -72,9 +70,6 @@ function StoreList() {
 		if (cid) {
 			params += params ? `&cid=${cid}` : `?cid=${cid}`;
 		}
-
-		// console.log(`${config.backEndBaseUrl}api/store${params}`)
-		// return;
 
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/store${params}`, {
@@ -89,7 +84,17 @@ function StoreList() {
 			}
 
 			const result = await response.json();
-			let storeList = result.data
+			let storeList = result.data;
+
+			// Move store with matching storeId to the front
+			if (storeId) {
+				storeList = storeList.sort((a, b) => {
+					if (a.uid === storeId) return -1;
+					if (b.uid === storeId) return 1;
+					return 0;
+				});
+			}
+
 			if (dates) {
 				const { newStartDate, newEndDate } = dates;
 				if (newStartDate && newEndDate) {
@@ -99,18 +104,19 @@ function StoreList() {
 					});
 				}
 			}
+
 			if (result.categoryData) {
-				setCategoryName(result.categoryData.name)
+				setCategoryName(result.categoryData.name);
 			}
-			
-			// console.log(storeList)
+
 			setStoresList(storeList);
 			setStoresCount(storeList.length);
-
 		} catch (error) {
 			console.error('Fetching banners failed', error);
 		}
 	};
+
+
 	const options = useMemo(() => [
 		{ value: 'all', label: 'All' },
 		{ value: 1, label: 'Active' },
@@ -233,13 +239,12 @@ function StoreList() {
 	};
 
 	const handleDateChange = (newStartDate, newEndDate) => {
-		// console.log(newStartDate, newEndDate);
 		let dates = {
 			newStartDate: newStartDate,
 			newEndDate: newEndDate
 		};
 		getStores(selectedOption.value, dates);
-		setIsClearBtnShown(true)
+		setIsClearBtnShown(true);
 	};
 
 	const handleStartDateChange = (date) => {
@@ -253,12 +258,11 @@ function StoreList() {
 	};
 
 	const hideClearBtn = () => {
-		setIsClearBtnShown(false)
-		setStartDate(null)
-		setEndDate(null)
+		setIsClearBtnShown(false);
+		setStartDate(null);
+		setEndDate(null);
 		getStores(selectedOption.value);
-	}
-
+	};
 
 	const columns = useMemo(
 		() => [
@@ -291,11 +295,8 @@ function StoreList() {
 				accessorKey: 'details',
 				header: 'Contact',
 				Cell: ({ row }) => {
-					// Find the phone and WhatsApp details in the details array
 					const phoneDetail = row.original.details.find(detail => detail.type === 'phone');
 					const whatsappDetail = row.original.details.find(detail => detail.type === 'whatsapp');
-
-					// Extract the phone number and WhatsApp number if they exist
 					const phoneNumber = phoneDetail ? phoneDetail.value : null;
 					const whatsappNumber = whatsappDetail ? whatsappDetail.value : null;
 
@@ -312,7 +313,7 @@ function StoreList() {
 								</a>
 							)}
 							{!phoneNumber && !whatsappNumber && (
-								<span>No Contact Info</span> // Fallback if neither is available
+								<span>No Contact Info</span>
 							)}
 						</div>
 					);
@@ -322,8 +323,7 @@ function StoreList() {
 				accessorKey: 'address',
 				header: 'Address',
 				Cell: ({ row }) => {
-					const address = row.original.address;  // Access the address object
-
+					const address = row.original.address;
 					return (
 						<span>
 							{address.area}, {address.near_by}, {address.city}, {address.state} - {address.pincode}
@@ -434,7 +434,7 @@ function StoreList() {
 						<ToggleButton
 							uid={cell.row.original.uid}
 							initialStatus={cell.getValue() === 1 ? 1 : 0}
-							onUpdate={() => { getStores(selectedOption.value) }} // Refresh data after status update
+							onUpdate={() => { getStores(selectedOption.value) }}
 						/>
 					);
 				},
@@ -444,20 +444,13 @@ function StoreList() {
 				header: 'Valid Till',
 				Cell: ({ cell }) => {
 					const validTillRaw = cell.row.original.valid_till;
-					// console.log(validTillRaw);
-
-					// Check for null or invalid dates
 					if (!validTillRaw || validTillRaw === '0000-00-00 00:00:00') {
 						return 'Not set';
 					}
 
 					const validTillDate = new Date(validTillRaw);
 					const currentDate = new Date();
-
-					// Calculate the difference in milliseconds
 					const differenceInTime = validTillDate.getTime() - currentDate.getTime();
-
-					// Calculate the difference in days
 					const remainingDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
 
 					return (
@@ -494,17 +487,24 @@ function StoreList() {
 				accessorKey: 'uid',
 				header: 'Action',
 				Cell: ({ row, cell }) => {
+					const isHighlighted = row.original.uid === storeId; // Check if store_id matches uid
 					return (
-						<>
+						<div
+							className={`actionBtn-wrapper ${isHighlighted ? 'highlighted-row' : ''}`} // Add class based on condition
+						>
 							<div
 								className='actionBtn btn btn-lg btn-danger m-2'
-								onClick={() => handleDelete(cell.row.original.uid, row.original.position, row.original.posId)}>
+								onClick={() => handleDelete(cell.row.original.uid, row.original.position, row.original.posId)}
+							>
 								<FaRegTrashAlt />
 							</div>
-							<Link className='actionBtn btn btn-lg btn-dark text-light' to={`/admin/store/update/${cell.row.original.uid}`}>
+							<Link
+								className='actionBtn btn btn-lg btn-dark text-light'
+								to={`/admin/store/update/${cell.row.original.uid}`}
+							>
 								<FaEdit />
 							</Link>
-						</>
+						</div>
 					);
 				},
 			}
@@ -516,13 +516,10 @@ function StoreList() {
 		getStores(selectedOption.value);
 	}, [selectedOption.value, cid]);
 
-
 	const handleChange = (selectedOption) => {
 		setSelectedOption(selectedOption);
-		getStores(selectedOption.value)
+		getStores(selectedOption.value);
 	};
-
-	
 
 	return (
 		<>
@@ -546,11 +543,6 @@ function StoreList() {
 															Add Stores
 														</button>
 													</Link>
-													{/* <Link to="/admin/store/keywords/add">
-														<button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
-															Add Key Words
-														</button>
-													</Link> */}
 													<CustomSelect
 														options={options}
 														onChange={handleChange}

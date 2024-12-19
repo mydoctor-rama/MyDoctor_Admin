@@ -40,11 +40,11 @@ const VendorLogin = () => {
 			});
 			const json = await response.json();
 			if (json.status) {
-				if(json.data.type == "newUser"){
+				if (json.data.type == "newUser") {
 					toast.error('Wrong Phone Number', {
 						position: 'top-center',
 					});
-				}else{
+				} else {
 					localStorage.setItem('tempNumber', userData.phoneNumber)
 					navigate(`/vendor/verify-otp/${json.data.user.uid}`)
 				}
@@ -94,6 +94,9 @@ const VendorLogin = () => {
 										{loading ? "Signing In..." : "Sign In"}
 									</button>
 								</div>
+								<Link type="button" className="btn btn-lg signUpBtn" to={`/vendor/sing-up`}>
+									Sign Up
+								</Link>
 							</form>
 						</div>
 					</div>

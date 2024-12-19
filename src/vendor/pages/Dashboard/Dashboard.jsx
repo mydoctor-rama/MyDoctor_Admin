@@ -22,6 +22,7 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { config } from '../../../config';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import Loading from '../../../Loading/Loading'
+import call_icon from '../../components/Assets/Images/phone.png';
 
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
@@ -69,6 +70,7 @@ function Dashboard() {
     const [calls, setCalls] = useState(0)
     const [chats, setChats] = useState(0)
     const [products, setProducts] = useState(0)
+    const [userVendor, setUserVendor] = useState(0)
 
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -274,11 +276,36 @@ function Dashboard() {
     };
 
 
+    const fetchVendor = async (vendor_id) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/${vendor_id}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                setUserVendor(result.data)
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    }
 
 
 
     useEffect(() => {
         fetchVendorStore(vendor_id)
+        fetchVendor(vendor_id)
     }, [vendor_id])
 
     useEffect(() => {
@@ -344,28 +371,13 @@ function Dashboard() {
         )
     }
 
-    if (true) {
-        return (
-            <>
-                <div className="custom-alert">
-                    <div className="custom-alert-content">
-                        <p>After adding your store, Please contact Adlibadapp</p>
-                        <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
-                    </div>
-                </div>
-
-            </>
-
-        )
-    }
-
     return (
         <>
             <div className="body">
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
-                            <SectionMenuLeft />
+                            <SectionMenuLeft isUserVendorActive={userVendor.vendor_status}/>
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/* <div className="main-content-inner"> */}
@@ -406,37 +418,6 @@ function Dashboard() {
                                                     <img src={sample_img} alt="noti-img" />
                                                 </div>
                                             </div>
-
-                                            {/* Business Header */}
-                                            <header className="business-header">
-                                                <div className="business-name">
-                                                    {storeName}
-                                                    {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
-                                                </div>
-                                                <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
-                                            </header>
-
-                                            {/* Online Business Status */}
-                                            <div className="business-online-status">
-                                                <span className="business-view">Your business is now {isBusinessOnline ? "online" : "offline"}</span>
-                                                <label className="switch">
-                                                    <input type="checkbox" checked={isBusinessOnline} onChange={toggleBusinessStatus} />
-                                                    <span className="slider"></span>
-                                                </label>
-                                                <span> <Link to={`/store/${storeId}`}>view now</Link> </span>
-                                            </div>
-
-                                            {/* Business Dates */}
-                                            <div className="business-dates">
-                                                <div>Live on: {storeCreatedAt}</div>
-                                                <div>
-                                                    <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div>
-                                                    <div className='days'>
-                                                        {validityDate == '0000-00-00' ? '' : calculateDaysLeft(validityDate) + 'days left'}
-                                                    </div>
-                                                </div>
-                                            </div>
-
                                             {/* divider */}
                                             <div className="divider">
                                                 <div className="end-dots"></div>
@@ -445,9 +426,52 @@ function Dashboard() {
                                                     <div className="line"></div>
                                                 </div>
                                             </div>
+                                            {
+                                                userVendor.vendor_status == 'pending' ?
+                                                    <div className="custom-alert">
+                                                        <div className="custom-alert-content">
+                                                            <p>After adding your store, Please contact Adlibadapp</p>
+                                                            <img src={call_icon} alt="WhatsApp" className="contact-icon" />
+                                                        </div>
+                                                    </div> :
+                                                    <>
+                                                        {/* Business Header */}
+                                                        <header className="business-header">
+                                                            <div className="business-name">
+                                                                {storeName}
+                                                                {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
+                                                            </div>
+                                                            <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
+                                                        </header>
+
+                                                        {/* Online Business Status */}
+                                                        <div className="business-online-status">
+                                                            <span className="business-view">Your business is now {isBusinessOnline ? "online" : "offline"}</span>
+                                                            <label className="switch">
+                                                                <input type="checkbox" checked={isBusinessOnline} onChange={toggleBusinessStatus} />
+                                                                <span className="slider"></span>
+                                                            </label>
+                                                            <span> <Link to={`/store/${storeId}`}>view now</Link> </span>
+                                                        </div>
+
+                                                        {/* Business Dates */}
+                                                        <div className="business-dates">
+                                                            <div>Live on: {storeCreatedAt}</div>
+                                                            <div>
+                                                                <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div>
+                                                                <div className='days'>
+                                                                    {validityDate == '0000-00-00' ? '' : calculateDaysLeft(validityDate) + 'days left'}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </>
+                                            }
+
+
+
 
                                             {/*Round Button Section (Updated) */}
-                                            <div className="button-cont">
+                                            <div className="button-cont mt-2">
                                                 <span className='note'>Note: Please update your business details regularly of get more customers lead.</span>
                                                 <div className="button-section">
                                                     <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
@@ -459,21 +483,21 @@ function Dashboard() {
                                                     </Link>
                                                     <Link className="button-icon" to={storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
                                                         <div className='icons'>
-                                                            {!storeName && !ownerName ? <div className="disable-icons"></div> : ''}
+                                                            {!storeName  ? <div className="disable-icons"></div> : ''}
                                                             <img src={contact_card} alt="search_file" />
                                                         </div>
                                                         <span>Contact Details</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeDetails ? `/vendor/store/images/${storeId}` : ''}>
                                                         <div className='icons'>
-                                                            {storeDetails ? '' : <div className="disable-icons"></div>}
+                                                            {storeDetails.storeName ? '' : <div className="disable-icons"></div>}
                                                             <img src={camera} alt="search_file" />
                                                         </div>
                                                         <span>Add Photos</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeImagesLogo || storeImagesGallery || storeImagesBanner || storeImagesCover ? `/vendor/store/update/${storeId}?p=of` : ''}>
                                                         <div className='icons'>
-                                                            {storeImagesLogo || storeImagesGallery || storeImagesBanner || storeImagesCover ? '' : <div className="disable-icons"></div>}
+                                                            {storeImagesLogo  || storeImagesGallery || storeImagesBanner || storeImagesCover ? '' : <div className="disable-icons"></div>}
                                                             <img src={discount} alt="search_file" />
                                                         </div>
                                                         <span>Add Offers</span>
@@ -494,14 +518,14 @@ function Dashboard() {
                                                     </Link>
                                                     <Link className="button-icon" to={storeDelTitle || storeDelCharge ? `/vendor/store/update/${storeId}?p=tx` : ''}>
                                                         <div className='icons'>
-                                                            {storeDelTitle || storeDelCharge ? '' : <div className="disable-icons"></div>}
+                                                            {storeDelTitle == 'gst' && storeDelCharge == 0 ? '' : <div className="disable-icons"></div>}
                                                             <img src={save} alt="search_file" />
                                                         </div>
                                                         <span>GST Charges</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeGstTitle || storeGstCharge ? `/vendor/store/update/${storeId}?p=sed` : ''}>
                                                         <div className='icons'>
-                                                            {storeGstTitle || storeGstCharge ? '' : <div className="disable-icons"></div>}
+                                                            {storeDelTitle == 'gst' && storeDelCharge == 0 ? '' : <div className="disable-icons"></div>}
                                                             <img src={seo} alt="search_file" />
                                                         </div>
                                                         <span>SEO Details</span>

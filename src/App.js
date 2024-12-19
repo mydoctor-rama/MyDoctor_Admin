@@ -105,7 +105,7 @@ const OrdersVendor = lazy(()=> import('./vendor/pages/Orders/OrdersVendor'))
 const QueriesVendors = lazy(()=> import('./vendor/pages/Queries/QueriesVendor'))
 const StoreCommentsVendor = lazy(()=> import('./vendor/pages/StoreComments/StoreCommentsVendor'))
 const UpdateCommentVendor = lazy(()=> import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
-
+const VendorSignUp = lazy(() => import('./vendor/pages/VendorSignUp/VendorSignUp'))
 
 
 
@@ -662,6 +662,14 @@ function App() {
 			element: (
 				<Suspense fallback={<Loading />}>
 					<VendorLogin />
+				</Suspense>
+			),
+		},
+		{
+			path: '/vendor/sing-up',
+			element: (
+				<Suspense fallback={<Loading />}>
+					<VendorSignUp />
 				</Suspense>
 			),
 		},

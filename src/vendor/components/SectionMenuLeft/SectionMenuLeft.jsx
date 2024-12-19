@@ -4,7 +4,7 @@ import { config } from '../../../config';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 
-function SectionMenuLeft() {
+function SectionMenuLeft({isUserVendorActive}) {
     const { frontEndBaseUrl } = config;
     const { toggle, isSidebar } = useContext(AdminSidebarContext);
     const sidebarRef = useRef(null);
@@ -73,6 +73,12 @@ function SectionMenuLeft() {
         fetchVendorStore(vendor_id)
     }, [vendor_id])
 
+    const handleLogout = () => {
+        localStorage.removeItem('vendorUserId')
+        localStorage.removeItem('vendorAuthToken')
+        window.location.href = '/vendor';
+    }
+
     return (
         <>
 
@@ -82,6 +88,7 @@ function SectionMenuLeft() {
                     <Link to="/admin" id="site-logo-inner">
                         <img className="" id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} />
                     </Link>
+                    <h6>Adilabad App</h6>
                     <div className="button-show-hide" onClick={toggle}>
                         <i className="icon-menu-left"></i>
                     </div>
@@ -102,47 +109,48 @@ function SectionMenuLeft() {
                         <div className="center-heading">All page</div>
                         <ul className="menu-list">
                             <li className="menu-item">
-                                <Link to={`/vendor/store/product/add/${storeId}`} className="">
+                                <Link to={isUserVendorActive == 'active' ? `/vendor/store/product/add/${storeId}` : ''} className="">
                                     <div className="icon"><i className="icon-layers"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Add Product</div>
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to={`/vendor/store/products/${storeId}`} className="">
+                                <Link to={isUserVendorActive == 'active' ? `/vendor/store/products/${storeId}` : ''} className="">
                                     <div className="icon"><i className="icon-list"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Product List</div>
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to="/vendor/notifications" className="">
+                                <Link to={isUserVendorActive == 'active' ? `/vendor/notifications` : ''} className="">
                                     <div className="icon"><i className="icon-alert-octagon"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Notifications</div>
                                 </Link>
                             </li>
                             <li className="menu-item">
-                                <Link to="/vendor/customer-care" className="">
+                                <Link to={isUserVendorActive == 'active' ? `setting` : ''} className="">
+                                    <div className="icon"><i className="fa fa-cog"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Settings</div>
+                                </Link>
+                            </li>
+                            <li className="menu-item">
+                                <Link to={isUserVendorActive == 'active' ? `/vendor/customer-care`: ''} className="">
                                     <div className="icon"><i className="icon-phone"></i></div>
                                     <div className="text" onClick={handleSidebarClose}>Customer Care</div>
                                 </Link>
                             </li>
-                        
+                            <li className="menu-item">
+                                <Link to="" onClick={() => handleLogout()}>
+                                    <div className="icon"><i className="icon-log-out"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>Log Out</div>
+                                </Link>
+                            </li>
+
+
+
 
                         </ul>
                     </div>
-                
                 </div>
-                {/* <div className="bot text-center">
-                    <div className="wrap">
-                        <div className="mb-20">
-                            <img src={`${frontEndBaseUrl}adminAssets/images/menu-left/img-bot.png`} alt="img-bot" />
-                        </div>
-                        <div className="mb-20">
-                            <h6>Hi, how can we help?</h6>
-                            <div className="text">Contact us if you have any assistance, we will contact you as soon as possible</div>
-                        </div>
-                        <Link to="#" className="tf-button w-full">Contact</Link>
-                    </div>
-                </div> */}
             </div>
             {/* /section-menu-left */}
 
