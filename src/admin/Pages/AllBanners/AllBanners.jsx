@@ -12,6 +12,7 @@ import 'react-tabs/style/react-tabs.css';
 import './AllBanners.css'
 import PageBanners from './PageBanners/PageBanners'
 import CategoryBanners from './CategoryBanners/CategoryBanners'
+import VendorBanners from './VendorBanners/VendorBanners'
 import { useLocation } from 'react-router-dom';
 
 function AllBanners() {
@@ -37,12 +38,16 @@ function AllBanners() {
 											<TabList>
 												<Tab>Home Banners</Tab>
 												<Tab>Category Banners</Tab>
+												<Tab>Vendor Banners</Tab>
 											</TabList>
 											<TabPanel>
 												<PageBanners/>
 											</TabPanel>
 											<TabPanel>
 												<CategoryBanners/>
+											</TabPanel>
+											<TabPanel>
+												<VendorBanners/>
 											</TabPanel>
 										</Tabs>
 

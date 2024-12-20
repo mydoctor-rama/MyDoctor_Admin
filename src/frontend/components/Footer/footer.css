@@ -127,6 +127,10 @@
   .footer_container {
     margin: 0px 0px 55px 0px;
   }
+  .footer_container.vendor{
+    margin: 0px 0px 0px 0px !important;
+    padding-bottom: 40px;
+  }
   .content_area {
     width: 100%;
     display: flex;

@@ -9,7 +9,7 @@ import insta_png from '../Assets/Images/insta_png.png';
 import twitter_png from '../Assets/Images/twitter_png.png';
 import { config } from '../../../config';
 
-function Footer() {
+function Footer({site}) {
 	const [siteDetails, setSiteDetails] = useState(null);
 
 	const fetchSiteDetails = async () => {
@@ -66,7 +66,7 @@ function Footer() {
 
 	return (
 		<>
-			<div className='footer_container'>
+			<div className={`footer_container ${site == 'vendor' ? 'vendor' : ''}`}>
 				<div className="footer_wrapper">
 					<div className="content_area">
 						<div className="brand_info">

@@ -153,7 +153,7 @@ function BannerForm() {
 
     useEffect(() => {
         setTypesList(["main banner","cover", "card","card (small)", "carousel", "slider"]);
-        setBannerPosList(["home"]);
+        setBannerPosList(["home","vendor"]);
         setBannertextPosList(['inside', 'bottom']);
     }, []);
 

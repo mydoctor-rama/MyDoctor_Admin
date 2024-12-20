@@ -62,7 +62,7 @@
 }
 
 .col_right {
-    width: 80px;
+    width: max-content;
     gap: 12px;
 }
 
@@ -163,8 +163,8 @@ button.contact-option {
     }
 
     .col_right {
-        /* width: 49px; */
-        margin-right: 25px;
+        width: max-content;
+        margin-right: 15px;
     }
 
     .brand_logo {

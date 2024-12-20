@@ -24,50 +24,38 @@ function StoreOffersAddForm() {
         setIsLoading(true);
 
         try {
-            if (discountTitle == '') {
-                toast.error('Please discount title', {
-                    position: 'top-center',
-                });
-                setIsLoading(false);
-                return;
-            } else if (discountPercentage == '') {
-                toast.error('Please discount percentage', {
-                    position: 'top-center',
-                });
-                setIsLoading(false);
-                return;
-            } else {
-                let jsonData = {
-                    discountTitle: discountTitle,
-                    discountPercentage: discountPercentage
-                }
 
-                // Send the request
-                const response = await fetch(`${config.backEndBaseUrl}api/store/offer/update/${uid}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(jsonData),
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-
-                const result = await response.json();
-                if (!result.status) {
-                    toast.error(result.errors[0].msg, {
-                        position: 'top-center',
-                    });
-                } else {
-                    toast.success(result.message, {
-                        position: 'top-center',
-                    });
-                    navigate('/vendor');
-
-                }
+            let jsonData = {
+                discountTitle: discountTitle,
+                discountPercentage: discountPercentage
             }
+
+            // Send the request
+            const response = await fetch(`${config.backEndBaseUrl}api/store/offer/update/${uid}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(jsonData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.status) {
+                toast.error(result.errors[0].msg, {
+                    position: 'top-center',
+                });
+            } else {
+                toast.success(result.message, {
+                    position: 'top-center',
+                });
+                navigate('/vendor');
+
+            }
+
 
         } catch (error) {
             console.error('Error adding data:', error);

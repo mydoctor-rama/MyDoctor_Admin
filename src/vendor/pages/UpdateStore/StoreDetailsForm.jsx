@@ -486,7 +486,7 @@ function StoreDetailsForm() {
                         </div>
                     </fieldset> */}
 
-                    <fieldset className="name">
+                    {/* <fieldset className="name">
                         <div className="body-title">Select Category <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div
@@ -586,6 +586,7 @@ function StoreDetailsForm() {
                             </div>
                         </div>
                     </fieldset>
+                     */}
                     <fieldset className="name">
                         <div className="body-title">Store Address: </div>
                         <div>

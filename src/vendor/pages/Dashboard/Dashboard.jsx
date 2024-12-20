@@ -23,10 +23,9 @@ import { config } from '../../../config';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import Loading from '../../../Loading/Loading'
 import call_icon from '../../components/Assets/Images/phone.png';
-
+import { IoShareSocialSharp } from "react-icons/io5";
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
-    const [isBusinessOnline, setIsBusinessOnline] = useState(true);
 
     const [startDatePick, setStartDatePick] = useState(null);
     const [endDate, setEndDate] = useState(null);
@@ -71,7 +70,8 @@ function Dashboard() {
     const [chats, setChats] = useState(0)
     const [products, setProducts] = useState(0)
     const [userVendor, setUserVendor] = useState(0)
-
+    const [storeMeta, setStoreMeta] = useState('')
+    const [isOpened, setIsOpened] = useState(false);
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Monday', fromTime: '', toTime: '', isEnabled: true },
@@ -166,8 +166,30 @@ function Dashboard() {
     };
 
 
-    const toggleBusinessStatus = () => {
-        setIsBusinessOnline(!isBusinessOnline);
+    const toggleBusinessStatus = async () => {
+        setIsOpened(!isOpened);
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/update/time/status/${storeId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ is_opened: !isOpened ? 1 : 0 }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (!result.status) {
+                throw new Error('Failed to update status');
+            }
+        } catch (error) {
+            console.error('Error updating business status:', error);
+            // Optionally, revert the state change if the API call fails
+            setIsOpened(isOpened);
+        }
     };
 
     let vendor = JSON.parse(localStorage.getItem('vendor'))
@@ -217,6 +239,7 @@ function Dashboard() {
 
             if (result.status) {
                 let store = result.data
+                setStore(store)
                 setStoreName(store.name)
                 setOwnerName(store.owner_name)
                 setStoreShortDesc(store.short_desc)
@@ -239,8 +262,9 @@ function Dashboard() {
                 setFollowers(store.following_count)
                 setCalls(store.total_calls)
                 setChats(store.total_chats)
+                setStoreMeta(store.metaData)
                 setProducts(store.products ? store.products.length : 0)
-
+                setIsOpened(store.is_open == 1 ? true : false)
 
                 const originalDate = store.valid_till;
                 let formattedDate;
@@ -317,7 +341,30 @@ function Dashboard() {
         }
     }, [storeId])
 
+    const handleShare = async (siteTitle) => {
 
+        if (navigator.share) {
+            try {
+                // Check if the device supports sharing files with the imageFile
+                if (navigator.canShare) {
+                    await navigator.share({
+                        title: siteTitle,
+                        text: 'Shop Now',
+                        url: `${config.frontEndBaseUrl}store/${storeId}`,
+                    });
+                    console.log('Content shared successfully with image');
+                } else {
+                    alert('Your device does not support sharing files or images.');
+                }
+            } catch (error) {
+                console.error('Error sharing:', error);
+            }
+        } else {
+            alert('Your device does not support the Web Share API.');
+        }
+
+
+    };
 
 
     // date filter section start
@@ -377,7 +424,7 @@ function Dashboard() {
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
-                            <SectionMenuLeft isUserVendorActive={userVendor.vendor_status}/>
+                            <SectionMenuLeft isUserVendorActive={userVendor.vendor_status} />
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/* <div className="main-content-inner"> */}
@@ -386,29 +433,27 @@ function Dashboard() {
                                             {/* Title and Message Section */}
                                             <div className="title-message-section">
                                                 <div className="noti-box">
-                                                    <Link to='./vendor/notifications'>
-                                                        <div className="new-noti-tag">New <br /> Notification</div>
-                                                        <div className='noti-cont mb-2 mt-1'>
-                                                            <div className='noti-cont-inner'>
-                                                                <img src={sample_img} alt="noti-img" />
-                                                                <div>
-                                                                    <div className="title">Title</div>
-                                                                    <div className="message">Message</div>
-                                                                </div>
+
+                                                    <h6>Notification</h6>
+                                                    <div className='noti-cont' style={{ marginTop: '10px', marginBottom: '10px' }}>
+                                                        <div className='noti-cont-inner'>
+                                                            <img src={sample_img} alt="noti-img" />
+                                                            <div>
+                                                                <div className="title">Title</div>
+                                                                <div className="message">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas quaerat quo magnam ducimus nostrum! Modi numquam sequi perspiciatis optio eius, nulla laboriosam ratione non nam libero doloremque reiciendis doloribus possimus.</div>
                                                             </div>
-                                                            <div className="view-button">View</div>
                                                         </div>
-                                                        <div className='noti-cont'>
-                                                            <div className='noti-cont-inner'>
-                                                                <img src={sample_img} alt="noti-img" />
-                                                                <div>
-                                                                    <div className="title">Title</div>
-                                                                    <div className="message">Message</div>
-                                                                </div>
+                                                    </div>
+                                                    <div className='noti-cont' style={{ marginTop: '10px', marginBottom: '10px' }}>
+                                                        <div className='noti-cont-inner'>
+                                                            <img src={sample_img} alt="noti-img" />
+                                                            <div>
+                                                                <div className="title">Title</div>
+                                                                <div className="message">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eos tempora rerum autem nihil soluta sunt, nobis perspiciatis in molestias laudantium assumenda labore. Iusto laborum obcaecati debitis vero vel esse sint.</div>
                                                             </div>
-                                                            <div className="view-button">View</div>
                                                         </div>
-                                                    </Link>
+                                                    </div>
+                                                    <p className='view-all'>View More</p>
                                                 </div>
                                             </div>
 
@@ -440,18 +485,19 @@ function Dashboard() {
                                                             <div className="business-name">
                                                                 {storeName}
                                                                 {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
+                                                                <IoShareSocialSharp onClick={()=> handleShare(storeName)} class="shrIcon"/>
                                                             </div>
                                                             <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
                                                         </header>
 
                                                         {/* Online Business Status */}
                                                         <div className="business-online-status">
-                                                            <span className="business-view">Your business is now {isBusinessOnline ? "online" : "offline"}</span>
+                                                            <span className="business-view">now {isOpened ? "online" : "offline"}</span>
                                                             <label className="switch">
-                                                                <input type="checkbox" checked={isBusinessOnline} onChange={toggleBusinessStatus} />
+                                                                <input type="checkbox" checked={isOpened} onChange={toggleBusinessStatus} />
                                                                 <span className="slider"></span>
                                                             </label>
-                                                            <span> <Link to={`/store/${storeId}`}>view now</Link> </span>
+                                                            {/* <span> <Link to={`/store/${storeId}`}>view now</Link> </span> */}
                                                         </div>
 
                                                         {/* Business Dates */}
@@ -472,65 +518,68 @@ function Dashboard() {
 
                                             {/*Round Button Section (Updated) */}
                                             <div className="button-cont mt-2">
-                                                <span className='note'>Note: Please update your business details regularly of get more customers lead.</span>
+                                                {/* <span className='note'>Note: Please update your business details regularly of get more customers lead.</span> */}
+                                                <h6 style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
                                                 <div className="button-section">
                                                     <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
-                                                        <div className='icons'>
+                                                        <div className={`icons ${storeName ? 'check' : ''} `}>
                                                             {/* <div className="disable-icons"></div> */}
                                                             <img src={search_file} alt="search_file" />
                                                         </div>
                                                         <span>Store Details</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
-                                                        <div className='icons'>
-                                                            {!storeName  ? <div className="disable-icons"></div> : ''}
+                                                    <Link className="button-icon" to={userVendor.vendor_status == 'active' && storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
+                                                        <div className={`icons ${storeDetails.length > 1 ? 'check' : ''} `}>
+                                                            {userVendor.vendor_status != 'active' || !storeName || !ownerName ? <div className="disable-icons"></div> : ''}
                                                             <img src={contact_card} alt="search_file" />
                                                         </div>
                                                         <span>Contact Details</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={storeDetails ? `/vendor/store/images/${storeId}` : ''}>
-                                                        <div className='icons'>
-                                                            {storeDetails.storeName ? '' : <div className="disable-icons"></div>}
+                                                    <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
+                                                        <div className={`icons ${store?.images?.banner ? 'check' : ''} `}>
+                                                            {storeDetails.length > 1 ? '' : <div className="disable-icons"></div>}
                                                             <img src={camera} alt="search_file" />
                                                         </div>
                                                         <span>Add Photos</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={storeImagesLogo || storeImagesGallery || storeImagesBanner || storeImagesCover ? `/vendor/store/update/${storeId}?p=of` : ''}>
-                                                        <div className='icons'>
-                                                            {storeImagesLogo  || storeImagesGallery || storeImagesBanner || storeImagesCover ? '' : <div className="disable-icons"></div>}
-                                                            <img src={discount} alt="search_file" />
-                                                        </div>
-                                                        <span>Add Offers</span>
-                                                    </Link>
-                                                    <Link className="button-icon" to={storeOffer ? `/vendor/store/products/${storeId}` : ''}>
-                                                        <div className='icons'>
-                                                            {storeOffer ? '' : <div className="disable-icons"></div>}
+                                                    <Link className="button-icon" to={store?.images?.banner ? `/vendor/store/products/${storeId}` : ''}>
+                                                        <div className={`icons ${storeProducts ? 'check' : ''} `}>
+                                                            {store?.images?.banner ? '' : <div className="disable-icons"></div>}
                                                             <img src={order} alt="search_file" />
                                                         </div>
                                                         <span>Product / Services</span>
                                                     </Link>
+                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=of` : ''}>
+                                                        <div className={`icons ${storeOffer ? 'check' : ''} `}>
+                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
+                                                            <img src={discount} alt="search_file" />
+                                                        </div>
+                                                        <span>Add Offers</span>
+                                                    </Link>
+
                                                     <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
-                                                        <div className='icons'>
+                                                        <div className={`icons ${storeDelTitle || storeDelCharge ? 'check' : ''} `}>
                                                             {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={motorbike} alt="search_file" />
                                                         </div>
                                                         <span>Delivery Charges</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={storeDelTitle || storeDelCharge ? `/vendor/store/update/${storeId}?p=tx` : ''}>
-                                                        <div className='icons'>
-                                                            {storeDelTitle == 'gst' && storeDelCharge == 0 ? '' : <div className="disable-icons"></div>}
+                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
+                                                        <div className={`icons ${storeGstTitle || storeGstCharge ? 'check' : ''} `}>
+                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={save} alt="search_file" />
                                                         </div>
                                                         <span>GST Charges</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={storeGstTitle || storeGstCharge ? `/vendor/store/update/${storeId}?p=sed` : ''}>
-                                                        <div className='icons'>
-                                                            {storeDelTitle == 'gst' && storeDelCharge == 0 ? '' : <div className="disable-icons"></div>}
+                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=sed` : ''}>
+                                                        <div className={`icons ${storeMeta ? 'check' : ''} `}>
+                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={seo} alt="search_file" />
                                                         </div>
                                                         <span>SEO Details</span>
                                                     </Link>
                                                 </div>
+                                                <p onClick={() => window.location.href = `${config.frontEndBaseUrl}store/${storeId}`} className='view-all' style={{ marginTop: '10px', marginBottom: '10px' }}>View Your Store</p>
                                             </div>
 
                                             {/* divider */}

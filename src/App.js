@@ -76,7 +76,7 @@ const UserLeads = lazy(() => import('./admin/Pages/UserLeads/UserLeads'))
 const Search = lazy(() => import('./frontend/pages/Search/Search'))
 const StoreSearch = lazy(() => import('./frontend/pages/StoreSearch/StoreSearch'))
 const SignInDetails = lazy(() => import('./frontend/pages/SignInDetails/SignInDetails'))
-const UpdateComment = lazy(()=> import('./admin/Pages/StoreComments/UpdateComment/UpdateComment'))
+const UpdateComment = lazy(() => import('./admin/Pages/StoreComments/UpdateComment/UpdateComment'))
 
 
 /// Lazy loaded components for vendor
@@ -86,9 +86,9 @@ const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
 const VendorDashboard = lazy(() => import('./vendor/pages/Dashboard/Dashboard'));
 const VendorProductsList = lazy(() => import('./vendor/pages/StoreProducts/StoreProducts'))
 const UpdateProductVendor = lazy(() => import('./vendor/pages/StoreProducts/UpdateProduct/UpdateProductVendor'))
-const ProductImagesVendor = lazy(()=>import('./vendor/pages/StoreProducts/ProductImages/ProductImagesVendor'))
-const AddProductImageVendor = lazy(()=>import('./vendor/pages/StoreProducts/AddProductImage/AddProductImageVendor'))
-const UpdateProductImageVendor = lazy(()=>import('./vendor/pages/StoreProducts/UpdateProductImage/UpdateProductImageVendor'))
+const ProductImagesVendor = lazy(() => import('./vendor/pages/StoreProducts/ProductImages/ProductImagesVendor'))
+const AddProductImageVendor = lazy(() => import('./vendor/pages/StoreProducts/AddProductImage/AddProductImageVendor'))
+const UpdateProductImageVendor = lazy(() => import('./vendor/pages/StoreProducts/UpdateProductImage/UpdateProductImageVendor'))
 const VendorAddProduct = lazy(() => import('./vendor/pages/StoreProducts/AddProduct/AddProduct'))
 const VendorSetting = lazy(() => import('./vendor/pages/AdminSetting/AdminSetting'))
 const VendorNotifications = lazy(() => import('./vendor/pages/Notifications/Notifications'))
@@ -101,10 +101,10 @@ const AddStoreBannerImageVendor = lazy(() => import('./vendor/pages/StoreImages/
 const AddStoreGallaryImageVendor = lazy(() => import('./vendor/pages/StoreImages/GallaryImages/AddGallaryImage/AddGallaryImageVendor'))
 const AddLogoVendor = lazy(() => import('./vendor/pages/StoreImages/LogoImage/AddLogo/AddLogoVendor'))
 const UpdateStoreImageVendor = lazy(() => import('./vendor/pages/StoreImages/UpdateStoreImage/UpdateStoreImageVendor'))
-const OrdersVendor = lazy(()=> import('./vendor/pages/Orders/OrdersVendor'))
-const QueriesVendors = lazy(()=> import('./vendor/pages/Queries/QueriesVendor'))
-const StoreCommentsVendor = lazy(()=> import('./vendor/pages/StoreComments/StoreCommentsVendor'))
-const UpdateCommentVendor = lazy(()=> import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
+const OrdersVendor = lazy(() => import('./vendor/pages/Orders/OrdersVendor'))
+const QueriesVendors = lazy(() => import('./vendor/pages/Queries/QueriesVendor'))
+const StoreCommentsVendor = lazy(() => import('./vendor/pages/StoreComments/StoreCommentsVendor'))
+const UpdateCommentVendor = lazy(() => import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
 const VendorSignUp = lazy(() => import('./vendor/pages/VendorSignUp/VendorSignUp'))
 
 
@@ -198,7 +198,7 @@ function App() {
 				<Suspense fallback={<Loading />}>
 					<VendorNavbar />
 					<Outlet />
-					<VendorFooter />
+					<FrontendFooter site={'vendor'}/>
 				</Suspense>
 			</>
 		);
@@ -572,7 +572,8 @@ function App() {
 			children: [
 				{
 					path: '/vendor',
-					element: <VendorDashboard />,
+					element: <VendorDashboard />
+
 				},
 				{
 					path: '/vendor/store/products/:uid',
@@ -647,7 +648,7 @@ function App() {
 					element: <AddProductImageVendor />
 				},
 				{
-					path : '/vendor/product/image/update/:uid',
+					path: '/vendor/product/image/update/:uid',
 					element: <UpdateProductImageVendor />
 				},
 				{
