@@ -30,7 +30,7 @@
     left: 130px;
     width: 360px;
     height: 150px;
-    background-color: rgb(209, 233, 240);
+    /* background-color: rgb(209, 233, 240); */
     background: linear-gradient(to right, #def4ff, #ffdcdc);
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;

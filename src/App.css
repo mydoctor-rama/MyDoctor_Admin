@@ -4,10 +4,7 @@ input:checked+.slider {
   width: 60px;
 }
 
-.slider.round {
-  width: 60px;
 
-}
 
 * {
   box-sizing: border-box;

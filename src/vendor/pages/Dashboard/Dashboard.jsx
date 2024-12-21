@@ -37,6 +37,7 @@ import Spinner from 'react-bootstrap/Spinner';
 import 'react-toastify/dist/ReactToastify.css';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
+import { BsChevronRight } from "react-icons/bs";
 
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
@@ -101,6 +102,8 @@ function Dashboard() {
     const [socialDetails, setSocialDetails] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [showShareModal, setShowShareModal] = useState(false);
+    const [notification, setNotification] = useState([])
+
 
     const handleModal = () => setShowModal(!showModal);
     const toggleShareModal = () => setShowShareModal(!showShareModal);
@@ -439,6 +442,7 @@ function Dashboard() {
 
     useEffect(() => {
         fetchBanners()
+        fetchNotificationsFromAPI()
     }, []);
 
     useEffect(() => {
@@ -526,6 +530,29 @@ function Dashboard() {
         return differenceInDays
     }
 
+    const fetchNotificationsFromAPI = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/notifications/${vendor_id}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setNotification(result.data);
+            }
+        } catch (error) {
+            console.error('Fetching notifications failed', error);
+        }
+    };
+
+
     if (isLoading) {
         return (
             <Loading />
@@ -546,30 +573,34 @@ function Dashboard() {
                                         <div className="app-container">
                                             {/* Title and Message Section */}
                                             <div className="title-message-section">
-                                                <div className="noti-box">
 
+                                                <div className="noti-box">
                                                     <h6>Notification</h6>
-                                                    <div className='noti-cont' style={{ marginTop: '10px', marginBottom: '10px' }}>
-                                                        <div className='noti-cont-inner'>
-                                                            <img src={sample_img} alt="noti-img" />
-                                                            <div>
-                                                                <div className="title">Title</div>
-                                                                <div className="message">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas quaerat quo magnam ducimus nostrum! Modi numquam sequi perspiciatis optio eius, nulla laboriosam ratione non nam libero doloremque reiciendis doloribus possimus.</div>
+                                                    {notification.length > 0 ? (
+                                                        notification.map((item) => (
+                                                            <div key={item.id} className="noti-cont" style={{ marginTop: '10px', marginBottom: '10px' }}>
+                                                                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                                                    <div className="noti-cont-inner">
+                                                                        <img src={`${config.backEndBaseUrl}${item.img_path}`} alt="noti-img" />
+                                                                        <div>
+                                                                            <div style={{ fontSize: '12px', marginBottom: '5px', fontWeight: '700' }}>
+                                                                                {item.title}
+                                                                                {/* {item.is_new === "1" && <span className="new-tag">New</span>} */}
+                                                                            </div>
+                                                                            <div style={{ fontSize: '10px', fontWeight: '400' }}>{item.message}</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </a>
                                                             </div>
-                                                        </div>
-                                                    </div>
-                                                    <div className='noti-cont' style={{ marginTop: '10px', marginBottom: '10px' }}>
-                                                        <div className='noti-cont-inner'>
-                                                            <img src={sample_img} alt="noti-img" />
-                                                            <div>
-                                                                <div className="title">Title</div>
-                                                                <div className="message">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eos tempora rerum autem nihil soluta sunt, nobis perspiciatis in molestias laudantium assumenda labore. Iusto laborum obcaecati debitis vero vel esse sint.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <p className='view-all'>View More</p>
+                                                        ))
+                                                    ) : (
+                                                        <p>No notifications available</p>
+                                                    )}
+                                                    <Link to={`/vendor/notifications`} className="view-all">View More</Link>
                                                 </div>
                                             </div>
+
+
 
                                             {/* Image Banner Section */}
                                             {/* <div className="image-banner-section">
@@ -647,7 +678,8 @@ function Dashboard() {
                                                         <div className="business-dates">
                                                             <div>Live on: {storeCreatedAt}</div>
                                                             <div>
-                                                                <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div>
+                                                                {validityDate == '0000-00-00' ? <storng style={{ color: 'red' }}>Expired</storng> : <div>Renewal on:  {validityDate}</div>}
+                                                                {/* <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div> */}
                                                                 <div className='days'>
                                                                     {validityDate == '0000-00-00' ? '' : calculateDaysLeft(validityDate) + 'days left'}
                                                                 </div>
@@ -662,7 +694,7 @@ function Dashboard() {
                                             {/*Round Button Section (Updated) */}
                                             <div className="button-cont mt-2">
                                                 {/* <span className='note'>Note: Please update your business details regularly of get more customers lead.</span> */}
-                                                <h6 style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
+                                                <h6 className='anal-report' style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
                                                 <div className="button-section">
                                                     <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
                                                         <div className={`icons ${storeName ? 'check' : ''} `}>
@@ -736,7 +768,7 @@ function Dashboard() {
 
                                             {/* Analytical Reports Section */}
                                             <div className="analytics-section">
-                                                <span>Analytical Reports</span>
+                                                <span class="anal-report">Analytical Reports</span>
                                                 <div className="analytics-header">
                                                     <div className="date-pick">
                                                         {/* date filter */}
@@ -760,36 +792,22 @@ function Dashboard() {
                                                     <Link to={`/vendor/orders/${storeId}`} className="box red">My Orders <div style={{ marginTop: '3px' }}>{orderCount}</div></Link>
                                                     <Link to={`/vendor/enquiries/${storeId}`} className="box red">Enquiry <div style={{ marginTop: '3px', }}>{queriesCount}</div></Link>
                                                     <Link to={`/vendor/comments/${storeId}`} className="box red">
+                                                        <span className='box green'> {rating} ★ </span>
                                                         <div className='comments'>
-                                                            <span className='box green'> {rating} ★ </span>
-                                                            Comments {commentsCount}
+                                                            {commentsCount} Comments
                                                         </div>
                                                     </Link>
                                                 </div>
 
                                                 {/* Additional Data */}
                                                 <div className="additional-analytics">
-                                                    <div className="date-pick">
-                                                        {/* date filter */}
-                                                        <div className='DatePicker-wrap'>
-                                                            <DatePicker id="startDate" selected={startDatePick} onChange={handleStartDateChange} dateFormat="dd MMM yyyy" placeholderText="Start Date" autoComplete='off' className="calendar-picker" />
-                                                            <DatePicker id="endDate" selected={endDate} onChange={handleEndDateChange} dateFormat="dd MMM yyyy" placeholderText="End Date" autoComplete='off' className="calendar-picker" />
-                                                            {
-                                                                isClearBtnShown
-                                                                &&
-                                                                <button className='btn btn-lg'
-                                                                    style={{ width: 'fit-content', padding: '2px 8px', fontSize: '10px', backgroundColor: '#505356', color: '#fff' }}
-                                                                    onClick={() => hideClearBtn()}>
-                                                                    Clear
-                                                                </button>
-                                                            }
-                                                        </div>
-                                                    </div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaRegEye /></div>Total Views: {totalViews}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><SlUserFollowing /></div>Followers: {followers}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><IoCallOutline /></div>Call Received: {calls}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp Count: {chats}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services Count: {products}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><FaRegEye /></div>Total Views : {totalViews}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp : {chats}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}</div>
+                                                    <div className='data-additional'> <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {0}</div>
+                                                <button className='sendNotBtn'><span>Send Notification</span> <span><BsChevronRight /></span></button>
                                                 </div>
                                             </div>
                                         </div>
