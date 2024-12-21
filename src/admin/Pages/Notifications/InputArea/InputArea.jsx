@@ -74,9 +74,9 @@ const InputArea = ({ tab }) => {
 	};
 
 	const notificationTypes = [
-		{ value: 'all users', label: 'All Users' },
-		{ value: 'registered users', label: 'Registered Users' },
-		{ value: 'unregistered users', label: 'Unregistered Users' },
+		{ value: 'all_user', label: 'All Users' },
+		{ value: 'customers', label: 'Customers' },
+		{ value: 'vendors', label: 'Vendors'},
 	];
 
 	const handleTitleChange = (event) => {

@@ -726,13 +726,13 @@ function Dashboard() {
                                             </div>
 
                                             {/* divider */}
-                                            <div className="divider">
+                                            {/* <div className="divider">
                                                 <div className="end-dots"></div>
                                                 <div className="end-dots"></div>
                                                 <div className="line-wrap">
                                                     <div className="line"></div>
                                                 </div>
-                                            </div>
+                                            </div> */}
 
                                             {/* Analytical Reports Section */}
                                             <div className="analytics-section">
