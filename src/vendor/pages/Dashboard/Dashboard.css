@@ -15,12 +15,12 @@
 }
 
 .view-all {
-  text-align: center;
-  width: 100%;
-  display: block;
-  text-decoration: underline;
-  color: #1746FF;
-  font-weight: 600;
+  text-align: center !important;
+  width: 100% !important;
+  display: block !important;
+  text-decoration: underline !important;
+  color: #1746FF !important;
+  font-weight: 600 !important;
 }
 
 .noti-box {
@@ -224,12 +224,12 @@
 }
 
 input:checked+.slider {
-  width: 40px;
-  background-color: #11c800;
+  width: 40px !important;
+  background-color: #11c800 !important;
 }
 
 input:checked+.slider:before {
-  transform: translateX(20px);
+  transform: translateX(20px) !important;
 }
 
 .business-online-status {
@@ -240,9 +240,9 @@ input:checked+.slider:before {
 }
 
 .business-online-status a {
-  color: #ff2222;
+  color: #ff2222 !important;
   text-decoration: underline !important;
-  cursor: pointer;
+  cursor: pointer !important;
 }
 
 /* Business Dates */
@@ -699,7 +699,64 @@ p {
   animation: fadeIn 0.3s ease-out;
 }
 
-.shrIcon{
+.shrIcon {
   color: blue;
   font-size: 20px;
+}
+
+.title{
+  display: none !important;
+}
+.homeCon .display-msg {
+  text-align: center !important;
+  margin-top: 10px;
+}
+
+.spinnerCon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+@media (min-width: 769px) {
+  .homeCon {
+    margin: 70px 0px;
+    background: linear-gradient(to bottom, #fff9f9, #fff);
+  }
+}
+
+@media (min-width: 980px) {
+  .Home-banner img {
+    min-height: 600px;
+  }
+}
+
+@media (min-width: 720px) {
+  .Home-banner img {
+    min-height: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .Home-banner img {
+    min-height: 700px;
+  }
+}
+
+.Toastify__toast.Toastify__toast-theme--light.Toastify__toast--success {
+  position: absolute;
+  TOP: 70px;
+  width: 100%;
+}
+.image_banner_section{
+  margin-bottom: 20px;
+  padding: 0px;
+}
+.home-banner-container{
+  padding: 0px !important;
+}
+.home-rect-banner3-container{
+  padding: 0px !important;
+  margin-top: 0 !important;
 }

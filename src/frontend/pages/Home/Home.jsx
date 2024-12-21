@@ -63,6 +63,8 @@ function Home() {
             const result = await response.json();
             if (result.status) {
                 let banners = result.data;
+                banners = banners.filter(item => item.page === 'home');
+
                 setAllBannerList(banners);
                 setHeroBannerList(banners.find(item => item.type === 'main banner')?.banners || []);
             }

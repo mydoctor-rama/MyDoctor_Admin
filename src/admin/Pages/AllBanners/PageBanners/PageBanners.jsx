@@ -103,6 +103,7 @@ function PageBanners() {
 
             const result = await response.json();
             let banners = result.data
+            banners = banners.filter(item => item.page === 'home');
 
             if (dates) {
                 const { newStartDate, newEndDate } = dates;

@@ -103,6 +103,7 @@ function VendorBanners() {
 
             const result = await response.json();
             let banners = result.data
+            banners = banners.filter(item => item.page === 'vendor');
 
             if (dates) {
                 const { newStartDate, newEndDate } = dates;

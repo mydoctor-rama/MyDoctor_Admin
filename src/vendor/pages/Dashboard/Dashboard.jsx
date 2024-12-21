@@ -24,6 +24,20 @@ import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import Loading from '../../../Loading/Loading'
 import call_icon from '../../components/Assets/Images/phone.png';
 import { IoShareSocialSharp } from "react-icons/io5";
+
+
+
+import HomeBanner1 from '../../../frontend/pages/Home/HomeBanners/HomeBanner1/HomeBanner1';
+import HomeBanner2 from "../../../frontend/pages/Home/HomeBanners/HomeBanner2/HomeBanner2";
+import HomeBanner3Rectangle from "../../../frontend/pages/Home/HomeBanners/HomeBanner3Rectangle/HomeBanner3Rectangle";
+import HomeBanner4 from "../../../frontend/pages/Home/HomeBanners/HomeBanner4/HomeBanner4";
+import HomeBanner5 from "../../../frontend/pages/Home/HomeBanners/HomeBanner5/HomeBanner5";
+import HomeBanner7 from "../../../frontend/pages/Home/HomeBanners/HomeBanner7/HomeBanner7";
+import Spinner from 'react-bootstrap/Spinner';
+import 'react-toastify/dist/ReactToastify.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';
+
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
 
@@ -32,7 +46,9 @@ function Dashboard() {
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const [storeId, setStoreId] = useState('')
     const [store, setStore] = useState(null)
-
+    const [allBannerList, setAllBannerList] = useState([]);
+    const [heroBannerList, setHeroBannerList] = useState([]);
+    const [loadingBanners, setLoadingBanners] = useState(true);
 
     const [storeName, setStoreName] = useState('');
     const [storeCreatedAt, setStoreCreatedAt] = useState('');
@@ -81,6 +97,75 @@ function Dashboard() {
         { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
     ]);
+    const [loading, setLoading] = useState(true); // loading state
+    const [socialDetails, setSocialDetails] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    const [showShareModal, setShowShareModal] = useState(false);
+
+    const handleModal = () => setShowModal(!showModal);
+    const toggleShareModal = () => setShowShareModal(!showShareModal);
+
+    const fetchSiteDetails = async () => {
+        try {
+            // Send the request
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSocialDetails(result.data.socialDetails)
+            } else {
+                console.log('Internal server error');
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        } finally {
+            setLoading(false); // stop loading once data is fetched
+        }
+    };
+
+
+    const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+
+    useEffect(() => {
+        fetchSiteDetails();
+    }, []);
+
+    const handleLinkShare = (url) => {
+        if (navigator.share) {
+            // Use the Web Share API
+            navigator.share({
+                title: 'Check this out!',
+                url: url,
+            })
+                .then(() => console.log('Successfully shared'))
+                .catch((error) => console.error('Error sharing:', error));
+        } else {
+            // Fallback: Copy to clipboard
+            navigator.clipboard
+                .writeText(url)
+                .then(() => {
+                    toast.success('Link copied to clipboard!', {
+                        position: 'top-center',
+                    });
+                })
+                .catch((error) => {
+                    console.error('Error copying link to clipboard:', error);
+                    toast.error('Failed to copy the link.', {
+                        position: 'top-center',
+                    });
+                });
+        }
+    };
+
     const updateDefaultArray = (defaultArray, dataArray) => {
         return defaultArray.map(item => {
             const matchedData = dataArray.find(data => data.day === item.day);
@@ -324,8 +409,37 @@ function Dashboard() {
             // Handle error state or display error message
         }
     }
+    const fetchBanners = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/banner?status=1`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let banners = result.data;
+                banners = banners.filter(item => item.page === 'vendor');
+                banners = banners.map(item => ({ ...item, title: '' }));
 
+                setAllBannerList(banners);
+                setHeroBannerList(banners.find(item => item.type === 'main banner')?.banners || []);
+            }
+        } catch (error) {
+            console.error('Fetching banners failed', error);
+        } finally {
+            setLoadingBanners(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchBanners()
+    }, []);
 
     useEffect(() => {
         fetchVendorStore(vendor_id)
@@ -458,11 +572,40 @@ function Dashboard() {
                                             </div>
 
                                             {/* Image Banner Section */}
-                                            <div className="image-banner-section">
+                                            {/* <div className="image-banner-section">
                                                 <div className="banner">
                                                     <img src={sample_img} alt="noti-img" />
                                                 </div>
+                                            </div> */}
+                                            <div className="image_banner_section">
+                                                {loadingBanners ? (
+                                                    <div className="spinnerCon">
+                                                        <Spinner animation="border" />
+                                                    </div>
+                                                ) : (
+                                                    allBannerList.length > 0 ? allBannerList.map((banner, index) => {
+                                                        switch (banner.type) {
+                                                            case 'slider':
+                                                                return <HomeBanner1 banner={banner} key={index} />;
+                                                            case 'card':
+                                                                return <HomeBanner2 banner={banner} key={index} />;
+                                                            case 'cover':
+                                                                return <HomeBanner3Rectangle banner={banner} key={index} />;
+                                                            case 'card (small)':
+                                                                return banner.text_position === 'bottom' ?
+                                                                    <HomeBanner4 banner={banner} key={index} /> :
+                                                                    <HomeBanner5 banner={banner} key={index} />;
+                                                            case 'carousel':
+                                                                return <HomeBanner7 banner={banner} key={index} />;
+                                                            default:
+                                                                return null;
+                                                        }
+                                                    }) : (
+                                                        <p className="display-msg">No banners found!</p>
+                                                    )
+                                                )}
                                             </div>
+
                                             {/* divider */}
                                             <div className="divider">
                                                 <div className="end-dots"></div>
@@ -476,7 +619,7 @@ function Dashboard() {
                                                     <div className="custom-alert">
                                                         <div className="custom-alert-content">
                                                             <p>After adding your store, Please contact Adlibadapp</p>
-                                                            <img src={call_icon} alt="WhatsApp" className="contact-icon" />
+                                                            <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
                                                     </div> :
                                                     <>
@@ -485,7 +628,7 @@ function Dashboard() {
                                                             <div className="business-name">
                                                                 {storeName}
                                                                 {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
-                                                                <IoShareSocialSharp onClick={()=> handleShare(storeName)} class="shrIcon"/>
+                                                                <IoShareSocialSharp onClick={() => handleShare(storeName)} class="shrIcon" />
                                                             </div>
                                                             <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
                                                         </header>
@@ -536,15 +679,15 @@ function Dashboard() {
                                                         <span>Contact Details</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
-                                                        <div className={`icons ${store?.images?.banner ? 'check' : ''} `}>
+                                                        <div className={`icons ${store?.images?.logo ? 'check' : ''} `}>
                                                             {storeDetails.length > 1 ? '' : <div className="disable-icons"></div>}
                                                             <img src={camera} alt="search_file" />
                                                         </div>
                                                         <span>Add Photos</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={store?.images?.banner ? `/vendor/store/products/${storeId}` : ''}>
+                                                    <Link className="button-icon" to={store?.images?.logo ? `/vendor/store/products/${storeId}` : ''}>
                                                         <div className={`icons ${storeProducts ? 'check' : ''} `}>
-                                                            {store?.images?.banner ? '' : <div className="disable-icons"></div>}
+                                                            {store?.images?.logo ? '' : <div className="disable-icons"></div>}
                                                             <img src={order} alt="search_file" />
                                                         </div>
                                                         <span>Product / Services</span>
@@ -558,14 +701,14 @@ function Dashboard() {
                                                     </Link>
 
                                                     <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
-                                                        <div className={`icons ${storeDelTitle || storeDelCharge ? 'check' : ''} `}>
+                                                        <div className={`icons ${storeDelTitle != 'discount' && storeDelCharge != 0 ? 'check' : ''} `}>
                                                             {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={motorbike} alt="search_file" />
                                                         </div>
                                                         <span>Delivery Charges</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
-                                                        <div className={`icons ${storeGstTitle || storeGstCharge ? 'check' : ''} `}>
+                                                        <div className={`icons ${storeGstTitle != 'gst' && storeGstCharge != 0 ? 'check' : ''} `}>
                                                             {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={save} alt="search_file" />
                                                         </div>
@@ -652,6 +795,24 @@ function Dashboard() {
                                         </div>
                                     </div>
                                     {/* </div> */}
+                                    {showModal && (
+                                        <div className="modal-overlay" onClick={handleModal}>
+                                            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                                                {/* <h3>Contact Options</h3> */}
+                                                <div className='btnBx'>
+                                                    <button onClick={() => window.open(`https://wa.me/${getSocialLink('whatsapp')}`, '_blank')}>
+                                                        <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
+                                                        WhatsApp
+                                                    </button>
+                                                    <button onClick={() => window.location.href = `tel:+${getSocialLink('call')}`}>
+                                                        <img src={'https://i.pinimg.com/originals/8e/a0/83/8ea08365d331d8ae9bd93ba5f50528d4.png'} alt="Call" className="contact-icon" />
+                                                        Call
+                                                    </button>
+                                                </div>
+                                                <button onClick={handleModal} className="close-button">Close</button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
