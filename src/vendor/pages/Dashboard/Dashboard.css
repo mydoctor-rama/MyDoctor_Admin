@@ -224,7 +224,7 @@
 }
 
 input:checked+.slider {
-  width: 55px !important;
+  width: 60px !important;
   background-color: #11c800 !important;
 }
 
