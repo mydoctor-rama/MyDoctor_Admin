@@ -128,7 +128,7 @@ const StoreViewCard = ({ store, saved, categoryId, permissions }) => {
                     </div>
                     <div className="store-offers">
 
-                        {store.offer && store.offer.discount && store.offer.title ? (
+                        {store.offer && store.offer.discount && store.offer.title && permissions.offers == '1' ? (
                             <span className="offer-discount">
                                 ✅ {store.offer.title ? store.offer.title : ''} <span className="discount">{store.offer.discount ? store.offer.discount + ' % ' : ''}</span>
                             </span>
