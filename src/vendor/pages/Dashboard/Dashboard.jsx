@@ -24,6 +24,21 @@ import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import Loading from '../../../Loading/Loading'
 import call_icon from '../../components/Assets/Images/phone.png';
 import { IoShareSocialSharp } from "react-icons/io5";
+
+
+
+import HomeBanner1 from '../../../frontend/pages/Home/HomeBanners/HomeBanner1/HomeBanner1';
+import HomeBanner2 from "../../../frontend/pages/Home/HomeBanners/HomeBanner2/HomeBanner2";
+import HomeBanner3Rectangle from "../../../frontend/pages/Home/HomeBanners/HomeBanner3Rectangle/HomeBanner3Rectangle";
+import HomeBanner4 from "../../../frontend/pages/Home/HomeBanners/HomeBanner4/HomeBanner4";
+import HomeBanner5 from "../../../frontend/pages/Home/HomeBanners/HomeBanner5/HomeBanner5";
+import HomeBanner7 from "../../../frontend/pages/Home/HomeBanners/HomeBanner7/HomeBanner7";
+import Spinner from 'react-bootstrap/Spinner';
+import 'react-toastify/dist/ReactToastify.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { ToastContainer, toast } from 'react-toastify';
+import { BsChevronRight } from "react-icons/bs";
+
 function Dashboard() {
     const [startDate, setStartDate] = React.useState(new Date());
 
@@ -32,7 +47,9 @@ function Dashboard() {
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const [storeId, setStoreId] = useState('')
     const [store, setStore] = useState(null)
-
+    const [allBannerList, setAllBannerList] = useState([]);
+    const [heroBannerList, setHeroBannerList] = useState([]);
+    const [loadingBanners, setLoadingBanners] = useState(true);
 
     const [storeName, setStoreName] = useState('');
     const [storeCreatedAt, setStoreCreatedAt] = useState('');
@@ -81,6 +98,77 @@ function Dashboard() {
         { day: 'Friday', fromTime: '', toTime: '', isEnabled: true },
         { day: 'Saturday', fromTime: '', toTime: '', isEnabled: true },
     ]);
+    const [loading, setLoading] = useState(true); // loading state
+    const [socialDetails, setSocialDetails] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    const [showShareModal, setShowShareModal] = useState(false);
+    const [notification, setNotification] = useState([])
+
+
+    const handleModal = () => setShowModal(!showModal);
+    const toggleShareModal = () => setShowShareModal(!showShareModal);
+
+    const fetchSiteDetails = async () => {
+        try {
+            // Send the request
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSocialDetails(result.data.socialDetails)
+            } else {
+                console.log('Internal server error');
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        } finally {
+            setLoading(false); // stop loading once data is fetched
+        }
+    };
+
+
+    const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+
+    useEffect(() => {
+        fetchSiteDetails();
+    }, []);
+
+    const handleLinkShare = (url) => {
+        if (navigator.share) {
+            // Use the Web Share API
+            navigator.share({
+                title: 'Check this out!',
+                url: url,
+            })
+                .then(() => console.log('Successfully shared'))
+                .catch((error) => console.error('Error sharing:', error));
+        } else {
+            // Fallback: Copy to clipboard
+            navigator.clipboard
+                .writeText(url)
+                .then(() => {
+                    toast.success('Link copied to clipboard!', {
+                        position: 'top-center',
+                    });
+                })
+                .catch((error) => {
+                    console.error('Error copying link to clipboard:', error);
+                    toast.error('Failed to copy the link.', {
+                        position: 'top-center',
+                    });
+                });
+        }
+    };
+
     const updateDefaultArray = (defaultArray, dataArray) => {
         return defaultArray.map(item => {
             const matchedData = dataArray.find(data => data.day === item.day);
@@ -324,8 +412,38 @@ function Dashboard() {
             // Handle error state or display error message
         }
     }
+    const fetchBanners = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/banner?status=1`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const result = await response.json();
+            if (result.status) {
+                let banners = result.data;
+                banners = banners.filter(item => item.page === 'vendor');
+                banners = banners.map(item => ({ ...item, title: '' }));
 
+                setAllBannerList(banners);
+                setHeroBannerList(banners.find(item => item.type === 'main banner')?.banners || []);
+            }
+        } catch (error) {
+            console.error('Fetching banners failed', error);
+        } finally {
+            setLoadingBanners(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchBanners()
+        fetchNotificationsFromAPI()
+    }, []);
 
     useEffect(() => {
         fetchVendorStore(vendor_id)
@@ -412,6 +530,29 @@ function Dashboard() {
         return differenceInDays
     }
 
+    const fetchNotificationsFromAPI = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/notifications/${vendor_id}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setNotification(result.data);
+            }
+        } catch (error) {
+            console.error('Fetching notifications failed', error);
+        }
+    };
+
+
     if (isLoading) {
         return (
             <Loading />
@@ -432,37 +573,70 @@ function Dashboard() {
                                         <div className="app-container">
                                             {/* Title and Message Section */}
                                             <div className="title-message-section">
-                                                <div className="noti-box">
 
+                                                <div className="noti-box">
                                                     <h6>Notification</h6>
-                                                    <div className='noti-cont' style={{ marginTop: '10px', marginBottom: '10px' }}>
-                                                        <div className='noti-cont-inner'>
-                                                            <img src={sample_img} alt="noti-img" />
-                                                            <div>
-                                                                <div className="title">Title</div>
-                                                                <div className="message">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas quaerat quo magnam ducimus nostrum! Modi numquam sequi perspiciatis optio eius, nulla laboriosam ratione non nam libero doloremque reiciendis doloribus possimus.</div>
+                                                    {notification.length > 0 ? (
+                                                        notification.map((item) => (
+                                                            <div key={item.id} className="noti-cont" style={{ marginTop: '10px', marginBottom: '10px' }}>
+                                                                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                                                    <div className="noti-cont-inner">
+                                                                        <img src={`${config.backEndBaseUrl}${item.img_path}`} alt="noti-img" />
+                                                                        <div>
+                                                                            <div style={{ fontSize: '12px', marginBottom: '5px', fontWeight: '700' }}>
+                                                                                {item.title}
+                                                                                {/* {item.is_new === "1" && <span className="new-tag">New</span>} */}
+                                                                            </div>
+                                                                            <div style={{ fontSize: '10px', fontWeight: '400' }}>{item.message}</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </a>
                                                             </div>
-                                                        </div>
-                                                    </div>
-                                                    <div className='noti-cont' style={{ marginTop: '10px', marginBottom: '10px' }}>
-                                                        <div className='noti-cont-inner'>
-                                                            <img src={sample_img} alt="noti-img" />
-                                                            <div>
-                                                                <div className="title">Title</div>
-                                                                <div className="message">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eos tempora rerum autem nihil soluta sunt, nobis perspiciatis in molestias laudantium assumenda labore. Iusto laborum obcaecati debitis vero vel esse sint.</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <p className='view-all'>View More</p>
+                                                        ))
+                                                    ) : (
+                                                        <p>No notifications available</p>
+                                                    )}
+                                                    <Link to={`/vendor/notifications`} className="view-all">View More</Link>
                                                 </div>
                                             </div>
 
+
+
                                             {/* Image Banner Section */}
-                                            <div className="image-banner-section">
+                                            {/* <div className="image-banner-section">
                                                 <div className="banner">
                                                     <img src={sample_img} alt="noti-img" />
                                                 </div>
+                                            </div> */}
+                                            <div className="image_banner_section">
+                                                {loadingBanners ? (
+                                                    <div className="spinnerCon">
+                                                        <Spinner animation="border" />
+                                                    </div>
+                                                ) : (
+                                                    allBannerList.length > 0 ? allBannerList.map((banner, index) => {
+                                                        switch (banner.type) {
+                                                            case 'slider':
+                                                                return <HomeBanner1 banner={banner} key={index} />;
+                                                            case 'card':
+                                                                return <HomeBanner2 banner={banner} key={index} />;
+                                                            case 'cover':
+                                                                return <HomeBanner3Rectangle banner={banner} key={index} />;
+                                                            case 'card (small)':
+                                                                return banner.text_position === 'bottom' ?
+                                                                    <HomeBanner4 banner={banner} key={index} /> :
+                                                                    <HomeBanner5 banner={banner} key={index} />;
+                                                            case 'carousel':
+                                                                return <HomeBanner7 banner={banner} key={index} />;
+                                                            default:
+                                                                return null;
+                                                        }
+                                                    }) : (
+                                                        <p className="display-msg">No banners found!</p>
+                                                    )
+                                                )}
                                             </div>
+
                                             {/* divider */}
                                             <div className="divider">
                                                 <div className="end-dots"></div>
@@ -476,7 +650,7 @@ function Dashboard() {
                                                     <div className="custom-alert">
                                                         <div className="custom-alert-content">
                                                             <p>After adding your store, Please contact Adlibadapp</p>
-                                                            <img src={call_icon} alt="WhatsApp" className="contact-icon" />
+                                                            <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
                                                     </div> :
                                                     <>
@@ -485,7 +659,7 @@ function Dashboard() {
                                                             <div className="business-name">
                                                                 {storeName}
                                                                 {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
-                                                                <IoShareSocialSharp onClick={()=> handleShare(storeName)} class="shrIcon"/>
+                                                                <IoShareSocialSharp onClick={() => handleShare(storeName)} class="shrIcon" />
                                                             </div>
                                                             <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
                                                         </header>
@@ -504,7 +678,8 @@ function Dashboard() {
                                                         <div className="business-dates">
                                                             <div>Live on: {storeCreatedAt}</div>
                                                             <div>
-                                                                <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div>
+                                                                {validityDate == '0000-00-00' ? <storng style={{ color: 'red' }}>Expired</storng> : <div>Renewal on:  {validityDate}</div>}
+                                                                {/* <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div> */}
                                                                 <div className='days'>
                                                                     {validityDate == '0000-00-00' ? '' : calculateDaysLeft(validityDate) + 'days left'}
                                                                 </div>
@@ -519,7 +694,7 @@ function Dashboard() {
                                             {/*Round Button Section (Updated) */}
                                             <div className="button-cont mt-2">
                                                 {/* <span className='note'>Note: Please update your business details regularly of get more customers lead.</span> */}
-                                                <h6 style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
+                                                <h6 className='anal-report' style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
                                                 <div className="button-section">
                                                     <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
                                                         <div className={`icons ${storeName ? 'check' : ''} `}>
@@ -536,15 +711,15 @@ function Dashboard() {
                                                         <span>Contact Details</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
-                                                        <div className={`icons ${store?.images?.banner ? 'check' : ''} `}>
+                                                        <div className={`icons ${store?.images?.logo ? 'check' : ''} `}>
                                                             {storeDetails.length > 1 ? '' : <div className="disable-icons"></div>}
                                                             <img src={camera} alt="search_file" />
                                                         </div>
                                                         <span>Add Photos</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={store?.images?.banner ? `/vendor/store/products/${storeId}` : ''}>
+                                                    <Link className="button-icon" to={store?.images?.logo ? `/vendor/store/products/${storeId}` : ''}>
                                                         <div className={`icons ${storeProducts ? 'check' : ''} `}>
-                                                            {store?.images?.banner ? '' : <div className="disable-icons"></div>}
+                                                            {store?.images?.logo ? '' : <div className="disable-icons"></div>}
                                                             <img src={order} alt="search_file" />
                                                         </div>
                                                         <span>Product / Services</span>
@@ -558,14 +733,14 @@ function Dashboard() {
                                                     </Link>
 
                                                     <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
-                                                        <div className={`icons ${storeDelTitle || storeDelCharge ? 'check' : ''} `}>
+                                                        <div className={`icons ${storeDelTitle != 'discount' && storeDelCharge != 0 ? 'check' : ''} `}>
                                                             {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={motorbike} alt="search_file" />
                                                         </div>
                                                         <span>Delivery Charges</span>
                                                     </Link>
                                                     <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
-                                                        <div className={`icons ${storeGstTitle || storeGstCharge ? 'check' : ''} `}>
+                                                        <div className={`icons ${storeGstTitle != 'gst' && storeGstCharge != 0 ? 'check' : ''} `}>
                                                             {storeProducts ? '' : <div className="disable-icons"></div>}
                                                             <img src={save} alt="search_file" />
                                                         </div>
@@ -583,17 +758,17 @@ function Dashboard() {
                                             </div>
 
                                             {/* divider */}
-                                            <div className="divider">
+                                            {/* <div className="divider">
                                                 <div className="end-dots"></div>
                                                 <div className="end-dots"></div>
                                                 <div className="line-wrap">
                                                     <div className="line"></div>
                                                 </div>
-                                            </div>
+                                            </div> */}
 
                                             {/* Analytical Reports Section */}
                                             <div className="analytics-section">
-                                                <span>Analytical Reports</span>
+                                                <span class="anal-report">Analytical Reports</span>
                                                 <div className="analytics-header">
                                                     <div className="date-pick">
                                                         {/* date filter */}
@@ -617,41 +792,67 @@ function Dashboard() {
                                                     <Link to={`/vendor/orders/${storeId}`} className="box red">My Orders <div style={{ marginTop: '3px' }}>{orderCount}</div></Link>
                                                     <Link to={`/vendor/enquiries/${storeId}`} className="box red">Enquiry <div style={{ marginTop: '3px', }}>{queriesCount}</div></Link>
                                                     <Link to={`/vendor/comments/${storeId}`} className="box red">
+                                                        <span className='box green'> {rating} ★ </span>
                                                         <div className='comments'>
-                                                            <span className='box green'> {rating} ★ </span>
-                                                            Comments {commentsCount}
+                                                            {commentsCount} Comments
                                                         </div>
                                                     </Link>
                                                 </div>
 
                                                 {/* Additional Data */}
                                                 <div className="additional-analytics">
-                                                    <div className="date-pick">
-                                                        {/* date filter */}
-                                                        <div className='DatePicker-wrap'>
-                                                            <DatePicker id="startDate" selected={startDatePick} onChange={handleStartDateChange} dateFormat="dd MMM yyyy" placeholderText="Start Date" autoComplete='off' className="calendar-picker" />
-                                                            <DatePicker id="endDate" selected={endDate} onChange={handleEndDateChange} dateFormat="dd MMM yyyy" placeholderText="End Date" autoComplete='off' className="calendar-picker" />
-                                                            {
-                                                                isClearBtnShown
-                                                                &&
-                                                                <button className='btn btn-lg'
-                                                                    style={{ width: 'fit-content', padding: '2px 8px', fontSize: '10px', backgroundColor: '#505356', color: '#fff' }}
-                                                                    onClick={() => hideClearBtn()}>
-                                                                    Clear
-                                                                </button>
-                                                            }
-                                                        </div>
+                                                    <div className='data-additional'>
+                                                        <div className="data-additional-icon"><FaRegEye /></div>Total Views : {totalViews}
+                                                        <div className='arrows'><BsChevronRight /></div>
                                                     </div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaRegEye /></div>Total Views: {totalViews}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><SlUserFollowing /></div>Followers: {followers}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><IoCallOutline /></div>Call Received: {calls}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp Count: {chats}</div>
-                                                    <div className='data-additional'> <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services Count: {products}</div>
+                                                    <div className='data-additional'>
+                                                        <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}
+                                                        <div className='arrows'><BsChevronRight /></div>
+                                                    </div>
+                                                    <div className='data-additional'>
+                                                        <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}
+                                                        <div className='arrows'><BsChevronRight /></div>
+
+                                                    </div>
+                                                    <div className='data-additional'>
+                                                        <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp : {chats}
+                                                        <div className='arrows'><BsChevronRight /></div>
+
+                                                    </div>
+                                                    <div className='data-additional'>
+                                                        <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}
+                                                        <div className='arrows'><BsChevronRight /></div>
+
+                                                    </div>
+                                                    <div className='data-additional'>
+                                                        <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {0}
+                                                        <div className='arrows'><BsChevronRight /></div>
+
+                                                    </div>
+                                                    <button className='sendNotBtn'><span>Send Notification</span> <span><BsChevronRight /></span></button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     {/* </div> */}
+                                    {showModal && (
+                                        <div className="modal-overlay" onClick={handleModal}>
+                                            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                                                {/* <h3>Contact Options</h3> */}
+                                                <div className='btnBx'>
+                                                    <button onClick={() => window.open(`https://wa.me/${getSocialLink('whatsapp')}`, '_blank')}>
+                                                        <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
+                                                        WhatsApp
+                                                    </button>
+                                                    <button onClick={() => window.location.href = `tel:+${getSocialLink('call')}`}>
+                                                        <img src={'https://i.pinimg.com/originals/8e/a0/83/8ea08365d331d8ae9bd93ba5f50528d4.png'} alt="Call" className="contact-icon" />
+                                                        Call
+                                                    </button>
+                                                </div>
+                                                <button onClick={handleModal} className="close-button">Close</button>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>

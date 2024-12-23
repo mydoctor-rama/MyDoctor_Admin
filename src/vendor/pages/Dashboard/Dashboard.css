@@ -777,13 +777,14 @@ p {
 }
 
 .anal-report {
-  font-family: Abhaya Libre ExtraBold;
+  font-family: Abhaya Libre ExtraBold !important;
   font-size: 22px !important;
-  font-weight: 800;
-  line-height: 25.95px;
-  text-align: left;
-  text-underline-position: from-font;
-  text-decoration-skip-ink: none;
+  font-weight: 700 !important;
+  line-height: 25.95px !important;
+  text-align: left !important;
+  text-underline-position: from-font !important;
+  text-decoration-skip-ink: none !important;
+  color: #000 !important;
 
 }
 
@@ -817,4 +818,8 @@ p {
   font-weight: 700  !important;
   font-size: 20px !important;
   margin-top: 20px;
+}
+.arrows{
+  position: absolute;
+  right: 40px;
 }
