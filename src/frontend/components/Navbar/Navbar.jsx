@@ -14,10 +14,11 @@ function Navbar() {
 	const [title, setTitle] = useState('');
 	const [loading, setLoading] = useState(true); // Loading state for logo
 	const [newNotifications, setNewNotifications] = useState(false); // Track new notifications
+	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
 	const fetchNotificationsFromAPI = async () => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/notifications`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/notifications/${user_id}`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -30,28 +31,7 @@ function Navbar() {
 
 			const result = await response.json();
 			if (result.status) {
-				// Store notifications in local storage
-				const notifications = result.data;
-				const oldNotifications = JSON.parse(localStorage.getItem('notifications')) || [];
-
-				// Compare new notifications with the old ones in local storage
-				const newNotificationIds = notifications.map(noti => noti.uid);
-				const oldNotificationIds = oldNotifications.map(noti => noti.uid);
-
-				// If there are new notifications, set the newNotifications state to true
-				const unreadNotifications = notifications.filter(noti => !oldNotificationIds.includes(noti.uid));
-				if (unreadNotifications.length > 0) {
-					setNewNotifications(true);
-					// alert(1)
-				} else {
-					setNewNotifications(false);
-					// alert(0)
-				}
-
-				// Store the updated notifications in localStorage
-				localStorage.setItem('notifications', JSON.stringify(notifications));
-
-				// Optionally, you can update localStorage based on read status
+				setNewNotifications(true);
 			}
 		} catch (error) {
 			console.error('Fetching notifications failed', error);

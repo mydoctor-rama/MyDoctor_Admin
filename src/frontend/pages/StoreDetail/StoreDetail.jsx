@@ -80,7 +80,31 @@ const StoreDetail = () => {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [currentBIndex, setCurrentBIndex] = useState(0);
 	const [siteTitle, setSiteTitle] = useState('')
+	const [permissions, setPermissions] = useState(null);
+	const fetchPermissions = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
 
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setPermissions(result.data);
+			} else {
+				throw new Error('Failed to fetch permissions');
+			}
+		} catch (error) {
+			console.error('Error fetching permissions:', error);
+			toast.error('Failed to fetch permissions');
+		}
+	};
 
 	const fetchSiteDetails = async () => {
 		try {
@@ -108,6 +132,7 @@ const StoreDetail = () => {
 
 	useEffect(() => {
 		fetchSiteDetails();
+		fetchPermissions()
 	}, [])
 
 	let user = JSON.parse(localStorage.getItem('user'));
@@ -906,20 +931,21 @@ const StoreDetail = () => {
 		}
 		return phoneNumber;
 	}
+
 	return (
 		<>
 			<ToastContainer />
 			<div className='store-detail'>
 				{
-					banners && banners.length <= 0 && (
-						<div className="top-header"><MobileHeader title={`Store Details`} shareCount={`${1}`} /></div>
+					((banners && banners.length <= 0) && (permissions.img_banner == '1' || permissions.img_all == '1')) && (
+						<div className="top-header" ><MobileHeader title={`Store Details`} shareCount={`${1}`} /></div>
 					)
 				}
 
 				{
 					banners && banners.length > 0 && (
 
-						<div className="slider">
+						<div className="slider" style={{ display: permissions.img_banner == '0' || permissions.img_all == '0' ? 'none' : '' }}>
 							<Slider {...settings}>
 								{
 									banners && banners.length > 0 ? banners.map((item, index) => (
@@ -947,11 +973,11 @@ const StoreDetail = () => {
 							<div className="head-detail">
 								{/* <div className="bg-style"></div> */}
 								<div className='profile-logo'>
-									<img src={logo && logo.length > 0 ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
+									<img src={(logo && logo.length > 0) && (permissions.img_logo == '1' || permissions.img_all == '1')  ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
 								</div>
 								<div className="name-detail">
 									<h4>{store.owner_name}</h4>
-									<p>{followingCount} Followers</p>
+									<p style={{ display: permissions.followers_count == '0' ? 'none' : '' }} >{followingCount} Followers</p>
 								</div>
 							</div>
 
@@ -961,13 +987,16 @@ const StoreDetail = () => {
 							</button>
 						</div>
 						<div className="store-actions">
-							<div className="details">
-								<p className='views-num'> <FaEye /> {store.total_views} views &#8226; <span>{getTimeSince(store.created_at)}</span></p>
+							<div className="details" >
+								<p className='views-num'> 
+									<span style={{ display: permissions.total_views == '0' ? 'none' : '' }}><FaEye /> {store.total_views} views &#8226;</span>
+									<span>{getTimeSince(store.created_at)}</span>
+								</p>
 							</div>
 							<div className="actions">
 								<span className='countBx'>
 									<IoShareSocialSharp onClick={handleShare} />
-									<span className='count'>{store.total_share == 0 ? '' : store.total_share}</span>
+									<span className='count' style={{ display: permissions.share == '0' ? 'none' : '' }}>{store.total_share == 0 ? '' : store.total_share}</span>
 								</span>
 								<span className='countBx'>
 									{
@@ -979,9 +1008,9 @@ const StoreDetail = () => {
 								</span>
 							</div>
 						</div>
-						<div className="store-detail-des">
+						<div className="store-detail-des" >
 							<h2 className='store-name-title'>{store.name} {store.is_verified == 1 ? <MdVerifiedUser className='verified-icon' /> : ''} </h2>
-							<div className="description">
+							<div className="description" style={{ display: permissions.store_details == '0' ? 'none' : '' }}>
 								<div className="des-wrapper">
 									<div className='store-des main-store-des' dangerouslySetInnerHTML={{ __html: isExpended ? store.short_desc : StoreDefault4LineDes1 + `${desLenghtCheck1 >= 22 ? '' : ''}` }}></div>
 									{store.short_desc && desLenghtCheck1 >= 22 && (
@@ -997,7 +1026,7 @@ const StoreDetail = () => {
 							</div>
 							{
 								offer.title ? (
-									<div className="discount">
+									<div className="discount" style={{ display: permissions.offers == '0' ? 'none' : '' }}>
 										<div className="discount-box">
 											{/* <div className="border-style-wrapper">
 												<span className="border-style"></span>
@@ -1062,7 +1091,7 @@ const StoreDetail = () => {
 							{/* modal end */}
 
 
-							<div className="icons-action">
+							<div className="icons-action" style={{ display: permissions.contact_social_details == '0' ? 'none' : '' }}>
 								{Object.keys(groupedItems).map((type, index) => {
 									const imgSrc = iconMapping[type] || ''; // Use the icon mapping
 									const firstLeadCount = groupedItems[type][0]?.leads || 0; // Get leads from the first item, default to 0 if not available
@@ -1154,7 +1183,7 @@ Please reply ...
 
 														{
 															item.type == 'phone' || item.type == 'whatsapp' || item.type == 'mail' ?
-																<a href={link} target="_blank" rel="noopener noreferrer" className='social-link'>
+																<a href={link} target="_blank" rel="noopener noreferrer" className='social-link' 	>
 																	<li key={index} className='social-link-wrapper' style={{ listStyle: 'disc' }} onClick={() => handleContactClick(item.type)}>
 																		{icon}
 																		<span style={{ color: 'blue' }}>{item.value == 'youtube' ? 'video' : (item.value != 'phone' ? formatPhoneNumber(item.value) : item.value)}</span>
@@ -1187,7 +1216,7 @@ Please reply ...
 
 						{
 							products && products.length > 0 ?
-								<div className="product-list blurry-eff-sm-cards" >
+								<div className="product-list blurry-eff-sm-cards" style={{ display: permissions.product_and_service == '0' ? 'none' : '' }}>
 									<div className='title'>
 										{
 											products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
@@ -1237,7 +1266,7 @@ Please reply ...
 						}
 						{
 							gallery && gallery.length > 0 ? (
-								<div className="gallery blurry-eff-sm-cards">
+								<div className="gallery blurry-eff-sm-cards" style={{ display: permissions.img_gallery == '0' || permissions.img_all == '0' ? 'none' : '' }}>
 									<div className="title">
 										{gallery && gallery.length > 0 && (
 											<>
@@ -1248,7 +1277,7 @@ Please reply ...
 											</>
 										)}
 									</div>
-									<div className="gallery-box" ref={listRefGallery}>
+									<div className="gallery-box" ref={listRefGallery} style={{ display: permissions.img_gallery == '0' || permissions.img_all == '0' ? 'none' : '' }}>
 										<div className="gallery-images">
 											{gallery && gallery.length > 0 ? (
 												gallery.map((item, index) => (
@@ -1333,7 +1362,7 @@ Please reply ...
 
 						{
 							videos && videos.length > 0 ? (
-								<div className="video-slider-container">
+								<div className="video-slider-container"  style={{ display: permissions.img_video == '0' || permissions.img_all ? 'none' : '' }}>
 									<p>Watch Video ({videos.length})</p>
 									<div
 										className={`video-slider ${videos.length === 1 ? "single-video" : "multiple-videos"}`}
@@ -1399,7 +1428,7 @@ Please reply ...
 								__html: isLongExpended
 									? store.long_desc
 									: (store.long_desc ? StoreDefault4LineDes2 + (desLenghtCheck1 >= 22 ? '...' : '') : StoreDefault4LineDes2)
-							}}></div>
+							}} style={{ display: permissions.store_details == '0' ? 'none' : '' }}></div>
 
 							{store.long_desc && desLenghtCheck2 >= 27 && (
 								<span className='view-des-btn' onClick={toggleLongDes}>

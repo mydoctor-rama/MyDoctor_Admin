@@ -7,78 +7,119 @@ import './mediaQuery.css';
 import { config } from '../../../config.js';
 
 const Notification = () => {
-    const [notification, setNotification] = useState([]);
+    const [notifications, setNotifications] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-    // Fetch notifications and filter out deleted ones
-    const getNotification = () => {
-        const deletedIds = JSON.parse(localStorage.getItem('deletedNotifications')) || [];
-        const storedNotifications = JSON.parse(localStorage.getItem('notifications')) || [];
+    const user_id = localStorage.getItem('user')
+        ? JSON.parse(localStorage.getItem('user')).uid
+        : '';
 
-        const filteredNotifications = storedNotifications.filter(noti => !deletedIds.includes(noti.uid));
-        setNotification(filteredNotifications);
+    // Utility: Calculate time since notification creation
+    // Utility: Calculate time since notification creation
+    const timeSince = (dateString) => {
+        // Parse date string in "DD MMM YYYY hh:mm A" format
+        const [day, month, year, time, meridian] = dateString.split(/[\s:]+/);
+        const months = {
+            Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+            Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+        };
+
+        const hours = parseInt(time, 10) % 12 + (meridian === 'PM' ? 12 : 0); // Adjust for AM/PM
+        const date = new Date(year, months[month], day, hours, time.split(':')[1]);
+
+        const now = new Date();
+        const seconds = Math.floor((now - date) / 1000);
+        const intervals = [
+            { label: 'year', seconds: 31536000 },
+            { label: 'month', seconds: 2592000 },
+            { label: 'day', seconds: 86400 },
+            { label: 'hour', seconds: 3600 },
+            { label: 'minute', seconds: 60 },
+            { label: 'second', seconds: 1 },
+        ];
+
+        for (const interval of intervals) {
+            const count = Math.floor(seconds / interval.seconds);
+            if (count > 0) {
+                return `${count} ${interval.label}${count !== 1 ? 's' : ''} ago`;
+            }
+        }
+        return 'just now';
     };
+
 
     // Fetch notifications from API
     const fetchNotificationsFromAPI = async () => {
+        setLoading(true);
+        setError(null);
+
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/user/notifications`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+            const response = await fetch(`${config.backEndBaseUrl}api/user/notifications/${user_id}`, {
+                headers: { 'Content-Type': 'application/json' },
                 method: 'GET',
             });
 
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                throw new Error(`Failed to fetch notifications: ${response.status}`);
             }
 
             const result = await response.json();
             if (result.status) {
-                // Store notifications in local storage and fetch them
-                localStorage.setItem('notifications', JSON.stringify(result.data));
-                getNotification(); // Refresh notifications after API fetch
+                setNotifications(result.data);
+            } else {
+                setNotifications([]);
             }
         } catch (error) {
-            console.error('Fetching notifications failed', error);
+            setError(error.message);
+        } finally {
+            setLoading(false);
         }
     };
 
-    // Remove notification and update state and localStorage
-    const removeNotification = (uid) => {
-        setNotification((prevNotifications) => {
-            const updatedNotifications = prevNotifications.filter(notification => notification.uid !== uid);
+    // Remove notification and update state
+    const removeNotification = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/notifications/delete/${uid}`, {
+                headers: { 'Content-Type': 'application/json' },
+                method: 'DELETE',
+            });
 
-            localStorage.setItem('notifications', JSON.stringify(updatedNotifications));
+            if (!response.ok) {
+                throw new Error(`Failed to delete notification: ${response.status}`);
+            }
 
-            const deletedIds = JSON.parse(localStorage.getItem('deletedNotifications')) || [];
-            deletedIds.push(uid);
-            localStorage.setItem('deletedNotifications', JSON.stringify(deletedIds));
-
-            return updatedNotifications;
-        });
+            const result = await response.json();
+            if (result.status) {
+                setNotifications((prev) => prev.filter((notif) => notif.uid !== uid));
+            }
+        } catch (error) {
+            console.error('Failed to delete notification:', error);
+        }
     };
 
-    // Initialize data fetching on component mount
     useEffect(() => {
-        getNotification();
-        fetchNotificationsFromAPI(); // Fetch data initially
+        fetchNotificationsFromAPI();
     }, []);
 
     return (
         <div>
-            <MobileHeader title={"Notification"} />
-            {notification.length > 0 ? (
+            <MobileHeader title="Notifications" />
+            {loading ? (
+                <div className="loading">Loading...</div>
+            ) : error ? (
+                <div className="error">{error}</div>
+            ) : notifications.length > 0 ? (
                 <div className="notification-body">
-                    {notification.map((e) => (
+                    {notifications.map(({ uid, img_path, title, message, url, created_at }) => (
                         <NotiCard
-                            key={e.uid}
-                            image={e.img_path}
-                            title={e.title}
-                            message={e.message}
-                            url={e.url}
-                            time={e.created_at}
-                            uid={e.uid}
-                            onRemove={() => removeNotification(e.uid)} // Pass remove function to NotiCard
+                            key={uid}
+                            image={img_path}
+                            title={title}
+                            message={message}
+                            url={url}
+                            time={timeSince(created_at)}
+                            onRemove={() => removeNotification(uid)}
                         />
                     ))}
                 </div>

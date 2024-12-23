@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './StoreViewCard.css';
 import './mediaQuery.css';
 import { useNavigate } from 'react-router-dom';
@@ -8,7 +8,7 @@ import location from "../Assets/Images/location.png";
 import { config } from '../../../config';
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
-const StoreViewCard = ({ store, saved, categoryId }) => {
+const StoreViewCard = ({ store, saved, categoryId, permissions }) => {
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem('user'));
 
@@ -89,8 +89,8 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                 <div className="store-image">
                     <img
                         src={
-                            covers.length > 0 ?
-                                (covers[0].path ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage)
+                            covers.length > 0  ?
+                                (covers[0].path && (permissions.img_all == '1' || permissions.img_cover == '1') ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage)
                                 : config.backEndBaseUrl + config.placeHolderImage
                         }
                         alt="Store"
@@ -127,12 +127,12 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                         ) : null}
                     </div>
                     <div className="store-offers">
-                        
-                            {store.offer && store.offer.discount && store.offer.title ? (
-                                <span className="offer-discount">
-                                    ✅ {store.offer.title ? store.offer.title : ''} <span className="discount">{store.offer.discount ? store.offer.discount+' % ' : ''}</span>
-                                </span>
-                            ) : null}
+
+                        {store.offer && store.offer.discount && store.offer.title ? (
+                            <span className="offer-discount">
+                                ✅ {store.offer.title ? store.offer.title : ''} <span className="discount">{store.offer.discount ? store.offer.discount + ' % ' : ''}</span>
+                            </span>
+                        ) : null}
                         {store.product_count > 0 && (
                             <span className="offer-products">🛒 {store.product_count} Products Available</span>
                         )}
@@ -143,11 +143,11 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                 </div>
             </div>
             <div className="card-details">
-                <p className='bottom_dets'><FaEye />{store.total_views} views</p>
-                <p className='bottom_dets'>{store.total_calls} calls</p>
-                <p className='bottom_dets'>{store.total_chats} chats</p>
+                <p className='bottom_dets' style={{ display: permissions.total_views == '0' ? 'none' : '' }}><FaEye />{store.total_views} views</p>
+                <p className='bottom_dets' style={{ display: permissions.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p>
+                <p className='bottom_dets' style={{ display: permissions.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p>
                 <p className='bottom_dets'>0 orders</p>
-                <p className='bottom_dets'>{store.total_enquiries} enquiry</p>
+                <p className='bottom_dets' >{store.total_enquiries} enquiry</p>
             </div>
         </div>
     );
