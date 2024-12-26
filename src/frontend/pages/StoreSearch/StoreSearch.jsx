@@ -57,7 +57,7 @@ const StoreSearch = () => {
     const fetchAllStores = async () => {
         setLoading(true); // Show loading indicator
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store?status=1`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },

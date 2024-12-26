@@ -14,6 +14,7 @@ import CoverImages from './CoverImages/CoverImages'
 import BannerImages from './BannerImages/BannerImages';
 import GallaryImages from './GallaryImages/GallaryImages';
 import LogoImage from './LogoImage/LogoImage';
+import ToutubeVideos from './YoutubeVideos/YoutubeVideos';
 import { useLocation, useParams } from 'react-router-dom';
 import { config } from '../../../config';
 
@@ -24,40 +25,40 @@ function StoreImagesVendor() {
     }
     const query = useQuery();
     const defaultTab = parseInt(query.get('tab')) || 0;
-    const {uid} = useParams();
+    const { uid } = useParams();
     const [category, setCategory] = useState(null)
 
     const fetchCategory = async (uid) => {
 
-		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				method: 'GET',
-			});
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/${uid}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                method: 'GET',
+            });
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
 
-			const result = await response.json();
-			
-            
+            const result = await response.json();
 
-			if(result.status){
+
+
+            if (result.status) {
                 console.log(result.data)
                 setCategory(result.data)
 
             }
-		} catch (error) {
-			console.error('Fetching banners failed', error);
-		}
-    }   
+        } catch (error) {
+            console.error('Fetching banners failed', error);
+        }
+    }
 
-    useEffect(()=>{
+    useEffect(() => {
         fetchCategory(uid);
-    },[uid])
+    }, [uid])
 
 
     return (
@@ -77,18 +78,23 @@ function StoreImagesVendor() {
                                                 <Tab>Banner Images</Tab>
                                                 <Tab>Gallery Images</Tab>
                                                 <Tab>Logo</Tab>
+                                                <Tab>Videos</Tab>
+
                                             </TabList>
                                             <TabPanel>
-                                                <CoverImages category={category}/>
+                                                <CoverImages category={category} />
                                             </TabPanel>
                                             <TabPanel>
                                                 <BannerImages category={category} />
                                             </TabPanel>
                                             <TabPanel>
-                                                <GallaryImages category={category}/>
+                                                <GallaryImages category={category} />
                                             </TabPanel>
                                             <TabPanel>
-                                                <LogoImage category={category}/>
+                                                <LogoImage category={category} />
+                                            </TabPanel>
+                                            <TabPanel>
+                                                <ToutubeVideos category={category} />
                                             </TabPanel>
                                         </Tabs>
 

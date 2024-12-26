@@ -9,6 +9,7 @@ import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
 function OtpVerificationVendor() {
 
     const [siteDetails, setSiteDetails] = useState(null);
+    const [counter, setCounter] = useState(30); // Counter state for resend OTP
 
     const fetchSiteDetails = async () => {
         try {
@@ -58,6 +59,13 @@ function OtpVerificationVendor() {
             inputRefs.current[0].focus();
         }
     }, []);
+
+    useEffect(() => {
+        if (counter > 0) {
+            const timer = setTimeout(() => setCounter(counter - 1), 1000);
+            return () => clearTimeout(timer);
+        }
+    }, [counter]);
 
     const handleChange = (index, e) => {
         const value = e.target.value;
@@ -159,7 +167,7 @@ function OtpVerificationVendor() {
                 localStorage.setItem('vendorAuthToken', token);
                 localStorage.setItem('vendor', JSON.stringify(user));
                 window.location.href = '/vendor'
-               
+
             } else {
                 toast.error("OTP verification failed: " + result.message || "Unknown error", {
                     position: 'top-center',
@@ -202,9 +210,15 @@ function OtpVerificationVendor() {
                     <Link to="/vendor/login"> {/* Provide a link to change email */}
                         Change Number
                     </Link>
-                    <Link to="/resend-otp"> {/* Provide a link to resend OTP */}
-                        Resend OTP
-                    </Link>
+                    {counter > 0 ? (
+                        <Link >
+                            Resend OTP in {counter} seconds
+                        </Link>
+                    ) : (
+                        <Link to="/resend-otp"> {/* Provide a link to resend OTP */}
+                            Resend OTP
+                        </Link>
+                    )}
                 </div>
 
                 <div className='helpCon'>

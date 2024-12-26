@@ -52,9 +52,9 @@ function AddProductForm() {
     const CategoryMenuRef = useRef(null);
     const [selectedType, setSelectedType] = useState('Select Product/Service Type ⮟');
 
-    useEffect(()=>{
-        setTypeList(['product','service'])
-    },[])
+    useEffect(() => {
+        setTypeList(['product', 'service'])
+    }, [])
 
 
     useEffect(() => {
@@ -100,8 +100,14 @@ function AddProductForm() {
                 });
                 setIsLoading(false);
                 return;
-            }else if(selectedType == 'Select Product/Service Type ⮟'){
+            } else if (selectedType == 'Select Product/Service Type ⮟') {
                 toast.error('Please add Product Type', {
+                    position: 'top-center',
+                });
+                setIsLoading(false);
+                return;
+            } else if (sellingPrice < 1) {
+                toast.error('Selling Price Must Be More Than 0', {
                     position: 'top-center',
                 });
                 setIsLoading(false);
@@ -121,7 +127,7 @@ function AddProductForm() {
                 stockStatus: stockStatus,
                 cartAction: cartAction,
                 storeShortDesc: storeShortDesc,
-                type : selectedType
+                type: selectedType
             };
 
             const response = await fetch(`${config.backEndBaseUrl}api/product/add/${uid}`, {
@@ -275,7 +281,7 @@ function AddProductForm() {
     //     }
     // };
 
-    
+
     useOutsideClickListener(CategoryMenuRef, () => {
         setIsOpenTypeList(false);
     })

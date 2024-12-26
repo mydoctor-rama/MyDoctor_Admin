@@ -358,9 +358,9 @@ function GallaryImages({ category }) {
             <div className="main-content-wrap">
                 <div className="flex items-center flex-wrap gap20 mb-27">
                     <h3>
-                        <span style={{ marginRight: 40 }}><Link to={'/admin/store/list'} style={{color: 'blue', cursor: 'pointer'}}>{categoryName}</Link>  Gallary Image Count : <b>{gallaryCount}</b></span>
+                        <span style={{ marginRight: 40 }}>Gallary Image Count : <b>{gallaryCount}</b></span>
                     </h3>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' , marginTop: '20px'}}>
                         <Link to={`/vendor/store/gallary/add/${uid}`}>
                             <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                 Add Gallary

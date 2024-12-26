@@ -106,6 +106,7 @@ const QueriesVendors = lazy(() => import('./vendor/pages/Queries/QueriesVendor')
 const StoreCommentsVendor = lazy(() => import('./vendor/pages/StoreComments/StoreCommentsVendor'))
 const UpdateCommentVendor = lazy(() => import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
 const VendorSignUp = lazy(() => import('./vendor/pages/VendorSignUp/VendorSignUp'))
+const YoutubeVideosAddVendor = lazy(() => import('./vendor/pages/StoreImages/YoutubeVideos/YoutubeVideosAdd/YoutubeVideosAddVendor'))
 
 
 
@@ -654,7 +655,11 @@ function App() {
 				{
 					path: '/vendor/store/comments/reply/:uid',
 					element: <UpdateCommentVendor />
-				}
+				},
+				{
+					path: '/vendor/store/video/add/:uid',
+					element: <YoutubeVideosAddVendor />
+				},
 
 			],
 		},

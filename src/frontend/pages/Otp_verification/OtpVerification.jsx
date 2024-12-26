@@ -6,9 +6,10 @@ import { config } from "../../../config"; // Assuming you have a config file for
 import 'react-toastify/dist/ReactToastify.css';
 import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
 import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
-function OtpVerification() {
 
+function OtpVerification() {
     const [siteDetails, setSiteDetails] = useState(null);
+    const [counter, setCounter] = useState(30); // Counter state for resend OTP
 
     const fetchSiteDetails = async () => {
         try {
@@ -43,7 +44,6 @@ function OtpVerification() {
     // Helper to get the social link value
     const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
 
-
     const length = 4;
     const [otp, setOtp] = useState(new Array(length).fill(""));
     const inputRefs = useRef([]);
@@ -58,6 +58,13 @@ function OtpVerification() {
             inputRefs.current[0].focus();
         }
     }, []);
+
+    useEffect(() => {
+        if (counter > 0) {
+            const timer = setTimeout(() => setCounter(counter - 1), 1000);
+            return () => clearTimeout(timer);
+        }
+    }, [counter]);
 
     const handleChange = (index, e) => {
         const value = e.target.value;
@@ -176,7 +183,7 @@ function OtpVerification() {
     };
 
     const handleResendOtp = async () => {
-        try{
+        try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/otp/resend`, {
                 method: 'POST',
                 headers: {
@@ -194,19 +201,17 @@ function OtpVerification() {
                 toast.success(result.message, {
                     position: 'top-center',
                 });
+                setCounter(30); // Reset the counter
             } else {
                 toast.error("OTP Not Sent", {
                     position: 'top-center',
                 });
             }
-        }catch (error) {
+        } catch (error) {
             console.error("Error verifying OTP:", error);
             toast.error("Error Sending OTP: " + error.message);
         }
-
-
     }
-
 
     return (
         <>
@@ -238,9 +243,15 @@ function OtpVerification() {
                     <Link to="/sign-in"> {/* Provide a link to change email */}
                         Change Number
                     </Link>
-                    <Link onClick={() => handleResendOtp()}> {/* Provide a link to resend OTP */}
-                        Resend OTP
-                    </Link>
+                    {counter > 0 ? (
+                        <Link> {/* Provide a link to resend OTP */}
+                            Resend OTP in {counter} seconds
+                        </Link>
+                    ) : (
+                        <Link onClick={handleResendOtp}> {/* Provide a link to resend OTP */}
+                            Resend OTP
+                        </Link>
+                    )}
                 </div>
 
                 <div className='helpCon'>

@@ -348,7 +348,7 @@ function CoverImages({category}) {
             <div className="main-content-wrap">
                 <div className="flex items-center flex-wrap gap20 mb-27">
                     <h3>
-                        <span style={{ marginRight: 40 }}><Link to={'/admin/store/list'} style={{color: 'blue', cursor: 'pointer'}}>{categoryName}</Link> Cover Image Count : <b>{coverCount}</b></span>
+                        <span style={{ marginRight: 40 }}> Cover Image Count : <b>{coverCount}</b></span>
                     </h3>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                         <Link to={`/vendor/store/cover/add/${uid}`}>

@@ -565,7 +565,7 @@ function Dashboard() {
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
-                            <SectionMenuLeft isUserVendorActive={userVendor.vendor_status} />
+                            <SectionMenuLeft/>
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/* <div className="main-content-inner"> */}

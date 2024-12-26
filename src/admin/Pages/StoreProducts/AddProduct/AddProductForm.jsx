@@ -53,9 +53,9 @@ function AddProductForm() {
     const CategoryMenuRef = useRef(null);
     const [selectedType, setSelectedType] = useState('Select Product/Service Type ⮟');
 
-    useEffect(()=>{
-        setTypeList(['product','service'])
-    },[])
+    useEffect(() => {
+        setTypeList(['product', 'service'])
+    }, [])
 
 
     useEffect(() => {
@@ -80,7 +80,7 @@ function AddProductForm() {
         setSellingPrice(finalSellingPrice);
 
     }, [price, discount, taxPercent, delAmount]);
-    
+
     const navigate = useNavigate();
 
     const addProduct = async (event) => {
@@ -101,8 +101,14 @@ function AddProductForm() {
                 });
                 setIsLoading(false)
                 return
-            }else if(selectedType == 'Select Product/Service Type ⮟'){
+            } else if (selectedType == 'Select Product/Service Type ⮟') {
                 toast.error('Please add Product Type', {
+                    position: 'top-center',
+                });
+                setIsLoading(false);
+                return;
+            } else if (sellingPrice < 1) {
+                toast.error('Selling Price Must Be More Than 0', {
                     position: 'top-center',
                 });
                 setIsLoading(false);
@@ -122,7 +128,7 @@ function AddProductForm() {
                 stockStatus: stockStatus,
                 cartAction: cartAction,
                 storeShortDesc: storeShortDesc,
-                type : selectedType
+                type: selectedType
             };
 
             // console.log(price)
@@ -488,7 +494,7 @@ function AddProductForm() {
                                     id="inStock"
                                     value="inStock"
                                     checked={stockStatus === 'inStock'}
-                                    onClick={(e) => setStockStatus(e.target.value ? 'inStock' : '' )}
+                                    onClick={(e) => setStockStatus(e.target.value ? 'inStock' : '')}
                                 />
                                 <label htmlFor="inStock">
                                     <span className="body-title-2">In Stock</span>
@@ -501,7 +507,7 @@ function AddProductForm() {
                                     id="outOfStock"
                                     value="outOfStock"
                                     checked={stockStatus === 'outOfStock'}
-                                    onClick={(e) => setStockStatus(e.target.value ? 'outOfStock' : '' )}
+                                    onClick={(e) => setStockStatus(e.target.value ? 'outOfStock' : '')}
                                 />
                                 <label htmlFor="outOfStock">
                                     <span className="body-title-2">Out of Stock</span>

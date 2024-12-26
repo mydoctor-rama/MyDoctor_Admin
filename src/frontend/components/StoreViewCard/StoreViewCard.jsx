@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './StoreViewCard.css';
 import './mediaQuery.css';
 import { useNavigate } from 'react-router-dom';
@@ -8,10 +8,40 @@ import location from "../Assets/Images/location.png";
 import { config } from '../../../config';
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
-const StoreViewCard = ({ store, saved, categoryId, permissions }) => {
+const StoreViewCard = ({ store, saved, categoryId }) => {
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem('user'));
+    const [permissions, setPermissions] = useState(null);
 
+    const fetchPermissions = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setPermissions(result.data);
+            } else {
+                throw new Error('Failed to fetch permissions');
+            }
+        } catch (error) {
+            console.error('Error fetching permissions:', error);
+            // toast.error('Failed to fetch permissions');
+        }
+    };
+
+    useEffect(() => {
+        fetchPermissions();
+    }, []);
+    
     const storeDetail = async (id) => {
         try {
             const result = await leadsAdd(user.uid, id, 'store'); // Assuming id is the store_id
@@ -90,7 +120,7 @@ const StoreViewCard = ({ store, saved, categoryId, permissions }) => {
                     <img
                         src={
                             covers.length > 0  ?
-                                (covers[0].path && (permissions.img_all == '1' || permissions.img_cover == '1') ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage)
+                                (covers[0].path && (permissions?.img_all == '1' || permissions?.img_cover == '1') ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage)
                                 : config.backEndBaseUrl + config.placeHolderImage
                         }
                         alt="Store"
@@ -117,18 +147,15 @@ const StoreViewCard = ({ store, saved, categoryId, permissions }) => {
                         </div>
                         {storeTime && storeTime.length > 0 ? (
                             <>
-                                <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? 'green' : 'red' }}>
-                                    {isOpenNow(storeTime) ? `Open` : 'Closed'}
+                                <span className='open-close' style={{ backgroundColor: store.is_open == isOpenNow(storeTime) ? (isOpenNow(storeTime) ? `green` : 'red') : (store.is_open ? `green` : 'red') }}>
+                                    {store.is_open == isOpenNow(storeTime) ? (isOpenNow(storeTime) ? `Open` : 'Closed') : (store.is_open ? `Open` : 'Closed')}
                                 </span>
-                                {/* <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? 'green' : 'red' }}>
-                                    {isOpenNow(storeTime) ? `Till ${getClosingTime(storeTime)}` : 'Closed'}
-                                </span> */}
                             </>
                         ) : null}
                     </div>
                     <div className="store-offers">
 
-                        {store.offer && store.offer.discount && store.offer.title && permissions.offers == '1' ? (
+                        {store.offer && store.offer.discount && store.offer.title && permissions?.offers == '1' ? (
                             <span className="offer-discount">
                                 ✅ {store.offer.title ? store.offer.title : ''} <span className="discount">{store.offer.discount ? store.offer.discount + ' % ' : ''}</span>
                             </span>
@@ -143,9 +170,9 @@ const StoreViewCard = ({ store, saved, categoryId, permissions }) => {
                 </div>
             </div>
             <div className="card-details">
-                <p className='bottom_dets' style={{ display: permissions.total_views == '0' ? 'none' : '' }}><FaEye />{store.total_views} views</p>
-                <p className='bottom_dets' style={{ display: permissions.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p>
-                <p className='bottom_dets' style={{ display: permissions.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p>
+                <p className='bottom_dets' style={{ display: permissions?.total_views == '0' ? 'none' : '' }}><FaEye />{store.total_views} views</p>
+                <p className='bottom_dets' style={{ display: permissions?.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p>
+                <p className='bottom_dets' style={{ display: permissions?.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p>
                 <p className='bottom_dets'>0 orders</p>
                 <p className='bottom_dets' >{store.total_enquiries} enquiry</p>
             </div>

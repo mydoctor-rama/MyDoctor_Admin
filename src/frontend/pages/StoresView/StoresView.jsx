@@ -21,31 +21,7 @@ const StoresView = () => {
     const [categoryData, setCategoryData] = useState({})
     const [leads, setLeads] = useState(0)
 
-    const [permissions, setPermissions] = useState(null);
-    const fetchPermissions = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (result.status) {
-                setPermissions(result.data);
-            } else {
-                throw new Error('Failed to fetch permissions');
-            }
-        } catch (error) {
-            console.error('Error fetching permissions:', error);
-            // toast.error('Failed to fetch permissions');
-        }
-    };
+  
 
 
     const fetchUserSavedStores = async () => {
@@ -121,7 +97,6 @@ const StoresView = () => {
     useEffect(() => {
         fetchStores(id);
         fetchUserSavedStores();
-        fetchPermissions();
     }, [id]);
 
     useEffect(() => {
@@ -172,22 +147,22 @@ const StoresView = () => {
                     </div>
                     <div className='sub-category'>
                         {filteredStore.slice(0, 4).map((store, i) => (
-                            <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} permissions={permissions}/>
+                            <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} />
                         ))}
                         {/* Only show EnquiryCard if there are 4 or more filtered stores */}
                         {filteredStore.length >= 4 && <EnquiryCard title={`Are you looking for (${categoryData.name}) Send Your Enquiry`} />}
                         {filteredStore.slice(4).map((store, i) => (
-                            <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} permissions={permissions}/>
+                            <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
                         ))}
                     </div>
                     {/* Modify sub-category for desktop screen layout */}
                     <div className='sub-category-desktop-only'>
                         <div className='card1-container'>
                             {filteredStore.slice(0, 4).map((store, i) => (
-                                <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id} permissions={permissions}/>
+                                <StoreViewCard store={store} key={i} saved={savedStores} categoryId={id}/>
                             ))}
                             {filteredStore.slice(4).map((store, i) => (
-                                <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} permissions={permissions}/>
+                                <StoreViewCard store={store} key={i + 3} saved={savedStores} categoryId={id} />
                             ))}
                         </div>
                         <div className='enquiry-card-container'>
