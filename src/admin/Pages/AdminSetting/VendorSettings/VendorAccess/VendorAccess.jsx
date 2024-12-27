@@ -3,6 +3,7 @@ import './VendorAccess.css';
 import { config } from '../../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+
 function VendorAccess({ permissions }) {
     const [isLoading, setIsLoading] = useState(false);
     const [formData, setFormData] = useState({
@@ -21,6 +22,11 @@ function VendorAccess({ permissions }) {
         deliveryCharges: permissions.delivery_charge === '1',
         gstCharges: permissions.gst_charges === '1',
         sendNotification: permissions.send_notification === '1',
+        totalViews: permissions.total_views === '1',
+        followers: permissions.followers_count === '1',
+        calls: permissions.call_count === '1',
+        chat: permissions.chat_count === '1',
+        share: permissions.share === '1',
     });
 
     useEffect(() => {
@@ -41,6 +47,11 @@ function VendorAccess({ permissions }) {
                 deliveryCharges: permissions.delivery_charge === '1',
                 gstCharges: permissions.gst_charges === '1',
                 sendNotification: permissions.send_notification === '1',
+                totalViews: permissions.total_views === '1',
+                followers: permissions.followers_count === '1',
+                calls: permissions.call_count === '1',
+                chat: permissions.chat_count === '1',
+                share: permissions.share === '1',
             });
         }
     }, [permissions]);
@@ -87,6 +98,11 @@ function VendorAccess({ permissions }) {
                 delivery_charge: formData.deliveryCharges ? '1' : '0',
                 gst_charges: formData.gstCharges ? '1' : '0',
                 send_notification: formData.sendNotification ? '1' : '0',
+                total_views: formData.totalViews ? '1' : '0',
+                followers_count: formData.followers ? '1' : '0',
+                call_count: formData.calls ? '1' : '0',
+                chat_count: formData.chat ? '1' : '0',
+                share: formData.share ? '1' : '0',
             };
 
             const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
@@ -228,6 +244,41 @@ function VendorAccess({ permissions }) {
                         <div className="body-title">Send Notification :</div>
                         <label className="switch">
                             <input type="checkbox" name="sendNotification" checked={formData.sendNotification} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Total Views :</div>
+                        <label className="switch">
+                            <input type="checkbox" name="totalViews" checked={formData.totalViews} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Followers :</div>
+                        <label className="switch">
+                            <input type="checkbox" name="followers" checked={formData.followers} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Calls :</div>
+                        <label className="switch">
+                            <input type="checkbox" name="calls" checked={formData.calls} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Chat :</div>
+                        <label className="switch">
+                            <input type="checkbox" name="chat" checked={formData.chat} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Share :</div>
+                        <label className="switch">
+                            <input type="checkbox" name="share" checked={formData.share} onChange={handleChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>

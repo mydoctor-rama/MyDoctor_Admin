@@ -180,6 +180,36 @@ function OtpVerificationVendor() {
         }
     };
 
+    const handleResendOtp = async () => {
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/user/otp/resend`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ user_id: uid }),
+                });
+    
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+    
+                const result = await response.json();
+                if (result.status) {
+                    toast.success(result.message, {
+                        position: 'top-center',
+                    });
+                    setCounter(30); // Reset the counter
+                } else {
+                    toast.error("OTP Not Sent", {
+                        position: 'top-center',
+                    });
+                }
+            } catch (error) {
+                console.error("Error verifying OTP:", error);
+                toast.error("Error Sending OTP: " + error.message);
+            }
+        }
     return (
         <>
             <ToastContainer />
@@ -212,10 +242,10 @@ function OtpVerificationVendor() {
                     </Link>
                     {counter > 0 ? (
                         <Link >
-                            Resend OTP in {counter} seconds
+                            {counter} seconds
                         </Link>
                     ) : (
-                        <Link to="/resend-otp"> {/* Provide a link to resend OTP */}
+                        <Link onClick={handleResendOtp}> {/* Provide a link to resend OTP */}
                             Resend OTP
                         </Link>
                     )}

@@ -245,7 +245,7 @@ function OtpVerification() {
                     </Link>
                     {counter > 0 ? (
                         <Link> {/* Provide a link to resend OTP */}
-                            Resend OTP in {counter} seconds
+                            {counter} seconds
                         </Link>
                     ) : (
                         <Link onClick={handleResendOtp}> {/* Provide a link to resend OTP */}

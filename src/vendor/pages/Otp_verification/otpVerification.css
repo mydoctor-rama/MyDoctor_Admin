@@ -44,9 +44,8 @@
 }
 
 .helpCon {
-  width: 20rem;
-  position: absolute;
-  bottom: 0px;
+  width: 100%;
+  padding: 50px;
 }
 
 .social {
