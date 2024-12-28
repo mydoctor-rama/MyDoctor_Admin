@@ -87,6 +87,7 @@ function Dashboard() {
     const [chats, setChats] = useState(0)
     const [products, setProducts] = useState(0)
     const [userVendor, setUserVendor] = useState(0)
+    const [share, setShare] = useState(0)
     const [storeMeta, setStoreMeta] = useState('')
     const [isOpened, setIsOpened] = useState(false);
     const [storeTiming, setStoreTiming] = useState([
@@ -352,6 +353,7 @@ function Dashboard() {
                 setChats(store.total_chats)
                 setStoreMeta(store.metaData)
                 setProducts(store.products ? store.products.length : 0)
+                setShare(store.total_share)
                 setIsOpened(store.is_open == 1 ? true : false)
 
                 const originalDate = store.valid_till;
@@ -809,23 +811,23 @@ function Dashboard() {
                                                         <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}
                                                         <div className='arrows'><BsChevronRight /></div>
                                                     </div>
-                                                    <div className='data-additional'>
+                                                    <Link className='data-additional' to={`/vendor/leads/chat-call`}>
                                                         <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}
                                                         <div className='arrows'><BsChevronRight /></div>
 
-                                                    </div>
-                                                    <div className='data-additional'>
+                                                    </Link>
+                                                    <Link className='data-additional' to={`/vendor/leads/chat-call`}>
                                                         <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp : {chats}
                                                         <div className='arrows'><BsChevronRight /></div>
 
-                                                    </div>
+                                                    </Link>
                                                     <div className='data-additional'>
                                                         <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}
                                                         <div className='arrows'><BsChevronRight /></div>
 
                                                     </div>
                                                     <div className='data-additional'>
-                                                        <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {0}
+                                                        <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {share}
                                                         <div className='arrows'><BsChevronRight /></div>
 
                                                     </div>

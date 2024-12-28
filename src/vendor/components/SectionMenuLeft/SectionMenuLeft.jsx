@@ -10,6 +10,7 @@ function SectionMenuLeft() {
     const [storeId, setStoreId] = useState('');
     const [userVendor, setUserVendor] = useState(null);
     const [isUserVendorActive, setIsUserVendorActive] = useState('');
+    const [title, setTitle] = useState('')
 
     // Close sidebar when clicking outside
     const handleClickOutside = (event) => {
@@ -67,6 +68,33 @@ function SectionMenuLeft() {
             }
         };
 
+        const fetchAdmin = async () => {
+            try {
+
+                // Send the request
+                const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (result.status) {
+                    setTitle(result.data.seoVendorDetails.name)
+                } else {
+                    console.log('internal server error')
+                }
+
+            } catch (error) {
+                console.error('Error update data:', error);
+            }
+        }
+        fetchAdmin()
         fetchVendorStore(vendor_id);
         fetchVendor(vendor_id);
     }, []);
@@ -84,7 +112,7 @@ function SectionMenuLeft() {
                 <Link to="/admin" id="site-logo-inner">
                     <img id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} />
                 </Link>
-                <h6>Adilabad App</h6>
+                <h6>{title}</h6>
                 <div className="button-show-hide" onClick={toggle}>
                     <i className="icon-menu-left"></i>
                 </div>

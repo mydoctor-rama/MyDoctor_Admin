@@ -15,9 +15,11 @@ function Header() {
     const { frontEndBaseUrl } = config;
     const { toggle, isSidebar } = useContext(AdminSidebarContext);
     const [logo, setLogo] = useState('')
-    const [userImage, setUserImage] = useState('')
     const [socialDetails, setSocialDetails] = useState([])
     const [loading, setLoading] = useState(true); // loading state
+    const [webLink, setWebLink] = useState('');
+    const [appLink, setAppLink] = useState('');
+    const [playStoreLink, setPlayStoreLink] = useState('');
 
     const [showModal, setShowModal] = useState(false);
     const [showShareModal, setShowShareModal] = useState(false);
@@ -60,31 +62,46 @@ function Header() {
     }, []);
 
     const handleLinkShare = (url) => {
-        if (navigator.share) {
-            // Use the Web Share API
-            navigator.share({
-                title: 'Check this out!',
-                url: url,
-            })
+        try {
+            // Extract the last part of the URL after the last slash
+            const cleanedUrl = url.split('/').pop(); // Gets 'www.website.com'
+            
+            console.log('Cleaned URL to share:', cleanedUrl);
+    
+            if (navigator.share) {
+                // Use the Web Share API
+                navigator.share({
+                    title: 'Check this out!',
+                    text: cleanedUrl, // Share only the cleaned URL
+                })
                 .then(() => console.log('Successfully shared'))
                 .catch((error) => console.error('Error sharing:', error));
-        } else {
-            // Fallback: Copy to clipboard
-            navigator.clipboard
-                .writeText(url)
-                .then(() => {
-                    toast.success('Link copied to clipboard!', {
-                        position: 'top-center',
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard
+                    .writeText(cleanedUrl) // Copy only the cleaned URL
+                    .then(() => {
+                        toast.success('Link copied to clipboard!', {
+                            position: 'top-center',
+                        });
+                    })
+                    .catch((error) => {
+                        console.error('Error copying link to clipboard:', error);
+                        toast.error('Failed to copy the link.', {
+                            position: 'top-center',
+                        });
                     });
-                })
-                .catch((error) => {
-                    console.error('Error copying link to clipboard:', error);
-                    toast.error('Failed to copy the link.', {
-                        position: 'top-center',
-                    });
-                });
+            }
+        } catch (error) {
+            console.error('Invalid URL:', error);
+            toast.error('Invalid URL provided.', {
+                position: 'top-center',
+            });
         }
     };
+    
+    
+
 
 
     // const handleLogout = () => {
@@ -93,12 +110,11 @@ function Header() {
     //     window.location.href = '/vendor';
     // }
 
-    let uid = localStorage.getItem('vendorUserId')
-    const fetchAdmin = async (uid) => {
+    const fetchAdmin = async () => {
         try {
 
             // Send the request
-            const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -112,8 +128,10 @@ function Header() {
             const result = await response.json();
             if (result.status) {
                 setUserData(result.data)
-                setLogo(result.data.seoDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoDetails.logo || '')
-                setUserImage(result.data.profile_image == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.profile_image || '')
+                setLogo(result.data.seoVendorDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoVendorDetails.logo || '')
+                setWebLink(result.data.seoVendorDetails.website_link)
+                setAppLink(result.data.seoVendorDetails.app_store_link)
+                setPlayStoreLink(result.data.seoVendorDetails.play_store_link)
             } else {
                 console.log('internal server error')
             }
@@ -124,8 +142,8 @@ function Header() {
     }
 
     useEffect(() => {
-        fetchAdmin(uid)
-    }, [uid])
+        fetchAdmin()
+    }, [])
 
 
     return (
@@ -215,7 +233,7 @@ function Header() {
                                     {/* Modal Content */}
                                     <div className="btnBx">
                                         <button
-                                            onClick={() => handleLinkShare('https://play.google.com/store')}
+                                            onClick={() => handleLinkShare(appLink)}
                                         >
                                             <img
                                                 src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
@@ -225,7 +243,7 @@ function Header() {
                                             Play Store
                                         </button>
                                         <button
-                                            onClick={() => handleLinkShare('https://www.apple.com/app-store/')}
+                                            onClick={() => handleLinkShare(playStoreLink)}
                                         >
                                             <img
                                                 src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
@@ -235,7 +253,7 @@ function Header() {
                                             App Store
                                         </button>
                                         <button
-                                            onClick={() => handleLinkShare(window.location.href)}
+                                            onClick={() => handleLinkShare(webLink)}
                                         >
                                             <img
                                                 src={'https://cdn-icons-png.flaticon.com/512/5339/5339184.png'}

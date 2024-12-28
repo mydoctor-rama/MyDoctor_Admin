@@ -67,9 +67,10 @@
 }
 
 .login-center p {
-    font-weight: 400;
-    font-size: 2rem;
-    margin-bottom: 40px;
+    font-weight: 500 !important;
+    font-size: 2rem !important;
+    margin-bottom: 32px !important;
+    line-height: 27px !important;
 }
 
 form input[type='email'],
@@ -207,7 +208,10 @@ form button[type='button'] {
     }
 
     .login-center p {
-        font-size: 1.5rem;
+        font-weight: 500 !important;
+        font-size: 2rem !important; 
+        margin-bottom: 32px !important;
+        line-height: 27px !important;
     }
 
 }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
@@ -13,11 +13,47 @@ import { useNavigate } from 'react-router-dom';
 const VendorSignUp = () => {
     const [username, setUsername] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
+    const [storeName, setStoreName] = useState('')
     const [loading, setLoading] = useState(false); // Loading state
+    const [logo , setLogo] = useState('../../components/Assets/Images/brand_logo.png')
+    
+    const fetchAdmin = async () => {
+        try {
 
+            // Send the request
+            const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setLogo(result.data.seoVendorDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoVendorDetails.logo || '')
+            } else {
+                console.log('internal server error')
+            }
+
+        } catch (error) {
+            console.error('Error update data:', error);
+        }
+    }
+
+    useEffect(() => {
+        fetchAdmin()
+    }, [])
     const validateInputs = () => {
         if (!username) {
-            toast.error("Username is required");
+            toast.error("Owner Name is required");
+            return false;
+        }
+        if (!storeName) {
+            toast.error("Business Name is required");
             return false;
         }
         if (!/^\d{10}$/.test(phoneNumber)) {
@@ -37,8 +73,9 @@ const VendorSignUp = () => {
         }
 
         const userData = {
-            name : username,
-            phone : phoneNumber,
+            name: username,
+            phone: phoneNumber,
+            storeName: storeName,
         };
 
         try {
@@ -61,7 +98,7 @@ const VendorSignUp = () => {
                     position: 'top-center',
                 });
                 navigate(`/vendor/verify-otp/${result.data.user_id}`)
-                
+
             } else {
                 console.log(result);
                 toast.error("Signup failed: " + result.message || "Internal Server Error", {
@@ -89,21 +126,28 @@ const VendorSignUp = () => {
                 <div className="login-right">
                     <div className="login-right-container">
                         <div className="login-logo">
-                            <img src={brand_logo} alt="logo" />
+                            <img src={logo} alt="logo" />
                         </div>
                         <div className="login-center">
-                            <p>Please enter your details</p>
+                            <p>Get Started By Adding Your Business / Store</p>
                             <form>
                                 <input
                                     type="text"
-                                    placeholder="User Name"
+                                    placeholder="Enter Business / Store Name"
+                                    value={storeName}
+                                    onChange={(e) => setStoreName(e.target.value)}
+                                    required
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="Enter Owner Name"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
                                     required
                                 />
                                 <input
                                     type="number"
-                                    placeholder="Phone Number"
+                                    placeholder="Enter Phone Number"
                                     value={phoneNumber}
                                     onChange={(e) => setPhoneNumber(e.target.value)}
                                     required
@@ -118,7 +162,7 @@ const VendorSignUp = () => {
                                 </div>
                                 <div className="login-center-buttons">
                                     <button type="button" onClick={handleSignup} disabled={loading}>
-                                        {loading ? "Signing Up..." : "Sign Up"}
+                                        {loading ? "Loading..." : "Add Business"}
                                     </button>
                                 </div>
                             </form>

@@ -81,6 +81,7 @@ const UpdateComment = lazy(() => import('./admin/Pages/StoreComments/UpdateComme
 
 /// Lazy loaded components for vendor
 const VendorLogin = lazy(() => import('./vendor/pages/VendorLogin/VendorLogin'));
+const VendorOnboard = lazy(() => import('./vendor/pages/VendorOnboard/VendorOnboard'));
 const VendorNavbar = lazy(() => import('./vendor/components/Navbar/Navbar'));
 const VendorFooter = lazy(() => import('./vendor/components/Footer/Footer'));
 const VendorDashboard = lazy(() => import('./vendor/pages/Dashboard/Dashboard'));
@@ -107,7 +108,7 @@ const StoreCommentsVendor = lazy(() => import('./vendor/pages/StoreComments/Stor
 const UpdateCommentVendor = lazy(() => import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
 const VendorSignUp = lazy(() => import('./vendor/pages/VendorSignUp/VendorSignUp'))
 const YoutubeVideosAddVendor = lazy(() => import('./vendor/pages/StoreImages/YoutubeVideos/YoutubeVideosAdd/YoutubeVideosAddVendor'))
-
+const ChatCallLeads = lazy(()=> import('./vendor/pages/Leads/ChatCallLeads/ChatCallLeads'))
 
 
 function App() {
@@ -185,7 +186,7 @@ function App() {
 		if (currentVendor) {
 			return children;
 		}
-		return <Navigate to="/vendor/login" />;
+		return <Navigate to="/vendor/onboard" />;
 	};
 
 	const LayoutVendor = () => {
@@ -660,8 +661,19 @@ function App() {
 					path: '/vendor/store/video/add/:uid',
 					element: <YoutubeVideosAddVendor />
 				},
-
+				{
+					path: '/vendor/leads/chat-call',
+					element: <ChatCallLeads />
+				}
 			],
+		},
+		{
+			path: '/vendor/onboard',
+			element: (
+				<Suspense fallback={<Loading />}>
+					<VendorOnboard />
+				</Suspense>
+			),
 		},
 		{
 			path: '/vendor/login',
