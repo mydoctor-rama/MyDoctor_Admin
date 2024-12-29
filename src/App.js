@@ -108,8 +108,10 @@ const StoreCommentsVendor = lazy(() => import('./vendor/pages/StoreComments/Stor
 const UpdateCommentVendor = lazy(() => import('./vendor/pages/StoreComments/UpdateComment/UpdateCommentVendor'))
 const VendorSignUp = lazy(() => import('./vendor/pages/VendorSignUp/VendorSignUp'))
 const YoutubeVideosAddVendor = lazy(() => import('./vendor/pages/StoreImages/YoutubeVideos/YoutubeVideosAdd/YoutubeVideosAddVendor'))
-const ChatCallLeads = lazy(()=> import('./vendor/pages/Leads/ChatCallLeads/ChatCallLeads'))
-
+const ChatCallLeads = lazy(() => import('./vendor/pages/Leads/ChatCallLeads/ChatCallLeads'))
+const ChartLeads = lazy(() => import('./vendor/pages/Leads/ChartLeads/ChartLeads'))
+const ProductsServiceLeads = lazy(() => import('./vendor/pages/Leads/ProductsServiceLeads/ProductsServiceLeads'))
+const FollowersLeads = lazy(() => import('./vendor/pages/Leads/FollowersLeads/FollowersLeads'))
 
 function App() {
 	useEffect(() => {
@@ -200,7 +202,7 @@ function App() {
 				<Suspense fallback={<Loading />}>
 					<VendorNavbar />
 					<Outlet />
-					<FrontendFooter site={'vendor'}/>
+					<FrontendFooter site={'vendor'} />
 				</Suspense>
 			</>
 		);
@@ -662,8 +664,20 @@ function App() {
 					element: <YoutubeVideosAddVendor />
 				},
 				{
+					path: '/vendor/leads/followers',
+					element: <FollowersLeads />
+				},
+				{
 					path: '/vendor/leads/chat-call',
 					element: <ChatCallLeads />
+				},
+				{
+					path: '/vendor/leads/products-services',
+					element: <ProductsServiceLeads />
+				},
+				{
+					path: '/vendor/leads/chart/:uid',
+					element: <ChartLeads />
 				}
 			],
 		},

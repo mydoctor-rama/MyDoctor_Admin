@@ -807,10 +807,10 @@ function Dashboard() {
                                                         <div className="data-additional-icon"><FaRegEye /></div>Total Views : {totalViews}
                                                         <div className='arrows'><BsChevronRight /></div>
                                                     </div>
-                                                    <div className='data-additional'>
+                                                    <Link className='data-additional' to={`/vendor/leads/followers`}>
                                                         <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}
                                                         <div className='arrows'><BsChevronRight /></div>
-                                                    </div>
+                                                    </Link>
                                                     <Link className='data-additional' to={`/vendor/leads/chat-call`}>
                                                         <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}
                                                         <div className='arrows'><BsChevronRight /></div>
@@ -821,11 +821,11 @@ function Dashboard() {
                                                         <div className='arrows'><BsChevronRight /></div>
 
                                                     </Link>
-                                                    <div className='data-additional'>
+                                                    <Link className='data-additional' to={`/vendor/leads/products-services`}>
                                                         <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}
                                                         <div className='arrows'><BsChevronRight /></div>
 
-                                                    </div>
+                                                    </Link>
                                                     <div className='data-additional'>
                                                         <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {share}
                                                         <div className='arrows'><BsChevronRight /></div>

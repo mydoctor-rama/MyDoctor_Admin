@@ -174,7 +174,7 @@ const ChatCallLeads = () => {
                         <div>
                             {phoneNumber && (
                                 <>
-                                    <Link className='actionBtn btn btn-lg btn-success text-light '>
+                                    <Link className='actionBtn btn btn-lg btn-success text-light ' to={`/vendor/leads/chart/${row.original.uid}?type=phone,whatsapp`}>
                                         <span>{(row.original.lead_types.whatsapp || 0) + (row.original.lead_types.phone || 0)}</span> Times
                                     </Link>
                                 </>
@@ -186,9 +186,7 @@ const ChatCallLeads = () => {
         ],
         []
     );
-    // Calculate total leads, calls, and chats
-    // Calculate total leads, calls, and chats
-    // const totalLeads = leadsUsers ? leadsUsers.reduce((sum, lead) => sum + (lead.total_leads || 0), 0) : 0;
+
     const totalCalls = leadsUsers ? leadsUsers.reduce((sum, lead) => sum + (lead.lead_types?.phone || 0), 0) : 0;
     const totalChats = leadsUsers ? leadsUsers.reduce((sum, lead) => sum + (lead.lead_types?.whatsapp || 0), 0) : 0;
 
