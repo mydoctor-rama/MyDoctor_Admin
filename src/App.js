@@ -112,6 +112,9 @@ const ChatCallLeads = lazy(() => import('./vendor/pages/Leads/ChatCallLeads/Chat
 const ChartLeads = lazy(() => import('./vendor/pages/Leads/ChartLeads/ChartLeads'))
 const ProductsServiceLeads = lazy(() => import('./vendor/pages/Leads/ProductsServiceLeads/ProductsServiceLeads'))
 const FollowersLeads = lazy(() => import('./vendor/pages/Leads/FollowersLeads/FollowersLeads'))
+const NotificationVendor = lazy(() => import('./vendor/pages/NotificationVendor/NotificationVendor'))
+const AddNotifucationVendor = lazy(() => import('./vendor/pages/NotificationVendor/AddNotifucationVendor/AddNotifucationVendor'))
+
 
 function App() {
 	useEffect(() => {
@@ -588,6 +591,14 @@ function App() {
 					element: <VendorAddProduct />
 				},
 				{
+					path: '/vendor/notification',
+					element: <NotificationVendor />
+				},
+				{
+					path: '/vendor/notification/add',
+					element: <AddNotifucationVendor />
+				},
+				{
 					path: '/vendor/notifications',
 					element: <VendorNotifications />
 				},
@@ -678,7 +689,7 @@ function App() {
 				{
 					path: '/vendor/leads/chart/:uid',
 					element: <ChartLeads />
-				}
+				},
 			],
 		},
 		{

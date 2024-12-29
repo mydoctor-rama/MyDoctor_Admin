@@ -567,40 +567,41 @@ function Dashboard() {
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
-                            <SectionMenuLeft/>
+                            <SectionMenuLeft />
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     {/* <div className="main-content-inner"> */}
                                     <div className='homeCon'>
                                         <div className="app-container">
                                             {/* Title and Message Section */}
-                                            <div className="title-message-section">
-
-                                                <div className="noti-box">
-                                                    <h6>Notification</h6>
-                                                    {notification.length > 0 ? (
-                                                        notification.map((item) => (
-                                                            <div key={item.id} className="noti-cont" style={{ marginTop: '10px', marginBottom: '10px' }}>
-                                                                <a href={item.url} target="_blank" rel="noopener noreferrer">
-                                                                    <div className="noti-cont-inner">
-                                                                        <img src={`${config.backEndBaseUrl}${item.img_path}`} alt="noti-img" />
-                                                                        <div>
-                                                                            <div style={{ fontSize: '12px', marginBottom: '5px', fontWeight: '700' }}>
-                                                                                {item.title}
-                                                                                {/* {item.is_new === "1" && <span className="new-tag">New</span>} */}
+                                            {
+                                                notification && notification.length > 0 ?
+                                                    <div className="title-message-section">
+                                                        <div className="noti-box">
+                                                            <h6>Notification</h6>
+                                                            {
+                                                                notification.map((item) => (
+                                                                    <div key={item.id} className="noti-cont" style={{ marginTop: '10px', marginBottom: '10px' }}>
+                                                                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                                                            <div className="noti-cont-inner">
+                                                                                <img src={`${config.backEndBaseUrl}${item.img_path}`} alt="noti-img" />
+                                                                                <div>
+                                                                                    <div style={{ fontSize: '12px', marginBottom: '5px', fontWeight: '700' }}>
+                                                                                        {item.title}
+                                                                                        {/* {item.is_new === "1" && <span className="new-tag">New</span>} */}
+                                                                                    </div>
+                                                                                    <div style={{ fontSize: '10px', fontWeight: '400' }}>{item.message}</div>
+                                                                                </div>
                                                                             </div>
-                                                                            <div style={{ fontSize: '10px', fontWeight: '400' }}>{item.message}</div>
-                                                                        </div>
+                                                                        </a>
                                                                     </div>
-                                                                </a>
-                                                            </div>
-                                                        ))
-                                                    ) : (
-                                                        <p>No notifications available</p>
-                                                    )}
-                                                    <Link to={`/vendor/notifications`} className="view-all">View More</Link>
-                                                </div>
-                                            </div>
+                                                                ))
+                                                            }
+                                                            <Link to={`/vendor/notifications`} className="view-all">View More</Link>
+                                                        </div>
+                                                    </div>
+                                                    : ''
+                                            }
 
 
 
@@ -831,7 +832,7 @@ function Dashboard() {
                                                         <div className='arrows'><BsChevronRight /></div>
 
                                                     </div>
-                                                    <button className='sendNotBtn'><span>Send Notification</span> <span><BsChevronRight /></span></button>
+                                                    <Link className='sendNotBtn' to={`/vendor/notification`}><span>Send Notification</span> <span><BsChevronRight /></span></Link>
                                                 </div>
                                             </div>
                                         </div>
