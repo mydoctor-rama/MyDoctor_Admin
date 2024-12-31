@@ -173,7 +173,13 @@ function SectionMenuLeft() {
                             <li className="menu-item">
                                 <Link to="/admin/notifications" className="menu-item-button">
                                     <div className="icon"><i className="icon-alert-octagon"></i></div>
-                                    <div className="text">Push Notifications</div>
+                                    <div className="text" onClick={handleSidebarClose}>Push Notifications</div>
+                                </Link>
+                            </li>
+                            <li className="menu-item">
+                                <Link to="/admin/about" className="menu-item-button">
+                                    <div className="icon"><i className="icon-alert-octagon"></i></div>
+                                    <div className="text" onClick={handleSidebarClose}>About</div>
                                 </Link>
                             </li>
 

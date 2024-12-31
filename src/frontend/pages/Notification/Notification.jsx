@@ -98,6 +98,26 @@ const Notification = () => {
         }
     };
 
+    const removeVendorNotification = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/vendor/notifications/delete/${uid}`, {
+                headers: { 'Content-Type': 'application/json' },
+                method: 'DELETE',
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to delete notification: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setNotifications((prev) => prev.filter((notif) => notif.uid !== uid));
+            }
+        } catch (error) {
+            console.error('Failed to delete notification:', error);
+        }
+    }
+
     useEffect(() => {
         fetchNotificationsFromAPI();
     }, []);
@@ -111,7 +131,7 @@ const Notification = () => {
                 <div className="error">{error}</div>
             ) : notifications.length > 0 ? (
                 <div className="notification-body">
-                    {notifications.map(({ uid, img_path, title, message, url, created_at }) => (
+                    {notifications.map(({ uid, img_path, title, message, url, created_at, store_id }) => (
                         <NotiCard
                             key={uid}
                             image={img_path}
@@ -119,7 +139,7 @@ const Notification = () => {
                             message={message}
                             url={url}
                             time={timeSince(created_at)}
-                            onRemove={() => removeNotification(uid)}
+                            onRemove={() => store_id ? removeVendorNotification(uid) : removeNotification(uid)}
                         />
                     ))}
                 </div>
