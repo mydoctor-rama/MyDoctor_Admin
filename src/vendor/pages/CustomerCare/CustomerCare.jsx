@@ -1,13 +1,59 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './CustomerCare.css';
 import customer_care from '../../components/Assets/Images/customer-care.png';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
+import { config } from '../../../config';
 
 const Notifications = () => {
     const [tab, setTab] = useState("all")
     const { isSidebar } = useContext(AdminSidebarContext);
+    const [socialDetails, setSocialDetails] = useState([]);
+    const [seoDetails, setSeoDetails] = useState([]);
+
+
+    const getValueByType = (dataArray, type) => {
+        if (!Array.isArray(dataArray)) {
+            throw new Error("First parameter must be an array.");
+        }
+
+        const item = dataArray.find(entry => entry.type.toLowerCase() === type.toLowerCase());
+        return item ? item.value : null; // Return the value if found, otherwise return null
+    }
+
+    const fetchSiteDetails = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSocialDetails(result.data.socialDetails);
+                setSeoDetails(result.data.seoDetails);
+                console.log(result.data)
+            } else {
+                console.log('Internal server error');
+            }
+
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    }
+
+    useEffect(() => {
+        fetchSiteDetails();
+    }, []);
+
+
 
     return (
 
@@ -44,23 +90,23 @@ const Notifications = () => {
                                             <div className="details-cus">
                                                 <div className="detail-cus">
                                                     <p className='cus-title'>Location</p>
-                                                    <p>Ula, Howrah, Kolkata</p>
+                                                    <p>{seoDetails.city+`, `+seoDetails.state+` ,`+ seoDetails.country}</p>
                                                 </div>
 
                                                 <div className="detail-cus">
                                                     <p className='cus-title'>Email</p>
-                                                    <p>email@gmail.com</p>
+                                                    <p>{getValueByType(socialDetails, 'email')}</p>
                                                 </div>
 
                                                 <div className="detail-cus">
                                                     <p className='cus-title'>Call</p>
-                                                    <p>+91 9123325003</p>
+                                                    <p>{getValueByType(socialDetails, 'call')}</p>
                                                 </div>
 
                                                 <div className="detail-cus">
                                                     <p className='cus-title'>Map</p>
                                                     <iframe
-                                                        src="https://www.google.com/maps?q=Kolkata&output=embed"
+                                                        src={getValueByType(socialDetails, 'mapLink') + '&output=embed'}
                                                         className="map"
                                                         title="Location"
                                                     ></iframe>

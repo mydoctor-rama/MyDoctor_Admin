@@ -41,12 +41,7 @@ function AddNotifucationVendor() {
             console.error('Error fetching categories:', error);
         }
     };
-    useEffect(() => {
-        const fetchData = async () => {
-            await fetchVendorStore(vendor_id);
-        };
-        fetchData();
-    }, [vendor_id]);
+
 
 
     const resetForm = () => {
@@ -69,6 +64,7 @@ function AddNotifucationVendor() {
             const base64String = await readFileAsBase64(img.file);
             return base64String;
         }));
+        
 
         const notificationData = {
             title: title,
@@ -106,7 +102,12 @@ function AddNotifucationVendor() {
     };
 
 
-
+    useEffect(() => {
+        const fetchData = async () => {
+            await fetchVendorStore(vendor_id);
+        };
+        fetchData();
+    }, [vendor_id]);
 
 
     const handleTitleChange = (event) => {
