@@ -420,9 +420,9 @@ const UserProfile = () => {
 					</div>
 					<div className='list-profile list-profile-shadow'>
 						<BsCardText className='icon' />
-						<p>
+						<Link to={'/about'}>
 							About Us {'>>'}
-						</p>
+						</Link>
 					</div>
 					<div className='list-profile list-profile-shadow' onClick={() => handleLogout()}>
 						{/* <IoCartOutline className='icon' /> */}

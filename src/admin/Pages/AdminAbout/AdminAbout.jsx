@@ -5,14 +5,15 @@ import { AdminSidebarContext } from '../../../context/adminSidebarContext.js';
 import { Link } from 'react-router-dom';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import { config } from '../../../config.js';
+import { FaRegTrashAlt } from "react-icons/fa";
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function AdminAbout() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [members, setMembers] = useState([]);
 
     const getTeamMembers = async () => {
-
-
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/members`, {
                 headers: {
@@ -35,9 +36,34 @@ function AdminAbout() {
         }
     };
 
+    const deleteMember = async (uid) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/members/delete/${uid}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                toast.success('Member deleted successfully', { position: 'top-center' });
+                getTeamMembers(); // Refresh the list after deletion
+            } else {
+                toast.error('Failed to delete member', { position: 'top-center' });
+            }
+        } catch (error) {
+            console.error('Error deleting member:', error);
+            toast.error('Error deleting member', { position: 'top-center' });
+        }
+    };
+
     useEffect(() => {
         getTeamMembers();
-
     }, []);
 
     const columns = useMemo(
@@ -61,14 +87,25 @@ function AdminAbout() {
                     />
                 ),
             },
+            {
+                header: 'Actions',
+                accessorKey: 'actions',
+                Cell: ({ row }) => (
+                    <button
+                        className="btn btn-danger btn-lg"
+                        onClick={() => deleteMember(row.original.uid)}
+                    >
+                        <FaRegTrashAlt />
+                    </button>
+                ),
+            },
         ],
         []
     );
 
-
-
     return (
         <>
+            <ToastContainer />
             <div className="body">
                 <div id="wrapper">
                     <div id="page" className="">
