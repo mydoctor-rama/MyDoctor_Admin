@@ -132,7 +132,7 @@ const UserProfile = () => {
 				},
 				method: 'GET',
 			});
-	
+
 			if (!response.ok) {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
@@ -146,7 +146,7 @@ const UserProfile = () => {
 			console.error('Fetching stores failed', error);
 		}
 	};
-	
+
 
 	// Handle form submission
 	const handleSubmit = async (event) => {
@@ -418,12 +418,12 @@ const UserProfile = () => {
 							Rate Us {'>>'}
 						</p>
 					</div>
-					<div className='list-profile list-profile-shadow'>
+					<Link className='list-profile list-profile-shadow' to={'/about'}>
 						<BsCardText className='icon' />
-						<Link to={'/about'}>
+						<p>
 							About Us {'>>'}
-						</Link>
-					</div>
+						</p>
+					</Link>
 					<div className='list-profile list-profile-shadow' onClick={() => handleLogout()}>
 						{/* <IoCartOutline className='icon' /> */}
 						<BsFillPersonXFill className='icon' />

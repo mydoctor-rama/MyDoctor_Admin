@@ -116,7 +116,9 @@ const NotificationVendor = lazy(() => import('./vendor/pages/NotificationVendor/
 const AddNotifucationVendor = lazy(() => import('./vendor/pages/NotificationVendor/AddNotifucationVendor/AddNotifucationVendor'))
 const AdminAbout = lazy(() => import('./admin/Pages/AdminAbout/AdminAbout'))
 const AddMember = lazy(() => import('./admin/Pages/AdminAbout/AddMember/AddMember'))
+const UpdateAbout = lazy(() => import('./admin/Pages/AdminAbout/UpdateAbout/UpdateAbout'))
 const AboutUs = lazy(() => import('./frontend/pages/UserProfile/AboutUs/AboutUs'))
+
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -573,6 +575,10 @@ function App() {
 				{
 					path: '/admin/about/team/add',
 					element: <AddMember />
+				},
+				{
+					path: '/admin/about/update',
+					element: <UpdateAbout />
 				}
 			],
 		},

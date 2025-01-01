@@ -116,10 +116,23 @@ function AdminAbout() {
                                     <div className="main-content-inner">
                                         <div className="items-center flex-wrap gap20 mb-27">
                                             <h3 className="mb-5">About</h3>
-                                            <Link className='btn btn-lg btn-success' to={`/admin/about/team/add`}>
+                                            <Link className='btn btn-lg btn-success' to={`/admin/about/update`} style={{
+                                                width: 'fit-content',
+                                                padding: '10px 15px',
+                                                fontSize: '14px',
+                                                marginRight: '10px',
+                                            }}>
+                                                Update About
+                                            </Link>
+                                            <Link className='btn btn-lg btn-success' to={`/admin/about/team/add`} style={{
+                                                width: 'fit-content',
+                                                padding: '10px 15px',
+                                                fontSize: '14px',
+                                            }}>
                                                 Add Team Member
                                             </Link>
                                         </div>
+                                        <h5 className='mb-6'>Team Members</h5>
                                         <ReactTable columns={columns} data={members} />
                                     </div>
                                 </div>
