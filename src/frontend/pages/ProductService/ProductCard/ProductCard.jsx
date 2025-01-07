@@ -36,6 +36,8 @@ const ProductCard = ({ product, store }) => {
 	const [landMark, setLandMark] = useState('')
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 	const [isAnimating, setIsAnimating] = useState(false);
+	const [isImageModalOpen, setIsImageModalOpen] = useState(false);
+	const [selectedImage, setSelectedImage] = useState(null);
 
 
 	const navigate = useNavigate();
@@ -415,6 +417,16 @@ Please reply ...
 	// 	return "";
 	// }
 
+	const handleImageClick = (image) => {
+		setSelectedImage(image);
+		setIsImageModalOpen(true);
+	};
+
+	const handleImageModalClose = () => {
+		setIsImageModalOpen(false);
+		setSelectedImage(null);
+	};
+
 	return (
 		<>
 			{/* <ToastContainer /> */}
@@ -424,7 +436,7 @@ Please reply ...
 						<Slider {...settings}>
 							{
 								images.map((img, index) => (
-									<div key={index}>
+									<div key={index} onClick={() => handleImageClick(img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage)}>
 										<img src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage} alt="img" />
 									</div>
 
@@ -444,24 +456,26 @@ Please reply ...
 
 						<div className="cart-options">
 							{
-								product.stock_status == 'outOfStock' ?
-									<button class="out-of-stock" disabled>Out Of Stock</button>
-									:
-									<button class="in-stock" onClick={handleCardClick}>
-										{getButtonText(product.cart_action)}
-									</button>
+								product.cart_action == '' || product.stock_status == '' ? null :
+									product.stock_status == 'outOfStock' ?
+										<button class="out-of-stock" disabled>Out Of Stock</button>
+										:
+										<button class="in-stock" onClick={handleCardClick}>
+											{getButtonText(product.cart_action)}
+										</button>
 							}
 
 							{
-								product.type == 'product' && product.stock_status != 'outOfStock' ? (
-									<div className="cart-change">
-										<button className='cart-quantity sub' onClick={decrementQuantity}>-</button>
-										<div className='qBx'>
-											<span className={`quantity ${isAnimating ? "scroll-animate" : ""}`} >{quantity}</span>
+								product.cart_action == '' || product.stock_status == '' ? null :
+									product.type == 'product' && product.stock_status != 'outOfStock' ? (
+										<div className="cart-change">
+											<button className='cart-quantity sub' onClick={decrementQuantity}>-</button>
+											<div className='qBx'>
+												<span className={`quantity ${isAnimating ? "scroll-animate" : ""}`} >{quantity}</span>
+											</div>
+											<button className='cart-quantity add' onClick={incrementQuantity}>+</button>
 										</div>
-										<button className='cart-quantity add' onClick={incrementQuantity}>+</button>
-									</div>
-								) : ''
+									) : ''
 							}
 							<span className='out-of'>{/* Out of stock */}</span>
 						</div>
@@ -558,6 +572,15 @@ Please reply ...
 								Send Enquiry
 							</Button>
 						</form>
+					</Modal.Body>
+				</Modal>
+				{/* Image Modal */}
+				<Modal show={isImageModalOpen} onHide={handleImageModalClose} centered>
+					<Modal.Header closeButton>
+						{/* <Modal.Title>Image Preview</Modal.Title> */}
+					</Modal.Header>
+					<Modal.Body>
+						{selectedImage && <img src={selectedImage} alt="Selected" style={{ width: '100%' }} />}
 					</Modal.Body>
 				</Modal>
 			</div>

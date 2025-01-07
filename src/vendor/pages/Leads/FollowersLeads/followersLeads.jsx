@@ -81,9 +81,18 @@ function FollowersLeads() {
 				header: 'Name',
 			},
 			{
-				accessorKey: 'user.phone',  // Access phone from the user object
+				accessorKey: 'user.phone', // Access phone from the user object
 				header: 'Number',
+				Cell: ({ cell }) => {
+					const phoneNumber = cell.getValue(); // Get the phone number
+					// Display all but the last 4 digits
+					const maskedNumber = phoneNumber
+						? `${phoneNumber.slice(0, -4)}****`
+						: 'N/A';
+					return <span>{maskedNumber}</span>;
+				},
 			},
+
 			{
 				accessorKey: 'user',  // The full user object, for contacts
 				header: 'Contact',

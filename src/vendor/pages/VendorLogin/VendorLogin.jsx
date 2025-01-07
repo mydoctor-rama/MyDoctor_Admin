@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
@@ -8,9 +8,11 @@ import './AdminLogin.css'
 import { config } from '../../../config'
 import image from '../../components/Assets/Images/image.png';
 import { useNavigate } from 'react-router-dom';
-
+import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
+import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
 
 const VendorLogin = () => {
+	const [siteDetails, setSiteDetails] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const [userData, setUserData] = useState({
 		"phoneNumber": "",
@@ -64,6 +66,40 @@ const VendorLogin = () => {
 		}
 	}
 
+
+	const fetchSiteDetails = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setSiteDetails(result.data);
+			} else {
+				console.log('Internal server error');
+			}
+
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchSiteDetails();
+	}, []);
+	const socialDetails = siteDetails?.socialDetails || [];
+
+	// Helper to get the social link value
+	const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+
 	return (
 		<>
 			<ToastContainer />
@@ -98,6 +134,16 @@ const VendorLogin = () => {
 									Sign Up
 								</Link>
 							</form>
+						</div>
+						<div className='helpCon'>
+							<h4>Need Help ?</h4>
+							<p>
+								Contact Us :
+								<div className='social'>
+									<a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
+									<a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
+								</div>
+							</p>
 						</div>
 					</div>
 				</div>

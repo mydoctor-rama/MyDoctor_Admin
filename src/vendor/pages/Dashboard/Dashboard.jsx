@@ -65,6 +65,7 @@ function Dashboard() {
     const [isVerified, SetIsVerified] = useState(0)
     const [validityDate, setValidityDate] = useState('')
     const [amountPaid, setAmountPaid] = useState(0)
+    const [storeStatus, setStoreStatus] = useState(0)
     const [storeDetails, setStoreDetails] = useState([]);
     const [storeImages, setStoreImages] = useState(null);
     const [storeImagesLogo, setStoreImagesLogo] = useState(null);
@@ -89,6 +90,8 @@ function Dashboard() {
     const [userVendor, setUserVendor] = useState(0)
     const [share, setShare] = useState(0)
     const [storeMeta, setStoreMeta] = useState('')
+    const [storeReports, setStoreReports] = useState(0)
+    const [storeNotification, setStoreNotification] = useState(0)
     const [isOpened, setIsOpened] = useState(false);
     const [storeTiming, setStoreTiming] = useState([
         { day: 'Sunday', fromTime: '', toTime: '', isEnabled: true },
@@ -104,6 +107,7 @@ function Dashboard() {
     const [showModal, setShowModal] = useState(false);
     const [showShareModal, setShowShareModal] = useState(false);
     const [notification, setNotification] = useState([])
+    const [permissions, setPermissions] = useState(null);
 
 
     const handleModal = () => setShowModal(!showModal);
@@ -254,6 +258,30 @@ function Dashboard() {
         return averageRating.toFixed(1);
     };
 
+    const fetchPermissions = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setPermissions(result.data);
+            } else {
+                throw new Error('Failed to fetch permissions');
+            }
+        } catch (error) {
+            console.error('Error fetching permissions:', error);
+            toast.error('Failed to fetch permissions');
+        }
+    };
 
     const toggleBusinessStatus = async () => {
         setIsOpened(!isOpened);
@@ -355,6 +383,7 @@ function Dashboard() {
                 setProducts(store.products ? store.products.length : 0)
                 setShare(store.total_share)
                 setIsOpened(store.is_open == 1 ? true : false)
+                setStoreStatus(store.status)
 
                 const originalDate = store.valid_till;
                 let formattedDate;
@@ -363,9 +392,9 @@ function Dashboard() {
                 } else {
                     const dateObject = new Date(originalDate);
                     const day = String(dateObject.getDate()).padStart(2, '0');
-                    const month = String(dateObject.getMonth() + 1).padStart(2, '0');
+                    const month = dateObject.toLocaleString('default', { month: 'short' }); // Get abbreviated month name
                     const year = dateObject.getFullYear();
-                    formattedDate = `${year}-${month}-${day}`;
+                    formattedDate = `${day} ${month} ${year}`;
                 }
                 setValidityDate(formattedDate);
 
@@ -407,6 +436,8 @@ function Dashboard() {
 
             if (result.status) {
                 setUserVendor(result.data)
+                setStoreReports(result.data.reports)
+                setStoreNotification(result.data.send_notification)
             }
 
         } catch (error) {
@@ -445,6 +476,7 @@ function Dashboard() {
     useEffect(() => {
         fetchBanners()
         fetchNotificationsFromAPI()
+        fetchPermissions()
     }, []);
 
     useEffect(() => {
@@ -517,20 +549,23 @@ function Dashboard() {
     const [users, setUsers] = useState([]);
 
     function calculateDaysLeft(date) {
-        // Get today's date
         const today = new Date();
-
-        // Set the target date (December 31, 2024)
         const targetDate = new Date(date);
 
         // Calculate the difference in milliseconds
         const differenceInTime = targetDate - today;
 
+        // If the date has already passed, return 0 days left
+        if (differenceInTime <= 0) {
+            return 0; // Or you can return a specific message like "Expired"
+        }
+
         // Calculate the difference in days
         const differenceInDays = Math.ceil(differenceInTime / (1000 * 3600 * 24));
 
-        return differenceInDays
+        return differenceInDays;
     }
+
 
     const fetchNotificationsFromAPI = async () => {
         try {
@@ -649,10 +684,18 @@ function Dashboard() {
                                                 </div>
                                             </div>
                                             {
+                                                userVendor.vendor_status != 'pending' && storeStatus != 1 ? <div className="custom-alert" style={{ marginBottom: '20px' }}>
+                                                    <div className="custom-alert-content">
+                                                        <p>Your store is set to offline by admin, please contact admin</p>
+                                                        <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
+                                                    </div>
+                                                </div> : null
+                                            }
+                                            {
                                                 userVendor.vendor_status == 'pending' ?
                                                     <div className="custom-alert">
                                                         <div className="custom-alert-content">
-                                                            <p>After adding your store, Please contact Adlibadapp</p>
+                                                            <p>After adding store details, Please contact admin</p>
                                                             <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
                                                     </div> :
@@ -669,7 +712,9 @@ function Dashboard() {
 
                                                         {/* Online Business Status */}
                                                         <div className="business-online-status">
-                                                            <span className="business-view">now {isOpened ? "online" : "offline"}</span>
+                                                            <span className="business-view">
+                                                                <span className={`${isOpened ? 'text-success' : 'text-danger'}`}>{isOpened ? "NOW ONLINE" : "NOW OFFLINE"}</span>
+                                                            </span>
                                                             <label className="switch">
                                                                 <input type="checkbox" checked={isOpened} onChange={toggleBusinessStatus} />
                                                                 <span className="slider"></span>
@@ -681,12 +726,16 @@ function Dashboard() {
                                                         <div className="business-dates">
                                                             <div>Live on: {storeCreatedAt}</div>
                                                             <div>
-                                                                {validityDate == '0000-00-00' ? <storng style={{ color: 'red' }}>Expired</storng> : <div>Renewal on:  {validityDate}</div>}
-                                                                {/* <div>Renewal on: {validityDate == '0000-00-00' ? <b>Not Set</b> : validityDate}</div> */}
-                                                                <div className='days'>
-                                                                    {validityDate == '0000-00-00' ? '' : calculateDaysLeft(validityDate) + 'days left'}
+                                                                {validityDate === '0000-00-00' ? (
+                                                                    <strong style={{ color: 'red' }}></strong>
+                                                                ) : (
+                                                                    <div>Renewal on: {validityDate}</div>
+                                                                )}
+                                                                <div className="days">
+                                                                    {calculateDaysLeft(validityDate) <= 0 ? 'Expired' : `${calculateDaysLeft(validityDate)} days left`}
                                                                 </div>
                                                             </div>
+
                                                         </div>
                                                     </>
                                             }
@@ -713,49 +762,75 @@ function Dashboard() {
                                                         </div>
                                                         <span>Contact Details</span>
                                                     </Link>
-                                                    <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
-                                                        <div className={`icons ${store?.images?.logo ? 'check' : ''} `}>
-                                                            {storeDetails.length > 1 ? '' : <div className="disable-icons"></div>}
-                                                            <img src={camera} alt="search_file" />
-                                                        </div>
-                                                        <span>Add Photos</span>
-                                                    </Link>
-                                                    <Link className="button-icon" to={store?.images?.logo ? `/vendor/store/products/${storeId}` : ''}>
-                                                        <div className={`icons ${storeProducts ? 'check' : ''} `}>
-                                                            {store?.images?.logo ? '' : <div className="disable-icons"></div>}
-                                                            <img src={order} alt="search_file" />
-                                                        </div>
-                                                        <span>Product / Services</span>
-                                                    </Link>
-                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=of` : ''}>
-                                                        <div className={`icons ${storeOffer ? 'check' : ''} `}>
-                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                            <img src={discount} alt="search_file" />
-                                                        </div>
-                                                        <span>Add Offers</span>
-                                                    </Link>
+                                                    {
+                                                        permissions?.img_all == '1' ?
+                                                            <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
+                                                                <div className={`icons ${store?.images?.logo ? 'check' : ''} `}>
+                                                                    {storeDetails.length > 1 ? '' : <div className="disable-icons"></div>}
+                                                                    <img src={camera} alt="search_file" />
+                                                                </div>
+                                                                <span>Add Photos</span>
+                                                            </Link> :
+                                                            null
+                                                    }
 
-                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
-                                                        <div className={`icons ${storeDelTitle != 'discount' && storeDelCharge != 0 ? 'check' : ''} `}>
-                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                            <img src={motorbike} alt="search_file" />
-                                                        </div>
-                                                        <span>Delivery Charges</span>
-                                                    </Link>
-                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
-                                                        <div className={`icons ${storeGstTitle != 'gst' && storeGstCharge != 0 ? 'check' : ''} `}>
-                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                            <img src={save} alt="search_file" />
-                                                        </div>
-                                                        <span>GST Charges</span>
-                                                    </Link>
-                                                    <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=sed` : ''}>
-                                                        <div className={`icons ${storeMeta ? 'check' : ''} `}>
-                                                            {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                            <img src={seo} alt="search_file" />
-                                                        </div>
-                                                        <span>SEO Details</span>
-                                                    </Link>
+                                                    {
+                                                        permissions?.product_and_service == '1' ?
+                                                            <Link className="button-icon" to={store?.images?.logo ? `/vendor/store/products/${storeId}` : ''}>
+                                                                <div className={`icons ${storeProducts ? 'check' : ''} `}>
+                                                                    {store?.images?.logo ? '' : <div className="disable-icons"></div>}
+                                                                    <img src={order} alt="search_file" />
+                                                                </div>
+                                                                <span>Product / Services</span>
+                                                            </Link> :
+                                                            null
+                                                    }
+                                                    {
+                                                        permissions?.offers == '1' ?
+                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=of` : ''}>
+                                                                <div className={`icons ${storeOffer ? 'check' : ''} `}>
+                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
+                                                                    <img src={discount} alt="search_file" />
+                                                                </div>
+                                                                <span>Add Offers</span>
+                                                            </Link> :
+                                                            null
+                                                    }
+                                                    {
+                                                        permissions?.delivery_charge == '1' ?
+                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
+                                                                <div className={`icons ${storeDelTitle != 'discount' && storeDelCharge != 0 ? 'check' : ''} `}>
+                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
+                                                                    <img src={motorbike} alt="search_file" />
+                                                                </div>
+                                                                <span>Delivery Charges</span>
+                                                            </Link> :
+                                                            null
+                                                    }
+                                                    {
+                                                        permissions?.gst_charges == '1' ?
+                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
+                                                                <div className={`icons ${storeGstTitle != 'gst' && storeGstCharge != 0 ? 'check' : ''} `}>
+                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
+                                                                    <img src={save} alt="search_file" />
+                                                                </div>
+                                                                <span>GST Charges</span>
+                                                            </Link> :
+                                                            null
+                                                    }
+                                                    {
+                                                        permissions?.seo_details == '1' ?
+                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=sed` : ''}>
+                                                                <div className={`icons ${storeMeta ? 'check' : ''} `}>
+                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
+                                                                    <img src={seo} alt="search_file" />
+                                                                </div>
+                                                                <span>SEO Details</span>
+                                                            </Link> :
+                                                            null
+                                                    }
+
+
                                                 </div>
                                                 <p onClick={() => window.location.href = `${config.frontEndBaseUrl}store/${storeId}`} className='view-all' style={{ marginTop: '10px', marginBottom: '10px' }}>View Your Store</p>
                                             </div>
@@ -770,71 +845,82 @@ function Dashboard() {
                                             </div> */}
 
                                             {/* Analytical Reports Section */}
-                                            <div className="analytics-section">
-                                                <span class="anal-report">Analytical Reports</span>
-                                                <div className="analytics-header">
-                                                    <div className="date-pick">
-                                                        {/* date filter */}
-                                                        <div className='DatePicker-wrap'>
-                                                            <DatePicker id="startDate" selected={startDatePick} onChange={handleStartDateChange} dateFormat="dd MMM yyyy" placeholderText="Start Date" autoComplete='off' className="calendar-picker" />
-                                                            <DatePicker id="endDate" selected={endDate} onChange={handleEndDateChange} dateFormat="dd MMM yyyy" placeholderText="End Date" autoComplete='off' className="calendar-picker" />
-                                                            {
-                                                                isClearBtnShown
-                                                                &&
-                                                                <button className='btn btn-lg'
-                                                                    style={{ width: 'fit-content', padding: '2px 8px', fontSize: '10px', backgroundColor: '#505356', color: '#fff' }}
-                                                                    onClick={() => hideClearBtn()}>
-                                                                    Clear
-                                                                </button>
-                                                            }
+                                            {
+                                                storeReports == '1' ?
+                                                    <div className="analytics-section">
+                                                        <span class="anal-report">Analytical Reports</span>
+                                                        <div className="analytics-header">
+                                                            <div className="date-pick">
+                                                                {/* date filter */}
+                                                                <div className='DatePicker-wrap'>
+                                                                    <DatePicker id="startDate" selected={startDatePick} onChange={handleStartDateChange} dateFormat="dd MMM yyyy" placeholderText="Start Date" autoComplete='off' className="calendar-picker" />
+                                                                    <DatePicker id="endDate" selected={endDate} onChange={handleEndDateChange} dateFormat="dd MMM yyyy" placeholderText="End Date" autoComplete='off' className="calendar-picker" />
+                                                                    {
+                                                                        isClearBtnShown
+                                                                        &&
+                                                                        <button className='btn btn-lg'
+                                                                            style={{ width: 'fit-content', padding: '2px 8px', fontSize: '10px', backgroundColor: '#505356', color: '#fff' }}
+                                                                            onClick={() => hideClearBtn()}>
+                                                                            Clear
+                                                                        </button>
+                                                                    }
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </div>
 
-                                                <div className="analytics-data">
-                                                    <Link to={`/vendor/orders/${storeId}`} className="box red">My Orders <div style={{ marginTop: '3px' }}>{orderCount}</div></Link>
-                                                    <Link to={`/vendor/enquiries/${storeId}`} className="box red">Enquiry <div style={{ marginTop: '3px', }}>{queriesCount}</div></Link>
-                                                    <Link to={`/vendor/comments/${storeId}`} className="box red">
-                                                        <span className='box green'> {rating} ★ </span>
-                                                        <div className='comments'>
-                                                            {commentsCount} Comments
+                                                        <div className="analytics-data">
+                                                            <Link to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/orders/${storeId}` : `/vendor`} className="box red">My Orders <div style={{ marginTop: '3px' }}>{orderCount}</div></Link>
+                                                            <Link to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/enquiries/${storeId}` : `/vendor`} className="box red">Enquiry <div style={{ marginTop: '3px', }}>{queriesCount}</div></Link>
+                                                            <Link to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/comments/${storeId}` : `/vendor`} className="box red">
+                                                                <span className='box green'> {rating} ★ </span>
+                                                                <div className='comments'>
+                                                                    {commentsCount} Comments
+                                                                </div>
+                                                            </Link>
                                                         </div>
-                                                    </Link>
-                                                </div>
 
-                                                {/* Additional Data */}
-                                                <div className="additional-analytics">
-                                                    <div className='data-additional'>
-                                                        <div className="data-additional-icon"><FaRegEye /></div>Total Views : {totalViews}
-                                                        <div className='arrows'><BsChevronRight /></div>
-                                                    </div>
-                                                    <Link className='data-additional' to={`/vendor/leads/followers`}>
-                                                        <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}
-                                                        <div className='arrows'><BsChevronRight /></div>
-                                                    </Link>
-                                                    <Link className='data-additional' to={`/vendor/leads/chat-call`}>
-                                                        <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}
-                                                        <div className='arrows'><BsChevronRight /></div>
+                                                        {/* Additional Data */}
+                                                        <div className="additional-analytics">
+                                                            <div className='data-additional'>
+                                                                <div className="data-additional-icon"><FaRegEye /></div>Total Views : {totalViews}
+                                                                <div className='arrows'><BsChevronRight /></div>
+                                                            </div>
+                                                            <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/followers` : '/vendor'}>
+                                                                <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}
+                                                                <div className='arrows'><BsChevronRight /></div>
+                                                            </Link>
+                                                            <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/chat-call` : '/vendor'}>
+                                                                <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}
+                                                                <div className='arrows'><BsChevronRight /></div>
 
-                                                    </Link>
-                                                    <Link className='data-additional' to={`/vendor/leads/chat-call`}>
-                                                        <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp : {chats}
-                                                        <div className='arrows'><BsChevronRight /></div>
+                                                            </Link>
+                                                            <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/chat-call` : '/vendor'}>
+                                                                <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp : {chats}
+                                                                <div className='arrows'><BsChevronRight /></div>
 
-                                                    </Link>
-                                                    <Link className='data-additional' to={`/vendor/leads/products-services`}>
-                                                        <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}
-                                                        <div className='arrows'><BsChevronRight /></div>
+                                                            </Link>
+                                                            <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/products-services` : '/vendor'}>
+                                                                <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}
+                                                                <div className='arrows'><BsChevronRight /></div>
 
-                                                    </Link>
-                                                    <div className='data-additional'>
-                                                        <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {share}
-                                                        <div className='arrows'><BsChevronRight /></div>
+                                                            </Link>
+                                                            <div className='data-additional'>
+                                                                <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {share}
+                                                                <div className='arrows'><BsChevronRight /></div>
 
-                                                    </div>
-                                                    <Link className='sendNotBtn' to={`/vendor/notification`}><span>Send Notification</span> <span><BsChevronRight /></span></Link>
-                                                </div>
-                                            </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> : null
+                                            }
+                                            {
+                                                storeNotification == '1' ?
+                                                    <Link className='sendNotBtn' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/notification` : '/vendor'}>
+                                                        <span>Send Notification</span>
+                                                        <span><BsChevronRight /></span>
+                                                    </Link>
+                                                    : null
+                                            }
+
                                         </div>
                                     </div>
                                     {/* </div> */}
@@ -861,7 +947,7 @@ function Dashboard() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div >
         </>
     );
 }

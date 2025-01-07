@@ -38,6 +38,8 @@ const Vendors = () => {
 					return createdAt >= startDate && createdAt <= endDate;
 				});
 			}
+			// Sort vendors by the latest `created_at` date first
+			filteredVendors.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
 			setVendors(filteredVendors);
 		} catch (error) {
@@ -99,6 +101,42 @@ const Vendors = () => {
 		);
 	};
 
+	const ToggleButtonVendor = ({ uid, initialStatus, onUpdate, type }) => {
+		const [status, setStatus] = useState(initialStatus);
+
+		const handleToggleChange = async () => {
+			const newStatus = !status;
+			try {
+				const response = await fetch(`${config.backEndBaseUrl}api/user/vendor/access/${uid}`, {
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify({
+						status: newStatus ? 1 : 0,
+						type: type
+					}),
+				});
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+				}
+				setStatus(newStatus);
+				if (onUpdate) onUpdate();
+			} catch (error) {
+				console.error('Error updating status:', error);
+			}
+		};
+
+		return (
+			<div className="toggle-container" onClick={handleToggleChange}>
+				<div className={`toggle-switch ${status ? 'active' : ''}`}>
+					<div className="toggle-knob"></div>
+				</div>
+				<span className={`toggle-text ${status ? 'active' : ''}`}>{status ? 'active' : 'deactive'}</span>
+			</div>
+		);
+	};
+
 	const columns = useMemo(
 		() => [
 			{
@@ -132,6 +170,31 @@ const Vendors = () => {
 						View Store
 					</Link>
 
+				),
+			},
+			{
+				accessorKey: 'send_notification',
+				header: 'Send Notification',
+				Cell: ({ cell }) => (
+					<ToggleButtonVendor
+						uid={cell.row.original.uid}
+						initialStatus={cell.getValue() === '1'}
+						onUpdate={() => fetchVendors()}
+						type='send_notification'
+					/>
+				),
+			},
+			{
+				accessorKey: 'reports',
+				header: 'Analytical reports',
+				Cell: ({ cell }) => (
+					<ToggleButtonVendor
+						uid={cell.row.original.uid}
+						initialStatus={cell.getValue() === '1'}
+						onUpdate={() => fetchVendors()}
+						type='reports'
+
+					/>
 				),
 			},
 		],

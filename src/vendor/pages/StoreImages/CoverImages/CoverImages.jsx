@@ -289,10 +289,6 @@ function CoverImages({category}) {
             //     header: 'Type',
             // },
             {
-                accessorKey: 'created_by',
-                header: 'Created By',
-            },
-            {
                 accessorKey: 'created_at',
                 header: 'Created On',
             },

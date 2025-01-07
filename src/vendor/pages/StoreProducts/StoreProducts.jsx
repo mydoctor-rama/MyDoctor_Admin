@@ -18,6 +18,7 @@ import { useParams } from 'react-router-dom';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import { useContext } from 'react';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.jsx';
+import { BsArrowLeft } from "react-icons/bs";
 
 function StoreProducts() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -286,8 +287,8 @@ function StoreProducts() {
                 header: 'Store Name',
                 Cell: ({ row, cell }) => {
                     return (
-                        <Link style={{color:'blue' ,cursor: 'pointer'}} to={`/vendor/store/list`}>
-                            {storeName} 
+                        <Link style={{ color: 'blue', cursor: 'pointer' }} to={`/vendor/store/list`}>
+                            {storeName}
                         </Link>
                     )
                 }
@@ -373,6 +374,11 @@ function StoreProducts() {
                                                     <span style={{ marginRight: 40 }}>{storeName} Products Count : <b>{productCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
+                                                    <Link to={'/vendor'}
+                                                        className='btn btn-lg btn-dark'
+                                                        style={{ width: 'fit-content', fontSize: '20px', fontWeight: '700' }}>
+                                                        <BsArrowLeft />
+                                                    </Link>
                                                     <Link to={`/vendor/store/product/add/${uid}`}>
                                                         <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                                             Add Product

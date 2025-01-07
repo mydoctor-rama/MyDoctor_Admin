@@ -154,7 +154,7 @@ const VendorSignUp = () => {
                                 />
                                 <div className="login-center-options">
                                     <div className="remember-div">
-                                        <input type="checkbox" id="remember-checkbox" />
+                                        <input type="checkbox" id="remember-checkbox" checked/>
                                         <label htmlFor="remember-checkbox">
                                             Privacy & Terms
                                         </label>
@@ -172,6 +172,8 @@ const VendorSignUp = () => {
                             Already have an account? <Link className="login-bottom-btn" to="/vendor/login">Login</Link>
                         </p>
                     </div>
+
+                    
                 </div>
             </div>
         </>

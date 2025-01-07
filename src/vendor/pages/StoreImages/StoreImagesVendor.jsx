@@ -15,8 +15,9 @@ import BannerImages from './BannerImages/BannerImages';
 import GallaryImages from './GallaryImages/GallaryImages';
 import LogoImage from './LogoImage/LogoImage';
 import ToutubeVideos from './YoutubeVideos/YoutubeVideos';
-import { useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { config } from '../../../config';
+import { BsArrowLeft } from "react-icons/bs";
 
 function StoreImagesVendor() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -72,6 +73,11 @@ function StoreImagesVendor() {
                             <div className="section-content-right">
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
+                                        <Link to={'/vendor'}
+                                            className='btn btn-lg btn-dark'
+                                            style={{ width: 'fit-content', fontSize: '20px' , fontWeight: '700'}}>
+                                            <BsArrowLeft/>
+                                        </Link>
                                         <Tabs defaultIndex={defaultTab}>
                                             <TabList>
                                                 <Tab>Cover Images</Tab>

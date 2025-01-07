@@ -299,10 +299,6 @@ function GallaryImages({ category }) {
                 },
             },
             {
-                accessorKey: 'created_by',
-                header: 'Created By',
-            },
-            {
                 accessorKey: 'created_at',
                 header: 'Created On',
             },

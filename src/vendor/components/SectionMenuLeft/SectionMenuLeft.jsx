@@ -12,6 +12,41 @@ function SectionMenuLeft() {
     const [isUserVendorActive, setIsUserVendorActive] = useState('');
     const [title, setTitle] = useState('')
 
+
+
+    let vendor = JSON.parse(localStorage.getItem('vendor'))
+    let vendor_id = vendor.uid
+
+    const fetchVendor = async (vendor_id) => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/${vendor_id}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                setUserVendor(result.data)
+                console.log(result.data)
+            }
+
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            // Handle error state or display error message
+        }
+    }
+
+    useEffect(() => {
+        fetchVendor(vendor_id)
+    }, [vendor_id])
+
     // Close sidebar when clicking outside
     const handleClickOutside = (event) => {
         if (sidebarRef.current && !sidebarRef.current.contains(event.target) && window.innerWidth <= 768) {
@@ -108,10 +143,10 @@ function SectionMenuLeft() {
 
     return (
         <div ref={sidebarRef} className="section-menu-left" style={{ left: isSidebar ? '0px' : '-100%' }}>
-            <div className="box-logo" style={{ left: isSidebar ? '0px' : '-100%' }}>
-                <Link to="/admin" id="site-logo-inner">
+            <div className="box-logo" style={{ left: isSidebar ? '0px' : '-100%' }} onClick={toggle}>
+                <div id="site-logo-inner">
                     <img id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} />
-                </Link>
+                </div>
                 <h6>{title}</h6>
                 <div className="button-show-hide" onClick={toggle}>
                     <i className="icon-menu-left"></i>
@@ -169,6 +204,14 @@ function SectionMenuLeft() {
                             </Link>
                         </li>
                     </ul>
+                </div>
+            </div>
+            <div className="bot text-center">
+                <div className="wrap">
+                    <div className="mb-20">
+                        <h6>{userVendor?.phone}</h6>
+                        <div className="text">store registered with this number</div>
+                    </div>
                 </div>
             </div>
         </div>

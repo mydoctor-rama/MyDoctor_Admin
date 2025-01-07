@@ -1348,9 +1348,9 @@ Please reply ...
 												<div onClick={() => toggleImage()} className="header-image">
 													<AiOutlineClose />
 												</div>
-												<button onClick={() => toggleImage()} className="btn btn-sm btn-danger w-100">
+												{/* <button onClick={() => toggleImage()} className="btn btn-sm btn-danger w-100">
 													Close
-												</button>
+												</button> */}
 											</div>
 										</div>
 									)}
@@ -1362,7 +1362,7 @@ Please reply ...
 
 						{
 							videos && videos.length > 0 ? (
-								<div className="video-slider-container"  style={{ display: permissions.img_video == '0' || permissions.img_all ? 'none' : '' }}>
+								<div className="video-slider-container"  style={{ display: permissions.img_video == '0' && permissions.img_all == '1' ? 'none' : '' }}>
 									<p>Watch Video ({videos.length})</p>
 									<div
 										className={`video-slider ${videos.length === 1 ? "single-video" : "multiple-videos"}`}
