@@ -42,7 +42,7 @@ function PageBanners() {
         handleDateChange(startDate, date);
     };
 
-    const hideClearBtn = () =>{
+    const hideClearBtn = () => {
         setIsClearBtnShown(false)
         setStartDate(null)
         setEndDate(null)
@@ -81,7 +81,7 @@ function PageBanners() {
         });
     };
 
-    const getBanners = async (status,dates) => {
+    const getBanners = async (status, dates) => {
         let params = '';
         if (status !== 'all') {
             params = `?status=${status}`;
@@ -107,7 +107,7 @@ function PageBanners() {
 
             if (dates) {
                 const { newStartDate, newEndDate } = dates;
-                if(newStartDate && newEndDate){
+                if (newStartDate && newEndDate) {
                     banners = banners.filter(item => {
                         const createdAt = new Date(item.created_at);
                         return createdAt >= newStartDate && createdAt <= newEndDate;
@@ -117,7 +117,7 @@ function PageBanners() {
 
             // console.log(result)
             setBannersList(banners);
-            setbannersCount(banners.length);
+            setbannersCount(banners?.length);
 
         } catch (error) {
             console.error('Fetching banners failed', error);
@@ -284,7 +284,7 @@ function PageBanners() {
                 Cell: ({ cell }) => {
                     return (
                         <Link className='btn btn-lg btn-success' to={`/admin/banner/image/${cell.row.original.uid}`}>
-                            View Images ({cell.row.original.banners.length})
+                            View Images ({cell.row.original.banners?.length})
                         </Link>
                     );
                 },
@@ -342,7 +342,7 @@ function PageBanners() {
                         <span style={{ marginRight: 40 }}>All Home Banner Count : <b>{bannersCount}</b></span>
                     </h3>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
-                    <Link to="/admin/banner/add">
+                        <Link to="/admin/banner/add">
                             <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                 Add Banners
                             </button>
