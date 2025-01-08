@@ -8,6 +8,10 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import './Vendors.css';
 import './ToggleButton.css';
+import { FaRegTrashAlt } from "react-icons/fa";
+import { confirmAlert } from 'react-confirm-alert';
+import 'react-confirm-alert/src/react-confirm-alert.css';
+
 
 const Vendors = () => {
 	const { isSidebar } = useContext(AdminSidebarContext);
@@ -137,6 +141,39 @@ const Vendors = () => {
 		);
 	};
 
+	const handleDelete = (uid) => {
+		confirmAlert({
+			title: 'Confirm to delete',
+			message: 'Are you sure you want to delete this category?',
+			buttons: [
+				{
+					label: 'Yes',
+					onClick: async () => {
+						try {
+							const response = await fetch(`${config.backEndBaseUrl}api/user/delete/${uid}?u=v`, {
+								method: 'DELETE',
+								headers: {
+									'Content-Type': 'application/json',
+								},
+							});
+							if (!response.ok) {
+								throw new Error('Network response was not ok');
+							}
+							fetchVendors();
+						} catch (error) {
+							console.error('Error deleting category:', error);
+						}
+					}
+				},
+				{
+					label: 'No',
+					onClick: () => { }
+				}
+			]
+		});
+	};
+
+
 	const columns = useMemo(
 		() => [
 			{
@@ -197,6 +234,22 @@ const Vendors = () => {
 					/>
 				),
 			},
+			{
+				accessorKey: 'uid',
+				header: 'Action',
+				Cell: ({ row, cell }) => {
+					return (
+						<div className={`actionBtn-wrapper `} >
+							<div
+								className='actionBtn btn btn-lg btn-danger m-2'
+								onClick={() => handleDelete(cell.row.original.uid)}
+							>
+								<FaRegTrashAlt />
+							</div>
+						</div>
+					);
+				},
+			}
 		],
 		[]
 	);

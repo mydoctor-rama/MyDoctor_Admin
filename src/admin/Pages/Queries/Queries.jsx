@@ -23,7 +23,9 @@ const Queries = () => {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
 			const result = await response.json();
-			setQueries(result.data);
+			// Sort queries by created_at in descending order (most recent first)
+			const sortedQueries = result.data.sort((a, b) => new Date(b.formatted_created_at) - new Date(a.formatted_created_at));
+			setQueries(sortedQueries);
 		} catch (error) {
 			console.error('Fetching orders failed', error);
 		}
@@ -40,6 +42,10 @@ const Queries = () => {
 				header: 'User',
 			},
 			{
+				accessorKey: 'store_name',
+				header: 'store',
+			},
+			{
 				accessorKey: 'phone',
 				header: 'Phone',
 			},
@@ -48,7 +54,7 @@ const Queries = () => {
 				header: 'Message',
 			},
 			{
-				accessorKey: 'created_at',
+				accessorKey: 'formatted_created_at',
 				header: 'Created On',
 			},
 

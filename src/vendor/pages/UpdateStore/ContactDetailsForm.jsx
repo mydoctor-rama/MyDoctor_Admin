@@ -254,9 +254,9 @@ function ContactDetailsForm() {
                         <fieldset key={index}>
                             <div className="body-title">Phone Number {index + 1}: </div>
 
-                            <button className='remove-field' type="button" onClick={() => handleRemoveField(setPhoneNumbers, phoneNumbers, index)}> X </button>
+                            {index != 0 ? <button className='remove-field' type="button" onClick={() => handleRemoveField(setPhoneNumbers, phoneNumbers, index)}> X </button> : ''}
 
-                            <input ref={inputRef2} className="flex-grow" type="number" placeholder="Phone Number" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
+                            <input readOnly={index === 0} disabled={index === 0} ref={inputRef2} className="flex-grow" type="number" placeholder="Phone Number" value={phone.value} onChange={(e) => handleFieldChange(setPhoneNumbers, phoneNumbers, index, e.target.value)} />
                             <div>
                                 <label className="switch">
                                     <input type="checkbox" checked={phone.isEnabled} onChange={() => handleFieldToggle(setPhoneNumbers, phoneNumbers, index)} />

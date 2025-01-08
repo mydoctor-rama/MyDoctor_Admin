@@ -9,14 +9,49 @@ import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import { config } from "../../../config";
 import { useNavigate } from 'react-router-dom';
+import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
+import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
 
 const VendorSignUp = () => {
     const [username, setUsername] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
     const [storeName, setStoreName] = useState('')
     const [loading, setLoading] = useState(false); // Loading state
-    const [logo , setLogo] = useState('../../components/Assets/Images/brand_logo.png')
-    
+    const [logo, setLogo] = useState('../../components/Assets/Images/brand_logo.png')
+    const [siteDetails, setSiteDetails] = useState(null);
+
+    const fetchSiteDetails = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setSiteDetails(result.data);
+            } else {
+                console.log('Internal server error');
+            }
+
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    }
+
+    useEffect(() => {
+        fetchSiteDetails();
+    }, []);
+    const socialDetails = siteDetails?.socialDetails || [];
+    const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+
+
     const fetchAdmin = async () => {
         try {
 
@@ -154,7 +189,7 @@ const VendorSignUp = () => {
                                 />
                                 <div className="login-center-options">
                                     <div className="remember-div">
-                                        <input type="checkbox" id="remember-checkbox" checked/>
+                                        <input type="checkbox" id="remember-checkbox" checked />
                                         <label htmlFor="remember-checkbox">
                                             Privacy & Terms
                                         </label>
@@ -171,9 +206,18 @@ const VendorSignUp = () => {
                         <p className="login-bottom-p">
                             Already have an account? <Link className="login-bottom-btn" to="/vendor/login">Login</Link>
                         </p>
+                        <div className='helpCon'>
+                            <h4>Need Help ?</h4>
+                            <p>
+                                Contact Us :
+                                <div className='social'>
+                                    <a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
+                                    <a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
+                                </div>
+                            </p>
+                        </div>
                     </div>
 
-                    
                 </div>
             </div>
         </>
