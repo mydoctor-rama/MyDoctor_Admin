@@ -981,7 +981,10 @@ const StoreDetail = () => {
 								</div>
 							</div>
 
-							<button style={{ backgroundColor: isFollowed ? 'gray' : '#1549e6' }} className='follow-btn' onClick={() => handleStoreFollowing(store.uid, user.uid)}>
+							<button 
+								style={{ backgroundColor: isFollowed ? 'gray' : '#1549e6', display: permissions.followers_count == '0' ? 'none' : ''  }} 
+								className='follow-btn' 
+								onClick={() => handleStoreFollowing(store.uid, user.uid)}>
 								{isFollowed && <span>Following</span>}
 								{!isFollowed && <span style={{ fontWeight: '600' }}>Follow +</span>}
 							</button>

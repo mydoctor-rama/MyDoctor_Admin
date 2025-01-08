@@ -242,3 +242,12 @@ form button[type='button'] {
     /* margin-bottom: 20px; */
     cursor: pointer;
 }
+.remember-checkbox{
+    text-align: left !important;
+    line-height: 15px;
+    width: 200px;
+    font-size: 10px;
+}
+/* .login-center-options{
+    margin-top: 20px;
+} */

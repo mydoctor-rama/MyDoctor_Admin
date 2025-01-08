@@ -98,7 +98,18 @@ const VendorLogin = () => {
 	const socialDetails = siteDetails?.socialDetails || [];
 
 	// Helper to get the social link value
-	const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+	const getSocialLink = (type) => {
+		const value = socialDetails.find(detail => detail.type === type)?.value || '';
+		if (!value) return '';
+		if (value.startsWith('+91')) {
+			return value; // Already has the correct format
+		} else if (value.startsWith('91')) {
+			return `+${value}`; // Add "+" if only "91" exists
+		} else {
+			return `+91${value}`; // Prepend "+91" if missing
+		}
+	};
+
 
 	return (
 		<>
@@ -127,11 +138,11 @@ const VendorLogin = () => {
 								{/* Password input can be added here if needed */}
 								<div className="login-center-buttons">
 									<button type="submit" disabled={loading}>
-										{loading ? "Signing In..." : "Sign In"}
+										{loading ? "Verifying..." : "Verify"}
 									</button>
 								</div>
 								<Link type="button" className="btn btn-lg signUpBtn" to={`/vendor/sing-up`}>
-									Sign Up
+									New User ? <span className="text-danger">Sign Up</span>
 								</Link>
 							</form>
 						</div>

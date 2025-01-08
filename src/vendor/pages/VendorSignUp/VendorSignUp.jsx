@@ -190,8 +190,8 @@ const VendorSignUp = () => {
                                 <div className="login-center-options">
                                     <div className="remember-div">
                                         <input type="checkbox" id="remember-checkbox" checked />
-                                        <label htmlFor="remember-checkbox">
-                                            Privacy & Terms
+                                        <label htmlFor="remember-checkbox" className="remember-checkbox">
+                                            By Adding Your Business, You agree to our T&C & Privacy Policy 
                                         </label>
                                     </div>
                                 </div>

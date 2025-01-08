@@ -249,6 +249,9 @@ const UserProfile = () => {
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
 
+	const handleListMyBusiness = () => {
+		window.open(`${config.frontEndBaseUrl}vendor/onboard`, '_blank');
+	};
 
 	return (
 		<div className='profile'>
@@ -394,7 +397,7 @@ const UserProfile = () => {
 				</Link>
 
 				<div className='list-profile-wrapper'>
-					<div className='list-profile  list-profile-shadow'>
+					<div className='list-profile list-profile-shadow' onClick={handleListMyBusiness}>
 						<GoListUnordered className='icon' />
 						<p>
 							List My Business {'>>'}
