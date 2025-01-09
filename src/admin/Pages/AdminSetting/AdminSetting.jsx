@@ -88,7 +88,7 @@ function AdminSetting() {
                                         <div className="flex items-center flex-wrap" style={{ backgroundColor: '#f1f1f1', borderTopRightRadius: '12px', borderTopLeftRadius: '12px', border: '1px solid #cccccc', boxShadow: '0px 4px 24px 2px rgba(20, 25, 38, 0.05)'}}>
                                             <h3 onClick={() => handleTabClick('account_setting')} style={activeTab === 'account_setting' ? activeTabStyle : inactiveTabStyle}>Account Setting</h3>
                                             <h3 onClick={() => handleTabClick('contacts_&_social_media')} style={activeTab === 'contacts_&_social_media' ? activeTabStyle : inactiveTabStyle}>Contacts & Social Media Details</h3>
-                                            <h3 onClick={() => handleTabClick('about_us')} style={activeTab === 'about_us' ? activeTabStyle : inactiveTabStyle}>About Us & SEO</h3>
+                                            <h3 onClick={() => handleTabClick('about_us')} style={activeTab === 'about_us' ? activeTabStyle : inactiveTabStyle}>Users About Us & SEO</h3>
                                             <h3 onClick={() => handleTabClick('vendor_settings')} style={activeTab === 'vendor_settings' ? activeTabStyle : inactiveTabStyle}>Vendor Settings</h3>
                                             {/* <BreadCrumbs /> */}
                                         </div>

@@ -147,7 +147,7 @@ function SectionMenuLeft() {
                 <div id="site-logo-inner">
                     <img id="logo_header" alt="logo" src={`${frontEndBaseUrl}adminAssets/images/logo.png`} />
                 </div>
-                <h6>{title}</h6>
+                <h6 style={{paddingLeft: "10px", lineHeight: 'normal'}}>{title}</h6>
                 <div className="button-show-hide" onClick={toggle}>
                     <i className="icon-menu-left"></i>
                 </div>
