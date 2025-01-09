@@ -48,7 +48,7 @@
 .login-logo {
     align-self: center;
     padding-top: 50px;
-    margin-bottom: 100px;
+    /* margin-bottom: 100px; */
 }
 
 .login-center {
@@ -56,7 +56,7 @@
 }
 
 .login-logo img {
-    width: 100px !important;
+    width: 150px !important;
 }
 
 .login-center h2 {
@@ -226,7 +226,7 @@ h5 {
 .social img {
     width: 25px;
     height: 25px;
-    margin: 0px 5px 0px 5px;
+    /* margin: 0px 5px 0px 5px; */
     /* margin-bottom: 20px; */
     cursor: pointer;
 }

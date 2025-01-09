@@ -44,6 +44,8 @@ function Header() {
             const result = await response.json();
             if (result.status) {
                 setSocialDetails(result.data.socialDetails)
+                setLogo(config.backEndBaseUrl + result.data.seoDetails.logo)
+
             } else {
                 console.log('Internal server error');
             }
@@ -65,17 +67,17 @@ function Header() {
         try {
             // Extract the last part of the URL after the last slash
             const cleanedUrl = url.split('/').pop(); // Gets 'www.website.com'
-            
+
             console.log('Cleaned URL to share:', cleanedUrl);
-    
+
             if (navigator.share) {
                 // Use the Web Share API
                 navigator.share({
                     title: 'Check this out!',
                     text: cleanedUrl, // Share only the cleaned URL
                 })
-                .then(() => console.log('Successfully shared'))
-                .catch((error) => console.error('Error sharing:', error));
+                    .then(() => console.log('Successfully shared'))
+                    .catch((error) => console.error('Error sharing:', error));
             } else {
                 // Fallback: Copy to clipboard
                 navigator.clipboard
@@ -99,8 +101,8 @@ function Header() {
             });
         }
     };
-    
-    
+
+
 
 
 
@@ -128,7 +130,6 @@ function Header() {
             const result = await response.json();
             if (result.status) {
                 setUserData(result.data)
-                setLogo(result.data.seoVendorDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoVendorDetails.logo || '')
                 setWebLink(result.data.seoVendorDetails.website_link)
                 setAppLink(result.data.seoVendorDetails.app_store_link)
                 setPlayStoreLink(result.data.seoVendorDetails.play_store_link)
@@ -152,7 +153,7 @@ function Header() {
             <div className="header-dashboard" style={{ width: isSidebar ? 'calc(100% - 280px)' : '100%' }}>
                 <div className="wrap">
                     <div className="header-left">
-                        <div  style={{ display: isSidebar ? 'none' : 'block' }}  onClick={toggle}>
+                        <div style={{ display: isSidebar ? 'none' : 'block' }} onClick={toggle}>
                             <img className="" id="logo_header_mobile" alt="logo_header" src={`${logo}`} />
                         </div>
                         <div className="button-show-hide" style={{ display: isSidebar ? 'none' : 'block' }} onClick={toggle}>

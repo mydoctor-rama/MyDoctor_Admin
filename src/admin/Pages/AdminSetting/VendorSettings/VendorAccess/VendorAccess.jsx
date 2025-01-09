@@ -219,13 +219,13 @@ function VendorAccess({ permissions }) {
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
-                    <fieldset>
+                    {/* <fieldset>
                         <div className="body-title">Key Words :</div>
                         <label className="switch">
                             <input type="checkbox" name="keyWords" checked={formData.keyWords} onChange={handleChange} />
                             <span className="slider round"></span>
                         </label>
-                    </fieldset>
+                    </fieldset> */}
                     <fieldset>
                         <div className="body-title">Delivery Charges :</div>
                         <label className="switch">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import { FaEye } from "react-icons/fa6";
@@ -7,13 +7,14 @@ import { FaEyeSlash } from "react-icons/fa6";
 import './AdminLogin.css'
 import { config } from '../../../config'
 import image from '../../components/Assets/Images/image.png';
-import { useNavigate } from 'react-router-dom';
 import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
 import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
 
 const VendorLogin = () => {
 	const [siteDetails, setSiteDetails] = useState(null);
 	const [loading, setLoading] = useState(false);
+	const [logo, setLogo] = useState('')
+
 	const [userData, setUserData] = useState({
 		"phoneNumber": "",
 	});
@@ -66,7 +67,10 @@ const VendorLogin = () => {
 		}
 	}
 
-
+	const handleSignUpRedirect = () => {
+		window.location.href = config.frontEndBaseUrl+'vendor/sing-up';
+	};
+	
 	const fetchSiteDetails = async () => {
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
@@ -83,6 +87,7 @@ const VendorLogin = () => {
 			const result = await response.json();
 			if (result.status) {
 				setSiteDetails(result.data);
+				setLogo(config.backEndBaseUrl + result.data.seoDetails.logo)
 			} else {
 				console.log('Internal server error');
 			}
@@ -120,9 +125,9 @@ const VendorLogin = () => {
 				</div>
 				<div className="login-right">
 					<div className="login-right-container">
-						{/* <div className="login-logo">
-                            <img src={brand_logo} alt="logo" />
-                        </div> */}
+						<div className="login-logo">
+							<img src={logo} alt="logo" />
+						</div>
 						<div className="login-center">
 							<h2>Login</h2>
 							<p>Please Enter Your Phone Number</p>
@@ -141,9 +146,9 @@ const VendorLogin = () => {
 										{loading ? "Verifying..." : "Verify"}
 									</button>
 								</div>
-								<Link type="button" className="btn btn-lg signUpBtn" to={`/vendor/sing-up`}>
+								<button type="button" className="btn btn-lg signUpBtn" onClick={handleSignUpRedirect}>
 									New User ? <span className="text-danger">Sign Up</span>
-								</Link>
+								</button>
 							</form>
 						</div>
 						<div className='helpCon'>

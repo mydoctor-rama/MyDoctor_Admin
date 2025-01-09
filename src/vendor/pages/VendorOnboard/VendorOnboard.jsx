@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import './VendorOnboard.css'
 import { config } from "../../../config";
 import { AiOutlineRight } from "react-icons/ai";
@@ -10,6 +10,7 @@ const VendorOnboard = () => {
     const [logo, setLogo] = useState('../../components/Assets/Images/brand_logo.png')
     const [title, setTitle] = useState('')
     const [siteDetails, setSiteDetails] = useState(null);
+    const navigate = useNavigate();
 
     const fetchSiteDetails = async () => {
         try {
@@ -27,6 +28,8 @@ const VendorOnboard = () => {
             const result = await response.json();
             if (result.status) {
                 setSiteDetails(result.data);
+                setLogo(config.backEndBaseUrl + result.data.seoDetails.logo)
+
             } else {
                 console.log('Internal server error');
             }
@@ -60,7 +63,6 @@ const VendorOnboard = () => {
 
             const result = await response.json();
             if (result.status) {
-                setLogo(result.data.seoVendorDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoVendorDetails.logo || '')
                 setTitle(result.data.seoVendorDetails.name)
 
             } else {
@@ -76,6 +78,13 @@ const VendorOnboard = () => {
         fetchAdmin()
     }, [])
 
+    const handleSignUpRedirect = () => {
+        window.location.href = config.frontEndBaseUrl + 'vendor/sing-up';
+    };
+
+    const handleLoginRedirect = () => {
+        window.location.href = config.frontEndBaseUrl + 'vendor/login';
+    };
 
     return (
 
@@ -87,20 +96,20 @@ const VendorOnboard = () => {
                             <img src={logo} alt="logo" />
                         </div>
                         <div className="login-center">
-                            <h4 >Welcome To {title} Login</h4>
+                            <h4 >welcome to business login</h4>
                             <div className="div-con">
                                 <h5>Add Your business Store</h5>
                                 <p>If You are a new user, then first add your store details</p>
-                                <Link type="button" className="btns" to={`/vendor/sing-up`}>
+                                <button type="button" className="btns" onClick={handleSignUpRedirect}>
                                     {"Add Business"} <AiOutlineRight />
-                                </Link>
+                                </button>
                             </div>
                             <div className="div-con" style={{ marginTop: '50px' }}>
                                 <h5>already Have an Account</h5>
                                 <p>If your store details is Added. then please login with your registered Phone Number</p>
-                                <Link type="button" className="btns" to={`/vendor/login`}>
+                                <button type="button" className="btns" onClick={handleLoginRedirect}>
                                     {"Login"} <AiOutlineRight />
-                                </Link>
+                                </button>
                             </div>
                         </div>
                         <div className='helpCon'>

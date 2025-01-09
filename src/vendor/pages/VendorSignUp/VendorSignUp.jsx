@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { FaEye } from "react-icons/fa6";
 import { FaEyeSlash } from "react-icons/fa6";
 import './VendorSignUp.css';
@@ -8,7 +8,6 @@ import image from '../../components/Assets/Images/image.png';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import { config } from "../../../config";
-import { useNavigate } from 'react-router-dom';
 import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
 import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
 
@@ -17,7 +16,7 @@ const VendorSignUp = () => {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [storeName, setStoreName] = useState('')
     const [loading, setLoading] = useState(false); // Loading state
-    const [logo, setLogo] = useState('../../components/Assets/Images/brand_logo.png')
+    const [logo, setLogo] = useState('')
     const [siteDetails, setSiteDetails] = useState(null);
 
     const fetchSiteDetails = async () => {
@@ -36,6 +35,8 @@ const VendorSignUp = () => {
             const result = await response.json();
             if (result.status) {
                 setSiteDetails(result.data);
+                setLogo(config.backEndBaseUrl + result.data.seoDetails.logo)
+
             } else {
                 console.log('Internal server error');
             }
@@ -52,36 +53,7 @@ const VendorSignUp = () => {
     const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
 
 
-    const fetchAdmin = async () => {
-        try {
 
-            // Send the request
-            const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (result.status) {
-                setLogo(result.data.seoVendorDetails.logo == '' ? config.backEndBaseUrl + config.placeHolderImage : config.backEndBaseUrl + result.data.seoVendorDetails.logo || '')
-            } else {
-                console.log('internal server error')
-            }
-
-        } catch (error) {
-            console.error('Error update data:', error);
-        }
-    }
-
-    useEffect(() => {
-        fetchAdmin()
-    }, [])
     const validateInputs = () => {
         if (!username) {
             toast.error("Owner Name is required");
@@ -151,6 +123,10 @@ const VendorSignUp = () => {
         }
     };
 
+    const handleLoginRedirect = () => {
+        window.location.href = config.frontEndBaseUrl + 'vendor/login';
+    };
+
     return (
         <>
             <ToastContainer />
@@ -191,7 +167,7 @@ const VendorSignUp = () => {
                                     <div className="remember-div">
                                         <input type="checkbox" id="remember-checkbox" checked />
                                         <label htmlFor="remember-checkbox" className="remember-checkbox">
-                                            By Adding Your Business, You agree to our T&C & Privacy Policy 
+                                            By Adding Your Business, You agree to our T&C & Privacy Policy
                                         </label>
                                     </div>
                                 </div>
@@ -204,7 +180,7 @@ const VendorSignUp = () => {
                         </div>
 
                         <p className="login-bottom-p">
-                            Already have an account? <Link className="login-bottom-btn" to="/vendor/login">Login</Link>
+                            Already have an account? <span className="text-danger" onClick={handleLoginRedirect}>Login</span>
                         </p>
                         <div className='helpCon'>
                             <h4>Need Help ?</h4>

@@ -7345,9 +7345,9 @@ select.h40 {
     flex-wrap: wrap;
   }
 
-  .form-style-1>*>*:last-child {
+  /* .form-style-1>*>*:last-child {
     width: 100%;
-  }
+  } */
 
   .form-style-2>* {
     flex-wrap: wrap;

@@ -684,12 +684,7 @@ function Dashboard() {
                                                 </div>
                                             </div>
                                             {
-                                                userVendor.vendor_status != 'pending' && storeStatus != 1 ? <div className="custom-alert" style={{ marginBottom: '20px' }}>
-                                                    <div className="custom-alert-content">
-                                                        <p>Your store is set to offline by admin, please contact admin</p>
-                                                        <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
-                                                    </div>
-                                                </div> : null
+
                                             }
                                             {
                                                 userVendor.vendor_status == 'pending' ?
@@ -699,154 +694,152 @@ function Dashboard() {
                                                             <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
                                                     </div> :
-                                                    <>
-                                                        {/* Business Header */}
-                                                        <header className="business-header">
-                                                            <div className="business-name">
-                                                                {storeName}
-                                                                {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
-                                                                <IoShareSocialSharp onClick={() => handleShare(storeName)} class="shrIcon" />
-                                                            </div>
-                                                            <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
-                                                        </header>
-
-                                                        {/* Online Business Status */}
-                                                        <div className="business-online-status">
-                                                            <span className="business-view">
-                                                                <span className={`${isOpened ? 'text-success' : 'text-danger'}`}>{isOpened ? "NOW ONLINE" : "NOW OFFLINE"}</span>
-                                                            </span>
-                                                            <label className="switch">
-                                                                <input type="checkbox" checked={isOpened} onChange={toggleBusinessStatus} />
-                                                                <span className="slider"></span>
-                                                            </label>
-                                                            {/* <span> <Link to={`/store/${storeId}`}>view now</Link> </span> */}
+                                                    userVendor.vendor_status == 'inactive' ? <div className="custom-alert" style={{ marginBottom: '20px' }}>
+                                                        <div className="custom-alert-content">
+                                                            <p>Your store is set to offline by admin, please contact admin</p>
+                                                            <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
+                                                    </div> :
+                                                        <>
 
-                                                        {/* Business Dates */}
-                                                        <div className="business-dates">
-                                                            <div>Live on: {storeCreatedAt}</div>
-                                                            <div>
-                                                                {validityDate === '0000-00-00' ? (
-                                                                    <strong style={{ color: 'red' }}></strong>
-                                                                ) : (
-                                                                    <div>Renewal on: {validityDate}</div>
-                                                                )}
-                                                                <div className="days">
-                                                                    {calculateDaysLeft(validityDate) <= 0 ? 'Expired' : `${calculateDaysLeft(validityDate)} days left`}
+                                                            {/* Business Header */}
+                                                            <header className="business-header">
+                                                                <div className="business-name">
+                                                                    {storeName}
+                                                                    {isVerified == 1 ? <img src={verified} alt="verified" /> : ''}
+                                                                    <IoShareSocialSharp onClick={() => handleShare(storeName)} class="shrIcon" />
                                                                 </div>
+                                                                <div className="business-location"><img src={location} alt="location" />{storeArea}, {storeNearBy}, {storeCity}, {storeState}, {storePin}</div>
+                                                            </header>
+
+                                                            {/* Online Business Status */}
+                                                            <div className="business-online-status">
+                                                                <span className="business-view">
+                                                                    <span className={`${isOpened ? 'text-success' : 'text-danger'}`}>{isOpened ? "NOW ONLINE" : "NOW OFFLINE"}</span>
+                                                                </span>
+                                                                <label className="switch">
+                                                                    <input type="checkbox" checked={isOpened} onChange={toggleBusinessStatus} />
+                                                                    <span className="slider"></span>
+                                                                </label>
+                                                                {/* <span> <Link to={`/store/${storeId}`}>view now</Link> </span> */}
                                                             </div>
 
-                                                        </div>
-                                                    </>
+                                                            {/* Business Dates */}
+                                                            <div className="business-dates">
+                                                                <div>Live on: {storeCreatedAt}</div>
+                                                                <div>
+                                                                    {validityDate === '0000-00-00' ? (
+                                                                        <strong style={{ color: 'red' }}></strong>
+                                                                    ) : (
+                                                                        <div>Renewal on: {validityDate}</div>
+                                                                    )}
+                                                                    <div className="days">
+                                                                        {calculateDaysLeft(validityDate) <= 0 ? 'Expired' : `${calculateDaysLeft(validityDate)} days left`}
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </>
                                             }
 
 
 
-
-                                            {/*Round Button Section (Updated) */}
-                                            <div className="button-cont mt-2">
-                                                {/* <span className='note'>Note: Please update your business details regularly of get more customers lead.</span> */}
-                                                <h6 className='anal-report' style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
-                                                <div className="button-section">
-                                                    <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
-                                                        <div className={`icons ${storeName ? 'check' : ''} `}>
-                                                            {/* <div className="disable-icons"></div> */}
-                                                            <img src={search_file} alt="search_file" />
-                                                        </div>
-                                                        <span>Store Details</span>
-                                                    </Link>
-                                                    <Link className="button-icon" to={userVendor.vendor_status == 'active' && storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
-                                                        <div className={`icons ${storeDetails.length > 1 ? 'check' : ''} `}>
-                                                            {userVendor.vendor_status != 'active' || !storeName || !ownerName ? <div className="disable-icons"></div> : ''}
-                                                            <img src={contact_card} alt="search_file" />
-                                                        </div>
-                                                        <span>Contact Details</span>
-                                                    </Link>
-                                                    {
-                                                        permissions?.img_all == '1' ?
-                                                            <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
-                                                                <div className={`icons ${store?.images?.logo ? 'check' : ''} `}>
-                                                                    {storeDetails.length > 1 ? '' : <div className="disable-icons"></div>}
-                                                                    <img src={camera} alt="search_file" />
-                                                                </div>
-                                                                <span>Add Photos</span>
-                                                            </Link> :
-                                                            null
-                                                    }
-
-                                                    {
-                                                        permissions?.product_and_service == '1' ?
-                                                            <Link className="button-icon" to={store?.images?.logo ? `/vendor/store/products/${storeId}` : ''}>
-                                                                <div className={`icons ${storeProducts ? 'check' : ''} `}>
-                                                                    {store?.images?.logo ? '' : <div className="disable-icons"></div>}
-                                                                    <img src={order} alt="search_file" />
-                                                                </div>
-                                                                <span>Product / Services</span>
-                                                            </Link> :
-                                                            null
-                                                    }
-                                                    {
-                                                        permissions?.offers == '1' ?
-                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=of` : ''}>
-                                                                <div className={`icons ${storeOffer ? 'check' : ''} `}>
-                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                                    <img src={discount} alt="search_file" />
-                                                                </div>
-                                                                <span>Add Offers</span>
-                                                            </Link> :
-                                                            null
-                                                    }
-                                                    {
-                                                        permissions?.delivery_charge == '1' ?
-                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
-                                                                <div className={`icons ${storeDelTitle != 'discount' && storeDelCharge != 0 ? 'check' : ''} `}>
-                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                                    <img src={motorbike} alt="search_file" />
-                                                                </div>
-                                                                <span>Delivery Charges</span>
-                                                            </Link> :
-                                                            null
-                                                    }
-                                                    {
-                                                        permissions?.gst_charges == '1' ?
-                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
-                                                                <div className={`icons ${storeGstTitle != 'gst' && storeGstCharge != 0 ? 'check' : ''} `}>
-                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                                    <img src={save} alt="search_file" />
-                                                                </div>
-                                                                <span>GST Charges</span>
-                                                            </Link> :
-                                                            null
-                                                    }
-                                                    {
-                                                        permissions?.seo_details == '1' ?
-                                                            <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=sed` : ''}>
-                                                                <div className={`icons ${storeMeta ? 'check' : ''} `}>
-                                                                    {storeProducts ? '' : <div className="disable-icons"></div>}
-                                                                    <img src={seo} alt="search_file" />
-                                                                </div>
-                                                                <span>SEO Details</span>
-                                                            </Link> :
-                                                            null
-                                                    }
-
-
-                                                </div>
-                                                <p onClick={() => window.location.href = `${config.frontEndBaseUrl}store/${storeId}`} className='view-all' style={{ marginTop: '10px', marginBottom: '10px' }}>View Your Store</p>
-                                            </div>
-
-                                            {/* divider */}
-                                            {/* <div className="divider">
-                                                <div className="end-dots"></div>
-                                                <div className="end-dots"></div>
-                                                <div className="line-wrap">
-                                                    <div className="line"></div>
-                                                </div>
-                                            </div> */}
-
-                                            {/* Analytical Reports Section */}
                                             {
-                                                storeReports == '1' ?
+
+                                                <div className="button-cont mt-2">
+                                                    {/* <span className='note'>Note: Please update your business details regularly of get more customers lead.</span> */}
+                                                    <h6 className='anal-report' style={{ marginTop: '10px', marginBottom: '10px' }}>{userVendor.vendor_status == 'active' ? 'Update' : 'Add'} Your Store</h6>
+                                                    <div className="button-section">
+                                                        <Link className="button-icon" to={`/vendor/store/update/${storeId}?p=sd`}>
+                                                            <div className={`icons ${storeName ? 'check' : ''} `}>
+                                                                {/* <div className="disable-icons"></div> */}
+                                                                <img src={search_file} alt="search_file" />
+                                                            </div>
+                                                            <span>Store Details</span>
+                                                        </Link>
+                                                        <Link className="button-icon" to={userVendor.vendor_status == 'active' && storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
+                                                            <div className={`icons ${storeDetails.length > 1 ? 'check' : ''} `}>
+                                                                {userVendor.vendor_status != 'active' || !storeName || !ownerName ? <div className="disable-icons"></div> : ''}
+                                                                <img src={contact_card} alt="search_file" />
+                                                            </div>
+                                                            <span>Contact Details</span>
+                                                        </Link>
+                                                        {
+                                                            permissions?.img_all == '1' ?
+                                                                <Link className="button-icon" to={storeDetails.length > 1 ? `/vendor/store/images/${storeId}` : ''}>
+                                                                    <div className={`icons ${store?.images?.logo ? 'check' : ''} `}>
+                                                                        {storeDetails.length > 1 && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
+                                                                        <img src={camera} alt="search_file" />
+                                                                    </div>
+                                                                    <span>Add Photos</span>
+                                                                </Link> :
+                                                                null
+                                                        }
+
+                                                        {
+                                                            permissions?.product_and_service == '1' ?
+                                                                <Link className="button-icon" to={store?.images?.logo ? `/vendor/store/products/${storeId}` : ''}>
+                                                                    <div className={`icons ${storeProducts ? 'check' : ''} `}>
+                                                                        {store?.images?.logo && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
+                                                                        <img src={order} alt="search_file" />
+                                                                    </div>
+                                                                    <span>Product / Services</span>
+                                                                </Link> :
+                                                                null
+                                                        }
+                                                        {
+                                                            permissions?.offers == '1' ?
+                                                                <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=of` : ''}>
+                                                                    <div className={`icons ${storeOffer ? 'check' : ''} `}>
+                                                                        {storeProducts && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
+                                                                        <img src={discount} alt="search_file" />
+                                                                    </div>
+                                                                    <span>Add Offers</span>
+                                                                </Link> :
+                                                                null
+                                                        }
+                                                        {
+                                                            permissions?.delivery_charge == '1' ?
+                                                                <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=dl` : ''}>
+                                                                    <div className={`icons ${storeDelTitle != 'discount' && storeDelCharge != 0 ? 'check' : ''} `}>
+                                                                        {storeProducts && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
+                                                                        <img src={motorbike} alt="search_file" />
+                                                                    </div>
+                                                                    <span>Delivery Charges</span>
+                                                                </Link> :
+                                                                null
+                                                        }
+                                                        {
+                                                            permissions?.gst_charges == '1' ?
+                                                                <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=tx` : ''}>
+                                                                    <div className={`icons ${storeGstTitle != 'gst' && storeGstCharge != 0 ? 'check' : ''} `}>
+                                                                        {storeProducts && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
+                                                                        <img src={save} alt="search_file" />
+                                                                    </div>
+                                                                    <span>GST Charges</span>
+                                                                </Link> :
+                                                                null
+                                                        }
+                                                        {
+                                                            permissions?.seo_details == '1' ?
+                                                                <Link className="button-icon" to={storeProducts ? `/vendor/store/update/${storeId}?p=sed` : ''}>
+                                                                    <div className={`icons ${storeMeta ? 'check' : ''} `}>
+                                                                        {storeProducts && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
+                                                                        <img src={seo} alt="search_file" />
+                                                                    </div>
+                                                                    <span>SEO Details</span>
+                                                                </Link> :
+                                                                null
+                                                        }
+
+
+                                                    </div>
+                                                    <p onClick={() => window.location.href = `${config.frontEndBaseUrl}store/${storeId}`} className='view-all' style={{ marginTop: '10px', marginBottom: '10px' }}>View Your Store</p>
+                                                </div>
+
+                                            }
+                                            {
+                                                storeReports == '1' && userVendor.vendor_status == 'active' ?
                                                     <div className="analytics-section">
                                                         <span class="anal-report">Analytical Reports</span>
                                                         <div className="analytics-header">
@@ -913,7 +906,7 @@ function Dashboard() {
                                                     </div> : null
                                             }
                                             {
-                                                storeNotification == '1' ?
+                                                storeNotification == '1' && userVendor.vendor_status == 'active' ?
                                                     <Link className='sendNotBtn' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/notification` : '/vendor'}>
                                                         <span>Send Notification</span>
                                                         <span><BsChevronRight /></span>
