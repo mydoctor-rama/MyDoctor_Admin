@@ -6,6 +6,7 @@ import SocialAndContacts from './SocialAndContacts/SocialAndContacts';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
 import AboutUsAndSEO from './AboutUsAndSEO/AboutUsAndSEO';
 import VendorSettings from './VendorSettings/VendorSettings';
+import UserSettings from './UserSettings/UserSettings'
 import { config } from '../../../config';
 
 function AdminSetting() {
@@ -90,6 +91,7 @@ function AdminSetting() {
                                             <h3 onClick={() => handleTabClick('contacts_&_social_media')} style={activeTab === 'contacts_&_social_media' ? activeTabStyle : inactiveTabStyle}>Contacts & Social Media Details</h3>
                                             <h3 onClick={() => handleTabClick('about_us')} style={activeTab === 'about_us' ? activeTabStyle : inactiveTabStyle}>Users About Us & SEO</h3>
                                             <h3 onClick={() => handleTabClick('vendor_settings')} style={activeTab === 'vendor_settings' ? activeTabStyle : inactiveTabStyle}>Vendor Settings</h3>
+                                            <h3 onClick={() => handleTabClick('user_settings')} style={activeTab === 'user_settings' ? activeTabStyle : inactiveTabStyle}>User Settings</h3>
                                             {/* <BreadCrumbs /> */}
                                         </div>
                                         {/*main-content-wrap */}
@@ -98,6 +100,7 @@ function AdminSetting() {
                                         {activeTab === 'contacts_&_social_media' && <SocialAndContacts user={userData}/>}
                                         {activeTab === 'about_us' && <AboutUsAndSEO user={userData}/>}
                                         {activeTab === 'vendor_settings' && <VendorSettings />}
+                                        {activeTab === 'user_settings' && <UserSettings />}
                                     </div>
                                     {/*/main-content-wrap */}
                                 </div>
