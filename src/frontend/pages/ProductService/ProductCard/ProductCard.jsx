@@ -481,7 +481,7 @@ Please reply ...
 						</div>
 
 
-						<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {store.total_enquiries} people ordered </h6>
+						<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {product.ordered} people ordered </h6>
 					</div>
 				</div>
 				<div className="lower-box">

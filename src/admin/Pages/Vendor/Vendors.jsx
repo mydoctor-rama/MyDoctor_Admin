@@ -249,7 +249,20 @@ const Vendors = () => {
 						</div>
 					);
 				},
-			}
+			},
+			{
+				accessorKey: 'view_calls',
+				header: 'Show Numbers',
+				Cell: ({ cell }) => (
+					<ToggleButtonVendor
+						uid={cell.row.original.uid}
+						initialStatus={cell.getValue() === '1'}
+						onUpdate={() => fetchVendors()}
+						type='view_calls'
+
+					/>
+				),
+			},
 		],
 		[]
 	);

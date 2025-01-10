@@ -14,7 +14,7 @@ const OrdersVendor = () => {
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
 	const [isLoading, setIsLoading] = useState(true); // Initialize loading state
-	const {uid} = useParams()
+	const { uid } = useParams()
 
 	const fetchOrders = async (storeId) => {
 		setIsLoading(true); // Set loading to true when fetching starts
@@ -100,9 +100,11 @@ const OrdersVendor = () => {
 						className='border-success'
 					>
 						<option value="placed">Placed</option>
-						<option value="initiated">Initiated</option>
-						<option value="processing">Processing</option>
+						<option value="accepted">Accepted</option>
+						<option value="on the way">On The Way</option>
 						<option value="delivered">Delivered</option>
+						<option value="rejected">Rejected</option>
+						<option value="canceled">canceled</option>
 					</select>
 				),
 			},
