@@ -9,30 +9,34 @@ function UserSettings() {
     const [permissions, setPermissions] = useState(null);
 
     const [formData, setFormData] = useState({
-        storeDetails: permissions.store_details === '1',
-        contactDetails: permissions.contact_social_details === '1',
-        imagesAll: permissions.img_all === '1',
-        imagesBanner: permissions.img_banner === '1',
-        imagesGallery: permissions.img_gallery === '1',
-        imagesCover: permissions.img_cover === '1',
-        imagesLogo: permissions.img_logo === '1',
-        imagesVideo: permissions.img_video === '1',
-        offers: permissions.offers === '1',
-        products: permissions.product_and_service === '1',
-        seoDetails: permissions.seo_details === '1',
-        keyWords: permissions.key_words === '1',
-        deliveryCharges: permissions.delivery_charge === '1',
-        gstCharges: permissions.gst_charges === '1',
-        sendNotification: permissions.send_notification === '1',
-        totalViews: permissions.total_views === '1',
-        followers: permissions.followers_count === '1',
-        calls: permissions.call_count === '1',
-        chat: permissions.chat_count === '1',
-        share: permissions.share === '1',
+        storeDetails: false,
+        contactDetails: false,
+        imagesAll: false,
+        imagesBanner: false,
+        imagesGallery: false,
+        imagesCover: false,
+        imagesLogo: false,
+        imagesVideo: false,
+        offers: false,
+        products: false,
+        seoDetails: false,
+        keyWords: false,
+        deliveryCharges: false,
+        gstCharges: false,
+        sendNotification: false,
+        totalViews: false,
+        followers: false,
+        calls: false,
+        chat: false,
+        share: false,
+        orders: false,
+        enquiry: false,
+        comments: false,
     });
+
     const fetchPermissions = async () => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=u`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -56,35 +60,38 @@ function UserSettings() {
     };
 
     useEffect(() => {
-        fetchPermissions()
-    }, [permissions])
+        fetchPermissions();
+    }, []);
 
-    // useEffect(() => {
-    //     if (permissions) {
-    //         setFormData({
-    //             storeDetails: permissions.store_details === '1',
-    //             contactDetails: permissions.contact_social_details === '1',
-    //             imagesAll: permissions.img_all === '1',
-    //             imagesBanner: permissions.img_banner === '1',
-    //             imagesGallery: permissions.img_gallery === '1',
-    //             imagesCover: permissions.img_cover === '1',
-    //             imagesLogo: permissions.img_logo === '1',
-    //             imagesVideo: permissions.img_video === '1',
-    //             offers: permissions.offers === '1',
-    //             products: permissions.product_and_service === '1',
-    //             seoDetails: permissions.seo_details === '1',
-    //             keyWords: permissions.key_words === '1',
-    //             deliveryCharges: permissions.delivery_charge === '1',
-    //             gstCharges: permissions.gst_charges === '1',
-    //             sendNotification: permissions.send_notification === '1',
-    //             totalViews: permissions.total_views === '1',
-    //             followers: permissions.followers_count === '1',
-    //             calls: permissions.call_count === '1',
-    //             chat: permissions.chat_count === '1',
-    //             share: permissions.share === '1',
-    //         });
-    //     }
-    // }, [permissions]);
+    useEffect(() => {
+        if (permissions) {
+            setFormData({
+                storeDetails: permissions.store_details === '1',
+                contactDetails: permissions.contact_social_details === '1',
+                imagesAll: permissions.img_all === '1',
+                imagesBanner: permissions.img_banner === '1',
+                imagesGallery: permissions.img_gallery === '1',
+                imagesCover: permissions.img_cover === '1',
+                imagesLogo: permissions.img_logo === '1',
+                imagesVideo: permissions.img_video === '1',
+                offers: permissions.offers === '1',
+                products: permissions.product_and_service === '1',
+                seoDetails: permissions.seo_details === '1',
+                keyWords: permissions.key_words === '1',
+                deliveryCharges: permissions.delivery_charge === '1',
+                gstCharges: permissions.gst_charges === '1',
+                sendNotification: permissions.send_notification === '1',
+                totalViews: permissions.total_views === '1',
+                followers: permissions.followers_count === '1',
+                calls: permissions.call_count === '1',
+                chat: permissions.chat_count === '1',
+                share: permissions.share === '1',
+                orders: permissions.orders === '1',
+                enquiry: permissions.enquiry === '1',
+                comments: permissions.comments === '1',
+            });
+        }
+    }, [permissions]);
 
     const handleChange = (e) => {
         const { name, checked } = e.target;
@@ -133,9 +140,12 @@ function UserSettings() {
                 call_count: formData.calls ? '1' : '0',
                 chat_count: formData.chat ? '1' : '0',
                 share: formData.share ? '1' : '0',
+                orders: formData.orders ? '1' : '0',
+                enquiry: formData.enquiry ? '1' : '0',
+                comments: formData.comments ? '1' : '0',
             };
 
-            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=u`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -165,6 +175,7 @@ function UserSettings() {
 
     return (
         <>
+            <ToastContainer />
             <div className="wg-box wg-box-container">
                 <form className="form-new-product form-style-1" onSubmit={handleSubmit}>
                     <fieldset>
@@ -228,6 +239,7 @@ function UserSettings() {
                             </div>
                         </div>
                     </fieldset>
+
                     <fieldset>
                         <div className="body-title">Offers :</div>
                         <label className="switch">
@@ -249,13 +261,27 @@ function UserSettings() {
                             <span className="slider round"></span>
                         </label>
                     </fieldset>
-                    {/* <fieldset>
-                        <div className="body-title">Key Words :</div>
+                    <fieldset>
+                        <div className="body-title">Orders </div>
                         <label className="switch">
-                            <input type="checkbox" name="keyWords" checked={formData.keyWords} onChange={handleChange} />
+                            <input type="checkbox" name="orders" checked={formData.orders} onChange={handleChange} />
                             <span className="slider round"></span>
                         </label>
-                    </fieldset> */}
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Enquiry </div>
+                        <label className="switch">
+                            <input type="checkbox" name="enquiry" checked={formData.enquiry} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Comments </div>
+                        <label className="switch">
+                            <input type="checkbox" name="comments" checked={formData.comments} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
                     <fieldset>
                         <div className="body-title">Delivery Charges :</div>
                         <label className="switch">

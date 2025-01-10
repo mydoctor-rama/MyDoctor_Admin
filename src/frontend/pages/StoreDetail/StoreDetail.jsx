@@ -83,7 +83,7 @@ const StoreDetail = () => {
 	const [permissions, setPermissions] = useState(null);
 	const fetchPermissions = async () => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=u`, {
 				method: 'GET',
 				headers: {
 					'Content-Type': 'application/json',
@@ -1041,8 +1041,8 @@ const StoreDetail = () => {
 								) : null
 							}
 
-							<div className="rating-comments-area">
-								<div className='ratings-comment'>
+							<div className="rating-comments-area" >
+								<div className='ratings-comment'style={{ display: permissions.comments == '0' ? 'none' : '' }}>
 									<div className="store-rating">
 										<span className="rating-score">{avgComment} <FaStar /> </span>
 										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>{comments ? comments.length : 0} Comments ▼</span>

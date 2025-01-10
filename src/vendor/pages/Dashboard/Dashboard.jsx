@@ -260,7 +260,7 @@ function Dashboard() {
 
     const fetchPermissions = async () => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=v`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

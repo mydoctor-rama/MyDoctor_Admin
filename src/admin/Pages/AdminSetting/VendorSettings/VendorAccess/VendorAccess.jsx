@@ -105,7 +105,7 @@ function VendorAccess({ permissions }) {
                 share: formData.share ? '1' : '0',
             };
 
-            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=v`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -122,11 +122,11 @@ function VendorAccess({ permissions }) {
                 throw new Error('Failed to update vendor access');
             }
 
-            toast.success('Vendor access updated successfully',{ position: 'top-center' });
+            toast.success('Vendor access updated successfully', { position: 'top-center' });
 
         } catch (error) {
             console.error('Error updating vendor access:', error);
-            toast.error('Failed to update vendor access',{ position: 'top-center' });
+            toast.error('Failed to update vendor access', { position: 'top-center' });
 
         } finally {
             setIsLoading(false);
@@ -135,6 +135,7 @@ function VendorAccess({ permissions }) {
 
     return (
         <>
+            <ToastContainer />
             <div className="wg-box wg-box-container">
                 <form className="form-new-product form-style-1" onSubmit={handleSubmit}>
                     <fieldset>

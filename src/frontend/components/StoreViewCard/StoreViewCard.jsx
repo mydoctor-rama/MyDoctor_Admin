@@ -15,7 +15,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
 
     const fetchPermissions = async () => {
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=u`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -41,7 +41,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
     useEffect(() => {
         fetchPermissions();
     }, []);
-    
+
     const storeDetail = async (id) => {
         try {
             const result = await leadsAdd(user.uid, id, 'store'); // Assuming id is the store_id
@@ -119,7 +119,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                 <div className="store-image">
                     <img
                         src={
-                            covers.length > 0  ?
+                            covers.length > 0 ?
                                 (covers[0].path && (permissions?.img_all == '1' || permissions?.img_cover == '1') ? config.backEndBaseUrl + covers[0].path : config.backEndBaseUrl + config.placeHolderImage)
                                 : config.backEndBaseUrl + config.placeHolderImage
                         }
@@ -147,8 +147,8 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                         </div>
                         {storeTime && storeTime.length > 0 ? (
                             <>
-                                <span className='open-close' style={{ backgroundColor: store.is_open == isOpenNow(storeTime) ? (isOpenNow(storeTime) ? `green` : 'red') : (store.is_open ? `green` : 'red') }}>
-                                    {store.is_open == isOpenNow(storeTime) ? (isOpenNow(storeTime) ? `Open` : 'Closed') : (store.is_open ? `Open` : 'Closed')}
+                                <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? `green` : 'red' }}>
+                                    {isOpenNow(storeTime) ? `Open` : 'Closed'}
                                 </span>
                             </>
                         ) : null}
@@ -173,8 +173,8 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                 <p className='bottom_dets' style={{ display: permissions?.total_views == '0' ? 'none' : '' }}><FaEye />{store.total_views} views</p>
                 <p className='bottom_dets' style={{ display: permissions?.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p>
                 <p className='bottom_dets' style={{ display: permissions?.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p>
-                <p className='bottom_dets'>0 orders</p>
-                <p className='bottom_dets' >{store.total_enquiries} enquiry</p>
+                <p className='bottom_dets' style={{ display: permissions?.orders == '0' ? 'none' : '' }}>0 orders</p>
+                <p className='bottom_dets' style={{ display: permissions?.enquiry == '0' ? 'none' : '' }}>{store.total_enquiries} enquiry</p>
             </div>
         </div>
     );
