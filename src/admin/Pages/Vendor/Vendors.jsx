@@ -210,6 +210,16 @@ const Vendors = () => {
 				),
 			},
 			{
+				accessorKey: 'uid',
+				header: 'Data',
+				Cell: ({ cell }) => (
+					<Link className='btn btn-lg btn-success' to={`/admin/vendor/data/${cell.row.original.store_id}`}>
+						View Data
+					</Link>
+
+				),
+			},
+			{
 				accessorKey: 'send_notification',
 				header: 'Send Notification',
 				Cell: ({ cell }) => (

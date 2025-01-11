@@ -118,7 +118,8 @@ const AdminAbout = lazy(() => import('./admin/Pages/AdminAbout/AdminAbout'))
 const AddMember = lazy(() => import('./admin/Pages/AdminAbout/AddMember/AddMember'))
 const UpdateAbout = lazy(() => import('./admin/Pages/AdminAbout/UpdateAbout/UpdateAbout'))
 const AboutUs = lazy(() => import('./frontend/pages/UserProfile/AboutUs/AboutUs'))
-
+const VendorData = lazy(() => import('./admin/Pages/Vendor/VendorData/VendorData'))
+const ChartsAdmin = lazy(()=> import('./admin/Pages/Vendor/VendorData/ChartsAdmin/ChartsAdmin'))
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -579,6 +580,14 @@ function App() {
 				{
 					path: '/admin/about/update',
 					element: <UpdateAbout />
+				},
+				{
+					path: '/admin/vendor/data/:uid',
+					element: <VendorData />
+				},
+				{
+					path: '/admin/leads/chart/:uid',
+					element: <ChartsAdmin />
 				}
 			],
 		},
