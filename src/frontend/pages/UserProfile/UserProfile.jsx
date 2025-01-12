@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom';
 import { Modal, Button } from 'react-bootstrap';
 import { config } from '../../../config.js';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
+import { AiFillCopyrightCircle } from "react-icons/ai";
 
 
 
@@ -64,42 +65,8 @@ const UserProfile = () => {
 		window.location.href = '/';
 	}
 
-	// slider's bottom nav buttons and side blurry effect for desktop
-	// useEffect(() => {
-	//   const handleScroll = (ref, setShowLeftBlurry, setShowRightBlurry) => {
-	//     if (ref.current) {
-	//       const { scrollLeft, scrollWidth, clientWidth } = ref.current;
-	//       setShowLeftBlurry(scrollLeft > 0);
-	//       setShowRightBlurry(scrollLeft + clientWidth < scrollWidth);
-	//     }
-	//   };
 
-	//   const handleScrollHistory = () => handleScroll(listRefHistory, setShowLeftBlurryHistory, setShowRightBlurryHistory);
 
-	//   const historyRefCurrent = listRefHistory.current;
-
-	//   if (historyRefCurrent) {
-	//     historyRefCurrent.addEventListener('scroll', handleScrollHistory);
-	//   }
-
-	//   handleScrollHistory();
-
-	//   return () => {
-	//     if (historyRefCurrent) {
-	//       historyRefCurrent.removeEventListener('scroll', handleScrollHistory);
-	//     }
-	//   };
-	// }, []);
-
-	const handleScrollHistory = (direction) => {
-		if (direction === 'left') {
-			listRefHistory.current.scrollBy({ left: -300, behavior: 'smooth' });
-		} else {
-			listRefHistory.current.scrollBy({ left: 300, behavior: 'smooth' });
-		}
-	};
-	// ______
-	// saved stores
 	const fetchSaveStores = async () => {
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/stores/list/${user_id}`, {
@@ -409,6 +376,12 @@ const UserProfile = () => {
 							Customer Service {'>>'}
 						</p>
 					</div>
+					<Link className='list-profile list-profile-shadow' to={'/terms'}>
+						<AiFillCopyrightCircle className='icon' />
+						<p>
+							Terms & Conditions {'>>'}
+						</p>
+					</Link>
 					<div className='list-profile list-profile-shadow'>
 						<BsShareFill className='icon' />
 						<p>

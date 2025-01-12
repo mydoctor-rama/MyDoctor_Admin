@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import './Policy.css';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.jsx';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext.js';
@@ -6,6 +6,8 @@ import { config } from '../../../config';
 import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function Policy() {
     const { isSidebar } = useContext(AdminSidebarContext);
@@ -15,12 +17,32 @@ function Policy() {
     const [vendorTnC, setVendorTnC] = useState("");
     const navigate = useNavigate();
 
+    const getUserPolicy = async () => {
+
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/policy`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+            const result = await response.json();
+            if (result.status) {
+                setUserPolicy(result.data.user_policy)
+                setUserTnC(result.data.user_tnc)
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     const submitUserPolicy = async (event) => {
         event.preventDefault();
 
         const userData = {
             userPolicy: userPolicy,
             userTnC: userTnC,
+            type: 'user'
         };
 
         try {
@@ -34,7 +56,7 @@ function Policy() {
 
             if (response.ok) {
                 console.log('User policy and T&C submitted successfully');
-                // navigate('/admin/about');
+                toast.success('User policy and T&C submitted successfully', { position: 'top-center' });
             } else {
                 alert('Failed to submit user policy and T&C.');
             }
@@ -50,6 +72,7 @@ function Policy() {
         const vendorData = {
             vendorPolicy: vendorPolicy,
             vendorTnC: vendorTnC,
+            type: 'vendor'
         };
 
         try {
@@ -73,8 +96,14 @@ function Policy() {
         }
     };
 
+    useEffect(() => {
+        getUserPolicy()
+    }, [])
+
     return (
         <div className="body">
+            <ToastContainer />
+
             <div id="wrapper">
                 <div id="page" className="">
                     <div className="layout-wrap">

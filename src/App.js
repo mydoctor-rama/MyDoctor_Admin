@@ -122,7 +122,7 @@ const VendorData = lazy(() => import('./admin/Pages/Vendor/VendorData/VendorData
 const ChartsAdmin = lazy(() => import('./admin/Pages/Vendor/VendorData/ChartsAdmin/ChartsAdmin'))
 const CommentReply = lazy(() => import('./admin/Pages/Vendor/VendorData/Comments/CommentReply'))
 const Policy = lazy(() => import('./admin/Pages/Policy/Policy'))
-
+const Terms = lazy(()=>import('./frontend/pages/Terms/Terms'))
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -340,6 +340,15 @@ function App() {
 						</ProtectedRouteFrontend>
 					),
 				},
+				{
+					path: '/terms',
+					element: (
+						<ProtectedRouteFrontend>
+							<Terms />
+						</ProtectedRouteFrontend>
+					),
+
+				}
 			],
 		},
 		{
