@@ -119,8 +119,9 @@ const AddMember = lazy(() => import('./admin/Pages/AdminAbout/AddMember/AddMembe
 const UpdateAbout = lazy(() => import('./admin/Pages/AdminAbout/UpdateAbout/UpdateAbout'))
 const AboutUs = lazy(() => import('./frontend/pages/UserProfile/AboutUs/AboutUs'))
 const VendorData = lazy(() => import('./admin/Pages/Vendor/VendorData/VendorData'))
-const ChartsAdmin = lazy(()=> import('./admin/Pages/Vendor/VendorData/ChartsAdmin/ChartsAdmin'))
-const CommentReply = lazy(()=>import('./admin/Pages/Vendor/VendorData/Comments/CommentReply'))
+const ChartsAdmin = lazy(() => import('./admin/Pages/Vendor/VendorData/ChartsAdmin/ChartsAdmin'))
+const CommentReply = lazy(() => import('./admin/Pages/Vendor/VendorData/Comments/CommentReply'))
+const Policy = lazy(() => import('./admin/Pages/Policy/Policy'))
 
 function App() {
 	useEffect(() => {
@@ -155,7 +156,7 @@ function App() {
 
 		return (
 			<>
-				<Suspense fallback={<Loading type={'user'}/>}>
+				<Suspense fallback={<Loading type={'user'} />}>
 					{/* <Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} /> */}
 					<FrontendNavbar />
 					<Outlet />
@@ -182,7 +183,7 @@ function App() {
 
 		return (
 			<>
-				<Suspense fallback={<Loading type={'user'}/>}>
+				<Suspense fallback={<Loading type={'user'} />}>
 					<AdminNavbar />
 					<Outlet />
 					<AdminFooter />
@@ -208,7 +209,7 @@ function App() {
 
 		return (
 			<>
-				<Suspense fallback={<Loading type={'vendor'}/>}>
+				<Suspense fallback={<Loading type={'vendor'} />}>
 					<VendorNavbar />
 					<Outlet />
 					<FrontendFooter site={'vendor'} />
@@ -594,6 +595,10 @@ function App() {
 				{
 					path: '/admin/store/comments/reply/:uid',
 					element: <CommentReply />
+				},
+				{
+					path: '/admin/about/policy',
+					element: <Policy />
 				}
 			],
 		},

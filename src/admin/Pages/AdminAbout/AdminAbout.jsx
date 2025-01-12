@@ -128,8 +128,16 @@ function AdminAbout() {
                                                 width: 'fit-content',
                                                 padding: '10px 15px',
                                                 fontSize: '14px',
+                                                marginRight: '10px'
                                             }}>
                                                 Add Team Member
+                                            </Link>
+                                            <Link className='btn btn-lg btn-success' to={`/admin/about/policy`} style={{
+                                                width: 'fit-content',
+                                                padding: '10px 15px',
+                                                fontSize: '14px',
+                                            }}>
+                                                T&C & Privacy Policy
                                             </Link>
                                         </div>
                                         <h5 className='mb-6'>Team Members</h5>
