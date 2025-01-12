@@ -10,6 +10,8 @@ import { ToastContainer, toast } from 'react-toastify';
 import { config } from "../../../config";
 import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
 import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
+import { formatPhoneNumber } from '../../../utils/helper'
+
 
 const VendorSignUp = () => {
     const [username, setUsername] = useState('');
@@ -18,6 +20,7 @@ const VendorSignUp = () => {
     const [loading, setLoading] = useState(false); // Loading state
     const [logo, setLogo] = useState('')
     const [siteDetails, setSiteDetails] = useState(null);
+    const [vendorDetails, setVendorDetails] = useState(null)
 
     const fetchSiteDetails = async () => {
         try {
@@ -46,8 +49,37 @@ const VendorSignUp = () => {
         }
     }
 
+    const fetchAdmin = async () => {
+            try {
+    
+                // Send the request
+                const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+    
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+    
+                const result = await response.json();
+                if (result.status) {
+                    setVendorDetails(result.data.seoVendorDetails)
+                } else {
+                    console.log('internal server error')
+                }
+    
+            } catch (error) {
+                console.error('Error update data:', error);
+            }
+        }
+    
+
     useEffect(() => {
         fetchSiteDetails();
+        fetchAdmin()
     }, []);
     const socialDetails = siteDetails?.socialDetails || [];
     const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
@@ -104,7 +136,7 @@ const VendorSignUp = () => {
                 toast.success('Account Created! Now Verify Otp', {
                     position: 'top-center',
                 });
-                navigate(`/vendor/verify-otp/${result.data.user_id}`)
+                navigate(`/vendor/verify-otp/${result.data.user_id}?n=${phoneNumber}`)
 
             } else {
                 console.log(result);
@@ -137,7 +169,7 @@ const VendorSignUp = () => {
                 <div className="login-right">
                     <div className="login-right-container">
                         <div className="login-logo">
-                            <img src={logo} alt="logo" />
+                            <img src={`${config.backEndBaseUrl}${vendorDetails?.logo}`} alt="logo" />
                         </div>
                         <div className="login-center">
                             <p>Get Started By Adding Your Business / Store</p>
@@ -187,8 +219,8 @@ const VendorSignUp = () => {
                             <p>
                                 Contact Us :
                                 <div className='social'>
-                                    <a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
-                                    <a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
+                                    <a href={`tel:${formatPhoneNumber(getSocialLink('call'))}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
+                                    <a href={`https://wa.me/${formatPhoneNumber(getSocialLink('whatsapp'))}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
                                 </div>
                             </p>
                         </div>

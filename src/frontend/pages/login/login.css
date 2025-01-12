@@ -33,12 +33,12 @@
   font-size: 35px !important;
 }
 
-.label{
+.label {
   font-size: 12px !important;
 }
 
 .login-right-container {
-  height: 100%;
+  gap: 60px;
   width: 80%;
   margin: 0 auto;
 
@@ -219,4 +219,31 @@ form button[type='submit'] {
     font-size: 1.5rem;
   }
 
+}
+
+.helpCon p {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+}
+
+.helpCon p a {
+  margin-left: 5px;
+}
+
+.helpCon {
+  width: 100%;
+  padding: 50px 0px 50px 0px;
+}
+
+.social {
+  margin-top: 0px;
+}
+
+.social img {
+  width: 25px;
+  height: 25px;
+  /* margin: 0px 5px 0px 5px; */
+  /* margin-bottom: 20px; */
+  cursor: pointer;
 }

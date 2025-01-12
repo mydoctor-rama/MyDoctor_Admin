@@ -6,10 +6,20 @@ import { config } from "../../../config"; // Assuming you have a config file for
 import 'react-toastify/dist/ReactToastify.css';
 import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
 import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
+import { useLocation } from 'react-router-dom';
+import { formatPhoneNumber } from '../../../utils/helper'
+
 function OtpVerificationVendor() {
 
     const [siteDetails, setSiteDetails] = useState(null);
     const [counter, setCounter] = useState(30); // Counter state for resend OTP
+    const location = useLocation();
+
+    // Parse the query string
+    const queryParams = new URLSearchParams(location.search);
+
+    // Get the `n` parameter
+    const n = queryParams.get('n');
 
     const fetchSiteDetails = async () => {
         try {
@@ -216,7 +226,7 @@ function OtpVerificationVendor() {
             <div className="otp_container">
                 <h3>Please Verify Your Phone Number</h3>
                 <div className="wrapper_con">
-                    <div className="title">OTP sent to <b style={{ marginLeft: '5px', color: 'darkred' }}>{phoneNumber}</b></div>
+                    <div className="title">OTP sent to <b style={{ marginLeft: '5px', color: 'darkred' }}>{n}</b></div>
                     <div className="otp_area">
                         {
                             otp.map((data, index) => {
@@ -256,8 +266,8 @@ function OtpVerificationVendor() {
                     <p>
                         Contact Us :
                         <div className='social'>
-                            <a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
-                            <a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
+                            <a href={`tel:${formatPhoneNumber(getSocialLink('call'))}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
+                            <a href={`https://wa.me/${formatPhoneNumber(getSocialLink('whatsapp'))}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
                         </div>
                     </p>
                 </div>

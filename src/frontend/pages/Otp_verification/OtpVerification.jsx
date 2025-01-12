@@ -6,6 +6,7 @@ import { config } from "../../../config"; // Assuming you have a config file for
 import 'react-toastify/dist/ReactToastify.css';
 import contact_call_png from '../../components/Assets/Images/contact_call_png.png';
 import whatsapp_pnp from '../../components/Assets/Images/whatsapp_pnp.png';
+import { formatPhoneNumber } from '../../../utils/helper'
 
 function OtpVerification() {
     const [siteDetails, setSiteDetails] = useState(null);
@@ -259,8 +260,8 @@ function OtpVerification() {
                     <p>
                         Contact Us :
                         <div className='social'>
-                            <a href={`tel:${getSocialLink('call')}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
-                            <a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
+                            <a href={`tel:${formatPhoneNumber(getSocialLink('call'))}`}><img src={contact_call_png} className='call_icon' alt="call_icon" /></a>
+                            <a href={`https://wa.me/${formatPhoneNumber(getSocialLink('whatsapp'))}`}><img src={whatsapp_pnp} alt="whatsapp_icon" /></a>
                         </div>
                     </p>
                 </div>

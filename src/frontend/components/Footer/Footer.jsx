@@ -9,8 +9,9 @@ import insta_png from '../Assets/Images/insta_png.png';
 import twitter_png from '../Assets/Images/twitter_png.png';
 import { config } from '../../../config';
 
-function Footer({site}) {
+function Footer({ site }) {
 	const [siteDetails, setSiteDetails] = useState(null);
+	const [userSeoDetails, setUserSeoDetails] = useState(null)
 
 	const fetchSiteDetails = async () => {
 		try {
@@ -41,24 +42,53 @@ function Footer({site}) {
 	useEffect(() => {
 		fetchSiteDetails();
 	}, []);
+	const fetchAdmin = async () => {
+		try {
 
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setUserSeoDetails(result.data.seoDetails)
+			} else {
+				console.log('internal server error')
+			}
+
+		} catch (error) {
+			console.error('Error update data:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchAdmin()
+	}, [])
 	if (!siteDetails) {
 		return <p>Loading...</p>;
 	}
 	const getPhoneNumberWithCountryCode = (phoneNumber) => {
 		if (phoneNumber) {
-		  // Check if the phone number starts with '91' but not '+91'
-		  if (phoneNumber.startsWith('91') && !phoneNumber.startsWith('+91')) {
-			return `+${phoneNumber}`;
-		  }
-		  // Check if the phone number doesn't start with '+91' at all
-		  if (!phoneNumber.startsWith('+91')) {
-			return `+91${phoneNumber}`;
-		  }
+			// Check if the phone number starts with '91' but not '+91'
+			if (phoneNumber.startsWith('91') && !phoneNumber.startsWith('+91')) {
+				return `+${phoneNumber}`;
+			}
+			// Check if the phone number doesn't start with '+91' at all
+			if (!phoneNumber.startsWith('+91')) {
+				return `+91${phoneNumber}`;
+			}
 		}
 		return phoneNumber;
-	  };
-	  
+	};
+
 	const { socialDetails, seoDetails } = siteDetails;
 
 	// Helper to get the social link value
@@ -71,7 +101,7 @@ function Footer({site}) {
 					<div className="content_area">
 						<div className="brand_info">
 							<div className="brand_img">
-								<img src={brand_logo} alt="logo" />
+								<img src={`${config.backEndBaseUrl}${userSeoDetails?.logo}`} alt="logo" />
 							</div>
 							<div className="brand_details">
 								<p className='brand_name'>{seoDetails?.name}</p>
@@ -103,26 +133,88 @@ function Footer({site}) {
 						</div>
 						<div className="footer_social_links">
 							<div className="social">
-								<a href={getSocialLink('playstore')}><img src={`https://cdn.iconscout.com/icon/free/png-256/free-googleplay-logo-icon-download-in-svg-png-gif-file-formats--technology-brand-social-media-company-logos-pack-icons-6297224.png?f=webp&w=256`} alt="youtube" /></a>
-								<a href={getSocialLink('appstore')}><img src={`https://files.softicons.com/download/application-icons/round-app-icons-by-ampeross/png/512x512/App%20store.png`} alt="youtube" /></a>
-								<a href={`tel:${getPhoneNumberWithCountryCode(getSocialLink('call'))}`}><img src={contact_call_png} className='call_icon' alt="call" /></a>
-								<a href={`https://wa.me/${getSocialLink('whatsapp')}`}><img src={whatsapp_pnp} alt="whatsapp" /></a>
-								<a href={getSocialLink('facebook')}><img src={facebook_png} alt="facebook" /></a>
-								<a href={getSocialLink('instagram')}><img src={insta_png} alt="insta" /></a>
-								<a href={getSocialLink('twitter')}><img src={twitter_png} alt="twitter" /></a>
-								<a href={getSocialLink('youtube')}><img src={`https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/120px-YouTube_social_red_circle_%282024%29.svg.png`} alt="youtube" /></a>
-								<a href={getSocialLink('mapLink')}><img src={`https://cdn-icons-png.freepik.com/512/235/235861.png`} alt="youtube" /></a>
-								<a href={`mailto:${getSocialLink('email')}?subject=Inquiry&body=Hi, I would like to get in touch...`} title="Send an Email">
-									<img
-										src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Email_icon.png"
-										alt="Email"
-										loading="lazy"
-									/>
-								</a>
-								<a href={getSocialLink('website')}><img src={`https://cdn-icons-png.flaticon.com/512/5339/5339184.png`} alt="youtube" /></a>
+								{getSocialLink('playstore') && (
+									<a href={getSocialLink('playstore')} target="_blank" rel="noopener noreferrer">
+										<img
+											src="https://cdn.iconscout.com/icon/free/png-256/free-googleplay-logo-icon-download-in-svg-png-gif-file-formats--technology-brand-social-media-company-logos-pack-icons-6297224.png?f=webp&w=256"
+											alt="Play Store"
+										/>
+									</a>
+								)}
+								{getSocialLink('appstore') && (
+									<a href={getSocialLink('appstore')} target="_blank" rel="noopener noreferrer">
+										<img
+											src="https://files.softicons.com/download/application-icons/round-app-icons-by-ampeross/png/512x512/App%20store.png"
+											alt="App Store"
+										/>
+									</a>
+								)}
+								{getSocialLink('call') && (
+									<a href={`tel:${getPhoneNumberWithCountryCode(getSocialLink('call'))}`}>
+										<img src={contact_call_png} className="call_icon" alt="Call" />
+									</a>
+								)}
+								{getSocialLink('whatsapp') && (
+									<a href={`https://wa.me/${getSocialLink('whatsapp')}`}>
+										<img src={whatsapp_pnp} alt="WhatsApp" />
+									</a>
+								)}
+								{getSocialLink('facebook') && (
+									<a href={getSocialLink('facebook')} target="_blank" rel="noopener noreferrer">
+										<img src={facebook_png} alt="Facebook" />
+									</a>
+								)}
+								{getSocialLink('instagram') && (
+									<a href={getSocialLink('instagram')} target="_blank" rel="noopener noreferrer">
+										<img src={insta_png} alt="Instagram" />
+									</a>
+								)}
+								{getSocialLink('twitter') && (
+									<a href={getSocialLink('twitter')} target="_blank" rel="noopener noreferrer">
+										<img src={twitter_png} alt="Twitter" />
+									</a>
+								)}
+								{getSocialLink('youtube') && (
+									<a href={getSocialLink('youtube')} target="_blank" rel="noopener noreferrer">
+										<img
+											src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/YouTube_social_red_circle_%282024%29.svg/120px-YouTube_social_red_circle_%282024%29.svg.png"
+											alt="YouTube"
+										/>
+									</a>
+								)}
+								{getSocialLink('mapLink') && (
+									<a href={getSocialLink('mapLink')} target="_blank" rel="noopener noreferrer">
+										<img
+											src="https://cdn-icons-png.freepik.com/512/235/235861.png"
+											alt="Map"
+										/>
+									</a>
+								)}
+								{getSocialLink('email') && (
+									<a
+										href={`mailto:${getSocialLink('email')}?subject=Inquiry&body=Hi, I would like to get in touch...`}
+										title="Send an Email"
+									>
+										<img
+											src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Email_icon.png"
+											alt="Email"
+											loading="lazy"
+										/>
+									</a>
+								)}
+								{getSocialLink('website') && (
+									<a href={getSocialLink('website')} target="_blank" rel="noopener noreferrer">
+										<img
+											src="https://cdn-icons-png.flaticon.com/512/5339/5339184.png"
+											alt="Website"
+										/>
+									</a>
+								)}
+
+
 							</div>
 							<div>
-								<p>Copyright &copy; {new Date().getFullYear()} {seoDetails?.copywrite}   </p>
+								<p>Copyright &copy; {new Date().getFullYear()} {seoDetails?.copywrite} </p>
 							</div>
 						</div>
 					</div>

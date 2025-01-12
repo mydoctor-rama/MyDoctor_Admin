@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
@@ -9,6 +9,7 @@ import { config } from '../../../config'
 
 const Login = () => {
 	const { frontEndBaseUrl } = config;
+	const [userSeoDetails, setUserSeoDetails] = useState(null)
 
 	const [showPassword, setShowPassword] = useState(false);
 	const [userData, setUserData] = useState({
@@ -33,7 +34,7 @@ const Login = () => {
 				})
 			})
 			const json = await response.json()
-			
+
 
 
 			// let json = { success: false }
@@ -58,7 +59,37 @@ const Login = () => {
 
 
 	}
-	
+
+	const fetchAdmin = async () => {
+		try {
+
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setUserSeoDetails(result.data.seoDetails)
+			} else {
+				console.log('internal server error')
+			}
+
+		} catch (error) {
+			console.error('Error update data:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchAdmin()
+	}, [])
 
 	return (
 		<>
@@ -67,7 +98,7 @@ const Login = () => {
 				<div className="login-right">
 					<div className="login-right-container">
 						<div className="login-logo">
-							<img src={`${frontEndBaseUrl}adminAssets/images/logo.png`} alt="logo" />
+							<img src={`${config.backEndBaseUrl}${userSeoDetails?.logo}`} alt="logo" />
 						</div>
 						<div className="login-center">
 							<h2>Welcome back Admin!</h2>
