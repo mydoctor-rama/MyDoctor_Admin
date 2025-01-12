@@ -143,19 +143,23 @@ function HomeMobHeader() {
                                 <img src={call_icon} className='icon' alt="call_icon" />
                             </button>
                             {/* Modal for WhatsApp or Call options */}
-                            {showModal && (
+                            {(showModal && getSocialLink('whatsapp') && getSocialLink('call')) && (
                                 <div className="modal-overlay" onClick={handleModal}>
                                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                                         {/* <h3>Contact Options</h3> */}
                                         <div className='btnBx'>
-                                            <button onClick={() => window.open(`https://wa.me/${getSocialLink('whatsapp')}`, '_blank')}>
-                                                <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
-                                                WhatsApp
-                                            </button>
-                                            <button onClick={() => window.location.href = `tel:+${getSocialLink('call')}`}>
-                                                <img src={'https://i.pinimg.com/originals/8e/a0/83/8ea08365d331d8ae9bd93ba5f50528d4.png'} alt="Call" className="contact-icon" />
-                                                Call
-                                            </button>
+                                            {getSocialLink('whatsapp') && (
+                                                <button onClick={() => window.open(`https://wa.me/${getSocialLink('whatsapp')}`, '_blank')}>
+                                                    <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
+                                                    WhatsApp
+                                                </button>
+                                            )}
+                                            {getSocialLink('call') && (
+                                                <button onClick={() => window.location.href = `tel:+${getSocialLink('call')}`}>
+                                                    <img src={'https://i.pinimg.com/originals/8e/a0/83/8ea08365d331d8ae9bd93ba5f50528d4.png'} alt="Call" className="contact-icon" />
+                                                    Call
+                                                </button>
+                                            )}
                                         </div>
                                         <button onClick={handleModal} className="close-button">Close</button>
                                     </div>
@@ -167,26 +171,32 @@ function HomeMobHeader() {
                                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                                         {/* Modal Content */}
                                         <div className="btnBx">
-                                            <button
-                                                onClick={() => handleLinkShare('https://play.google.com/store')}
-                                            >
-                                                <img
-                                                    src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
-                                                    alt="Play Store"
-                                                    className="contact-icon"
-                                                />
-                                                Play Store
-                                            </button>
-                                            <button
-                                                onClick={() => handleLinkShare('https://www.apple.com/app-store/')}
-                                            >
-                                                <img
-                                                    src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
-                                                    alt="App Store"
-                                                    className="contact-icon"
-                                                />
-                                                App Store
-                                            </button>
+                                            {getSocialLink('playstore') && (
+
+                                                <button
+                                                    onClick={() => handleLinkShare(getSocialLink('playstore'))}
+                                                >
+                                                    <img
+                                                        src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
+                                                        alt="Play Store"
+                                                        className="contact-icon"
+                                                    />
+                                                    Play Store
+                                                </button>
+                                            )}
+                                            {getSocialLink('appstore') && (
+
+                                                <button
+                                                    onClick={() => handleLinkShare(getSocialLink('appstore'))}
+                                                >
+                                                    <img
+                                                        src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
+                                                        alt="App Store"
+                                                        className="contact-icon"
+                                                    />
+                                                    App Store
+                                                </button>
+                                            )}
                                             <button
                                                 onClick={() => handleLinkShare(window.location.href)}
                                             >

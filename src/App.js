@@ -155,7 +155,7 @@ function App() {
 
 		return (
 			<>
-				<Suspense fallback={<Loading />}>
+				<Suspense fallback={<Loading type={'user'}/>}>
 					{/* <Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} /> */}
 					<FrontendNavbar />
 					<Outlet />
@@ -182,7 +182,7 @@ function App() {
 
 		return (
 			<>
-				<Suspense fallback={<Loading />}>
+				<Suspense fallback={<Loading type={'user'}/>}>
 					<AdminNavbar />
 					<Outlet />
 					<AdminFooter />
@@ -208,7 +208,7 @@ function App() {
 
 		return (
 			<>
-				<Suspense fallback={<Loading />}>
+				<Suspense fallback={<Loading type={'vendor'}/>}>
 					<VendorNavbar />
 					<Outlet />
 					<FrontendFooter site={'vendor'} />
