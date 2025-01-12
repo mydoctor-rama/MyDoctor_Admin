@@ -32,6 +32,7 @@ function UserSettings() {
         orders: false,
         enquiry: false,
         comments: false,
+        similar_stores: false,
     });
 
     const fetchPermissions = async () => {
@@ -89,6 +90,7 @@ function UserSettings() {
                 orders: permissions.orders === '1',
                 enquiry: permissions.enquiry === '1',
                 comments: permissions.comments === '1',
+                similar_stores: permissions.similar_stores === '1',
             });
         }
     }, [permissions]);
@@ -143,6 +145,7 @@ function UserSettings() {
                 orders: formData.orders ? '1' : '0',
                 enquiry: formData.enquiry ? '1' : '0',
                 comments: formData.comments ? '1' : '0',
+                similar_stores: formData.similar_stores ? '1' : '0',
             };
 
             const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=u`, {
@@ -335,6 +338,13 @@ function UserSettings() {
                         <div className="body-title">Share :</div>
                         <label className="switch">
                             <input type="checkbox" name="share" checked={formData.share} onChange={handleChange} />
+                            <span className="slider round"></span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <div className="body-title">Similar Stores :</div>
+                        <label className="switch">
+                            <input type="checkbox" name="similar_stores" checked={formData.similar_stores} onChange={handleChange} />
                             <span className="slider round"></span>
                         </label>
                     </fieldset>

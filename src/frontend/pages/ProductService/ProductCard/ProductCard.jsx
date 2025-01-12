@@ -119,6 +119,17 @@ const ProductCard = ({ product, store }) => {
 		slidesToShow: 1,
 		slidesToScroll: 1,
 		arrows: false,
+		autoplay: true,
+		arrows: false,
+
+	};
+	const settings2 = {
+		// dots: true,
+		infinite: true,
+		speed: 500,
+		slidesToShow: 1,
+		slidesToScroll: 1,
+		arrows: false,
 		autoplay: true
 	};
 
@@ -133,14 +144,7 @@ const ProductCard = ({ product, store }) => {
 			return; // Exit the function if validation fails
 		}
 
-		// Additional validation for pincode (assuming it's a 6-digit number)
-		// const pincodeRegex = /^\d{6}$/;
-		// if (!pincodeRegex.test(pincode)) {
-		// 	toast.error('Pincode must be a 6-digit number.', {
-		// 		position: 'top-center',
-		// 	});
-		// 	return; // Exit the function if validation fails
-		// }
+
 
 		const profileData = {
 			localArea,
@@ -294,76 +298,6 @@ const ProductCard = ({ product, store }) => {
 		}
 	};
 
-	// const handleCallNow = async (type) => {
-	// 	const leadsData = {
-	// 		userId: user_id,
-	// 		storeId: store.uid,
-	// 		type: type
-	// 	};
-
-	// 	try {
-	// 		const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
-	// 			method: 'POST',
-	// 			headers: {
-	// 				'Content-Type': 'application/json',
-	// 			},
-	// 			body: JSON.stringify(leadsData),
-	// 		});
-
-	// 		if (!response.ok) {
-	// 			throw new Error('Network response was not ok');
-	// 		}
-
-	// 	} catch (error) {
-	// 		console.error('Error:', error);
-	// 		//alert('There was an error sending your enquiry. Please try again later.');
-	// 	} finally {
-	// 		if (phoneNumbers.length > 0) {
-	// 			setContactType('phone');
-	// 			setContacts(phoneNumbers);
-	// 			setIsModalOpen(true);
-	// 		} else {
-	// 			alert('No phone number available');
-	// 		}
-	// 	}
-	// };
-
-	// const handleChatNow = async (type) => {
-
-	// 	const leadsData = {
-	// 		userId: user_id,
-	// 		storeId: store.uid,
-	// 		type: type
-	// 	};
-
-	// 	try {
-	// 		const response = await fetch(`${config.backEndBaseUrl}api/store/leads/add`, {
-	// 			method: 'POST',
-	// 			headers: {
-	// 				'Content-Type': 'application/json',
-	// 			},
-	// 			body: JSON.stringify(leadsData),
-	// 		});
-
-	// 		if (!response.ok) {
-	// 			throw new Error('Network response was not ok');
-	// 		}
-
-	// 	} catch (error) {
-	// 		console.error('Error:', error);
-	// 		//alert('There was an error sending your enquiry. Please try again later.');
-	// 	} finally {
-	// 		if (whatsappNumbers.length > 0) {
-	// 			setContactType('whatsapp');
-	// 			setContacts(whatsappNumbers);
-	// 			setIsModalOpen(true);
-	// 		} else {
-	// 			alert('No WhatsApp number available');
-	// 		}
-	// 	}
-
-	// };
-
 	const handleContactSelect = async (contact, contactType) => {
 		// Record the lead in the backend
 		const leadsData = {
@@ -408,14 +342,6 @@ Please reply ...
 	};
 
 
-	// const normalizeAction = (cartAction) => {
-	// 	if (cartAction.toLowerCase().includes("order")) {
-	// 		return "Order Now";
-	// 	} else if (cartAction.toLowerCase().includes("book")) {
-	// 		return "Book Now";
-	// 	}
-	// 	return "";
-	// }
 
 	const handleImageClick = (image) => {
 		setSelectedImage(image);
@@ -434,15 +360,32 @@ Please reply ...
 				<div className="upper-box">
 					<div className="image-box">
 						<Slider {...settings}>
-							{
-								images.map((img, index) => (
-									<div key={index} onClick={() => handleImageClick(img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage)}>
-										<img src={img && img.path ? config.backEndBaseUrl + img.path : config.backEndBaseUrl + config.placeHolderImage} alt="img" />
-									</div>
-
-								))
-							}
+							{images.map((img, index) => (
+								<div
+									key={index}
+									className="image-container"
+									onClick={() =>
+										handleImageClick(
+											img && img.path
+												? config.backEndBaseUrl + img.path
+												: config.backEndBaseUrl + config.placeHolderImage
+										)
+									}
+								>
+									<img
+										src={
+											img && img.path
+												? config.backEndBaseUrl + img.path
+												: config.backEndBaseUrl + config.placeHolderImage
+										}
+										alt="img"
+										className="slider-image"
+									/>
+									{img.title && <span className="image-title">{img.title}</span>}
+								</div>
+							))}
 						</Slider>
+
 						<span className='images-count'>{imageQuantities} images</span>
 						{/* <span className='pt-icon'><IoMdShare /></span>
 					<span className='pt-icon2'><FaHeart /></span> */}
@@ -479,9 +422,11 @@ Please reply ...
 							}
 							<span className='out-of'>{/* Out of stock */}</span>
 						</div>
+						{
+							product.ordered > 0 &&
+							<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {product.ordered} people ordered </h6>
+						}
 
-
-						<h6 className='enquired-text'> <MdOutlinePeopleOutline className='enquired-icon' /> {product.ordered} people ordered </h6>
 					</div>
 				</div>
 				<div className="lower-box">
@@ -580,7 +525,32 @@ Please reply ...
 						{/* <Modal.Title>Image Preview</Modal.Title> */}
 					</Modal.Header>
 					<Modal.Body>
-						{selectedImage && <img src={selectedImage} alt="Selected" style={{ width: '100%' }} />}
+						<Slider {...settings2}>
+							{images.map((img, index) => (
+								<div
+									key={index}
+									className="image-container"
+									onClick={() =>
+										handleImageClick(
+											img && img.path
+												? config.backEndBaseUrl + img.path
+												: config.backEndBaseUrl + config.placeHolderImage
+										)
+									}
+								>
+									<img
+										src={
+											img && img.path
+												? config.backEndBaseUrl + img.path
+												: config.backEndBaseUrl + config.placeHolderImage
+										}
+										alt="img"
+										className="slider-image"
+									/>
+									{img.title && <span className="image-title">{img.title}</span>}
+								</div>
+							))}
+						</Slider>
 					</Modal.Body>
 				</Modal>
 			</div>

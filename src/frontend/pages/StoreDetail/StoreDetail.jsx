@@ -1286,7 +1286,7 @@ Please reply ...
 												gallery.map((item, index) => (
 													<div
 														key={index}
-														onClick={() => toggleImage(index)} // Pass index for the selected image
+														onClick={() => toggleImage(item.path)} // Pass image path for the selected image
 														className="image-show"
 													>
 														{item.path !== config.placeHolderImage ? (
@@ -1342,6 +1342,9 @@ Please reply ...
 														</div>
 													))}
 												</Slider>
+												<button onClick={() => toggleImage()} className="btn btn-sm btn-danger w-100 p-1">
+													Close
+												</button>
 												<span className="bannerCount galleryCount">
 													{currentIndex + 1}/{gallery.length}{" "}
 													<span>
@@ -1351,9 +1354,6 @@ Please reply ...
 												<div onClick={() => toggleImage()} className="header-image">
 													<AiOutlineClose />
 												</div>
-												{/* <button onClick={() => toggleImage()} className="btn btn-sm btn-danger w-100">
-													Close
-												</button> */}
 											</div>
 										</div>
 									)}
@@ -1449,11 +1449,11 @@ Please reply ...
 
 
 					{
-						storeList.length > 0
+						storeList.length > 0 && permissions.similar_stores == '1'
 							?
 							<div className="similar-store-wrap">
 								<div className="heading">
-									<h4>Similar Store</h4>
+									<h4>View Similar</h4>
 									<Link to={`/stores/view/${cat_id}`} className='see-all'>See all <FaAngleRight /></Link>
 								</div>
 								{loadingStores ? (
