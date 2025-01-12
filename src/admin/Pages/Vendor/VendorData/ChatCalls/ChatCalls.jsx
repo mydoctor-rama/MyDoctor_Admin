@@ -16,7 +16,7 @@ function ChatCalls() {
     const [leads, setLeads] = useState([]);
     const [leadsUsers, setLeadsUsers] = useState([]);
     const [selectedTypes, setSelectedTypes] = useState([]);
-    const { uid: store_id } = useParams(); // Extract 'uid' from the params and assign it to 'store_id'
+    const { uid: store_id } = useParams(); 
 
 
 

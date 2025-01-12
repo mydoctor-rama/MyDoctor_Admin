@@ -5,7 +5,8 @@ import { config } from '../../../../config';
 import ChatCalls from './ChatCalls/ChatCalls';
 import Followers from './Followers/Followers';
 import Comments from './Comments/Comments';
-
+import Queries from './Queries/Queries';
+import Orders from './Orders/Orders';
 function VendorData() {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [activeTab, setActiveTab] = useState('call_chats');
@@ -58,8 +59,8 @@ function VendorData() {
                                         {activeTab === 'call_chats' && <ChatCalls />}
                                         {activeTab === 'followers' && <Followers />}
                                         {activeTab === 'comments' && <Comments />}
-                                        {activeTab === 'queries' && <>hi</>}
-                                        {activeTab === 'orders' && <>hi</>}
+                                        {activeTab === 'queries' && <Queries />}
+                                        {activeTab === 'orders' && <Orders />}
                                     </div>
                                 </div>
                             </div>

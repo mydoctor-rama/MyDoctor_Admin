@@ -9,7 +9,8 @@ const ReactTable = ({ columns, data }) => {
         enableFullScreenToggle: false,
         enableColumnFilters: false,
         enableColumnActions: false,
-        enableSorting: false,
+        enableSorting: true,
+        enableStickyHeader: true,
     });
 
     return (

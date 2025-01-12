@@ -63,7 +63,7 @@ function Comments() {
     let navigate = useNavigate()
 
     const handleReply = (comment_id) => {
-        navigate(`/vendor/store/comments/reply/${comment_id}`)
+        navigate(`/admin/store/comments/reply/${comment_id}`)
     }
 
     const getStoresComments = async (status, dates) => {
@@ -199,10 +199,10 @@ function Comments() {
                 accessorKey: 'comment',
                 header: 'Comment',
             },
-            // {
-            //     accessorKey: 'reply',
-            //     header: 'Reply',
-            // },
+            {
+                accessorKey: 'reply',
+                header: 'Reply',
+            },
             {
                 accessorKey: 'uid',
                 header: 'Add Reply',
