@@ -67,6 +67,23 @@ const Orders = () => {
                 header: 'Order ID',
             },
             {
+                accessorKey: 'created_at',
+                header: 'Date',
+                Cell: ({ cell }) => {
+                    const dateValue = new Date(cell.getValue());
+                    const formattedDate = new Intl.DateTimeFormat('en-US', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true
+                    }).format(dateValue);
+
+                    return formattedDate; // e.g., "10 Jan 2025, 1:52 PM"
+                }
+            },            
+            {
                 accessorKey: 'product.name',
                 header: 'Product Name',
             },
@@ -82,11 +99,7 @@ const Orders = () => {
                 accessorKey: 'user.address.city',
                 header: 'City',
             },
-            {
-                accessorKey: 'created_at',
-                header: 'Created On',
-                Cell: ({ cell }) => new Date(cell.getValue()).toLocaleDateString(),
-            },
+
             {
                 accessorKey: 'status',
                 header: 'Status',

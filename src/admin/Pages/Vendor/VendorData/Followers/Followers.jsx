@@ -56,21 +56,33 @@ function Followers() {
             }
 
             const result = await response.json();
-            if (result.status) {
-                setFollowers(result.data);
-                setFilteredFollowers(result.data);  // Initialize filteredFollowers
-            }
 
+            if (result.status) {
+                // Sort followers by `created_at` in descending order (most recent first)
+                const sortedFollowers = result.data.sort((a, b) => {
+                    const dateA = new Date(a.created_at); // Convert to Date object
+                    const dateB = new Date(b.created_at);
+                    return dateB - dateA; // Descending order
+                });
+
+                setFollowers(sortedFollowers);
+                setFilteredFollowers(sortedFollowers); // Initialize filteredFollowers with sorted data
+            }
         } catch (error) {
-            console.error('Fetching leads failed', error);
+            console.error('Fetching followers failed', error);
         }
     };
+
 
     const columns = useMemo(
         () => [
             {
                 accessorKey: 'created_at',
                 header: 'Date',
+                Cell: ({ cell, row }) => {
+
+                    return (row.original.created_at);
+                }
             },
             {
                 accessorKey: 'user.user_name',  // Access user_name from the user object

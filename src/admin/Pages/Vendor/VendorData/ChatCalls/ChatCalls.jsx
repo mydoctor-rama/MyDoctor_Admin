@@ -16,7 +16,7 @@ function ChatCalls() {
     const [leads, setLeads] = useState([]);
     const [leadsUsers, setLeadsUsers] = useState([]);
     const [selectedTypes, setSelectedTypes] = useState([]);
-    const { uid: store_id } = useParams(); 
+    const { uid: store_id } = useParams();
 
 
 
@@ -55,22 +55,34 @@ function ChatCalls() {
                 },
                 method: 'GET',
             });
-
+    
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-
+    
             const result = await response.json();
+    
+            // Sort the leads by `created_at` in descending order (most recent first)
+            const sortedLeads = result.data.sort((a, b) => {
+                const dateA = new Date(a.created_at); // Convert to Date object
+                const dateB = new Date(b.created_at);
+                return dateB - dateA; // Descending order
+            });
+    
             // Process the leads to get unique users with all their lead types
-            const uniqueUsersWithLeads = processLeads(result.data);
+            const uniqueUsersWithLeads = processLeads(sortedLeads);
+    
             // Set the processed leads
-            setLeads(result.data)
+            setLeads(sortedLeads);
             setLeadsUsers(uniqueUsersWithLeads);
-
+    
         } catch (error) {
             console.error('Fetching leads failed', error);
         }
     };
+    
+
+
 
     useEffect(() => {
         getLeads()
@@ -97,6 +109,10 @@ function ChatCalls() {
             {
                 accessorKey: 'created_at',
                 header: 'Date',
+                Cell: ({ cell, row }) => {
+                   
+                    return (row.original.created_at);
+                }
             },
             {
                 accessorKey: 'user_name',

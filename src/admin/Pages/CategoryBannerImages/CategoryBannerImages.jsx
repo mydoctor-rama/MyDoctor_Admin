@@ -17,6 +17,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "./CategoryBannerImages.css"
+import { BsArrowLeft } from "react-icons/bs";
+
 
 const CategoryBannerImages = () => {
     const { uid } = useParams();
@@ -80,7 +82,7 @@ const CategoryBannerImages = () => {
         handleDateChange(startDate, date);
     };
 
-    const hideClearBtn = () =>{
+    const hideClearBtn = () => {
         setIsClearBtnShown(false)
         setStartDate(null)
         setEndDate(null)
@@ -121,7 +123,7 @@ const CategoryBannerImages = () => {
     };
 
 
-    const getBannerImages = async (status,dates) => {
+    const getBannerImages = async (status, dates) => {
         let params = '';
         if (status !== 'all') {
             params = `?status=${status}`;
@@ -144,7 +146,7 @@ const CategoryBannerImages = () => {
 
             if (dates) {
                 const { newStartDate, newEndDate } = dates;
-                if(newStartDate && newEndDate){
+                if (newStartDate && newEndDate) {
                     banners = banners.filter(item => {
                         const createdAt = new Date(item.created_at);
                         return createdAt >= newStartDate && createdAt <= newEndDate;
@@ -282,7 +284,7 @@ const CategoryBannerImages = () => {
                 header: 'Link',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={cell.row.original.url} style={{'cursor':'pointer', color: 'blue'}}>
+                        <Link to={cell.row.original.url} style={{ 'cursor': 'pointer', color: 'blue' }}>
                             {cell.row.original.url}
                         </Link>
                     );
@@ -293,7 +295,7 @@ const CategoryBannerImages = () => {
                 header: 'Youtube',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={cell.row.original.youtube_link} style={{'cursor':'pointer', color: 'blue'}}>
+                        <Link to={cell.row.original.youtube_link} style={{ 'cursor': 'pointer', color: 'blue' }}>
                             {cell.row.original.youtube_link}
                         </Link>
                     );
@@ -353,6 +355,11 @@ const CategoryBannerImages = () => {
                                     <div className="main-content-inner">
                                         <div className="main-content-wrap">
                                             <div className="flex items-center flex-wrap gap20 mb-27">
+                                                <Link to={'/admin/banner/list'}
+                                                    className='btn btn-lg btn-dark'
+                                                    style={{ width: 'fit-content', fontSize: '20px', fontWeight: '700' }}>
+                                                    <BsArrowLeft />
+                                                </Link>
                                                 <h3>
                                                     <span style={{ marginRight: 40 }}><b>{/*bannerData.title*/}</b> Images Count : <b>{bannersImagesCount}</b></span>
                                                 </h3>

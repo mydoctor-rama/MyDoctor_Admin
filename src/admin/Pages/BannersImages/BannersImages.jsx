@@ -9,11 +9,13 @@ import CustomSelect from '../../components/CustomSelect/CustomSelect.jsx';
 import ReactTable from '../../components/ReactTable/ReactTable';
 import { confirmAlert } from 'react-confirm-alert'; // Import
 import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
-import { FaEdit, FaRegTrashAlt , FaEye} from "react-icons/fa";
+import { FaEdit, FaRegTrashAlt, FaEye } from "react-icons/fa";
 import './ToggleButton.css'
 import './EditableCell.css'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { BsArrowLeft } from "react-icons/bs";
+
 
 const BannersImages = () => {
     const { uid } = useParams();
@@ -119,7 +121,7 @@ const BannersImages = () => {
 
     useEffect(() => {
         getBannerImages(selectedOption.value);
-    },[selectedOption.value]);
+    }, [selectedOption.value]);
 
     const options = useMemo(() => [
         { value: 'all', label: 'All' },
@@ -133,101 +135,101 @@ const BannersImages = () => {
     };
 
     const EditableCell = ({ id, initialValue, onSave, banner_id }) => {
-		const [value, setValue] = useState(initialValue);
-		const [isChanged, setIsChanged] = useState(false);
-		const [isLoading, setIsLoading] = useState(false);
+        const [value, setValue] = useState(initialValue);
+        const [isChanged, setIsChanged] = useState(false);
+        const [isLoading, setIsLoading] = useState(false);
 
-		useEffect(() => {
-			setIsChanged(value !== initialValue);
-		}, [value, initialValue]);
+        useEffect(() => {
+            setIsChanged(value !== initialValue);
+        }, [value, initialValue]);
 
-		const handleInputChange = (e) => {
-			setValue(e.target.value);
-		};
+        const handleInputChange = (e) => {
+            setValue(e.target.value);
+        };
 
-		const handleSave = async () => {
-			setIsLoading(true);
-			await onSave(id, value, banner_id);
-			setIsLoading(false);
-			setIsChanged(false);
-		};
+        const handleSave = async () => {
+            setIsLoading(true);
+            await onSave(id, value, banner_id);
+            setIsLoading(false);
+            setIsChanged(false);
+        };
 
-		return (
-			<div className="editable-cell">
-				<input
-					className="editable-input"
-					type="number"
-					value={value}
-					onChange={handleInputChange}
-					disabled={isLoading}
-				/>
-				{isChanged && (
-					<button
-						className="editable-button"
-						onClick={handleSave}
-						disabled={isLoading}
-					>
-						{isLoading ? (
-							<div className="spinner">
-								{/* Spinner CSS here */}
-							</div>
-						) : (
-							'Save'
-						)}
-					</button>
-				)}
-			</div>
-		);
-	};
+        return (
+            <div className="editable-cell">
+                <input
+                    className="editable-input"
+                    type="number"
+                    value={value}
+                    onChange={handleInputChange}
+                    disabled={isLoading}
+                />
+                {isChanged && (
+                    <button
+                        className="editable-button"
+                        onClick={handleSave}
+                        disabled={isLoading}
+                    >
+                        {isLoading ? (
+                            <div className="spinner">
+                                {/* Spinner CSS here */}
+                            </div>
+                        ) : (
+                            'Save'
+                        )}
+                    </button>
+                )}
+            </div>
+        );
+    };
 
-	const handleSave = async (id, value, banner_id) => {
-		if (!value) {
-			toast.error('Please Select a value', {
-				position: 'top-center',
-			});
-		} else {
-			try {
-				const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/rank/${id}`, {
-					method: 'PUT',
-					body: JSON.stringify({
-						rank: value,
-						banner_id: banner_id
-					}),
-					headers: {
-						'Content-Type': 'application/json',
-					},
-				});
-				if (!response.ok) {
-					throw new Error(`HTTP error! status: ${response.status}`);
-				}
+    const handleSave = async (id, value, banner_id) => {
+        if (!value) {
+            toast.error('Please Select a value', {
+                position: 'top-center',
+            });
+        } else {
+            try {
+                const response = await fetch(`${config.backEndBaseUrl}api/banner/images/update/rank/${id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        rank: value,
+                        banner_id: banner_id
+                    }),
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
 
-				const result = await response.json();
-				if (result.status) {
-					toast.success('Position Updated', {
-						position: 'top-center',
-					});
-					await getBannerImages(selectedOption.value);
-				}
-			} catch (error) {
-				console.error('Updating category rank failed', error);
-			}
-		}
-	};
+                const result = await response.json();
+                if (result.status) {
+                    toast.success('Position Updated', {
+                        position: 'top-center',
+                    });
+                    await getBannerImages(selectedOption.value);
+                }
+            } catch (error) {
+                console.error('Updating category rank failed', error);
+            }
+        }
+    };
 
     const columns = useMemo(
         () => [
             {
-				accessorKey: 'position',
-				header: 'Position',
-				Cell: ({ row, cell }) => (
-					<EditableCell
-						id={row.original.uid}
-						initialValue={cell.getValue()}
-						onSave={handleSave}
-						banner_id={row.original.banner_id}
-					/>
-				),
-			},
+                accessorKey: 'position',
+                header: 'Position',
+                Cell: ({ row, cell }) => (
+                    <EditableCell
+                        id={row.original.uid}
+                        initialValue={cell.getValue()}
+                        onSave={handleSave}
+                        banner_id={row.original.banner_id}
+                    />
+                ),
+            },
             {
                 accessorKey: 'path',
                 header: 'Image',
@@ -251,7 +253,7 @@ const BannersImages = () => {
                 header: 'Link',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={cell.row.original.link} style={{'cursor':'pointer', color: 'blue'}}>
+                        <Link to={cell.row.original.link} style={{ 'cursor': 'pointer', color: 'blue' }}>
                             {cell.row.original.link}
                         </Link>
                     );
@@ -262,7 +264,7 @@ const BannersImages = () => {
                 header: 'Youtube',
                 Cell: ({ cell }) => {
                     return (
-                        <Link to={cell.row.original.youtube_link} style={{'cursor':'pointer', color: 'blue'}}>
+                        <Link to={cell.row.original.youtube_link} style={{ 'cursor': 'pointer', color: 'blue' }}>
                             {cell.row.original.youtube_link}
                         </Link>
                     );
@@ -276,7 +278,7 @@ const BannersImages = () => {
                         <ToggleButton
                             uid={cell.row.original.uid}
                             initialStatus={cell.getValue()}
-                            onUpdate={() => {getBannerImages(selectedOption.value)}} 
+                            onUpdate={() => { getBannerImages(selectedOption.value) }}
                         />
                     );
                 },
@@ -311,7 +313,7 @@ const BannersImages = () => {
                 ),
             },
         ],
-        [selectedOption.value,bannersImagesList]
+        [selectedOption.value, bannersImagesList]
     );
 
 
@@ -319,7 +321,7 @@ const BannersImages = () => {
     return (
         <>
             <div className="body">
-                <ToastContainer/>
+                <ToastContainer />
                 <div id="wrapper">
                     <div id="page" className="">
                         <div className="layout-wrap">
@@ -329,10 +331,16 @@ const BannersImages = () => {
                                     <div className="main-content-inner">
                                         <div className="main-content-wrap">
                                             <div className="flex items-center flex-wrap gap20 mb-27">
+                                                <Link to={'/admin/banner/list'}
+                                                    className='btn btn-lg btn-dark'
+                                                    style={{ width: 'fit-content', fontSize: '20px', fontWeight: '700' }}>
+                                                    <BsArrowLeft />
+                                                </Link>
                                                 <h3>
                                                     <span style={{ marginRight: 40 }}><b>{bannerData.title}</b> Images Count : <b>{bannersImagesCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
+
                                                     <Link to={`/admin/banner/image/add/${uid}`}>
                                                         <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
                                                             Add Banner Image
