@@ -386,7 +386,7 @@ function StoreList() {
 					return (
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/products/${cell.row.original.uid}`}>
-								View {cell.row.original.product_count}
+								Products {cell.row.original.product_count}
 							</Link>
 						</>
 					);
@@ -399,7 +399,7 @@ function StoreList() {
 					return (
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/images/${cell.row.original.uid}`}>
-								View
+								Images
 							</Link>
 						</>
 					);
@@ -412,7 +412,7 @@ function StoreList() {
 					return (
 						<>
 							<Link className='actionBtn btn btn-lg btn-success' to={`/admin/store/comments/${cell.row.original.uid}`}>
-								View
+								Comments
 							</Link>
 						</>
 					);

@@ -1,15 +1,14 @@
 .notifications {
     width: 100%;
-    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: start;
     box-sizing: border-box;
+    margin-bottom: 100px;
 }
 
 .main-box {
-    width: 95%;
-    max-width: 1200px;
+    width: 100%;
     padding: 30px;
     background: #fff;
     /* display: flex;
