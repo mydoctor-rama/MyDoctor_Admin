@@ -1,16 +1,19 @@
-
-.wg-box{
+.wg-box {
     border-left: 2px solid rgba(0, 0, 0, 0.1);
     border-right: 2px solid rgba(0, 0, 0, 0.1);
     border-bottom: 2px solid rgba(0, 0, 0, 0.1);
     border-top-left-radius: 0px;
     border-top-right-radius: 0px;
 }
-.chart-container {
-    max-width: 100%; /* Adjust based on your layout */
 
-    overflow-x: auto; /* Enable horizontal scrolling */
-    white-space: nowrap; /* Prevent wrapping of the chart */
+.chart-container {
+    max-width: 100%;
+    /* Adjust based on your layout */
+
+    overflow-x: auto;
+    /* Enable horizontal scrolling */
+    white-space: nowrap;
+    /* Prevent wrapping of the chart */
 }
 
 .date-filter {
@@ -52,24 +55,42 @@
     justify-content: center;
     align-items: center;
     /* background-color: rgba(255, 255, 255, 1); Semi-transparent background */
-    z-index: 1; /* Ensure it sits above other content */
+    z-index: 1;
+    /* Ensure it sits above other content */
 }
 
 .spinner {
-    border: 8px solid #f3f3f3; /* Light grey */
-    border-top: 8px solid #ff0000; /* Blue */
+    border: 8px solid #f3f3f3;
+    /* Light grey */
+    border-top: 8px solid #ff0000;
+    /* Blue */
     border-radius: 50%;
-    width: 60px; /* Size of the spinner */
-    height: 60px; /* Size of the spinner */
-    animation: spin 1s linear infinite; /* Animation effect */
+    width: 60px;
+    /* Size of the spinner */
+    height: 60px;
+    /* Size of the spinner */
+    animation: spin 1s linear infinite;
+    /* Animation effect */
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 p {
-    margin-top: 10px; /* Space between spinner and text */
-    font-size: 16px; /* Font size for loading text */
+    margin-top: 10px;
+    /* Space between spinner and text */
+    font-size: 16px;
+    /* Font size for loading text */
 }
+
+.filter-dropdown {
+    width: fit-content;
+}
+

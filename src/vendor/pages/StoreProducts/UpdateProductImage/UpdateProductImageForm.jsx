@@ -52,28 +52,11 @@ function UpdateProductImageForm() {
         }
     };
 
-    const isValidURL = (string) => {
-        const res = string.match(/(https?|ftp):\/\/[^\s/$.?#].[^\s]*/i);
-        return (res !== null);
-    };
-
     const updateBannerImage = async (event) => {
         event.preventDefault();
         setIsLoading(true);
 
-        if (bannerImageTitle === '') {
-            toast.error('Please add a title', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (bannerImageLink === '') {
-            toast.error('Please add a Link', { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (!isValidURL(bannerImageLink)) {
-            toast.error(`Please enter a valid URL for the link`, { position: 'top-center' });
-            setIsLoading(false);
-            return;
-        } else if (images.length === 0 && !prefetchedImage) {
+        if (images.length === 0 && !prefetchedImage) {
             toast.error('Please select image', { position: 'top-center' });
             setIsLoading(false);
             return;
@@ -109,7 +92,7 @@ function UpdateProductImageForm() {
                 const result = await response.json();
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
-                    // navigate(`/admin/banner/image/${bannerId}`);
+                    navigate(-1)
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

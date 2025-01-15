@@ -8,7 +8,7 @@ import facebook_png from '../Assets/Images/facebook_png.png';
 import insta_png from '../Assets/Images/insta_png.png';
 import twitter_png from '../Assets/Images/twitter_png.png';
 import { config } from '../../../config';
-
+import { formatPhoneNumber } from '../../../utils/helper'
 function Footer({ site }) {
 	const [siteDetails, setSiteDetails] = useState(null);
 	const [userSeoDetails, setUserSeoDetails] = useState(null)
@@ -150,12 +150,12 @@ function Footer({ site }) {
 									</a>
 								)}
 								{getSocialLink('call') && (
-									<a href={`tel:${getPhoneNumberWithCountryCode(getSocialLink('call'))}`}>
+									<a href={`tel:${formatPhoneNumber(getSocialLink('call'))}`}>
 										<img src={contact_call_png} className="call_icon" alt="Call" />
 									</a>
 								)}
 								{getSocialLink('whatsapp') && (
-									<a href={`https://wa.me/${getSocialLink('whatsapp')}`}>
+									<a href={`https://wa.me/${formatPhoneNumber(getSocialLink('whatsapp'))}`}>
 										<img src={whatsapp_pnp} alt="WhatsApp" />
 									</a>
 								)}

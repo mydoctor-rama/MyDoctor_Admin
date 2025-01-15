@@ -83,7 +83,7 @@ function StoreImagesVendor() {
                                                 <Tab>Cover Images</Tab>
                                                 <Tab>Banner Images</Tab>
                                                 <Tab>Gallery Images</Tab>
-                                                <Tab>Logo</Tab>
+                                                <Tab>Logo <span className='text-danger text-bold' style={{fontSize: '20px'}}>*</span></Tab>
                                                 <Tab>Videos</Tab>
 
                                             </TabList>

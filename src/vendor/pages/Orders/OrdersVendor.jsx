@@ -3,21 +3,24 @@ import './Orders.css';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.jsx';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext.js';
-import DatePicker from "react-datepicker"; // Import DatePicker component
-import "react-datepicker/dist/react-datepicker.css"; // Import DatePicker styles
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import { config } from '../../../config.js';
 import { useParams } from 'react-router-dom';
+import { BsWhatsapp, BsTelephone } from "react-icons/bs";
 
 const OrdersVendor = () => {
 	const { isSidebar } = useContext(AdminSidebarContext);
 	const [orders, setOrders] = useState([]);
+	const [filteredOrders, setFilteredOrders] = useState([]); // State for filtered orders
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
-	const [isLoading, setIsLoading] = useState(true); // Initialize loading state
-	const { uid } = useParams()
+	const [isLoading, setIsLoading] = useState(true);
+	const [selectedStatus, setSelectedStatus] = useState(''); // State for selected filter
+	const { uid } = useParams();
 
 	const fetchOrders = async (storeId) => {
-		setIsLoading(true); // Set loading to true when fetching starts
+		setIsLoading(true);
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/order/list?s=${storeId}`, {
 				headers: {
@@ -30,10 +33,11 @@ const OrdersVendor = () => {
 			}
 			const result = await response.json();
 			setOrders(result.data);
+			setFilteredOrders(result.data); // Initialize filtered orders
 		} catch (error) {
 			console.error('Fetching orders failed', error);
 		} finally {
-			setIsLoading(false); // Set loading to false when fetching ends
+			setIsLoading(false);
 		}
 	};
 
@@ -63,6 +67,15 @@ const OrdersVendor = () => {
 		fetchOrders(uid);
 	}, [uid]);
 
+	// Filter orders by status
+	useEffect(() => {
+		if (selectedStatus) {
+			setFilteredOrders(orders.filter(order => order.status === selectedStatus));
+		} else {
+			setFilteredOrders(orders);
+		}
+	}, [selectedStatus, orders]);
+
 	const columns = useMemo(
 		() => [
 			{
@@ -79,7 +92,28 @@ const OrdersVendor = () => {
 			},
 			{
 				accessorKey: 'user.phone',
+				header: 'Contact Number',
+			},
+			{
+				accessorKey: 'user.phone',
 				header: 'Contact',
+				Cell: ({ cell, row }) => {
+					const phoneNumber = cell.getValue(); // Assuming phone number is available in the cell
+					return (
+						<div>
+							{phoneNumber && (
+								<>
+									<a href={`tel:${phoneNumber}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }}>
+										<BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
+									</a>
+									<a href={`https://wa.me/${phoneNumber}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }}>
+										<BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
+									</a>
+								</>
+							)}
+						</div>
+					);
+				}
 			},
 			{
 				accessorKey: 'user.address.city',
@@ -104,7 +138,7 @@ const OrdersVendor = () => {
 						<option value="on the way">On The Way</option>
 						<option value="delivered">Delivered</option>
 						<option value="rejected">Rejected</option>
-						<option value="canceled">canceled</option>
+						<option value="canceled">Canceled</option>
 					</select>
 				),
 			},
@@ -117,13 +151,22 @@ const OrdersVendor = () => {
 				header: 'Selling Price',
 				Cell: ({ cell }) => `₹${cell.getValue()}`,
 			},
+			{
+				accessorKey: 'total_amount',
+				header: 'Total Amount',
+				Cell: ({ row }) => {
+					const qty = row.original.qty;
+					const price = row.original.product.selling_price;
+					const total = qty * price;
+					return `₹${total}`;
+				}
+			},
 		],
 		[]
 	);
 
 	return (
 		<>
-
 			<div className="body">
 				<div id="wrapper">
 					<div id="page" className="">
@@ -134,6 +177,37 @@ const OrdersVendor = () => {
 									<div className="main-content-inner">
 										<div className="flex items-center flex-wrap justify-between gap20 mb-27">
 											<h3>Orders</h3>
+											<div className='fil-con'>
+												<select
+													value={selectedStatus}
+													onChange={(e) => setSelectedStatus(e.target.value)}
+													className="date-input"
+												>
+													<option value="">All</option>
+													<option value="placed">Placed</option>
+													<option value="accepted">Accepted</option>
+													<option value="on the way">On The Way</option>
+													<option value="delivered">Delivered</option>
+													<option value="rejected">Rejected</option>
+													<option value="canceled">Canceled</option>
+												</select>
+												<div className="date-filter">
+													<DatePicker
+														selected={startDate}
+														onChange={(date) => setStartDate(date)}
+														placeholderText="From"
+														dateFormat="MM/dd/yyyy"
+														className="date-input"
+													/>
+													<DatePicker
+														selected={endDate}
+														onChange={(date) => setEndDate(date)}
+														placeholderText="To"
+														dateFormat="MM/dd/yyyy"
+														className="date-input"
+													/>
+												</div>
+											</div>
 										</div>
 										{
 											isLoading ? (
@@ -142,23 +216,8 @@ const OrdersVendor = () => {
 												</div>
 											) : (
 												<>
-													<div className="date-filter">
-														<DatePicker
-															selected={startDate}
-															onChange={(date) => setStartDate(date)}
-															placeholderText="From"
-															dateFormat="MM/dd/yyyy"
-															className="date-input"
-														/>
-														<DatePicker
-															selected={endDate}
-															onChange={(date) => setEndDate(date)}
-															placeholderText="To"
-															dateFormat="MM/dd/yyyy"
-															className="date-input"
-														/>
-													</div>
-													<ReactTable columns={columns} data={orders} />
+
+													<ReactTable columns={columns} data={filteredOrders} />
 												</>
 											)}
 									</div>
@@ -168,7 +227,6 @@ const OrdersVendor = () => {
 					</div>
 				</div>
 			</div>
-
 		</>
 	);
 };

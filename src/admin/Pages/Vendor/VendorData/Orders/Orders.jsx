@@ -1,20 +1,19 @@
-import React, { useEffect, useMemo, useState, useContext } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './Orders.css';
 import ReactTable from '../../../../components/ReactTable/ReactTable.jsx';
-import DatePicker from "react-datepicker"; // Import DatePicker component
-import "react-datepicker/dist/react-datepicker.css"; // Import DatePicker styles
 import { config } from '../../../../../config.js';
 import { useParams } from 'react-router-dom';
+import { BsWhatsapp, BsTelephone } from "react-icons/bs";
 
 const Orders = () => {
     const [orders, setOrders] = useState([]);
-    const [startDate, setStartDate] = useState(null);
-    const [endDate, setEndDate] = useState(null);
-    const [isLoading, setIsLoading] = useState(true); // Initialize loading state
-    const { uid } = useParams()
+    const [filteredOrders, setFilteredOrders] = useState([]);
+    const [filterStatus, setFilterStatus] = useState(''); // Track selected filter status
+    const [isLoading, setIsLoading] = useState(true);
+    const { uid } = useParams();
 
     const fetchOrders = async (storeId) => {
-        setIsLoading(true); // Set loading to true when fetching starts
+        setIsLoading(true);
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/order/list?s=${storeId}`, {
                 headers: {
@@ -27,10 +26,11 @@ const Orders = () => {
             }
             const result = await response.json();
             setOrders(result.data);
+            setFilteredOrders(result.data); // Initialize filteredOrders with all data
         } catch (error) {
             console.error('Fetching orders failed', error);
         } finally {
-            setIsLoading(false); // Set loading to false when fetching ends
+            setIsLoading(false);
         }
     };
 
@@ -60,6 +60,14 @@ const Orders = () => {
         fetchOrders(uid);
     }, [uid]);
 
+    useEffect(() => {
+        if (filterStatus === '') {
+            setFilteredOrders(orders); // Show all orders if no filter is applied
+        } else {
+            setFilteredOrders(orders.filter(order => order.status === filterStatus));
+        }
+    }, [filterStatus, orders]);
+
     const columns = useMemo(
         () => [
             {
@@ -71,7 +79,7 @@ const Orders = () => {
                 header: 'Date',
                 Cell: ({ cell }) => {
                     const dateValue = new Date(cell.getValue());
-                    const formattedDate = new Intl.DateTimeFormat('en-US', {
+                    return new Intl.DateTimeFormat('en-US', {
                         day: '2-digit',
                         month: 'short',
                         year: 'numeric',
@@ -79,10 +87,8 @@ const Orders = () => {
                         minute: '2-digit',
                         hour12: true
                     }).format(dateValue);
-
-                    return formattedDate; // e.g., "10 Jan 2025, 1:52 PM"
                 }
-            },            
+            },
             {
                 accessorKey: 'product.name',
                 header: 'Product Name',
@@ -92,6 +98,26 @@ const Orders = () => {
                 header: 'Customer Name',
             },
             {
+                header: 'Contact',
+                Cell: ({ cell, row }) => {
+                    const phoneNumber = row.original.user.phone; // Assuming phone number is available in the cell
+                    return (
+                        <div>
+                            {phoneNumber && (
+                                <>
+                                    <a href={`tel:${phoneNumber}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }}>
+                                        <BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
+                                    </a>
+                                    <a href={`https://wa.me/${phoneNumber}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }}>
+                                        <BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
+                                    </a>
+                                </>
+                            )}
+                        </div>
+                    );
+                }
+            },
+            {
                 accessorKey: 'user.phone',
                 header: 'Contact',
             },
@@ -99,7 +125,6 @@ const Orders = () => {
                 accessorKey: 'user.address.city',
                 header: 'City',
             },
-
             {
                 accessorKey: 'status',
                 header: 'Status',
@@ -114,7 +139,7 @@ const Orders = () => {
                         <option value="on the way">On The Way</option>
                         <option value="delivered">Delivered</option>
                         <option value="rejected">Rejected</option>
-                        <option value="canceled">canceled</option>
+                        <option value="canceled">Canceled</option>
                     </select>
                 ),
             },
@@ -127,46 +152,48 @@ const Orders = () => {
                 header: 'Selling Price',
                 Cell: ({ cell }) => `₹${cell.getValue()}`,
             },
+            {
+				accessorKey: 'total_amount',
+				header: 'Total Amount',
+				Cell: ({ row }) => {
+					const qty = row.original.qty;
+					const price = row.original.product.selling_price;
+					const total = qty * price;
+					return `₹${total}`;
+				}
+			},
         ],
         []
     );
 
     return (
-        <>
-            <div className="wg-box wg-box-container">
-                <div className="section-content-right">
-                    <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                        <h3>Orders</h3>
-                    </div>
-                    {
-                        isLoading ? (
-                            <div className="preloader">
-                                <div className="spinner"></div>
-                            </div>
-                        ) : (
-                            <>
-                                {/* <div className="date-filter">
-                                    <DatePicker
-                                        selected={startDate}
-                                        onChange={(date) => setStartDate(date)}
-                                        placeholderText="From"
-                                        dateFormat="MM/dd/yyyy"
-                                        className="date-input"
-                                    />
-                                    <DatePicker
-                                        selected={endDate}
-                                        onChange={(date) => setEndDate(date)}
-                                        placeholderText="To"
-                                        dateFormat="MM/dd/yyyy"
-                                        className="date-input"
-                                    />
-                                </div> */}
-                                <ReactTable columns={columns} data={orders} />
-                            </>
-                        )}
+        <div className="wg-box wg-box-container">
+            <div className="section-content-right">
+                <div className="flex items-center flex-wrap justify-between gap20 mb-27">
+                    <h3>Orders</h3>
+                    {/* Filter Dropdown */}
+                    <select
+                        value={filterStatus}
+                        onChange={(e) => setFilterStatus(e.target.value)}
+                        className="filter-dropdown">
+                        <option value="">All</option>
+                        <option value="placed">Placed</option>
+                        <option value="accepted">Accepted</option>
+                        <option value="on the way">On The Way</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="canceled">Canceled</option>
+                    </select>
                 </div>
+                {isLoading ? (
+                    <div className="preloader">
+                        <div className="spinner"></div>
+                    </div>
+                ) : (
+                    <ReactTable columns={columns} data={filteredOrders} />
+                )}
             </div>
-        </>
+        </div>
     );
 };
 

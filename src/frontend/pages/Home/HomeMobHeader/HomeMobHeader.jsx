@@ -8,7 +8,7 @@ import { config } from '../../../../config';
 // import Spinner from 'react-bootstrap/Spinner'; // import Spinner for loading
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
-
+import { formatPhoneNumber } from '../../../../utils/helper'
 function HomeMobHeader() {
 
     const handleShare = () => {
@@ -149,13 +149,13 @@ function HomeMobHeader() {
                                         {/* <h3>Contact Options</h3> */}
                                         <div className='btnBx'>
                                             {getSocialLink('whatsapp') && (
-                                                <button onClick={() => window.open(`https://wa.me/${getSocialLink('whatsapp')}`, '_blank')}>
+                                                <button onClick={() => window.open(`https://wa.me/${formatPhoneNumber(getSocialLink('whatsapp'))}`, '_blank')}>
                                                     <img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
                                                     WhatsApp
                                                 </button>
                                             )}
                                             {getSocialLink('call') && (
-                                                <button onClick={() => window.location.href = `tel:+${getSocialLink('call')}`}>
+                                                <button onClick={() => window.location.href = `tel:+${formatPhoneNumber(getSocialLink('call'))}`}>
                                                     <img src={'https://i.pinimg.com/originals/8e/a0/83/8ea08365d331d8ae9bd93ba5f50528d4.png'} alt="Call" className="contact-icon" />
                                                     Call
                                                 </button>
@@ -197,16 +197,18 @@ function HomeMobHeader() {
                                                     App Store
                                                 </button>
                                             )}
-                                            <button
-                                                onClick={() => handleLinkShare(window.location.href)}
-                                            >
-                                                <img
-                                                    src={'https://cdn-icons-png.flaticon.com/512/5339/5339184.png'}
-                                                    alt="Share Website"
-                                                    className="contact-icon"
-                                                />
-                                                Website
-                                            </button>
+                                            {getSocialLink('websiter') && (
+                                                <button
+                                                    onClick={() => handleLinkShare(getSocialLink('websiter'))}>
+                                                    <img
+                                                        src={'https://cdn-icons-png.flaticon.com/512/5339/5339184.png'}
+                                                        alt="Share Website"
+                                                        className="contact-icon"
+                                                    />
+                                                    Website
+                                                </button>
+
+                                            )}
                                         </div>
                                         <button onClick={toggleShareModal} className="close-button">Close</button>
                                     </div>

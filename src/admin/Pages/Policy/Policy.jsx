@@ -30,6 +30,8 @@ function Policy() {
             if (result.status) {
                 setUserPolicy(result.data.user_policy)
                 setUserTnC(result.data.user_tnc)
+                setVendorPolicy(result.data.vendor_policy)
+                setVendorTnC(result.data.vendor_tnc)
             }
         } catch (error) {
             console.error(error);
@@ -76,8 +78,8 @@ function Policy() {
         };
 
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/vendor/policy`, {
-                method: 'POST',
+            const response = await fetch(`${config.backEndBaseUrl}api/user/policy`, {
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -86,7 +88,8 @@ function Policy() {
 
             if (response.ok) {
                 console.log('Vendor policy and T&C submitted successfully');
-                // navigate('/admin/about');
+                toast.success('Vendor policy and T&C submitted successfully', { position: 'top-center' });
+
             } else {
                 alert('Failed to submit vendor policy and T&C.');
             }
@@ -145,7 +148,7 @@ function Policy() {
                                         </div>
                                     </div>
                                     {/* Vendor Policy Section */}
-                                    {/* <div className='notifications'>
+                                    <div className='notifications'>
                                         <div className="main-box">
                                             <div className='input-area shadow p-4 m-4'>
                                                 <form onSubmit={submitVendorPolicy}>
@@ -175,7 +178,7 @@ function Policy() {
                                                 </form>
                                             </div>
                                         </div>
-                                    </div> */}
+                                    </div>
                                 </div>
                             </div>
                         </div>

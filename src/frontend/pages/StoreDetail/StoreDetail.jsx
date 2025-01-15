@@ -938,7 +938,7 @@ const StoreDetail = () => {
 			<div className='store-detail'>
 				{
 					((banners && banners.length <= 0) && (permissions.img_banner == '1' || permissions.img_all == '1')) && (
-						<div className="top-header" ><MobileHeader title={`Store Details`} shareCount={`${1}`} /></div>
+						<div className="top-header" ><MobileHeader title={`View Details`} shareCount={`${1}`} /></div>
 					)
 				}
 
@@ -1231,9 +1231,9 @@ Please reply ...
 									<div className="products" ref={listRefProducts}>
 										{products && products.length > 0 ? (
 											products.map((item, index) => (
-												<Link
+												<a
 													key={index}
-													to={`/product/service/${id}`}
+													href={`/product/service/${id}`}
 													onClick={() => { toggleImage(); handleLeads() }}
 													className="product-item"
 												>
@@ -1252,7 +1252,7 @@ Please reply ...
 															{item.discount > 0 ? `(${item.discount}% OFF)` : ''}
 														</p>
 													</div>
-												</Link>
+												</a>
 											))
 										) : null}
 									</div>

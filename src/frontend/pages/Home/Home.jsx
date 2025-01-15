@@ -19,6 +19,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 import { leadsAdd } from '../../../utils/apiCall'; // Import leadsAdd function
 
+
 function Home() {
     const [allBannerList, setAllBannerList] = useState([]);
     const [allCategoryList, setAllCategoryList] = useState([]);

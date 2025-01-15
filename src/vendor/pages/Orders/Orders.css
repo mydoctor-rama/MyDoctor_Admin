@@ -67,3 +67,19 @@ p {
     margin-top: 10px; /* Space between spinner and text */
     font-size: 16px; /* Font size for loading text */
 }
+.filter-dropdown{
+    width: fit-content;
+}
+.fil-con{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 20px;
+}
+
+.date-filter{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    margin-bottom: 0px !important;
+}

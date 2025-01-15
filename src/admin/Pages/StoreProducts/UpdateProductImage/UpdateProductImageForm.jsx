@@ -98,6 +98,7 @@ function UpdateProductImageForm() {
                 if (result.status) {
                     toast.success(result.message, { position: 'top-center' });
                     // navigate(`/admin/banner/image/${bannerId}`);
+                    navigate(-1)
                 } else {
                     toast.error('Error uploading banner', { position: 'top-center' });
                 }

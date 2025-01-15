@@ -164,7 +164,8 @@
   }
 
   .brand_details .brand_Location {
-    font-size: 0.8rem;
+    font-size: 12px !important;
+    line-height: 20px;
     font-weight: 300 !important;
     margin-left: 5px;
   }

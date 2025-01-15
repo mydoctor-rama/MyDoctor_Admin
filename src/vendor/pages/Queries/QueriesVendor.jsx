@@ -50,7 +50,7 @@ const QueriesVendors = () => {
 				header: 'Message',
 			},
 			{
-				accessorKey: 'created_at',
+				accessorKey: 'formatted_created_at',
 				header: 'Created On',
 			},
 
