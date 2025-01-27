@@ -973,7 +973,7 @@ const StoreDetail = () => {
 							<div className="head-detail">
 								{/* <div className="bg-style"></div> */}
 								<div className='profile-logo'>
-									<img src={(logo && logo.length > 0) && (permissions.img_logo == '1' || permissions.img_all == '1')  ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
+									<img src={(logo && logo.length > 0) && (permissions.img_logo == '1' || permissions.img_all == '1') ? config.backEndBaseUrl + logo[0].path : config.backEndBaseUrl + config.placeHolderImage} className='profile-pic' alt='profile_img' />
 								</div>
 								<div className="name-detail">
 									<h4>{store.owner_name}</h4>
@@ -981,9 +981,9 @@ const StoreDetail = () => {
 								</div>
 							</div>
 
-							<button 
-								style={{ backgroundColor: isFollowed ? 'gray' : '#1549e6', display: permissions.followers_count == '0' ? 'none' : ''  }} 
-								className='follow-btn' 
+							<button
+								style={{ backgroundColor: isFollowed ? 'gray' : '#1549e6', display: permissions.followers_count == '0' ? 'none' : '' }}
+								className='follow-btn'
 								onClick={() => handleStoreFollowing(store.uid, user.uid)}>
 								{isFollowed && <span>Following</span>}
 								{!isFollowed && <span style={{ fontWeight: '600' }}>Follow +</span>}
@@ -991,7 +991,7 @@ const StoreDetail = () => {
 						</div>
 						<div className="store-actions">
 							<div className="details" >
-								<p className='views-num'> 
+								<p className='views-num'>
 									<span style={{ display: permissions.total_views == '0' ? 'none' : '' }}><FaEye /> {store.total_views} views &#8226;</span>
 									<span>{getTimeSince(store.created_at)}</span>
 								</p>
@@ -1042,7 +1042,7 @@ const StoreDetail = () => {
 							}
 
 							<div className="rating-comments-area" >
-								<div className='ratings-comment'style={{ display: permissions.comments == '0' ? 'none' : '' }}>
+								<div className='ratings-comment' style={{ display: permissions.comments == '0' ? 'none' : '' }}>
 									<div className="store-rating">
 										<span className="rating-score">{avgComment} <FaStar /> </span>
 										<span className="rating-comments" onClick={() => setShowComments(!showComments)}>{comments ? comments.length : 0} Comments ▼</span>
@@ -1234,7 +1234,7 @@ Please reply ...
 												<a
 													key={index}
 													href={`/product/service/${id}`}
-													onClick={() => { toggleImage(); handleLeads() }}
+													onClick={() => { handleLeads() }}
 													className="product-item"
 												>
 													<img
@@ -1365,7 +1365,7 @@ Please reply ...
 
 						{
 							videos && videos.length > 0 ? (
-								<div className="video-slider-container"  style={{ display: permissions.img_video == '0' && permissions.img_all == '1' ? 'none' : '' }}>
+								<div className="video-slider-container" style={{ display: permissions.img_video == '0' && permissions.img_all == '1' ? 'none' : '' }}>
 									<p>Watch Video ({videos.length})</p>
 									<div
 										className={`video-slider ${videos.length === 1 ? "single-video" : "multiple-videos"}`}

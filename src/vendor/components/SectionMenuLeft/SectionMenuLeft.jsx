@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { config } from '../../../config';
 import { AdminSidebarContext } from '../../../context/adminSidebarContext';
+import { AiFillCopyrightCircle } from 'react-icons/ai';
 
 function SectionMenuLeft() {
     const { frontEndBaseUrl } = config;
@@ -195,6 +196,12 @@ function SectionMenuLeft() {
                             <Link to={isUserVendorActive == 'active' ? `/vendor/customer-care` : ''} className="">
                                 <div className="icon"><i className="icon-phone"></i></div>
                                 <div className="text" onClick={handleSidebarClose}>Customer Care</div>
+                            </Link>
+                        </li>
+                        <li className="menu-item">
+                            <Link to={isUserVendorActive == 'active' ? `/vendor/terms` : ''} className="">
+                                <div className="icon"><AiFillCopyrightCircle className='icon' /></div>
+                                <div className="text" onClick={handleSidebarClose}>Terms & Condition</div>
                             </Link>
                         </li>
                         <li className="menu-item">

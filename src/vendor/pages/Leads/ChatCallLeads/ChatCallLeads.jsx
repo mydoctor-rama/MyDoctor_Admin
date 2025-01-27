@@ -10,7 +10,7 @@ import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import "./ChatCallLeads.css";
 import { Link } from 'react-router-dom';
 import { BsWhatsapp, BsTelephone } from "react-icons/bs";
-
+import { formatPhoneNumber } from '../../../../utils/helper';
 const ChatCallLeads = () => {
     const { isSidebar } = useContext(AdminSidebarContext);
     const [leads, setLeads] = useState([]);
@@ -19,6 +19,7 @@ const ChatCallLeads = () => {
     const [endDate, setEndDate] = useState(null);
     const [selectedTypes, setSelectedTypes] = useState([]);
     const [storeId, setStoreId] = useState('');
+    const [vendorUser, setVendorUser] = useState(null)
 
     const vendor = JSON.parse(localStorage.getItem('vendor'));
     const vendor_id = vendor.uid;
@@ -100,6 +101,32 @@ const ChatCallLeads = () => {
         }
     };
 
+    const fetchVendorUser = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/user/${vendor_id}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.status) {
+                setVendorUser(result.data)
+            }
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchVendorUser()
+    }, [])
     useEffect(() => {
         const fetchData = async () => {
             const store_id = await fetchVendorStore(vendor_id);
@@ -140,24 +167,32 @@ const ChatCallLeads = () => {
             {
                 accessorKey: 'phone',
                 header: 'Number',
+                Cell: ({ cell }) => {
+                    const phoneNumber = cell.getValue(); // Get the phone number
+                    const isDisabled = vendorUser?.view_calls !== "1";
+                    // Display all but the last 4 digits
+                    const maskedNumber = phoneNumber
+                        ? `${phoneNumber.slice(0, -4)}****`
+                        : 'N/A';
+                    return <span>{isDisabled ? maskedNumber : phoneNumber}</span>;
+                },
             },
             {
                 accessorKey: 'phone',
                 header: 'Contact',
                 Cell: ({ cell, row }) => {
                     const phoneNumber = cell.getValue(); // Assuming phone number is available in the cell
+                    const isDisabled = vendorUser?.view_calls !== "1"; // Determine if the button should be disabled
 
                     return (
                         <div>
                             {phoneNumber && (
                                 <>
-                                    <a href={`tel:${phoneNumber}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }}>
+                                    <a href={isDisabled ? '#' : `tel:${formatPhoneNumber(phoneNumber)}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }} >
                                         <BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
-                                        <span className='count_type'>{row.original.lead_types.phone || 0}</span>
                                     </a>
-                                    <a href={`https://wa.me/${phoneNumber}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }}>
+                                    <a href={isDisabled ? '#' : `https://wa.me/${formatPhoneNumber(phoneNumber)}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }} >
                                         <BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
-                                        <span className='count_type'>{row.original.lead_types.whatsapp || 0}</span>
                                     </a>
                                 </>
                             )}

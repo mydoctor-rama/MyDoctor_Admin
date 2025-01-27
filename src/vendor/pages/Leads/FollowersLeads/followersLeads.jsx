@@ -10,6 +10,7 @@ import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import "./FollowersLeads.css";
 import { Link } from 'react-router-dom';
 import { BsWhatsapp, BsTelephone } from "react-icons/bs";
+import { formatPhoneNumber } from '../../../../utils/helper';
 
 function FollowersLeads() {
 	const { isSidebar } = useContext(AdminSidebarContext);
@@ -20,6 +21,7 @@ function FollowersLeads() {
 	const [storeId, setStoreId] = useState('');
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
+	const [vendorUser, setVendorUser] = useState(null)
 
 	const fetchVendorStore = async (vendor_id) => {
 		try {
@@ -40,6 +42,31 @@ function FollowersLeads() {
 				let store_id = result.store_id;
 				setStoreId(store_id);
 				return store_id;
+			}
+		} catch (error) {
+			console.error('Error fetching categories:', error);
+		}
+	};
+
+
+
+	const fetchVendorUser = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${vendor_id}`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+
+			if (result.status) {
+				setVendorUser(result.data)
 			}
 		} catch (error) {
 			console.error('Error fetching categories:', error);
@@ -85,28 +112,29 @@ function FollowersLeads() {
 				header: 'Number',
 				Cell: ({ cell }) => {
 					const phoneNumber = cell.getValue(); // Get the phone number
+					const isDisabled = vendorUser?.view_calls !== "1";
 					// Display all but the last 4 digits
 					const maskedNumber = phoneNumber
 						? `${phoneNumber.slice(0, -4)}****`
 						: 'N/A';
-					return <span>{maskedNumber}</span>;
+					return <span>{isDisabled ? maskedNumber : phoneNumber}</span>;
 				},
 			},
-
 			{
 				accessorKey: 'user',  // The full user object, for contacts
 				header: 'Contact',
 				Cell: ({ cell }) => {
 					const user = cell.getValue();  // Access the user object
 					const phoneNumber = user?.phone;  // Access phone number from user object
+					const isDisabled = vendorUser?.view_calls !== "1"; // Determine if the button should be disabled
 					return (
 						<div>
 							{phoneNumber && (
 								<>
-									<a href={`tel:${phoneNumber}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }}>
+									<a href={isDisabled ? '#' : `tel:${formatPhoneNumber(phoneNumber)}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }} >
 										<BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
 									</a>
-									<a href={`https://wa.me/${phoneNumber}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }}>
+									<a href={isDisabled ? '#' : `https://wa.me/${formatPhoneNumber(phoneNumber)}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }} >
 										<BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
 									</a>
 								</>
@@ -134,7 +162,7 @@ function FollowersLeads() {
 				},
 			},
 		],
-		[]
+		[vendorUser] // Add vendorUser as a dependency to ensure it updates correctly
 	);
 
 	// Filter followers based on selected date range
@@ -168,6 +196,10 @@ function FollowersLeads() {
 
 		fetchData();
 	}, [vendor_id]);
+
+	useEffect(() => {
+		fetchVendorUser()
+	}, [])
 
 	return (
 		<div className="body">

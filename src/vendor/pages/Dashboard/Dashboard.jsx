@@ -875,31 +875,31 @@ function Dashboard() {
                                                         {/* Additional Data */}
                                                         <div className="additional-analytics">
                                                             <div className='data-additional'>
-                                                                <div className="data-additional-icon"><FaRegEye /></div>Total Views : {totalViews}
+                                                                <div className="data-additional-icon"><FaRegEye className='icons'/></div>Total Views : <span className='count'>{totalViews}</span>
                                                                 <div className='arrows'><BsChevronRight /></div>
                                                             </div>
                                                             <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/followers` : '/vendor'}>
-                                                                <div className="data-additional-icon"><SlUserFollowing /></div>Followers : {followers}
+                                                                <div className="data-additional-icon"><SlUserFollowing className='icons'/></div>Followers : <span className='count'>{followers}</span>
                                                                 <div className='arrows'><BsChevronRight /></div>
                                                             </Link>
                                                             <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/chat-call` : '/vendor'}>
-                                                                <div className="data-additional-icon"><IoCallOutline /></div>Call Received : {calls}
+                                                                <div className="data-additional-icon"><IoCallOutline className='icons'/></div>Call Received : <span className='count'>{calls}</span>
                                                                 <div className='arrows'><BsChevronRight /></div>
 
                                                             </Link>
                                                             <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/chat-call` : '/vendor'}>
-                                                                <div className="data-additional-icon"><FaWhatsapp /></div>WhatsApp : {chats}
+                                                                <div className="data-additional-icon"><FaWhatsapp className='icons'/></div>WhatsApp : <span className='count'>{chats}</span>
                                                                 <div className='arrows'><BsChevronRight /></div>
 
                                                             </Link>
                                                             <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/products-services` : '/vendor'}>
-                                                                <div className="data-additional-icon"><FaBoxesPacking /></div>Product/Services : {products}
+                                                                <div className="data-additional-icon"><FaBoxesPacking className='icons'/></div>Product/Services : <span className='count'>{products}</span>
                                                                 <div className='arrows'><BsChevronRight /></div>
 
                                                             </Link>
                                                             <div className='data-additional'>
                                                                 <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {share}
-                                                                <div className='arrows'><BsChevronRight /></div>
+                                                                <div className='arrows'><BsChevronRight className='icons'/></div>
 
                                                             </div>
                                                         </div>

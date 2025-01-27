@@ -125,7 +125,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                         }
                         alt="Store"
                     />
-                    {store.is_verified ? (
+                    {store.is_verified == '1' ? (
                         <div className="store-verified">
                             <img src={verified} alt="" className='icon-shield' />
                             <span>Verified</span>
@@ -171,8 +171,8 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
             </div>
             <div className="card-details">
                 <p className='bottom_dets' style={{ display: permissions?.total_views == '0' ? 'none' : '' }}><FaEye />{store.total_views} views</p>
-                <p className='bottom_dets' style={{ display: permissions?.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p>
-                <p className='bottom_dets' style={{ display: permissions?.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p>
+                {permissions?.contact_social_details == '1' ? <p className='bottom_dets' style={{ display: permissions?.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p> : null}
+                {permissions?.contact_social_details == '1' ? <p className='bottom_dets' style={{ display: permissions?.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p> : null}
                 <p className='bottom_dets' style={{ display: permissions?.orders == '0' ? 'none' : '' }}>0 orders</p>
                 <p className='bottom_dets' style={{ display: permissions?.enquiry == '0' ? 'none' : '' }}>{store.total_enquiries} enquiry</p>
             </div>

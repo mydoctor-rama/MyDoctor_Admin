@@ -228,66 +228,66 @@ function StoreDetailsForm() {
     const addStore = async (event) => {
         event.preventDefault();
         setIsLoading(true);
-        // console.log(selectedSubCategories)
+        // console.log(isVerified)
         // return
-        // Removed time validation since it's no longer mandatory
-        // const timeValidate = validateStoreTiming();
+        // // Removed time validation since it's no longer mandatory
+        // // const timeValidate = validateStoreTiming();
 
-        if (storeName == '') {
-            toast.error('Store Name is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (!filteredSubCategoriesList ) {
-            toast.error('Please Select a category', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (ownerName == '') {
-            toast.error('Owner Name is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (storeState == '') {
-            toast.error('Store State is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (phoneNumber == '') {
-            toast.error('Phone Number is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (storeCity == '') {
-            toast.error('Store City is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (storeArea == '') {
-            toast.error('Store Area is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (storeNearBy == '') {
-            toast.error('Store Near by is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        } else if (storePin == '') {
-            toast.error('Store Pin is Required', {
-                position: 'top-center',
-            });
-            setIsLoading(false);
-            return;
-        }
+        // if (storeName == '') {
+        //     toast.error('Store Name is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (!filteredSubCategoriesList ) {
+        //     toast.error('Please Select a category', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (ownerName == '') {
+        //     toast.error('Owner Name is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (storeState == '') {
+        //     toast.error('Store State is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (phoneNumber == '') {
+        //     toast.error('Phone Number is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (storeCity == '') {
+        //     toast.error('Store City is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (storeArea == '') {
+        //     toast.error('Store Area is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (storeNearBy == '') {
+        //     toast.error('Store Near by is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // } else if (storePin == '') {
+        //     toast.error('Store Pin is Required', {
+        //         position: 'top-center',
+        //     });
+        //     setIsLoading(false);
+        //     return;
+        // }
 
 
 

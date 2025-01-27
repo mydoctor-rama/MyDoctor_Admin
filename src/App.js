@@ -123,6 +123,7 @@ const ChartsAdmin = lazy(() => import('./admin/Pages/Vendor/VendorData/ChartsAdm
 const CommentReply = lazy(() => import('./admin/Pages/Vendor/VendorData/Comments/CommentReply'))
 const Policy = lazy(() => import('./admin/Pages/Policy/Policy'))
 const Terms = lazy(()=>import('./frontend/pages/Terms/Terms'))
+const TermsVendor = lazy(()=>import('./vendor/pages/TermsVendor/TermsVendor'))
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -742,6 +743,10 @@ function App() {
 					path: '/vendor/leads/chart/:uid',
 					element: <ChartLeads />
 				},
+				{
+					path: '/vendor/terms',
+					element: <TermsVendor />
+				}
 			],
 		},
 		{
