@@ -94,7 +94,7 @@ function OrderPlace() {
                 setShowModal(true);
                 setTimeout(() => {
                     window.location.href = '/order/history';
-                }, 3000);
+                }, 1500);
             } else {
                 throw new Error('Failed to place order');
             }

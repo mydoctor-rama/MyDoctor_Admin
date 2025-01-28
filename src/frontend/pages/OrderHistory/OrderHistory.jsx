@@ -181,7 +181,7 @@ const OrderHistory = () => {
                                     </div>
                                     {expandedOrderId === order.uid && (
                                         <div className="order-summary-collapsed">
-                                            <img src={Banner1} alt="Product_Image" />
+                                            <img src={config.backEndBaseUrl + order.product?.images[0].path} alt="Product_Image" />
                                             <span className="product-name">{order.product?.name || "Product Name"}</span>
                                         </div>
                                     )}
@@ -189,7 +189,7 @@ const OrderHistory = () => {
                                 {expandedOrderId === order.uid && (
                                     <div className="order-content">
                                         <div className="order-details">
-                                            <img src={Banner1} alt="Product_Image" />
+                                            <img src={config.backEndBaseUrl + order.product?.images[0].path} alt="Product_Image" />
                                             <div className="product-info">
                                                 <p>Order Id : <b>#{order.uid}</b></p>
                                                 <p>Product: <b>{order.product?.name || "Unknown Product"}</b></p>
@@ -233,7 +233,7 @@ const OrderHistory = () => {
                                         </div>
                                         <div className="progress-container">
                                             <div className="progress-bar" style={{ width: `${getProgressPercentage(order.status)}%` }} />
-                                        </div>  
+                                        </div>
                                         {/* Share Button */}
                                         <div className="view-products-link">
                                             <Link onClick={() => handleShare(order)} className="share-btn">

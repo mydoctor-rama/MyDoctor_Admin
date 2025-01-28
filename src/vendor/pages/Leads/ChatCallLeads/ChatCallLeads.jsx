@@ -101,6 +101,16 @@ const ChatCallLeads = () => {
         }
     };
 
+    useEffect(() => {
+        const fetchData = async () => {
+            const store_id = await fetchVendorStore(vendor_id);
+            if (store_id) {
+                getLeads(store_id);
+            }
+        };
+        fetchData();
+    }, [vendor_id]);
+
     const fetchVendorUser = async () => {
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/${vendor_id}`, {
@@ -123,22 +133,9 @@ const ChatCallLeads = () => {
             console.error('Error fetching categories:', error);
         }
     };
-
     useEffect(() => {
         fetchVendorUser()
     }, [])
-    useEffect(() => {
-        const fetchData = async () => {
-            const store_id = await fetchVendorStore(vendor_id);
-            if (store_id) {
-                getLeads(store_id);
-            }
-            // console.log(leads)
-            // console.log(leadsUsers)
-        };
-
-        fetchData();
-    }, [vendor_id]);
 
     const filteredLeads = useMemo(() => {
         if (!startDate && !endDate && selectedTypes.length === 0) {
@@ -169,12 +166,12 @@ const ChatCallLeads = () => {
                 header: 'Number',
                 Cell: ({ cell }) => {
                     const phoneNumber = cell.getValue(); // Get the phone number
-                    const isDisabled = vendorUser?.view_calls !== "1";
+                    const isDisabled = vendorUser?.view_calls == "1";
                     // Display all but the last 4 digits
                     const maskedNumber = phoneNumber
                         ? `${phoneNumber.slice(0, -4)}****`
                         : 'N/A';
-                    return <span>{isDisabled ? maskedNumber : phoneNumber}</span>;
+                    return <span>{isDisabled ? phoneNumber : maskedNumber}</span>;
                 },
             },
             {
@@ -182,16 +179,16 @@ const ChatCallLeads = () => {
                 header: 'Contact',
                 Cell: ({ cell, row }) => {
                     const phoneNumber = cell.getValue(); // Assuming phone number is available in the cell
-                    const isDisabled = vendorUser?.view_calls !== "1"; // Determine if the button should be disabled
+                    const isDisabled = vendorUser?.view_calls == "1"; // Determine if the button should be disabled
 
                     return (
                         <div>
                             {phoneNumber && (
                                 <>
-                                    <a href={isDisabled ? '#' : `tel:${formatPhoneNumber(phoneNumber)}`} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }} >
+                                    <a href={isDisabled ? `tel:${formatPhoneNumber(phoneNumber)}` : '#'} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }} >
                                         <BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
                                     </a>
-                                    <a href={isDisabled ? '#' : `https://wa.me/${formatPhoneNumber(phoneNumber)}`} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }} >
+                                    <a href={isDisabled ? `https://wa.me/${formatPhoneNumber(phoneNumber)}` : '#'} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }} >
                                         <BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
                                     </a>
                                 </>
@@ -200,6 +197,7 @@ const ChatCallLeads = () => {
                     );
                 }
             },
+            
             {
                 accessorKey: 'phone',
                 header: 'History',
