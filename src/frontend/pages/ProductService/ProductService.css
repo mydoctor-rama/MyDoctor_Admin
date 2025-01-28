@@ -121,6 +121,7 @@
   padding: 2px 8px;
   border-radius: 50px;
   font-size: 11.5px;
+  line-height: 12px;
 }
 .product-service .product-types-btn .btn-on {
   background: red;

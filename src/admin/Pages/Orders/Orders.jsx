@@ -122,8 +122,12 @@ const Orders = () => {
 				header: 'Contact',
 			},
 			{
-				accessorKey: 'user.address.city',
-				header: 'City',
+				accessorKey: 'user.address',
+				header: 'Address',
+				Cell: ({ cell }) => {
+					let address = cell.getValue()
+					return `${address?.landmark}, ${address?.area}, ${address?.city}`
+				},
 			},
 			{
 				accessorKey: 'created_at',

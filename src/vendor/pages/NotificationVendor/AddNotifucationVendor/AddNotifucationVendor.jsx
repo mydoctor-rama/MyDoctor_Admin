@@ -35,6 +35,7 @@ function AddNotifucationVendor() {
             if (result.status) {
                 let store_id = result.store_id;
                 setStoreId(store_id);
+            }else{
 
             }
         } catch (error) {
@@ -91,6 +92,8 @@ function AddNotifucationVendor() {
                     console.log('Notification added successfully. Resetting form...');
                     resetForm();
                     navigate('/vendor/notification');
+                }else{
+                    alert(data.message);
                 }
             } else {
                 alert('Failed to upload file.');

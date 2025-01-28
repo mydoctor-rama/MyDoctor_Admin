@@ -123,7 +123,7 @@ function OrderPlace() {
                     </div>
                     <div className="order-content">
                         <div className="order-details">
-                            <img src={Banner1} alt="Product_Image" />
+                            <img src={config.backEndBaseUrl + orderData.product?.images[0].path} alt="Product_Image" />
                             <div className="product-info">
                                 <h3>Product: {orderData.product.name}</h3>
                                 <p>Shop: {orderData.store.name}</p>

@@ -110,7 +110,7 @@ const ProductCard = ({ product, store }) => {
 	};
 	const handleClose = () => setShow(false);
 	const handleCloseAddress = () => setShowAddress(false);
-
+	const [siteDetails, setSiteDetails] = useState(null);
 
 	const settings = {
 		// dots: true,
@@ -281,6 +281,37 @@ const ProductCard = ({ product, store }) => {
 	};
 
 
+	const fetchSiteDetails = async () => {
+		try {
+			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setSiteDetails(result.data);
+				console.log(result.data)
+			} else {
+				console.log('Internal server error');
+			}
+
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		}
+	}
+
+	useEffect(() => {
+		fetchSiteDetails();
+	}, []);
+
+
 
 	// Extract phone numbers and WhatsApp numbers
 	const phoneNumbers = store.details.filter(item => item.type === 'phone').map(item => item.value);
@@ -334,7 +365,7 @@ ${store.name}
 Link- ${config.frontEndBaseUrl}store/${store.uid}
 Please reply ...
 
-*Message from Adilabad App*`;
+*Message from ${siteDetails?.seoDetails?.name}*`;
 			window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`);
 		}
 
