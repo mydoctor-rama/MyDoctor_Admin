@@ -40,9 +40,43 @@ const UserProfile = () => {
 	const [show, setShow] = useState(false);
 	const [path, setPath] = useState('')
 	const [gender, setGender] = useState('')
+	const [socialDetails, setSocialDetails] = useState([])
+	const [showShareModal, setShowShareModal] = useState(false);
+	const [showListModal, setShowListModal] = useState(false);
+	const [vendorSeo, setVendorSeo] = useState({});
+	const toggleShareModal = () => setShowShareModal(!showShareModal);
+	const toggleListModal = () => setShowListModal(!showListModal);
 
-	// const [showLeftBlurryHistory, setShowLeftBlurryHistory] = useState(false);
-	// const [showRightBlurryHistory, setShowRightBlurryHistory] = useState(true);
+
+	let uid = localStorage.getItem('adminUserId')
+
+	const fetchAdmin = async (uid) => {
+		try {
+
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/${uid}?q=v`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setVendorSeo(result?.data?.seoVendorDetails)
+			} else {
+				console.log('internal server error')
+			}
+
+		} catch (error) {
+			console.error('Error update data:', error);
+		}
+	}
+
 	const user_id = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).uid : '';
 
 	const handleFileChange = async (e) => {
@@ -164,6 +198,7 @@ const UserProfile = () => {
 	useEffect(() => {
 		fetchSaveStores();
 		fetchFollowedStores();
+		fetchAdmin(uid)
 	}, []);
 
 
@@ -202,16 +237,6 @@ const UserProfile = () => {
 		fetchUser(user_id)
 	}, [user_id])
 
-
-	// const handleFileChange = (event) => {
-	//     const files = Array.from(event.target.files);
-	//     setDocuments(files);
-	// };
-
-	// const handleRemoveFile = (fileName) => {
-	//     setDocuments(documents.filter(file => file.name !== fileName));
-	// };
-
 	// query form modal
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
@@ -219,6 +244,68 @@ const UserProfile = () => {
 	const handleListMyBusiness = () => {
 		window.open(`${config.frontEndBaseUrl}vendor/onboard`, '_blank');
 	};
+
+	const fetchSiteDetails = async () => {
+		try {
+			// Send the request
+			const response = await fetch(`${config.backEndBaseUrl}api/user/site/details`, {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const result = await response.json();
+			if (result.status) {
+				setSocialDetails(result.data.socialDetails)
+			} else {
+				console.log('Internal server error');
+			}
+		} catch (error) {
+			console.error('Error fetching data:', error);
+		}
+	};
+
+	const getSocialLink = (type) => socialDetails.find(detail => detail.type === type)?.value;
+
+	useEffect(() => {
+		fetchSiteDetails();
+	}, []);
+	const handleLinkShare = (url) => {
+		if (navigator.share) {
+			// Use the Web Share API
+			navigator.share({
+				title: 'Check this out!',
+				url: url,
+			})
+				.then(() => console.log('Successfully shared'))
+				.catch((error) => console.error('Error sharing:', error));
+		} else {
+			// Fallback: Copy to clipboard
+			navigator.clipboard
+				.writeText(url)
+				.then(() => {
+					toast.success('Link copied to clipboard!', {
+						position: 'top-center',
+					});
+				})
+				.catch((error) => {
+					console.error('Error copying link to clipboard:', error);
+					toast.error('Failed to copy the link.', {
+						position: 'top-center',
+					});
+				});
+		}
+	};
+
+
+
+
+
 
 	return (
 		<div className='profile'>
@@ -364,7 +451,7 @@ const UserProfile = () => {
 				</Link>
 
 				<div className='list-profile-wrapper'>
-					<div className='list-profile list-profile-shadow' onClick={handleListMyBusiness}>
+					<div className='list-profile list-profile-shadow' onClick={toggleListModal}>
 						<GoListUnordered className='icon' />
 						<p>
 							List My Business {'>>'}
@@ -388,7 +475,7 @@ const UserProfile = () => {
 							Share the App {'>>'}
 						</p>
 					</div>
-					<div className='list-profile list-profile-shadow'>
+					<div className='list-profile list-profile-shadow' onClick={toggleShareModal}>
 						<BsFillStarFill className='icon' />
 						<p>
 							Rate Us {'>>'}
@@ -410,6 +497,89 @@ const UserProfile = () => {
 					</div>
 				</div>
 			</div>
+			{showShareModal && (
+				<div className="modal-overlay" onClick={toggleShareModal}>
+					<div className="modal-content" onClick={(e) => e.stopPropagation()}>
+						{/* Modal Content */}
+						<div className="btnBx">
+							{getSocialLink('playstore') && (
+
+								<button
+									onClick={() => { window.location.href = getSocialLink('playstore') }}
+								>
+									<img
+										src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
+										alt="Play Store"
+										className="contact-icon"
+									/>
+									Play Store
+								</button>
+							)}
+							{getSocialLink('appstore') && (
+
+								<button
+									onClick={() => { window.location.href = getSocialLink('appstore') }}
+								>
+									<img
+										src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
+										alt="App Store"
+										className="contact-icon"
+									/>
+									App Store
+								</button>
+							)}
+						</div>
+						<button onClick={toggleShareModal} className="close-button">Close</button>
+					</div>
+				</div>
+			)}
+			{
+				showListModal && (
+					<div className="modal-overlay" onClick={toggleShareModal}>
+						<div className="modal-content" onClick={(e) => e.stopPropagation()}>
+							{/* Modal Content */}
+							<div className="btnBx">
+								<button
+									onClick={() => {
+										const url = vendorSeo?.play_store_link ?.startsWith("http")
+											? vendorSeo.play_store_link
+											: `https://${vendorSeo?.play_store_link}`;
+
+										window.location.href = url;
+									}}
+								>
+									<img
+										src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
+										alt="Play Store"
+										className="contact-icon"
+									/>
+									Play Store
+								</button>
+
+								<button
+									onClick={() => {
+										const url = vendorSeo?.app_store_link?.startsWith("http")
+											? vendorSeo.app_store_link
+											: `https://${vendorSeo?.app_store_link}`;
+
+										window.location.href = url;
+									}}
+								>
+									<img
+										src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
+										alt="App Store"
+										className="contact-icon"
+									/>
+									App Store
+								</button>
+
+							</div>
+							<button onClick={toggleShareModal} className="close-button">Close</button>
+						</div>
+					</div>
+				)}
+
+
 		</div>
 	);
 };

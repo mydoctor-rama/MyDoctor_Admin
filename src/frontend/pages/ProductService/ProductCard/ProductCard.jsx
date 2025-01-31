@@ -18,7 +18,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
 import { AiOutlineClose } from "react-icons/ai";
 
-const ProductCard = ({ product, store }) => {
+const ProductCard = ({ product, store, permissions }) => {
 	const [show, setShow] = useState(false);
 	const [showAddress, setShowAddress] = useState(false);
 	const [name, setName] = useState('');
@@ -461,24 +461,24 @@ Please reply ...
 					</div>
 				</div>
 				<div className="lower-box">
-					<div className="lower-box-inner">
-						<div className="rows-action">
-							<button onClick={() => handleContactAction('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
-							<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
-						</div>
-						<div className="rows-action">
-							<button onClick={() => handleContactAction('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
-							<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
-						</div>
-						<div className="rows-action">
-							<button onClick={handleShow}>Send Enquiry</button>
-							<p> <MdOutlinePeopleOutline /> {store.total_enquiries}</p>
-						</div>
-						{/* <div className="rows-action">
-						<button>Similar ▼</button>
-						<p> 0 products</p>
-					</div> */}
-					</div>
+					{
+						permissions?.contact_social_details == '1' ?
+							<div className="lower-box-inner">
+								<div className="rows-action">
+									<button onClick={() => handleContactAction('phone')}> <IoIosCall className='call-svg' /> Call Now</button>
+									<p> <MdOutlinePeopleOutline /> {store.total_calls}</p>
+								</div>
+								<div className="rows-action">
+									<button onClick={() => handleContactAction('whatsapp')}> <FaWhatsapp className='chat-svg' /> Chat Now</button>
+									<p> <MdOutlinePeopleOutline /> {store.total_chats}</p>
+								</div>
+								<div className="rows-action">
+									<button onClick={handleShow}>Send Enquiry</button>
+									<p> <MdOutlinePeopleOutline /> {store.total_enquiries}</p>
+								</div>
+							</div>
+							: null
+					}
 
 					{/* Inline Modal for selecting contact */}
 					{isModalOpen && (

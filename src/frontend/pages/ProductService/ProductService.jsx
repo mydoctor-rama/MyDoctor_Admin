@@ -33,8 +33,8 @@ const ProductService = () => {
     const [keyWords, setKeyWords] = useState([]);
     const [selectedKeywords, setSelectedKeywords] = useState([]); // Array to store selected keywords
     const [leads, setLeads] = useState(0)
-    const [siteTitle,setSiteTitle] = useState('')
-    
+    const [siteTitle, setSiteTitle] = useState('')
+    const [permissions, setPermissions] = useState([])
 
     const handleToggleComments = () => {
         setShowComments(prevState => !prevState);
@@ -44,6 +44,35 @@ const ProductService = () => {
     const handleSearchBar = () => {
         setIsSearchBarEnable(!isSearchBarEnable);
     };
+
+    const fetchPermissions = async () => {
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/permissions?t=u`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status) {
+                setPermissions(result.data);
+            } else {
+                throw new Error('Failed to fetch permissions');
+            }
+        } catch (error) {
+            console.error('Error fetching permissions:', error);
+            toast.error('Failed to fetch permissions');
+        }
+    };
+
+    useEffect(() => {
+        fetchPermissions()
+    },[])
 
     // Product Search and Filter
     useEffect(() => {
@@ -208,9 +237,9 @@ const ProductService = () => {
             }
         } catch (error) {
             console.error('Error fetching data:', error);
-        } 
+        }
     };
-    
+
 
     const handleShareClick = () => {
         // Customize the message format
@@ -233,10 +262,10 @@ const ProductService = () => {
         }
     };
 
-    useEffect(()=>{
+    useEffect(() => {
         fetchSiteDetails()
 
-    },[])
+    }, [])
 
     if (loadingStores) {
         return (
@@ -303,7 +332,7 @@ const ProductService = () => {
                 <div className="product-service-lists">
                     {filterProductList && filterProductList.length > 0 ? (
                         filterProductList.map((item, index) => (
-                            <ProductCard product={item} store={store} key={index} />
+                            <ProductCard product={item} store={store} key={index}  permissions={permissions}/>
                         ))
                     ) : (
                         <p>No product found!</p>

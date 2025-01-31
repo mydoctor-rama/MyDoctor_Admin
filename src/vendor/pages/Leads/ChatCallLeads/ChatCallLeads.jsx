@@ -109,6 +109,7 @@ const ChatCallLeads = () => {
             }
         };
         fetchData();
+        fetchVendorUser()
     }, [vendor_id]);
 
     const fetchVendorUser = async () => {
@@ -133,9 +134,6 @@ const ChatCallLeads = () => {
             console.error('Error fetching categories:', error);
         }
     };
-    useEffect(() => {
-        fetchVendorUser()
-    }, [])
 
     const filteredLeads = useMemo(() => {
         if (!startDate && !endDate && selectedTypes.length === 0) {
