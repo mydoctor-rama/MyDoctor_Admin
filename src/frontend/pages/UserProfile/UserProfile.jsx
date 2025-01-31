@@ -43,9 +43,11 @@ const UserProfile = () => {
 	const [socialDetails, setSocialDetails] = useState([])
 	const [showShareModal, setShowShareModal] = useState(false);
 	const [showListModal, setShowListModal] = useState(false);
+	const [showShareAppModal, setShowShareAppModal] = useState(false);
 	const [vendorSeo, setVendorSeo] = useState({});
 	const toggleShareModal = () => setShowShareModal(!showShareModal);
 	const toggleListModal = () => setShowListModal(!showListModal);
+	const toggleAppShareModal = () => setShowShareAppModal(!showShareAppModal);
 
 
 	let uid = localStorage.getItem('adminUserId')
@@ -469,7 +471,7 @@ const UserProfile = () => {
 							Terms & Conditions {'>>'}
 						</p>
 					</Link>
-					<div className='list-profile list-profile-shadow'>
+					<div className='list-profile list-profile-shadow' onClick={toggleAppShareModal}>
 						<BsShareFill className='icon' />
 						<p>
 							Share the App {'>>'}
@@ -533,20 +535,60 @@ const UserProfile = () => {
 					</div>
 				</div>
 			)}
-			{
-				showListModal && (
-					<div className="modal-overlay" onClick={toggleShareModal}>
-						<div className="modal-content" onClick={(e) => e.stopPropagation()}>
-							{/* Modal Content */}
-							<div className="btnBx">
-								<button
-									onClick={() => {
-										const url = vendorSeo?.play_store_link ?.startsWith("http")
-											? vendorSeo.play_store_link
-											: `https://${vendorSeo?.play_store_link}`;
+			{showListModal && (
+				<div className="modal-overlay" onClick={toggleListModal}>
+					<div className="modal-content" onClick={(e) => e.stopPropagation()}>
+						{/* Modal Content */}
+						<div className="btnBx">
+							<button
+								onClick={() => {
+									const url = vendorSeo?.play_store_link?.startsWith("http")
+										? vendorSeo.play_store_link
+										: `https://${vendorSeo?.play_store_link}`;
 
-										window.location.href = url;
-									}}
+									window.location.href = url;
+								}}
+							>
+								<img
+									src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
+									alt="Play Store"
+									className="contact-icon"
+								/>
+								Play Store
+							</button>
+
+							<button
+								onClick={() => {
+									const url = vendorSeo?.app_store_link?.startsWith("http")
+										? vendorSeo.app_store_link
+										: `https://${vendorSeo?.app_store_link}`;
+
+									window.location.href = url;
+								}}
+							>
+								<img
+									src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
+									alt="App Store"
+									className="contact-icon"
+								/>
+								App Store
+							</button>
+
+						</div>
+						<button onClick={toggleListModal} className="close-button">Close</button>
+					</div>
+				</div>
+			)}
+
+			{showShareAppModal && (
+				<div className="modal-overlay" onClick={toggleAppShareModal}>
+					<div className="modal-content" onClick={(e) => e.stopPropagation()}>
+						{/* Modal Content */}
+						<div className="btnBx">
+							{getSocialLink('playstore') && (
+
+								<button
+									onClick={() => handleLinkShare(getSocialLink('playstore'))}
 								>
 									<img
 										src={'https://cdn-icons-png.flaticon.com/512/732/732208.png'}
@@ -555,15 +597,11 @@ const UserProfile = () => {
 									/>
 									Play Store
 								</button>
+							)}
+							{getSocialLink('appstore') && (
 
 								<button
-									onClick={() => {
-										const url = vendorSeo?.app_store_link?.startsWith("http")
-											? vendorSeo.app_store_link
-											: `https://${vendorSeo?.app_store_link}`;
-
-										window.location.href = url;
-									}}
+									onClick={() => handleLinkShare(getSocialLink('appstore'))}
 								>
 									<img
 										src={'https://cdn.prod.website-files.com/5e3b3ad7af6930fad8539619/5f2890f2688f1156c5b8da7e_appstore.png'}
@@ -572,12 +610,25 @@ const UserProfile = () => {
 									/>
 									App Store
 								</button>
+							)}
+							{getSocialLink('websiter') && (
+								<button
+									onClick={() => handleLinkShare(getSocialLink('websiter'))}>
+									<img
+										src={'https://cdn-icons-png.flaticon.com/512/5339/5339184.png'}
+										alt="Share Website"
+										className="contact-icon"
+									/>
+									Website
+								</button>
 
-							</div>
-							<button onClick={toggleShareModal} className="close-button">Close</button>
+							)}
 						</div>
+						<button onClick={toggleAppShareModal} className="close-button">Close</button>
 					</div>
-				)}
+				</div>
+			)}
+
 
 
 		</div>
