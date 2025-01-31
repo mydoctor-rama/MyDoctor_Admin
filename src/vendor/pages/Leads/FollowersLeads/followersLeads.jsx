@@ -72,9 +72,6 @@ function FollowersLeads() {
 			console.error('Error fetching categories:', error);
 		}
 	};
-	useEffect(() => {
-		fetchVendorUser()
-	}, [])
 
 	const getFollowers = async (store_id) => {
 		try {
@@ -115,12 +112,12 @@ function FollowersLeads() {
 				header: 'Number',
 				Cell: ({ cell }) => {
 					const phoneNumber = cell.getValue(); // Get the phone number
-					const isDisabled = vendorUser?.view_calls == "1";
+					const isDisabled = vendorUser?.view_calls !== "1";
 					// Display all but the last 4 digits
 					const maskedNumber = phoneNumber
 						? `${phoneNumber.slice(0, -4)}****`
 						: 'N/A';
-					return <span>{isDisabled ? phoneNumber : maskedNumber}</span>;
+					return <span>{isDisabled ? maskedNumber : phoneNumber}</span>;
 				},
 			},
 			{
@@ -129,15 +126,15 @@ function FollowersLeads() {
 				Cell: ({ cell }) => {
 					const user = cell.getValue();  // Access the user object
 					const phoneNumber = user?.phone;  // Access phone number from user object
-					const isDisabled = vendorUser?.view_calls == "1"; // Determine if the button should be disabled
+					const isDisabled = vendorUser?.view_calls !== "1"; // Determine if the button should be disabled
 					return (
 						<div>
 							{phoneNumber && (
 								<>
-									<a href={isDisabled ? `tel:${formatPhoneNumber(phoneNumber)}` : '#'} className="actionBtn btn btn-lg btn-secondary" style={{ margin: '8px', padding: '10px' }} >
+									<a href={isDisabled ? '#' : `tel:${formatPhoneNumber(phoneNumber)}`} className={`actionBtn btn btn-lg btn-secondary ${isDisabled ? 'disabled' : ''}`} style={{ margin: '8px', padding: '10px' }} >
 										<BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
 									</a>
-									<a href={isDisabled ? `https://wa.me/${formatPhoneNumber(phoneNumber)}` : '#'} className="actionBtn btn btn-lg btn-success" style={{ margin: '8px', padding: '10px' }} >
+									<a href={isDisabled ? '#' : `https://wa.me/${formatPhoneNumber(phoneNumber)}`} className={`actionBtn btn btn-lg btn-success ${isDisabled ? 'disabled' : ''}`} style={{ margin: '8px', padding: '10px' }} >
 										<BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
 									</a>
 								</>
@@ -198,8 +195,8 @@ function FollowersLeads() {
 		};
 
 		fetchData();
+		fetchVendorUser()
 	}, [vendor_id]);
-
 
 	return (
 		<div className="body">

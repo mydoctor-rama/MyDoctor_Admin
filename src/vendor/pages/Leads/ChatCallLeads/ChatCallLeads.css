@@ -96,3 +96,9 @@
 .count_type{
     padding: 0px 0px 0px 10px;
 }
+
+.actionBtn.disabled {
+	cursor: not-allowed;
+	pointer-events: none;
+	opacity: 0.6;
+}
