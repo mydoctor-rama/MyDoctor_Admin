@@ -643,41 +643,28 @@ const StoreDetail = () => {
 			console.error('Error:', error);
 			//alert('There was an error sending your enquiry. Please try again later.');
 		} finally {
+
+			// Customize the message format
+			const shareTitle = siteTitle;
+			const shareUrl = `${config.frontEndBaseUrl}store/${id}`; // Use the current page's URL
+			const customMessage = `Hi, Link: ${shareUrl}\n\nPlease reply...\n\nMessage from ${siteTitle}`;
+
+			const shareData = {
+				title: shareTitle,
+				text: customMessage,
+			};
+
 			if (navigator.share) {
-				try {
-					// Determine the image path safely
-					const imagePath =
-						banners && banners.length > 0 && banners[0].path
-							? config.backEndBaseUrl + banners[0].path
-							: config.backEndBaseUrl + config.placeHolderImage;
-
-					// Fetch the image and convert it to a blob
-					const imageResponse = await fetch(imagePath);
-					const imageBlob = await imageResponse.blob();
-
-					// Define the imageFile from the blob
-					const imageFile = new File([imageBlob], 'store-image.jpg', { type: imageBlob.type });
-
-					// Check if the device supports sharing files with the imageFile
-					if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
-						await navigator.share({
-							title: siteTitle,
-							text: 'Shop Now',
-							url: `${config.frontEndBaseUrl}store/${id}`,
-							files: [imageFile],
-						});
-						console.log('Content shared successfully with image');
-					} else {
-						alert('Your device does not support sharing files or images.');
-					}
-				} catch (error) {
-					console.error('Error sharing:', error);
-				}
+				navigator.share(shareData)
+					.then(() => console.log('Share successful'))
+					.catch((error) => console.error('Error sharing:', error));
 			} else {
-				alert('Your device does not support the Web Share API.');
+				// Fallback for browsers that do not support the Web Share API
+				alert('Sharing is not supported in this browser. Copy the link: ' + customMessage);
 			}
+		};
 
-		}
+
 	};
 
 	useEffect(() => {
