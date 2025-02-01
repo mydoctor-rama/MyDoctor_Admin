@@ -88,8 +88,10 @@ function FollowersLeads() {
 
 			const result = await response.json();
 			if (result.status) {
-				setFollowers(result.data);
-				setFilteredFollowers(result.data);  // Initialize filteredFollowers
+				// Sort followers by created_at in descending order (most recent first)
+				const sortedFollowers = result.data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+				setFollowers(sortedFollowers);
+				setFilteredFollowers(sortedFollowers);  // Initialize filteredFollowers
 			}
 
 		} catch (error) {

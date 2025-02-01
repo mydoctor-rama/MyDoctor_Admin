@@ -21,6 +21,7 @@ import { Modal, Button } from 'react-bootstrap';
 import { config } from '../../../config.js';
 import { readFileAsBase64 } from '../../../utils/fileHandle'
 import { AiFillCopyrightCircle } from "react-icons/ai";
+import { formatPhoneNumber } from '../../../utils/helper.jsx';
 
 
 
@@ -44,18 +45,19 @@ const UserProfile = () => {
 	const [showShareModal, setShowShareModal] = useState(false);
 	const [showListModal, setShowListModal] = useState(false);
 	const [showShareAppModal, setShowShareAppModal] = useState(false);
+	const [showServiceModel, setShowServiceModel] = useState(false);
 	const [vendorSeo, setVendorSeo] = useState({});
 	const toggleShareModal = () => setShowShareModal(!showShareModal);
 	const toggleListModal = () => setShowListModal(!showListModal);
 	const toggleAppShareModal = () => setShowShareAppModal(!showShareAppModal);
+	const toggleServiceModel = () => setShowServiceModel(!showServiceModel);
 
 
-	let uid = localStorage.getItem('adminUserId')
+	let uid = '8bf0589fef541a20'
 
 	const fetchAdmin = async (uid) => {
 		try {
-
-			// Send the request
+			console.log(`Fetching admin data for UID: ${uid}`); // Debug log
 			const response = await fetch(`${config.backEndBaseUrl}api/user/${uid}?q=v`, {
 				method: 'GET',
 				headers: {
@@ -68,14 +70,16 @@ const UserProfile = () => {
 			}
 
 			const result = await response.json();
+			console.log('Admin data fetched:', result); // Debug log
+
 			if (result.status) {
-				setVendorSeo(result?.data?.seoVendorDetails)
+				setVendorSeo(result?.data?.seoVendorDetails);
 			} else {
-				console.log('internal server error')
+				console.log('Internal server error');
 			}
 
 		} catch (error) {
-			console.error('Error update data:', error);
+			console.error('Error fetching admin data:', error);
 		}
 	}
 
@@ -200,7 +204,6 @@ const UserProfile = () => {
 	useEffect(() => {
 		fetchSaveStores();
 		fetchFollowedStores();
-		fetchAdmin(uid)
 	}, []);
 
 
@@ -243,9 +246,6 @@ const UserProfile = () => {
 	const handleClose = () => setShow(false);
 	const handleShow = () => setShow(true);
 
-	const handleListMyBusiness = () => {
-		window.open(`${config.frontEndBaseUrl}vendor/onboard`, '_blank');
-	};
 
 	const fetchSiteDetails = async () => {
 		try {
@@ -276,7 +276,10 @@ const UserProfile = () => {
 
 	useEffect(() => {
 		fetchSiteDetails();
-	}, []);
+		if (uid) {
+			fetchAdmin(uid);
+		}
+	}, [uid]);
 	const handleLinkShare = (url) => {
 		if (navigator.share) {
 			// Use the Web Share API
@@ -459,7 +462,7 @@ const UserProfile = () => {
 							List My Business {'>>'}
 						</p>
 					</div>
-					<div className='list-profile list-profile-shadow'>
+					<div className='list-profile list-profile-shadow' onClick={toggleServiceModel}>
 						<GoPeople className='icon' />
 						<p>
 							Customer Service {'>>'}
@@ -625,6 +628,29 @@ const UserProfile = () => {
 							)}
 						</div>
 						<button onClick={toggleAppShareModal} className="close-button">Close</button>
+					</div>
+				</div>
+			)}
+
+			{(showServiceModel && getSocialLink('whatsapp') && getSocialLink('call')) && (
+				<div className="modal-overlay" onClick={toggleServiceModel}>
+					<div className="modal-content" onClick={(e) => e.stopPropagation()}>
+						{/* <h3>Contact Options</h3> */}
+						<div className='btnBx'>
+							{getSocialLink('whatsapp') && (
+								<button onClick={() => window.open(`https://wa.me/${formatPhoneNumber(getSocialLink('whatsapp'))}`, '_blank')}>
+									<img src={'https://cdn3.iconfinder.com/data/icons/social-media-chamfered-corner/154/whatsapp-512.png'} alt="WhatsApp" className="contact-icon" />
+									WhatsApp
+								</button>
+							)}
+							{getSocialLink('call') && (
+								<button onClick={() => window.location.href = `tel:+${formatPhoneNumber(getSocialLink('call'))}`}>
+									<img src={'https://i.pinimg.com/originals/8e/a0/83/8ea08365d331d8ae9bd93ba5f50528d4.png'} alt="Call" className="contact-icon" />
+									Call
+								</button>
+							)}
+						</div>
+						<button onClick={toggleServiceModel} className="close-button">Close</button>
 					</div>
 				</div>
 			)}

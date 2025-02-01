@@ -13,6 +13,7 @@ import { LiaRupeeSignSolid } from "react-icons/lia";
 import { TiTickOutline } from "react-icons/ti";
 import { IoArrowBack } from "react-icons/io5";
 import { Modal } from 'react-bootstrap';
+// import { config } from '../../../config.js';
 
 function OrderPlace() {
     let { id } = useParams();
@@ -63,20 +64,20 @@ function OrderPlace() {
         const discountAmount = ((parseInt(orderData.product.discount) || 0) / 100) * basePrice;
         const gst = parseInt(orderData.product.gst) || 0;
         const deliveryCharge = parseInt(orderData.store.delivery_charge) || 0;
-        const gstCharge = orderData.store.gst_charge 
-            ? basePrice * (parseInt(orderData.store.gst_charge) / 100) 
+        const gstCharge = orderData.store.gst_charge
+            ? basePrice * (parseInt(orderData.store.gst_charge) / 100)
             : 0;
-    
+
         // Perform the total calculation
         const total = basePrice - discountAmount + gst + deliveryCharge + gstCharge;
-    
+
         // Return the calculated total or 0 if it's invalid
         return isNaN(total) ? 0 : total;
     };
-    
-    
+
+
     const totalAmount = calculateTotalAmount();
-    
+
     const placeOrder = async (orderId) => {
         try {
             const response = await fetch(`${config.backEndBaseUrl}api/user/order/place/${orderId}`, {
@@ -123,7 +124,7 @@ function OrderPlace() {
                     </div>
                     <div className="order-content">
                         <div className="order-details">
-                            <img src={config.backEndBaseUrl + orderData.product?.images[0].path} alt="Product_Image" />
+                            <img src={orderData.product?.images?.[0]?.path ? config.backEndBaseUrl + orderData.product.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="Product_Image" />
                             <div className="product-info">
                                 <h3>Product: {orderData.product.name}</h3>
                                 <p>Shop: {orderData.store.name}</p>

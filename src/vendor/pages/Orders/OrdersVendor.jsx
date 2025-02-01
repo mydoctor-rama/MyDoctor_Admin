@@ -115,9 +115,17 @@ const OrdersVendor = () => {
 					);
 				}
 			},
+			// {
+			// 	accessorKey: 'user.address.city',
+			// 	header: 'City',
+			// },
 			{
-				accessorKey: 'user.address.city',
-				header: 'City',
+				accessorKey: 'user.address',
+				header: 'Address',
+				Cell: ({ cell }) => {
+					let address = cell.getValue()
+					return `${address?.landmark}, ${address?.area}, ${address?.city}`
+				},
 			},
 			{
 				accessorKey: 'created_at',
@@ -149,7 +157,7 @@ const OrdersVendor = () => {
 			{
 				accessorKey: 'product.selling_price',
 				header: 'Selling Price',
-				Cell: ({ cell }) => `₹${cell.getValue()}`,
+				Cell: ({ cell }) => `₹${parseInt(cell.getValue()).toFixed(2)}`,
 			},
 			{
 				accessorKey: 'total_amount',
@@ -158,7 +166,7 @@ const OrdersVendor = () => {
 					const qty = row.original.qty;
 					const price = row.original.product.selling_price;
 					const total = qty * price;
-					return `₹${total}`;
+					return `₹${parseInt(total).toFixed(2)}`;
 				}
 			},
 		],

@@ -91,9 +91,13 @@ const ChatCallLeads = () => {
 
             const result = await response.json();
             // Process the leads to get unique users with all their lead types
+            const sortedData = result.data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
             const uniqueUsersWithLeads = processLeads(result.data);
+
+
             // Set the processed leads
-            setLeads(result.data)
+            setLeads(sortedData)
             setLeadsUsers(uniqueUsersWithLeads);
 
         } catch (error) {
@@ -185,9 +189,11 @@ const ChatCallLeads = () => {
                                 <>
                                     <a href={isDisabled ? '#' : `tel:${formatPhoneNumber(phoneNumber)}`} className={`actionBtn btn btn-lg btn-secondary ${isDisabled ? 'disabled' : ''}`} style={{ margin: '8px', padding: '10px' }} >
                                         <BsTelephone style={{ fontSize: '20px', fontWeight: '700' }} />
+                                        <span className='count_type'>{row.original.lead_types.phone || 0}</span>
                                     </a>
                                     <a href={isDisabled ? '#' : `https://wa.me/${formatPhoneNumber(phoneNumber)}`} className={`actionBtn btn btn-lg btn-success ${isDisabled ? 'disabled' : ''}`} style={{ margin: '8px', padding: '10px' }} >
                                         <BsWhatsapp style={{ fontSize: '20px', fontWeight: '700' }} />
+                                        <span className='count_type'>{row.original.lead_types.whatsapp || 0}</span>
                                     </a>
                                 </>
                             )}
@@ -195,7 +201,7 @@ const ChatCallLeads = () => {
                     );
                 }
             },
-            
+
             {
                 accessorKey: 'phone',
                 header: 'History',

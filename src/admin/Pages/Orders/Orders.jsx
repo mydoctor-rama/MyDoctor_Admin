@@ -159,7 +159,8 @@ const Orders = () => {
 			{
 				accessorKey: 'product.selling_price',
 				header: 'Selling Price',
-				Cell: ({ cell }) => `₹ ${cell.getValue()}`,
+				Cell: ({ cell }) => `₹${parseInt(cell.getValue()).toFixed(2)}`,
+
 			},
 			{
 				accessorKey: 'product',
@@ -168,7 +169,8 @@ const Orders = () => {
 					const sellingPrice = row.original.product.selling_price;
 					const qty = row.original.qty;
 					const totalPrice = sellingPrice * qty;
-					return `₹ ${totalPrice}`;
+					return `₹${parseInt(totalPrice).toFixed(2)}`;
+
 				},
 			},
 		],

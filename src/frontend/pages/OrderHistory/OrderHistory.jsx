@@ -181,7 +181,7 @@ const OrderHistory = () => {
                                     </div>
                                     {expandedOrderId === order.uid && (
                                         <div className="order-summary-collapsed">
-                                            <img src={config.backEndBaseUrl + order.product?.images[0].path} alt="Product_Image" />
+                                            <img src={order.product?.images?.[0]?.path ? config.backEndBaseUrl + order.product.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="Product_Image" />
                                             <span className="product-name">{order.product?.name || "Product Name"}</span>
                                         </div>
                                     )}
@@ -189,7 +189,7 @@ const OrderHistory = () => {
                                 {expandedOrderId === order.uid && (
                                     <div className="order-content">
                                         <div className="order-details">
-                                            <img src={config.backEndBaseUrl + order.product?.images[0].path} alt="Product_Image" />
+                                            <img src={order.product?.images?.[0]?.path ? config.backEndBaseUrl + order.product.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="Product_Image" />
                                             <div className="product-info">
                                                 <p>Order Id : <b>#{order.uid}</b></p>
                                                 <p>Product: <b>{order.product?.name || "Unknown Product"}</b></p>

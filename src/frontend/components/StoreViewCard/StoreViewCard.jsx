@@ -145,13 +145,12 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                             </span>
                             <span className="rating-comments-store">{comments.length} Comments</span>
                         </div>
-                        {storeTime && storeTime.length > 0 ? (
-                            <>
-                                <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) ? `green` : 'red' }}>
-                                    {isOpenNow(storeTime) ? `Open` : 'Closed'}
-                                </span>
-                            </>
-                        ) : null}
+
+
+                        <span className='open-close' style={{ backgroundColor: store.is_open == 1 ? `green` : 'red' }}>
+                            {store.is_open == 1 ? `Open` : 'Closed'}
+                        </span>
+
                     </div>
                     <div className="store-offers">
 

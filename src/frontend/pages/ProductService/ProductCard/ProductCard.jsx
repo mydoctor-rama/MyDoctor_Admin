@@ -329,12 +329,27 @@ const ProductCard = ({ product, store, permissions }) => {
 		}
 	};
 
+	function getFormattedDateTime() {
+		const date = new Date();
+		
+		const year = date.getFullYear();
+		const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+		const day = String(date.getDate()).padStart(2, '0');
+		
+		const hours = String(date.getHours()).padStart(2, '0');
+		const minutes = String(date.getMinutes()).padStart(2, '0');
+		const seconds = String(date.getSeconds()).padStart(2, '0');
+	
+		return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+	}
+
 	const handleContactSelect = async (contact, contactType) => {
 		// Record the lead in the backend
 		const leadsData = {
 			userId: user_id,
 			storeId: store.uid,
 			type: contactType,
+			date: getFormattedDateTime(),
 		};
 
 		try {
@@ -424,8 +439,8 @@ Please reply ...
 					<div className="product-details">
 						<h5>{product.name}</h5>
 						{product.short_desc == '' ? null : <p className="product-des" dangerouslySetInnerHTML={{ __html: product.short_desc }}></p>}
-						<p className='offer-price'> <LiaRupeeSignSolid />{product.selling_price} {product.discount > 0 ? <span>(- {product.discount}% oFF)</span> : ''} </p>
-						{product.discount > 0 ? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {product.price} </span> </p> : ''}
+						<p className='offer-price'> <LiaRupeeSignSolid />{parseInt(product.selling_price).toFixed(2)} {product.discount > 0 ? <span>(- {product.discount}% oFF)</span> : ''} </p>
+						{product.discount > 0 ? <p className='original-price'>MRP <span ><LiaRupeeSignSolid /> {parseInt(product.price).toFixed(2)} </span> </p> : ''}
 						{/* <p className='tax-charger'>Tax Charges: <span > 00 </span> </p> */}
 
 						<div className="cart-options">
