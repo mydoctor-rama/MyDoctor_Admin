@@ -16,6 +16,7 @@ import Comments from '../../components/Comments/Comments.jsx';
 import SearchBar from "../../components/SearchBar/SearchBar";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
+import share from '../../components/Assets/Images/share1.png';
 
 const ProductService = () => {
     let { id } = useParams();
@@ -72,7 +73,7 @@ const ProductService = () => {
 
     useEffect(() => {
         fetchPermissions()
-    },[])
+    }, [])
 
     // Product Search and Filter
     useEffect(() => {
@@ -291,8 +292,8 @@ const ProductService = () => {
                     </div>
                     <div className="action">
                         <IoSearch className='icons' onClick={handleSearchBar} />
-                        <span onClick={handleShareClick}>
-                            <CiShare2 className='icons' />
+                        <span >
+                            <img src={share} alt="Share" onClick={handleShareClick} style={{ cursor: 'pointer', height: '30px', width: '30px' }} />
                             {/* <span className='share-count' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px' }}>0</span> */}
                         </span>
                     </div>
@@ -332,7 +333,7 @@ const ProductService = () => {
                 <div className="product-service-lists">
                     {filterProductList && filterProductList.length > 0 ? (
                         filterProductList.map((item, index) => (
-                            <ProductCard product={item} store={store} key={index}  permissions={permissions}/>
+                            <ProductCard product={item} store={store} key={index} permissions={permissions} />
                         ))
                     ) : (
                         <p>No product found!</p>

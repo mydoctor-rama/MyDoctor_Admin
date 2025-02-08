@@ -111,10 +111,11 @@
 }
 .product-service .product-types-btn {
   display: flex;
-  align-items: start;
+  align-items: center;
   width: 100%;
   /* padding: 10px 0; */
   gap: 10px;
+  overflow: scroll;
 }
 .product-service .product-types-btn button {
   outline: none;
@@ -193,4 +194,8 @@
   flex-wrap: wrap;
   justify-content: center;
   padding-bottom: 80px;
+}
+.slick-track{
+  display: flex !important;
+  align-items: center !important;
 }

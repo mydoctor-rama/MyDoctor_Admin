@@ -147,8 +147,8 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                         </div>
 
 
-                        <span className='open-close' style={{ backgroundColor: store.is_open == 1 ? `green` : 'red' }}>
-                            {store.is_open == 1 ? `Open` : 'Closed'}
+                        <span className='open-close' style={{ backgroundColor: isOpenNow(storeTime) == 1 ? `green` : 'red' }}>
+                            {isOpenNow(storeTime) == 1 ? `Open` : 'Closed'}
                         </span>
 
                     </div>
