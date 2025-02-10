@@ -77,7 +77,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
         const currentMinutes = currentTime.getMinutes();
         const currentTotalMinutes = currentHours * 60 + currentMinutes;
 
-        const todayHours = storeTime.find(item => item.day === currentDay);
+        const todayHours = storeTime?.find(item => item.day === currentDay);
 
         if (todayHours) {
             const [fromHours, fromMinutes] = todayHours.from_time.split(':').map(Number);
