@@ -4,13 +4,13 @@ import { ToastContainer } from 'react-toastify';
 import "react-datepicker/dist/react-datepicker.css";
 import 'react-toastify/dist/ReactToastify.css';
 import ReactTable from '../../../../components/ReactTable/ReactTable.jsx';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { BsWhatsapp, BsTelephone } from "react-icons/bs";
 import './Followers.css'
 
 function Followers() {
-    const vendor = JSON.parse(localStorage.getItem('vendor'));
-    const vendor_id = vendor.uid;
+    const { uid } = useParams();
+    const vendor_id = uid;
     const [followers, setFollowers] = useState([]);  // Ensure it's initialized as an empty array
     const [filteredFollowers, setFilteredFollowers] = useState([]);  // For filtered followers
     const [storeId, setStoreId] = useState('');
