@@ -10,37 +10,12 @@ import './Followers.css'
 
 function Followers() {
     const { uid } = useParams();
-    const vendor_id = uid;
+    const store_id = uid;
     const [followers, setFollowers] = useState([]);  // Ensure it's initialized as an empty array
     const [filteredFollowers, setFilteredFollowers] = useState([]);  // For filtered followers
-    const [storeId, setStoreId] = useState('');
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
 
-    const fetchVendorStore = async (vendor_id) => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/user/vendor/store/${vendor_id}`, {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-
-            if (result.status) {
-                let store_id = result.store_id;
-                setStoreId(store_id);
-                return store_id;
-            }
-        } catch (error) {
-            console.error('Error fetching categories:', error);
-        }
-    };
 
     const getFollowers = async (store_id) => {
         try {
@@ -141,15 +116,10 @@ function Followers() {
     }, [startDate, endDate, followers]);
 
     useEffect(() => {
-        const fetchData = async () => {
-            const store_id = await fetchVendorStore(vendor_id);
-            if (store_id) {
-                getFollowers(store_id);
-            }
-        };
 
-        fetchData();
-    }, [vendor_id]);
+        getFollowers(store_id);
+
+    }, [store_id]);
 
     return (
         <>
