@@ -122,8 +122,8 @@ const VendorData = lazy(() => import('./admin/Pages/Vendor/VendorData/VendorData
 const ChartsAdmin = lazy(() => import('./admin/Pages/Vendor/VendorData/ChartsAdmin/ChartsAdmin'))
 const CommentReply = lazy(() => import('./admin/Pages/Vendor/VendorData/Comments/CommentReply'))
 const Policy = lazy(() => import('./admin/Pages/Policy/Policy'))
-const Terms = lazy(()=>import('./frontend/pages/Terms/Terms'))
-const TermsVendor = lazy(()=>import('./vendor/pages/TermsVendor/TermsVendor'))
+const Terms = lazy(() => import('./frontend/pages/Terms/Terms'))
+const TermsVendor = lazy(() => import('./vendor/pages/TermsVendor/TermsVendor'))
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -341,16 +341,17 @@ function App() {
 						</ProtectedRouteFrontend>
 					),
 				},
-				{
-					path: '/terms',
-					element: (
-						<ProtectedRouteFrontend>
-							<Terms />
-						</ProtectedRouteFrontend>
-					),
 
-				}
 			],
+		},
+		{
+			path: '/terms',
+			element: (
+				<Suspense fallback={<Loading />}>
+					<Terms />
+				</Suspense>
+			),
+
 		},
 		{
 			path: '/sign-in',

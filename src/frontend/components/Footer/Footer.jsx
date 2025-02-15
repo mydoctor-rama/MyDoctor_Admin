@@ -108,6 +108,10 @@ function Footer({ site }) {
 								<span className='brand_Location'>
 									{seoDetails?.city}, {seoDetails?.state}, {seoDetails?.country}, {seoDetails?.continent}
 								</span>
+								<br />
+								<span>
+									<Link to='/terms' style={{color: '#fff'}}> Terms and Conditions</Link>
+								</span>
 							</div>
 							{/* <div className="social mobile_only_pos">
 
