@@ -5,6 +5,7 @@ import { AdminSidebarContextProvider } from './context/adminSidebarContext';
 import Loading from './Loading/Loading';
 import loadAssets from './utils/loadAssets';
 import loadAssetsForVendor from './utils/loadAssetsForVendor';
+import CallsChats from './admin/Pages/CallsChats/CallsChats';
 
 
 // Lazy loaded components for frontend
@@ -125,6 +126,7 @@ const Policy = lazy(() => import('./admin/Pages/Policy/Policy'))
 const Terms = lazy(() => import('./frontend/pages/Terms/Terms'))
 const TermsVendor = lazy(() => import('./vendor/pages/TermsVendor/TermsVendor'))
 const StoreAnalitycs = lazy(() => import('./admin/Pages/StoreAnalitycs/StoreAnalitycs'))
+const Users = lazy(() => import('./admin/Pages/Users/Users'))
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -491,6 +493,14 @@ function App() {
 				{
 					path: '/admin/store/product/add/:uid',
 					element: <AddProduct />
+				},
+				{
+					path: '/admin/customers',
+					element: <Users />
+				},
+				{
+					path: '/admin/store/call-chats',
+					element: <CallsChats />
 				},
 				{
 					path: '/admin/store/products/:uid',

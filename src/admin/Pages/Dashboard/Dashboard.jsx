@@ -3,7 +3,7 @@ import './Dashboard.css';
 import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft';
 import TopDefaultCharts from './TopDefaultCharts';
 import ProductOverview from './ProductOverview';
-import Users from './Users';
+import Users from '../Users/Users';
 import Vendor from './Vendor';
 import CustomerGrowth from './CustomerGrowth';
 import Revenue from './Revenue';
@@ -25,7 +25,7 @@ function Dashboard() {
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
                                         <TopDefaultCharts />
-                                        <Users/>
+                                        {/* <Users/> */}
                                         {/* <ProductOverview />
                                         <br />
                                         <br />

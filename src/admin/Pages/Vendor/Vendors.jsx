@@ -19,21 +19,22 @@ const Vendors = () => {
 	const [startDate, setStartDate] = useState(null);
 	const [endDate, setEndDate] = useState(null);
 	const [isClearBtnShown, setIsClearBtnShown] = useState(false);
+	const [statusFilter, setStatusFilter] = useState('all');  // all, active, inactive
+	const [timeFilter, setTimeFilter] = useState('all'); // all, last24
 
 	const fetchVendors = async () => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user?type=vendor&status=active`, {
+			let url = `${config.backEndBaseUrl}api/user?type=vendor`;
+
+
+			const response = await fetch(url, {
 				method: 'GET',
-				headers: {
-					'Content-Type': 'application/json',
-				},
+				headers: { 'Content-Type': 'application/json' },
 			});
 
-			if (!response.ok) {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
+			if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
-			const result = await response.json();
+			let result = await response.json();
 			let filteredVendors = result.data;
 
 			if (startDate && endDate) {
@@ -42,9 +43,15 @@ const Vendors = () => {
 					return createdAt >= startDate && createdAt <= endDate;
 				});
 			}
-			// Sort vendors by the latest `created_at` date first
-			filteredVendors.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+			if (statusFilter !== 'all') {
+				filteredVendors = filteredVendors.filter(vendor => vendor.vendor_status == statusFilter);
+			}
+			if (timeFilter === 'last24') {
+				const last24Hours = new Date(new Date().getTime() - 24 * 60 * 60 * 1000);
+				filteredVendors = filteredVendors.filter(vendor => new Date(vendor.created_at) >= last24Hours);
+			}
 
+			filteredVendors.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 			setVendors(filteredVendors);
 		} catch (error) {
 			console.error('Error fetching vendors:', error);
@@ -53,7 +60,8 @@ const Vendors = () => {
 
 	useEffect(() => {
 		fetchVendors();
-	}, [startDate, endDate]);
+
+	}, [startDate, endDate, statusFilter, timeFilter]);
 
 	const handleStartDateChange = (date) => {
 		setStartDate(date);
@@ -194,7 +202,7 @@ const Vendors = () => {
 				Cell: ({ cell }) => (
 					<ToggleButton
 						uid={cell.row.original.uid}
-						initialStatus={cell.getValue() === 'active'}
+						initialStatus={!(cell.getValue() != 'active')}
 						onUpdate={() => fetchVendors()}
 					/>
 				),
@@ -300,6 +308,31 @@ const Vendors = () => {
 												borderRadius: '5px',
 												flexWrap: 'wrap'
 											}}>
+												<div className='w-50 flex items-center gap10'>
+													{/* Status Filter Dropdown */}
+													<select
+														className="form-select"
+														value={statusFilter}
+														onChange={(e) => setStatusFilter(e.target.value)}
+														style={{ padding: '5px 10px', borderRadius: '5px' }}
+													>
+														<option value="all">All</option>
+														<option value="active">Active</option>
+														<option value="inactive">Inactive</option>
+													</select>
+
+													{/* Time Filter Dropdown */}
+													<select
+														className="form-select"
+														value={timeFilter}
+														onChange={(e) => setTimeFilter(e.target.value)}
+														style={{ padding: '5px 10px', borderRadius: '5px' }}
+													>
+														<option value="all">Show All</option>
+														<option value="last24">Last 24 Hours</option>
+													</select>
+												</div>
+
 												<DatePicker
 													id="startDate"
 													selected={startDate}
