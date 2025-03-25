@@ -20,8 +20,8 @@ const ChartsAdmin = () => {
 	const [startDate, setStartDate] = useState(null); // Add startDate
 	const [endDate, setEndDate] = useState(null);   // Add endDate
 	const [user, setUser] = useState(null);
-	const vendor = JSON.parse(localStorage.getItem('vendor'));
-	const vendor_id = vendor.uid;
+	const vendor = JSON.parse(localStorage.getItem('vendor')) || {}; // Default to empty object
+	const vendor_id = vendor?.uid || null; // Ensure vendor_id is not accessed on null	
 	const { uid } = useParams();
 	const location = useLocation();
 
@@ -111,12 +111,16 @@ const ChartsAdmin = () => {
 
 	useEffect(() => {
 		const fetchData = async () => {
+			if (!vendor_id) {
+				console.error("Vendor ID is null, cannot fetch store.");
+				return;
+			}
 			const store_id = await fetchVendorStore(vendor_id);
 			if (store_id) {
 				getLeads(store_id);
 			}
 		};
-
+	
 		fetchData();
 	}, [vendor_id, uid]);
 

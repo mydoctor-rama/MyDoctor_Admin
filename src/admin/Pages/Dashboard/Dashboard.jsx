@@ -12,33 +12,7 @@ import { config } from '../../../config';
 
 function Dashboard() {
     const { isSidebar } = useContext(AdminSidebarContext);
-    const [users, setUsers] = useState([]);
-
-    const getUsers = async () => {
-        try {
-            const response = await fetch(`${config.backEndBaseUrl}api/user?type=user&status=active`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                method: 'GET',
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (result.status) {
-                setUsers(result.data);
-            }
-        } catch (error) {
-            console.error('Fetching users failed', error);
-        }
-    };
-
-    useEffect(() => {
-        getUsers();
-    }, []);
+    
 
     return (
         <>
@@ -51,15 +25,15 @@ function Dashboard() {
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
                                         <TopDefaultCharts />
-                                        <Users users={users} />
-                                        <ProductOverview />
+                                        <Users/>
+                                        {/* <ProductOverview />
                                         <br />
                                         <br />
                                         <Vendor />
                                         <div className="tf-section-6 mb-30">
                                             <CustomerGrowth />
                                             <Revenue />
-                                        </div>
+                                        </div> */}
                                     </div>
                                 </div>
                             </div>

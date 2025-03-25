@@ -288,6 +288,24 @@ function StoreList() {
 				index: 4,
 			},
 			{
+				accessorKey: 'uid',
+				header: 'Analitycs',
+				Cell: ({ row, cell }) => {
+					return (
+						<>
+							<Link
+								className="actionBtn btn btn-lg  btn-info text-light"
+								key={row.original.uid}
+								to={`/admin/store/analitycs/${row.original.uid}`}
+								style={{ color: 'blue', cursor: 'pointer' }}>
+								View
+							</Link>
+
+						</>
+					);
+				},
+			},
+			{
 				accessorKey: 'owner_name',
 				header: 'Owner name',
 			},

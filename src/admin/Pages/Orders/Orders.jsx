@@ -219,6 +219,7 @@ const Orders = () => {
 									<div className="main-content-inner">
 										<div className="flex items-center flex-wrap justify-between gap20 mb-27">
 											<h3>Orders</h3>
+											<h3>Total Orders : {orders.length}</h3>
 										</div>
 										{
 											isLoading ? (

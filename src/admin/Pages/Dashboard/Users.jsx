@@ -1,142 +1,137 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import ReactTable from '../../components/ReactTable/ReactTable.jsx';
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
-import { FaEdit, FaRegTrashAlt, FaEye } from "react-icons/fa";
 import { Link } from 'react-router-dom';
+import { FaEye } from "react-icons/fa";
+import { config } from '../../../config.js';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
-function Users({ users }) {
+function Users() {
+    const [users, setUsers] = useState([]);
+    const [filteredUsers, setFilteredUsers] = useState([]);
+    const [statusFilter, setStatusFilter] = useState('');
+    const [genderFilter, setGenderFilter] = useState('');
+    const [startDate, setStartDate] = useState(null);
+    const [endDate, setEndDate] = useState(null);
+    const [loading, setLoading] = useState(true); // Loading state
 
-    // const [startDate, setStartDate] = useState(null);
-    // const [endDate, setEndDate] = useState(null);
-    // const [isClearBtnShown, setIsClearBtnShown] = useState(false)
+    const getUsers = async () => {
+        setLoading(true); // Start loading
+        try {
+            const response = await fetch(`${config?.backEndBaseUrl}api/user?type=user`, {
+                headers: { 'Content-Type': 'application/json' },
+                method: 'GET',
+            });
 
-    // // date filter section start
-    // const handleDateChange = (newStartDate, newEndDate) => {
-    //     let dates = {
-    //         newStartDate: newStartDate,
-    //         newEndDate: newEndDate
-    //     };
-    //     setIsClearBtnShown(true)
-    // };
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
 
-    // const handleStartDateChange = (date) => {
-    //     setStartDate(date);
-    //     handleDateChange(date, endDate);
-    // };
+            const result = await response.json();
+            if (result.status && Array.isArray(result.data)) {
+                setUsers(result.data);
+                setFilteredUsers(result.data);
+            } else {
+                setUsers([]);
+                setFilteredUsers([]);
+            }
+        } catch (error) {
+            console.error('Fetching users failed:', error);
+            setUsers([]);
+            setFilteredUsers([]);
+        } finally {
+            setLoading(false); // Stop loading
+        }
+    };
 
-    // const handleEndDateChange = (date) => {
-    //     setEndDate(date);
-    //     handleDateChange(startDate, date);
-    // };
+    useEffect(() => {
+        getUsers();
+    }, []);
 
-    // const hideClearBtn = () => {
-    //     setIsClearBtnShown(false)
-    //     setStartDate(null)
-    //     setEndDate(null)
-    // }
-    // // date filter section end
+    useEffect(() => {
+        let filtered = users;
 
-    // table section start
+        if (statusFilter) {
+            filtered = filtered.filter(user => user.status === statusFilter);
+        }
+
+        if (genderFilter) {
+            filtered = filtered.filter(user => user.gender === genderFilter);
+        }
+
+        if (startDate && endDate) {
+            filtered = filtered.filter(user => {
+                const createdAt = new Date(user.created_at);
+                return createdAt >= startDate && createdAt <= endDate;
+            });
+        }
+
+        setFilteredUsers(filtered);
+    }, [statusFilter, genderFilter, startDate, endDate, users]);
+
+    const formatNumber = (number) => {
+        if (!number || isNaN(number)) return 0;
+        if (number >= 1000000) return (number / 1000000).toFixed(1) + 'm';
+        if (number >= 1000) return (number / 1000).toFixed(1) + 'k';
+        return number;
+    };
+
     const columns = useMemo(
         () => [
-            {
-                accessorKey: 'user_name', 
-                header: 'Name',
-            },
-            {
-                accessorKey: 'phone', 
-                header: 'Number',
-            },
-            {
-                accessorKey: 'gender', 
-                header: 'Gender',
-            },
+            { accessorKey: 'user_name', header: 'Name' },
+            { accessorKey: 'phone', header: 'Number' },
+            { accessorKey: 'gender', header: 'Gender' },
             {
                 accessorKey: 'uid',
-                header: 'analytics',
+                header: 'Analytics',
                 Cell: ({ cell }) => (
-                    <>
-                        <Link className='actionBtn btn btn-lg btn-success' to={`/admin/user/leads/${cell.row.original.uid}`}>
-                            <FaEye /> {formatNumber(cell.row.original.total_clicks)}
-                        </Link>
-                    </>
+                    <Link className='actionBtn btn btn-lg btn-success' to={`/admin/user/leads/${cell.row.original.uid}`}>
+                        <FaEye /> {formatNumber(cell.row.original.total_clicks)}
+                    </Link>
                 ),
             },
         ],
-        []
+        [formatNumber]
     );
 
-    function formatNumber(number) {
-        if (number >= 1000000) {
-            return (number / 1000000).toFixed(1) + 'm';
-        } else if (number >= 1000) {
-            return (number / 1000).toFixed(1) + 'k';
-        }
-        return number;
-    }
-    
-
-    // Use users data passed as a prop
-    const data = useMemo(() => users || [], [users]);
-    // table section end
-
     return (
-        <>
-            {/* product-overview */}
-            <div className="main-content-wrap">
-                <div className="tf-section">
-                    <div className="wg-box" style={{marginBottom: '20px'}}>
-                        <div className="flex items-center justify-between">
-                            <h5>Users overview</h5>
-                            {/* date filter */}
-                            {/* <div className="flex items-center flex-wrap gap20 mb-27 date-pick">
-                                <div className='DatePicker-wrap' style={{
-                                    display: 'flex',
-                                    fontSize: '13px',
-                                    alignItems: 'center',
-                                    gap: '10px',
-                                    zIndex: '10',
-                                    outline: '1px dashed lightgray',
-                                    padding: '15px',
-                                    borderRadius: '5px',
-                                    flexWrap: 'wrap'
-                                }}>
-                                    <DatePicker
-                                        id="startDate"
-                                        selected={startDate}
-                                        onChange={handleStartDateChange}
-                                        dateFormat="dd MMM yyyy"
-                                        placeholderText="Start Date"
-                                        autoComplete='off'
-                                    />
-                                    <DatePicker
-                                        id="endDate"
-                                        selected={endDate}
-                                        onChange={handleEndDateChange}
-                                        dateFormat="dd MMM yyyy"
-                                        placeholderText="End Date"
-                                        autoComplete='off'
-                                    />
-                                    {
-                                        isClearBtnShown
-                                        &&
-                                        <button
-                                            className='btn btn-lg'
-                                            style={{ width: 'fit-content', padding: '4px 10px', fontSize: '12px', backgroundColor: '#505356', color: '#fff' }}
-                                            onClick={() => hideClearBtn()}>
-                                            Clear
-                                        </button>
-                                    }
-                                </div>
-                            </div> */}
-                        </div>
-                        {/* Pass both columns and data to ReactTable */}
-                        <ReactTable columns={columns} data={data} />
+        <div className="main-content-wrap">
+            <div className="tf-section">
+                <div className="wg-box" style={{ marginBottom: '20px' }}>
+                    <div className="flex items-center justify-between">
+                        <h5>Users Overview</h5>
                     </div>
+
+                    {/* Show spinner while loading */}
+                    {loading ? (
+                        <div className="loading-spinner" style={{ textAlign: 'center', padding: '20px' }}>
+                            <div className="spinner-border text-primary" role="status">
+                                <span className="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="filters" style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+                                <select onChange={(e) => setStatusFilter(e.target.value)}>
+                                    <option value="">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                                <select onChange={(e) => setGenderFilter(e.target.value)}>
+                                    <option value="">All Genders</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                                <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} placeholderText="Start Date" />
+                                <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} placeholderText="End Date" />
+                            </div>
+                            <ReactTable columns={columns} data={filteredUsers} />
+                        </>
+                    )}
                 </div>
             </div>
-        </>
+        </div>
     );
 }
 

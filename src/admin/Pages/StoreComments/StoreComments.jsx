@@ -33,7 +33,7 @@ function StoreComments() {
     const [isClearBtnShown, setIsClearBtnShown] = useState(false)
     const handleReply = (comment_id) => {
         navigate(`/admin/store/comments/reply/${comment_id}`)
-    } 
+    }
     const { uid } = useParams()
     const handleDelete = (uid) => {
         confirmAlert({
@@ -74,7 +74,7 @@ function StoreComments() {
             params += `?status=${status}`;
         }
         try {
-            const response = await fetch(`${config.backEndBaseUrl}api/store/comments/${uid}${params}`, {
+            const response = await fetch(`${config.backEndBaseUrl}api/store/comments${uid ? '/' + uid : ''}${params}`, {
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -177,6 +177,10 @@ function StoreComments() {
             {
                 accessorKey: 'user_name',
                 header: 'User',
+            },
+            {
+                accessorKey: 'store_name',
+                header: 'Store',
             },
             {
                 accessorKey: 'rating',

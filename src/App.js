@@ -124,6 +124,7 @@ const CommentReply = lazy(() => import('./admin/Pages/Vendor/VendorData/Comments
 const Policy = lazy(() => import('./admin/Pages/Policy/Policy'))
 const Terms = lazy(() => import('./frontend/pages/Terms/Terms'))
 const TermsVendor = lazy(() => import('./vendor/pages/TermsVendor/TermsVendor'))
+const StoreAnalitycs = lazy(() => import('./admin/Pages/StoreAnalitycs/StoreAnalitycs'))
 function App() {
 	useEffect(() => {
 		const isAdmin = window.location.href.includes('admin');
@@ -432,6 +433,10 @@ function App() {
 					element: <AddBannerIamge />,
 				},
 				{
+					path: '/admin/store/comments/',
+					element: <StoreComments />
+				},
+				{
 					path: '/admin/store/comments/:uid',
 					element: <StoreComments />
 				},
@@ -582,6 +587,10 @@ function App() {
 				{
 					path: '/admin/store/comments/reply/:uid',
 					element: <UpdateComment />
+				},
+				{
+					path: '/admin/store/analitycs/:uid',
+					element: <StoreAnalitycs />
 				},
 				{
 					path: '/admin/about',
