@@ -10,7 +10,7 @@ import SectionMenuLeft from '../../components/SectionMenuLeft/SectionMenuLeft.js
 function Users() {
     const [users, setUsers] = useState([]);
     const [filteredUsers, setFilteredUsers] = useState([]);
-    const [statusFilter, setStatusFilter] = useState('');
+    const [statusFilter, setStatusFilter] = useState('active');
     const [genderFilter, setGenderFilter] = useState('');
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
@@ -20,7 +20,7 @@ function Users() {
     const getUsers = async () => {
         setLoading(true); // Start loading
         try {
-            const response = await fetch(`${config?.backEndBaseUrl}api/user?type=user`, {
+            const response = await fetch(`${config?.backEndBaseUrl}api/user?type=user&status=${statusFilter}`, {
                 headers: { 'Content-Type': 'application/json' },
                 method: 'GET',
             });
@@ -53,9 +53,7 @@ function Users() {
     useEffect(() => {
         let filtered = users;
 
-        if (statusFilter) {
-            filtered = filtered.filter(user => user.status === statusFilter);
-        }
+      
 
         if (genderFilter) {
             filtered = filtered.filter(user => user.gender === genderFilter);
@@ -123,7 +121,6 @@ function Users() {
                                                     <>
                                                         <div className="filters" style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
                                                             <select onChange={(e) => setStatusFilter(e.target.value)}>
-                                                                <option value="">All Status</option>
                                                                 <option value="active">Active</option>
                                                                 <option value="pending">Pending</option>
                                                                 <option value="inactive">Inactive</option>
