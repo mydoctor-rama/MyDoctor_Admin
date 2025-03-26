@@ -48,7 +48,8 @@ function Users() {
 
     useEffect(() => {
         getUsers();
-    }, []);
+    }, [statusFilter]);
+
 
     useEffect(() => {
         let filtered = users;
