@@ -10,7 +10,8 @@ import 'react-confirm-alert/src/react-confirm-alert.css';
 
 const CallsChats = () => {
     const { isSidebar } = useContext(AdminSidebarContext);
-    const [callsChats, setCallsChats] = useState([]);
+    const [chats, setChats] = useState([]);
+    const [calls, setCalls] = useState([]);
     const [startDate, setStartDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
     const [isClearBtnShown, setIsClearBtnShown] = useState(false);
@@ -29,19 +30,30 @@ const CallsChats = () => {
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
             let result = await response.json();
-            let filteredCallsChats = result.data;
+            let filteredChats = result.data.leads.whatsApp;
+            let filteredcalls = result.data.leads.phone;
 
             if (startDate && endDate) {
-                filteredCallsChats = filteredCallsChats.filter(vendor => {
-                    const createdAt = new Date(vendor.created_at);
+                filteredChats = filteredChats.filter(chats => {
+                    const createdAt = new Date(chats.latest_created_at);
                     return createdAt >= startDate && createdAt <= endDate;
                 });
             }
 
-            filteredCallsChats.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-            setCallsChats(filteredCallsChats);
+            if (startDate && endDate) {
+                filteredcalls = filteredcalls.filter(calls => {
+                    const createdAt = new Date(calls.latest_created_at);
+                    return createdAt >= startDate && createdAt <= endDate;
+                });
+            }
+
+            filteredcalls.sort((a, b) => new Date(b.latest_created_at) - new Date(a.latest_created_at));
+            setCalls(filteredcalls);
+
+            filteredChats.sort((a, b) => new Date(b.latest_created_at) - new Date(a.latest_created_at));
+            setChats(filteredChats);
         } catch (error) {
-            console.error('Error fetching vendors:', error);
+            console.error('Error fetching chats:', error);
         }
     };
 
@@ -74,7 +86,32 @@ const CallsChats = () => {
 
 
     const columns = useMemo(
-        () => [],
+        () => [
+            {
+                accessorKey: 'user_name',
+                header: 'User',
+            },
+            {
+                accessorKey: 'user_phone',
+                header: 'User Phone',
+            },
+            {
+                accessorKey: 'store_name',
+                header: 'Store',
+            },
+            {
+                accessorKey: 'latest_created_at',
+                header: 'Latest Chat',
+                cell: ({ cell }) => {
+                    const rawValue = cell.getValue();
+            
+                    if (!rawValue) return 'N/A'; // Handle missing values gracefully
+            
+                    const datePart = rawValue.split('T')[0]; // Extract 'YYYY-MM-DD' part
+                    return datePart || 'Invalid Date'; // Fallback if split fails
+                }
+            }
+        ],
         []
     );
 
@@ -89,7 +126,7 @@ const CallsChats = () => {
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
                                         <div className="items-center flex-wrap gap20 mb-27">
-                                            <h3 className="mb-5">Vendors</h3>
+                                            
                                             <div style={{
                                                 display: 'flex',
                                                 fontSize: '13px',
@@ -130,7 +167,12 @@ const CallsChats = () => {
                                                 }
                                             </div>
                                         </div>
-                                        <ReactTable columns={columns} data={callsChats} />
+                                        <h3 className="mb-5 mt-5">Chats</h3>
+                                        <hr />
+                                        <ReactTable columns={columns} data={chats} />
+                                        <h3 className="mb-5 mt-5">Calls</h3>
+                                        <hr />
+                                        <ReactTable columns={columns} data={calls} />
                                     </div>
                                 </div>
                             </div>
