@@ -24,7 +24,7 @@ const Vendors = () => {
 
 	const fetchVendors = async () => {
 		try {
-			let url = `${config.backEndBaseUrl}api/user?type=vendor`;
+			let url = `${config.backEndBaseUrl}api/user?type=vendor&vendor_status=${statusFilter == "all" ? "" : statusFilter}`;
 
 
 			const response = await fetch(url, {
@@ -43,9 +43,9 @@ const Vendors = () => {
 					return createdAt >= startDate && createdAt <= endDate;
 				});
 			}
-			if (statusFilter !== 'all') {
-				filteredVendors = filteredVendors.filter(vendor => vendor.vendor_status == statusFilter);
-			}
+			// if (statusFilter !== 'all') {
+			// 	filteredVendors = filteredVendors.filter(vendor => vendor.vendor_status == statusFilter);
+			// }
 			if (timeFilter === 'last24') {
 				const last24Hours = new Date(new Date().getTime() - 24 * 60 * 60 * 1000);
 				filteredVendors = filteredVendors.filter(vendor => new Date(vendor.created_at) >= last24Hours);
@@ -60,7 +60,6 @@ const Vendors = () => {
 
 	useEffect(() => {
 		fetchVendors();
-
 	}, [startDate, endDate, statusFilter, timeFilter]);
 
 	const handleStartDateChange = (date) => {
@@ -202,7 +201,7 @@ const Vendors = () => {
 				Cell: ({ cell }) => (
 					<ToggleButton
 						uid={cell.row.original.uid}
-						initialStatus={!(cell.getValue() != 'active')}
+						initialStatus={cell.getValue() === 'active'}
 						onUpdate={() => fetchVendors()}
 					/>
 				),
