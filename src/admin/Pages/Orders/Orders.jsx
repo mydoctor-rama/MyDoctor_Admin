@@ -132,7 +132,17 @@ const Orders = () => {
 			{
 				accessorKey: 'created_at',
 				header: 'Created On',
-				Cell: ({ cell }) => new Date(cell.getValue()).toLocaleDateString(),
+				Cell: ({ cell }) => {
+					const date = new Date(cell.getValue());
+					const pad = (n) => n.toString().padStart(2, '0');
+
+					let hours = date.getHours();
+					const ampm = hours >= 12 ? 'PM' : 'AM';
+					hours = hours % 12 || 12; // Convert to 12-hour format
+
+					return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(hours)}:${pad(date.getMinutes())} ${ampm}`;
+				}
+
 			},
 			{
 				accessorKey: 'status',

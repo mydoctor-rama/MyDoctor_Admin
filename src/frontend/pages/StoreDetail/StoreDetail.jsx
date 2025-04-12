@@ -293,13 +293,13 @@ const StoreDetail = () => {
 	const handleSubmit = async (event) => {
 		event.preventDefault();
 
-
 		const enquiryData = {
 			userId: user.uid,
 			name,
 			phone,
 			message,
-			storeId: id
+			storeId: id,
+			createdAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
 		};
 
 		try {
