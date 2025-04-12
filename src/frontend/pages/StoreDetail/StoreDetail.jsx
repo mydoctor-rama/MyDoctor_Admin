@@ -308,9 +308,7 @@ const StoreDetail = () => {
 			createdAt: createdAt,
 		};
 
-		console.log('Enquiry Data:', enquiryData); // Log the enquiry data
-		return; // Prevent form submission for testing
-
+		
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/enquiry/add`, {
 				method: 'POST',
