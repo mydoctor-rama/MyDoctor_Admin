@@ -289,6 +289,12 @@ const StoreDetail = () => {
 		setModalOpen(false);
 		setSelectedType(null);
 	};
+
+	const pad = (n) => n.toString().padStart(2, '0');
+	const now = new Date();
+
+	const createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
 	// Handle form submission
 	const handleSubmit = async (event) => {
 		event.preventDefault();
@@ -299,8 +305,11 @@ const StoreDetail = () => {
 			phone,
 			message,
 			storeId: id,
-			createdAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
+			createdAt: createdAt,
 		};
+
+		console.log('Enquiry Data:', enquiryData); // Log the enquiry data
+		return; // Prevent form submission for testing
 
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/enquiry/add`, {
