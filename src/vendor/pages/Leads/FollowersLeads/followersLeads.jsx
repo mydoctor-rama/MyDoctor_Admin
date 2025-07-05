@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useContext } from 'react';
-import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
-import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
-import { config } from '../../../../config';
+import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft.jsx';
+import { AdminSidebarContext } from '../../../../context/adminSidebarContext.js';
+import { config } from '../../../../config.js';
 import { ToastContainer } from 'react-toastify';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -10,7 +10,7 @@ import ReactTable from '../../../components/ReactTable/ReactTable.jsx';
 import "./FollowersLeads.css";
 import { Link } from 'react-router-dom';
 import { BsWhatsapp, BsTelephone } from "react-icons/bs";
-import { formatPhoneNumber } from '../../../../utils/helper';
+import { formatPhoneNumber } from '../../../../utils/helper.jsx';
 
 function FollowersLeads() {
 	const { isSidebar } = useContext(AdminSidebarContext);
