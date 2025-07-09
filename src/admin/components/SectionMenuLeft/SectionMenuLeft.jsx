@@ -203,7 +203,7 @@ function SectionMenuLeft() {
                                     <div className="icon">
                                         <i className="icon-shopping-cart"></i>
                                     </div>
-                                    <div className="text">Store</div>
+                                    <div className="text">Colleges</div>
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
@@ -215,7 +215,7 @@ function SectionMenuLeft() {
                                                 className="text"
                                                 onClick={handleSidebarClose}
                                             >
-                                                Store List
+                                                Colleges List
                                             </div>
                                         </Link>
                                     </li>
@@ -228,7 +228,7 @@ function SectionMenuLeft() {
                                                 className="text"
                                                 onClick={handleSidebarClose}
                                             >
-                                                Add Store
+                                                Add College
                                             </div>
                                         </Link>
                                     </li>
@@ -247,7 +247,7 @@ function SectionMenuLeft() {
                                     </li>
                                 </ul>
                             </li>
-                            <li
+                            {/* <li
                                 className={`menu-item has-children ${
                                     isActiveBanner ? "active" : ""
                                 }`}
@@ -270,16 +270,32 @@ function SectionMenuLeft() {
                                     </div>
                                 </Link>
                                 <ul className="sub-menu">
-                                    {/* <li className="sub-menu-item">
-                                        <Link to="/admin/category/banner/add" className="">
-                                            <div className="text" onClick={handleSidebarClose}>Add Category Banners</div>
+                                    <li className="sub-menu-item">
+                                        <Link
+                                            to="/admin/category/banner/add"
+                                            className=""
+                                        >
+                                            <div
+                                                className="text"
+                                                onClick={handleSidebarClose}
+                                            >
+                                                Add Category Banners
+                                            </div>
                                         </Link>
                                     </li>
                                     <li className="sub-menu-item">
-                                        <Link to="/admin/banner/add" className="">
-                                            <div className="text" onClick={handleSidebarClose}>Add Home Banner</div>
+                                        <Link
+                                            to="/admin/banner/add"
+                                            className=""
+                                        >
+                                            <div
+                                                className="text"
+                                                onClick={handleSidebarClose}
+                                            >
+                                                Add Home Banner
+                                            </div>
                                         </Link>
-                                    </li> */}
+                                    </li>
                                     <li className="sub-menu-item">
                                         <Link
                                             to="/admin/banner/list"
@@ -294,7 +310,7 @@ function SectionMenuLeft() {
                                         </Link>
                                     </li>
                                 </ul>
-                            </li>
+                            </li> */}
                             {/* <li className="menu-item ">
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-file"></i></div>
