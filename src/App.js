@@ -346,8 +346,8 @@ function App() {
             <>
                 <Suspense fallback={<Loading type={"user"} />}>
                     {/* <Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} /> */}
-                    <FrontendNavbar />
-                    <Outlet />
+                    {/* <FrontendNavbar /> */}
+                    {/* <Outlet /> */}
                     {/* <FrontendFooter /> */}
                 </Suspense>
             </>
@@ -408,580 +408,585 @@ function App() {
     // Vendor layout end
 
     // ----All Routes---
-    const router = createBrowserRouter([
-        // ----frontendRoutes-----
-        {
-            path: "/",
-            element: <LayoutFrontEnd />,
-            children: [
-                {
-                    path: "/",
-                    element: (
-                        <>
-                            <Home />
-                            <FrontendFooter />
-                        </>
-                    ),
-                },
-                {
-                    path: "/all-categories",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <HomeAllCategory />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/sub-categories/list/:id",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <SubcategoryIconList />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/sub-categories/:id",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <SubcategoryCardList />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/stores/view/:id",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <StoresView />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/search",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <Search />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/store/search",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <StoreSearch />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/store/:id",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <StoreDetail />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/product/service/:id",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <ProductService />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/order/history",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <OrderHistory />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/notifications",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <Notification />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/profile",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <UserProfile />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/about",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <AboutUs />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-                {
-                    path: "/order/place/:id",
-                    element: (
-                        <ProtectedRouteFrontend>
-                            <OrderPlace />
-                        </ProtectedRouteFrontend>
-                    ),
-                },
-            ],
-        },
-        {
-            path: "/terms",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <Terms />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/sign-in",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <Login />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/signup",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <Signup />
-                </Suspense>
-            ),
-        },
-        {
-            path: "sign-in/verify-otp/:uid",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <OtpVerification />
-                </Suspense>
-            ),
-        },
-        {
-            path: "sign-in/details/:uid",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <SignInDetails />
-                </Suspense>
-            ),
-        },
+    const router = createBrowserRouter(
+        [
+            // ----frontendRoutes-----
+            {
+                path: "/",
+                element: <LayoutFrontEnd />,
+                children: [
+                    {
+                        path: "/",
+                        element: (
+                            <>
+                                <Home />
+                                <FrontendFooter />
+                            </>
+                        ),
+                    },
+                    {
+                        path: "/all-categories",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <HomeAllCategory />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/sub-categories/list/:id",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <SubcategoryIconList />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/sub-categories/:id",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <SubcategoryCardList />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/stores/view/:id",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <StoresView />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/search",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <Search />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/store/search",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <StoreSearch />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/store/:id",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <StoreDetail />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/product/service/:id",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <ProductService />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/order/history",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <OrderHistory />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/notifications",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <Notification />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/profile",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <UserProfile />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/about",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <AboutUs />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                    {
+                        path: "/order/place/:id",
+                        element: (
+                            <ProtectedRouteFrontend>
+                                <OrderPlace />
+                            </ProtectedRouteFrontend>
+                        ),
+                    },
+                ],
+            },
+            {
+                path: "/terms",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <Terms />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "/sign-in",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <Login />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "/signup",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <Signup />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "sign-in/verify-otp/:uid",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <OtpVerification />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "sign-in/details/:uid",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <SignInDetails />
+                    </Suspense>
+                ),
+            },
 
-        // ------admin routes--------
-        {
-            path: "/admin",
-            element: (
-                <ProtectedRouteAdmin>
-                    <LayoutAdmin />
-                </ProtectedRouteAdmin>
-            ),
-            children: [
-                {
-                    path: "/admin",
-                    element: <Dashboard />,
-                },
-                {
-                    path: "/admin/store/add",
-                    element: <AddStore />,
-                },
-                {
-                    path: "/admin/store/keywords/add",
-                    element: <AddStoreKeywords />,
-                },
-                {
-                    path: "/admin/store/update/:uid",
-                    element: <UpdateStore />,
-                },
-                {
-                    path: "/admin/store/list",
-                    element: <StoreList />,
-                },
-                {
-                    path: "/admin/banner/add",
-                    element: <AddBanners />,
-                },
-                {
-                    path: "/admin/banner/list",
-                    element: <AllBanners />,
-                },
-                {
-                    path: "/admin/category/banner/image/:uid",
-                    element: <CategoryBannerImages />,
-                },
-                {
-                    path: "/admin/banner/image/add/:uid",
-                    element: <AddBannerIamge />,
-                },
-                {
-                    path: "/admin/store/comments/",
-                    element: <StoreComments />,
-                },
-                {
-                    path: "/admin/store/comments/:uid",
-                    element: <StoreComments />,
-                },
-                {
-                    path: "/admin/banner/image/update/:uid/",
-                    element: <BannersImagesUpdate />,
-                },
-                {
-                    path: "/admin/product/update/:uid/",
-                    element: <UpdateProduct />,
-                },
-                {
-                    path: "/admin/store/image/update/:uid/",
-                    element: <UpdateStoreImage />,
-                },
-                {
-                    path: "/admin/product/images/:uid",
-                    element: <ProductImages />,
-                },
-                {
-                    path: "/admin/store/product/image/add/:uid",
-                    element: <AddProductImage />,
-                },
-                {
-                    path: "/admin/product/image/update/:uid",
-                    element: <UpdateProductImage />,
-                },
-                {
-                    path: "/admin/banner/update/:uid",
-                    element: <BannerUpdate />,
-                },
-                {
-                    path: "/admin/banner/image/:uid",
-                    element: <BannersImages />,
-                },
-                {
-                    path: "/admin/category/list",
-                    element: <CategoryList />,
-                },
-                {
-                    path: "/admin/components",
-                    element: <AdminComponents />,
-                },
-                {
-                    path: "/admin/category/add",
-                    element: <NewCategory />,
-                },
-                {
-                    path: "/admin/store/images/:uid",
-                    element: <StoreImages />,
-                },
-                {
-                    path: "/admin/store/product/add/:uid",
-                    element: <AddProduct />,
-                },
-                {
-                    path: "/admin/customers",
-                    element: <Users />,
-                },
-                {
-                    path: "/admin/store/call-chats",
-                    element: <CallsChats />,
-                },
-                {
-                    path: "/admin/store/products/:uid",
-                    element: <StoreProducts />,
-                },
-                {
-                    path: "/admin/store/cover/add/:uid",
-                    element: <AddCoverImage />,
-                },
-                {
-                    path: "/admin/store/logo/add/:uid",
-                    element: <AddLogo />,
-                },
-                {
-                    path: "/admin/store/video/add/:uid",
-                    element: <YoutubeVideosAdd />,
-                },
-                {
-                    path: "/admin/store/banner/add/:uid",
-                    element: <AddStoreBannerImage />,
-                },
-                {
-                    path: "/admin/store/gallary/add/:uid",
-                    element: <AddStoreGallaryImage />,
-                },
-                {
-                    path: "/admin/store/orders",
-                    element: <Orders />,
-                },
-                {
-                    path: "/admin/queries",
-                    element: <Queries />,
-                },
-                {
-                    path: "/admin/vendors",
-                    element: <Vendors />,
-                },
-                {
-                    path: "/admin/vendors/add",
-                    element: <VendorsAdd />,
-                },
-                {
-                    path: "/admin/category/update/:uid",
-                    element: <CategoryUpdate />,
-                },
-                {
-                    path: "/admin/sub-category/update/:uid",
-                    element: <SubCategoryUpdateForm />,
-                },
-                {
-                    path: "/admin/sub-category/add/:uid",
-                    element: <SubCategory />,
-                },
-                {
-                    path: "/admin/sub-category/add/",
-                    element: <SubCategory />,
-                },
-                {
-                    path: "/admin/sub-category/list",
-                    element: <SubCategoryList />,
-                },
-                {
-                    path: "/admin/sub-category/list/:uid",
-                    element: <SubCategoryList />,
-                },
-                {
-                    path: "/admin/notifications",
-                    element: <Notifications />,
-                },
-                {
-                    path: "/admin/setting",
-                    element: <AdminSetting />,
-                },
-                {
-                    path: "/admin/category/banner/add",
-                    element: <AddCategoryBanner />,
-                },
-                {
-                    path: "/admin/category/banner/add/:uid",
-                    element: <AddCategoryBanner />,
-                },
-                {
-                    path: "/admin/category/banner/image/update/:uid",
-                    element: <UpdateCategoryBanner />,
-                },
-                {
-                    path: "/admin/leads/:uid",
-                    element: <Leads />,
-                },
-                {
-                    path: "/admin/user/leads/:uid",
-                    element: <UserLeads />,
-                },
-                {
-                    path: "/admin/store/comments/reply/:uid",
-                    element: <UpdateComment />,
-                },
-                {
-                    path: "/admin/store/analitycs/:uid",
-                    element: <StoreAnalitycs />,
-                },
-                {
-                    path: "/admin/about",
-                    element: <AdminAbout />,
-                },
-                {
-                    path: "/admin/about/team/add",
-                    element: <AddMember />,
-                },
-                {
-                    path: "/admin/about/update",
-                    element: <UpdateAbout />,
-                },
-                {
-                    path: "/admin/vendor/data/:uid",
-                    element: <VendorData />,
-                },
-                {
-                    path: "/admin/leads/chart/:uid",
-                    element: <ChartsAdmin />,
-                },
-                {
-                    path: "/admin/store/comments/reply/:uid",
-                    element: <CommentReply />,
-                },
-                {
-                    path: "/admin/about/policy",
-                    element: <Policy />,
-                },
-            ],
-        },
-        {
-            path: "/admin/login",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <AdminLogin />
-                </Suspense>
-            ),
-        },
+            // ------admin routes--------
+            {
+                path: "/admin",
+                element: (
+                    <ProtectedRouteAdmin>
+                        <LayoutAdmin />
+                    </ProtectedRouteAdmin>
+                ),
+                children: [
+                    {
+                        path: "/admin",
+                        element: <Dashboard />,
+                    },
+                    {
+                        path: "/admin/store/add",
+                        element: <AddStore />,
+                    },
+                    {
+                        path: "/admin/store/keywords/add",
+                        element: <AddStoreKeywords />,
+                    },
+                    {
+                        path: "/admin/store/update/:uid",
+                        element: <UpdateStore />,
+                    },
+                    {
+                        path: "/admin/store/list",
+                        element: <StoreList />,
+                    },
+                    {
+                        path: "/admin/banner/add",
+                        element: <AddBanners />,
+                    },
+                    {
+                        path: "/admin/banner/list",
+                        element: <AllBanners />,
+                    },
+                    {
+                        path: "/admin/category/banner/image/:uid",
+                        element: <CategoryBannerImages />,
+                    },
+                    {
+                        path: "/admin/banner/image/add/:uid",
+                        element: <AddBannerIamge />,
+                    },
+                    {
+                        path: "/admin/store/comments/",
+                        element: <StoreComments />,
+                    },
+                    {
+                        path: "/admin/store/comments/:uid",
+                        element: <StoreComments />,
+                    },
+                    {
+                        path: "/admin/banner/image/update/:uid/",
+                        element: <BannersImagesUpdate />,
+                    },
+                    {
+                        path: "/admin/product/update/:uid/",
+                        element: <UpdateProduct />,
+                    },
+                    {
+                        path: "/admin/store/image/update/:uid/",
+                        element: <UpdateStoreImage />,
+                    },
+                    {
+                        path: "/admin/product/images/:uid",
+                        element: <ProductImages />,
+                    },
+                    {
+                        path: "/admin/store/product/image/add/:uid",
+                        element: <AddProductImage />,
+                    },
+                    {
+                        path: "/admin/product/image/update/:uid",
+                        element: <UpdateProductImage />,
+                    },
+                    {
+                        path: "/admin/banner/update/:uid",
+                        element: <BannerUpdate />,
+                    },
+                    {
+                        path: "/admin/banner/image/:uid",
+                        element: <BannersImages />,
+                    },
+                    {
+                        path: "/admin/category/list",
+                        element: <CategoryList />,
+                    },
+                    {
+                        path: "/admin/components",
+                        element: <AdminComponents />,
+                    },
+                    {
+                        path: "/admin/category/add",
+                        element: <NewCategory />,
+                    },
+                    {
+                        path: "/admin/store/images/:uid",
+                        element: <StoreImages />,
+                    },
+                    {
+                        path: "/admin/store/product/add/:uid",
+                        element: <AddProduct />,
+                    },
+                    {
+                        path: "/admin/customers",
+                        element: <Users />,
+                    },
+                    {
+                        path: "/admin/store/call-chats",
+                        element: <CallsChats />,
+                    },
+                    {
+                        path: "/admin/store/products/:uid",
+                        element: <StoreProducts />,
+                    },
+                    {
+                        path: "/admin/store/cover/add/:uid",
+                        element: <AddCoverImage />,
+                    },
+                    {
+                        path: "/admin/store/logo/add/:uid",
+                        element: <AddLogo />,
+                    },
+                    {
+                        path: "/admin/store/video/add/:uid",
+                        element: <YoutubeVideosAdd />,
+                    },
+                    {
+                        path: "/admin/store/banner/add/:uid",
+                        element: <AddStoreBannerImage />,
+                    },
+                    {
+                        path: "/admin/store/gallary/add/:uid",
+                        element: <AddStoreGallaryImage />,
+                    },
+                    {
+                        path: "/admin/store/orders",
+                        element: <Orders />,
+                    },
+                    {
+                        path: "/admin/queries",
+                        element: <Queries />,
+                    },
+                    {
+                        path: "/admin/vendors",
+                        element: <Vendors />,
+                    },
+                    {
+                        path: "/admin/vendors/add",
+                        element: <VendorsAdd />,
+                    },
+                    {
+                        path: "/admin/category/update/:uid",
+                        element: <CategoryUpdate />,
+                    },
+                    {
+                        path: "/admin/sub-category/update/:uid",
+                        element: <SubCategoryUpdateForm />,
+                    },
+                    {
+                        path: "/admin/sub-category/add/:uid",
+                        element: <SubCategory />,
+                    },
+                    {
+                        path: "/admin/sub-category/add/",
+                        element: <SubCategory />,
+                    },
+                    {
+                        path: "/admin/sub-category/list",
+                        element: <SubCategoryList />,
+                    },
+                    {
+                        path: "/admin/sub-category/list/:uid",
+                        element: <SubCategoryList />,
+                    },
+                    {
+                        path: "/admin/notifications",
+                        element: <Notifications />,
+                    },
+                    {
+                        path: "/admin/setting",
+                        element: <AdminSetting />,
+                    },
+                    {
+                        path: "/admin/category/banner/add",
+                        element: <AddCategoryBanner />,
+                    },
+                    {
+                        path: "/admin/category/banner/add/:uid",
+                        element: <AddCategoryBanner />,
+                    },
+                    {
+                        path: "/admin/category/banner/image/update/:uid",
+                        element: <UpdateCategoryBanner />,
+                    },
+                    {
+                        path: "/admin/leads/:uid",
+                        element: <Leads />,
+                    },
+                    {
+                        path: "/admin/user/leads/:uid",
+                        element: <UserLeads />,
+                    },
+                    {
+                        path: "/admin/store/comments/reply/:uid",
+                        element: <UpdateComment />,
+                    },
+                    {
+                        path: "/admin/store/analitycs/:uid",
+                        element: <StoreAnalitycs />,
+                    },
+                    {
+                        path: "/admin/about",
+                        element: <AdminAbout />,
+                    },
+                    {
+                        path: "/admin/about/team/add",
+                        element: <AddMember />,
+                    },
+                    {
+                        path: "/admin/about/update",
+                        element: <UpdateAbout />,
+                    },
+                    {
+                        path: "/admin/vendor/data/:uid",
+                        element: <VendorData />,
+                    },
+                    {
+                        path: "/admin/leads/chart/:uid",
+                        element: <ChartsAdmin />,
+                    },
+                    {
+                        path: "/admin/store/comments/reply/:uid",
+                        element: <CommentReply />,
+                    },
+                    {
+                        path: "/admin/about/policy",
+                        element: <Policy />,
+                    },
+                ],
+            },
+            {
+                path: "/admin/login",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <AdminLogin />
+                    </Suspense>
+                ),
+            },
 
-        // ------vendor routes--------
+            // ------vendor routes--------
+            {
+                path: "/vendor",
+                element: (
+                    <ProtectedRouteVendor>
+                        <LayoutVendor />
+                    </ProtectedRouteVendor>
+                ),
+                children: [
+                    {
+                        path: "/vendor",
+                        element: <VendorDashboard />,
+                    },
+                    {
+                        path: "/vendor/store/products/:uid",
+                        element: <VendorProductsList />,
+                    },
+                    {
+                        path: "/vendor/store/product/add/:uid",
+                        element: <VendorAddProduct />,
+                    },
+                    {
+                        path: "/vendor/notification",
+                        element: <NotificationVendor />,
+                    },
+                    {
+                        path: "/vendor/notification/add",
+                        element: <AddNotifucationVendor />,
+                    },
+                    {
+                        path: "/vendor/notifications",
+                        element: <VendorNotifications />,
+                    },
+                    {
+                        path: "/vendor/customer-Care",
+                        element: <VendorCustomerCare />,
+                    },
+                    {
+                        path: "/vendor/setting",
+                        element: <VendorSetting />,
+                    },
+                    {
+                        path: "/vendor/store/update/:uid",
+                        element: <UpdateVendorStore />,
+                    },
+                    {
+                        path: "/vendor/store/images/:uid",
+                        element: <StoreImagesVendor />,
+                    },
+                    {
+                        path: "/vendor/store/cover/add/:uid",
+                        element: <AddCoverImageVendor />,
+                    },
+                    {
+                        path: "/vendor/store/logo/add/:uid",
+                        element: <AddLogoVendor />,
+                    },
+                    {
+                        path: "/vendor/store/banner/add/:uid",
+                        element: <AddStoreBannerImageVendor />,
+                    },
+                    {
+                        path: "/vendor/store/gallary/add/:uid",
+                        element: <AddStoreGallaryImageVendor />,
+                    },
+                    {
+                        path: "/vendor/store/image/update/:uid",
+                        element: <UpdateStoreImageVendor />,
+                    },
+                    {
+                        path: "/vendor/orders/:uid",
+                        element: <OrdersVendor />,
+                    },
+                    {
+                        path: "/vendor/enquiries/:uid",
+                        element: <QueriesVendors />,
+                    },
+                    {
+                        path: "/vendor/comments/:uid",
+                        element: <StoreCommentsVendor />,
+                    },
+                    {
+                        path: "/vendor/product/images/:uid",
+                        element: <ProductImagesVendor />,
+                    },
+                    {
+                        path: "/vendor/product/update/:uid",
+                        element: <UpdateProductVendor />,
+                    },
+                    {
+                        path: "/vendor/store/product/image/add/:uid",
+                        element: <AddProductImageVendor />,
+                    },
+                    {
+                        path: "/vendor/product/image/update/:uid",
+                        element: <UpdateProductImageVendor />,
+                    },
+                    {
+                        path: "/vendor/store/comments/reply/:uid",
+                        element: <UpdateCommentVendor />,
+                    },
+                    {
+                        path: "/vendor/store/video/add/:uid",
+                        element: <YoutubeVideosAddVendor />,
+                    },
+                    {
+                        path: "/vendor/leads/followers",
+                        element: <FollowersLeads />,
+                    },
+                    {
+                        path: "/vendor/leads/chat-call",
+                        element: <ChatCallLeads />,
+                    },
+                    {
+                        path: "/vendor/leads/products-services",
+                        element: <ProductsServiceLeads />,
+                    },
+                    {
+                        path: "/vendor/leads/chart/:uid",
+                        element: <ChartLeads />,
+                    },
+                    {
+                        path: "/vendor/terms",
+                        element: <TermsVendor />,
+                    },
+                ],
+            },
+            {
+                path: "/vendor/onboard",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <VendorOnboard />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "/vendor/login",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <VendorLogin />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "/vendor/sing-up",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <VendorSignUp />
+                    </Suspense>
+                ),
+            },
+            {
+                path: "/vendor/verify-otp/:uid",
+                element: (
+                    <Suspense fallback={<Loading />}>
+                        <OtpVerificationVendor />
+                    </Suspense>
+                ),
+            },
+        ],
         {
-            path: "/vendor",
-            element: (
-                <ProtectedRouteVendor>
-                    <LayoutVendor />
-                </ProtectedRouteVendor>
-            ),
-            children: [
-                {
-                    path: "/vendor",
-                    element: <VendorDashboard />,
-                },
-                {
-                    path: "/vendor/store/products/:uid",
-                    element: <VendorProductsList />,
-                },
-                {
-                    path: "/vendor/store/product/add/:uid",
-                    element: <VendorAddProduct />,
-                },
-                {
-                    path: "/vendor/notification",
-                    element: <NotificationVendor />,
-                },
-                {
-                    path: "/vendor/notification/add",
-                    element: <AddNotifucationVendor />,
-                },
-                {
-                    path: "/vendor/notifications",
-                    element: <VendorNotifications />,
-                },
-                {
-                    path: "/vendor/customer-Care",
-                    element: <VendorCustomerCare />,
-                },
-                {
-                    path: "/vendor/setting",
-                    element: <VendorSetting />,
-                },
-                {
-                    path: "/vendor/store/update/:uid",
-                    element: <UpdateVendorStore />,
-                },
-                {
-                    path: "/vendor/store/images/:uid",
-                    element: <StoreImagesVendor />,
-                },
-                {
-                    path: "/vendor/store/cover/add/:uid",
-                    element: <AddCoverImageVendor />,
-                },
-                {
-                    path: "/vendor/store/logo/add/:uid",
-                    element: <AddLogoVendor />,
-                },
-                {
-                    path: "/vendor/store/banner/add/:uid",
-                    element: <AddStoreBannerImageVendor />,
-                },
-                {
-                    path: "/vendor/store/gallary/add/:uid",
-                    element: <AddStoreGallaryImageVendor />,
-                },
-                {
-                    path: "/vendor/store/image/update/:uid",
-                    element: <UpdateStoreImageVendor />,
-                },
-                {
-                    path: "/vendor/orders/:uid",
-                    element: <OrdersVendor />,
-                },
-                {
-                    path: "/vendor/enquiries/:uid",
-                    element: <QueriesVendors />,
-                },
-                {
-                    path: "/vendor/comments/:uid",
-                    element: <StoreCommentsVendor />,
-                },
-                {
-                    path: "/vendor/product/images/:uid",
-                    element: <ProductImagesVendor />,
-                },
-                {
-                    path: "/vendor/product/update/:uid",
-                    element: <UpdateProductVendor />,
-                },
-                {
-                    path: "/vendor/store/product/image/add/:uid",
-                    element: <AddProductImageVendor />,
-                },
-                {
-                    path: "/vendor/product/image/update/:uid",
-                    element: <UpdateProductImageVendor />,
-                },
-                {
-                    path: "/vendor/store/comments/reply/:uid",
-                    element: <UpdateCommentVendor />,
-                },
-                {
-                    path: "/vendor/store/video/add/:uid",
-                    element: <YoutubeVideosAddVendor />,
-                },
-                {
-                    path: "/vendor/leads/followers",
-                    element: <FollowersLeads />,
-                },
-                {
-                    path: "/vendor/leads/chat-call",
-                    element: <ChatCallLeads />,
-                },
-                {
-                    path: "/vendor/leads/products-services",
-                    element: <ProductsServiceLeads />,
-                },
-                {
-                    path: "/vendor/leads/chart/:uid",
-                    element: <ChartLeads />,
-                },
-                {
-                    path: "/vendor/terms",
-                    element: <TermsVendor />,
-                },
-            ],
-        },
-        {
-            path: "/vendor/onboard",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <VendorOnboard />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/vendor/login",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <VendorLogin />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/vendor/sing-up",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <VendorSignUp />
-                </Suspense>
-            ),
-        },
-        {
-            path: "/vendor/verify-otp/:uid",
-            element: (
-                <Suspense fallback={<Loading />}>
-                    <OtpVerificationVendor />
-                </Suspense>
-            ),
-        },
-    ]);
+            basename: "/admin",
+        }
+    );
 
     return (
         <>

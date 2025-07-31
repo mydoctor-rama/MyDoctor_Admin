@@ -1,14 +1,14 @@
 // src/utils/loadAssets.js
 import { config } from "../config";
 const loadCSS = (href) => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
     link.href = href;
     document.head.appendChild(link);
 };
 
 const loadJS = (src) => {
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.src = src;
     script.async = true;
     document.body.appendChild(script);
@@ -16,6 +16,7 @@ const loadJS = (src) => {
 
 const loadAssets = (isAdmin) => {
     const baseUrl = config.frontEndBaseUrl;
+
     const adminAssets = [
         // `${baseUrl}adminAssets/css/animate.min.css`,
         // `${baseUrl}adminAssets/css/animation.css`,
@@ -29,10 +30,8 @@ const loadAssets = (isAdmin) => {
         `${baseUrl}adminAssets/images/logo_trans.png`,
     ];
 
-
-
     const commonAssets = [
-        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css',
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css",
         // 'https://cdn.quilljs.com/1.3.6/quill.snow.css',
         `${baseUrl}js/jquery.min.js`,
         `${baseUrl}js/bootstrap.min.js`,
@@ -62,12 +61,12 @@ const loadAssets = (isAdmin) => {
         // `${baseUrl}js/adminAddProductsForSocial.js`,
     ];
 
-    const assetsToLoad = isAdmin ? adminAssets.concat(commonAssets) : []
+    const assetsToLoad = isAdmin ? adminAssets.concat(commonAssets) : [];
 
     assetsToLoad.forEach((asset) => {
-        if (asset.endsWith('.css')) {
+        if (asset.endsWith(".css")) {
             loadCSS(asset);
-        } else if (asset.endsWith('.js')) {
+        } else if (asset.endsWith(".js")) {
             loadJS(asset);
         }
     });
