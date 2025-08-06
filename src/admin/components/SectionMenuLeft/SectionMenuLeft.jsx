@@ -339,7 +339,7 @@ function SectionMenuLeft() {
                                         className="text"
                                         onClick={handleSidebarClose}
                                     >
-                                        Vendors
+                                        Institute
                                     </div>
                                 </Link>
                             </li>

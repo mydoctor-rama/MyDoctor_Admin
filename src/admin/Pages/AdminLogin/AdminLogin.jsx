@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import { FaEye } from "react-icons/fa6";
@@ -18,9 +18,10 @@ const Login = () => {
     const onChange = (event) => {
         setUserData({ ...userData, [event.target.name]: event.target.value });
     };
+    const navigate = useNavigate();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("backend ", config.backEndBaseUrl);
 
         try {
             const response = await fetch(
@@ -47,8 +48,8 @@ const Login = () => {
                 localStorage.setItem("adminAuthToken", json.data.token);
                 localStorage.setItem("adminUserId", json.data.user.uid);
                 //console.log('Login successful:', config); // Debug log
-                //navigate('/')
-                window.location.href = "/admin";
+                // navigate("/admin");
+                window.location.href = "/admin/admin";
             } else {
                 console.log("Login failed:", json.message); // Debug log
                 toast.error("Wrong Email or Password", {
