@@ -273,7 +273,7 @@ const ProductsServiceLeads = lazy(() =>
     import("./vendor/pages/Leads/ProductsServiceLeads/ProductsServiceLeads")
 );
 const FollowersLeads = lazy(() =>
-    import("./vendor/pages/Leads/FollowersLeads/FollowersLeads")
+    import("./vendor/pages/Leads/FollowersLeads/followersLeads")
 );
 const NotificationVendor = lazy(() =>
     import("./vendor/pages/NotificationVendor/NotificationVendor")
