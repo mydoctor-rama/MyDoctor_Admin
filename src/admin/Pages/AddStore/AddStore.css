@@ -39,9 +39,6 @@
     }
 }
 
-
-
-
 .selectedCats {
     padding: 7px;
     background: white;
@@ -77,13 +74,12 @@
     border-top: 1px solid #cccccc;
     border-left: 1px solid #cccccc;
     border-right: 1px solid #cccccc;
-    box-shadow: 0px 4px 24px 2px rgba(20, 25, 38, 0.05)
+    box-shadow: 0px 4px 24px 2px rgba(20, 25, 38, 0.05);
 }
 
 .main-content-inner .tabs-wrapper h3 {
     font-size: 16px !important;
 }
-
 
 /* =========Store details form==========*/
 .custom-select-container {
@@ -108,7 +104,6 @@
 .custom-selected-item span {
     margin-left: 10px;
     font-size: 20px;
-
 }
 
 .custom-dropdown-menu {
@@ -249,7 +244,6 @@
 
 /* ______________ */
 
-
 /* ==========Add photos/Videos add form========= */
 .wg-box-wrapper {
     padding: 0px !important;
@@ -264,7 +258,6 @@
     border-bottom: 1px solid #cccccc !important;
     border-bottom-left-radius: 12px !important;
     border-bottom-right-radius: 12px !important;
-
 }
 
 .all-forms {
@@ -278,7 +271,6 @@
 
 .ckEdit .ck .ck-reset .ck-editor .ck-rounded-corners {
     width: 100% !important;
-
 }
 
 .ckEdit .ck-editor__editable {
@@ -307,16 +299,9 @@
     }
 }
 
-
-
-
-
 .ck.ck-reset.ck-editor.ck-rounded-corners {
     width: inherit;
 }
-
-
-
 
 fieldset {
     background-color: #f1f1f1;
@@ -326,6 +311,12 @@ fieldset {
 fieldset input {
     background-color: #ffff !important;
     outline: 1px solid #198754 !important;
+}
+fieldset select {
+    background-color: #ffff !important;
+    outline: 1px solid #198754 !important;
+    border-radius: 15px;
+    padding-block: 15px;
 }
 
 fieldset textarea {
@@ -355,8 +346,6 @@ fieldset .custom-selected-item {
     /* Darker green on hover */
 }
 
-
-
 .store-timing .days {
     font-size: 20px;
 }
@@ -369,7 +358,6 @@ fieldset .custom-selected-item {
     font-size: 15px;
     width: 100% !important;
     text-align: center;
-
 }
 
 .days_to {
@@ -389,7 +377,6 @@ fieldset .custom-selected-item {
     flex-direction: column;
     gap: 20px;
     margin-top: 10px;
-
 }
 
 .addr_inp {

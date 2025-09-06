@@ -326,7 +326,7 @@ function SectionMenuLeft() {
                                         className="text"
                                         onClick={handleSidebarClose}
                                     >
-                                        Customers
+                                        Students
                                     </div>
                                 </Link>
                             </li>

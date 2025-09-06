@@ -344,12 +344,15 @@ function App() {
 
         return (
             <>
-                <Suspense fallback={<Loading type={"user"} />}>
-                    {/* <Feedback feedbackOn={feedbackOn} setFeedbackOn={setFeedbackOn} /> */}
-                    {/* <FrontendNavbar /> */}
-                    {/* <Outlet /> */}
-                    {/* <FrontendFooter /> */}
-                </Suspense>
+                {/* <Suspense fallback={<Loading type={"user"} />}>
+                    <Feedback
+                        feedbackOn={feedbackOn}
+                        setFeedbackOn={setFeedbackOn}
+                    />
+                    <FrontendNavbar />
+                    <Outlet />
+                    <FrontendFooter />
+                </Suspense> */}
             </>
         );
     };
