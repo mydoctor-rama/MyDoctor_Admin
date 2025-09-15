@@ -21,7 +21,7 @@ const StoresView = () => {
     const [categoryData, setCategoryData] = useState({})
     const [leads, setLeads] = useState(0)
 
-  
+
 
 
     const fetchUserSavedStores = async () => {
@@ -138,7 +138,7 @@ const StoresView = () => {
                 </div>
             ) : storeList.length === 0 ? (
                 <div className='no-data-container'>
-                    <p>No stores found.</p>
+                    <p>No institutes found.</p>
                 </div>
             ) : (
                 <>

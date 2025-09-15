@@ -308,7 +308,7 @@ const StoreDetail = () => {
 			createdAt: createdAt,
 		};
 
-		
+
 		try {
 			const response = await fetch(`${config.backEndBaseUrl}api/user/enquiry/add`, {
 				method: 'POST',
@@ -1230,7 +1230,7 @@ Please reply ...
 								<div className="product-list blurry-eff-sm-cards" style={{ display: permissions.product_and_service == '0' ? 'none' : '' }}>
 									<div className='title'>
 										{
-											products && products.length > 0 ? <p className='Products-title'>Products/Services ({products ? products.length : 0})</p> : ''
+											products && products.length > 0 ? <p className='Products-title'>Courses/Services ({products ? products.length : 0})</p> : ''
 										}
 										{
 											products && products.length > 0 ? <Link className='see-more' to={`/product/service/${id}`} onClick={() => handleLeads()}>See all <FaAngleRight /></Link> : ''
@@ -1474,7 +1474,7 @@ Please reply ...
 									</div>
 								) : storeList.length == 0 ? (
 									<div className='no-data-container'>
-										<p>No stores found.</p>
+										<p>No Institutes found.</p>
 									</div>
 								) : (
 									<>

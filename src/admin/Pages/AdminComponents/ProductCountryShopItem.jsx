@@ -10,7 +10,7 @@ function ProductCountryShopItem() {
         <>
             <div className="col-12 mb-20">
                 <div className="wg-box h-full">
-                    <h3>Product item</h3>
+                    <h3>Course item</h3>
                     <div className="row">
                         <div className="col-12 mb-20">
                             <div className="product-item">
@@ -62,7 +62,7 @@ function ProductCountryShopItem() {
             </div>
             <div className="col-12 mb-20">
                 <div className="wg-box h-full">
-                    <h3>Shop item</h3>
+                    <h3>Institute item</h3>
                     <div className="row">
                         <div className="col-12 mb-20">
                             <div className="shop-item">

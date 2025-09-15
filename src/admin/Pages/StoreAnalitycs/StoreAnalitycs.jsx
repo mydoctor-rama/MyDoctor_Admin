@@ -87,7 +87,7 @@ function StoreAnalitycs() {
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
                                         <div className="main-content-wrap">
-                                            <h4>Store Analytics</h4>
+                                            <h4>Institute Analytics</h4>
                                             <h3>Total Views: {totalViews}</h3>
 
                                             {/* Styled Date Filters */}

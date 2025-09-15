@@ -3,7 +3,7 @@ import { AiOutlineClose } from "react-icons/ai";
 import { config } from '../../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useParams } from 'react-router-dom';
+// import { useParams } from 'react-router-dom';
 import { confirmAlert } from 'react-confirm-alert';
 import 'react-confirm-alert/src/react-confirm-alert.css';
 
@@ -12,7 +12,7 @@ function AddKeyword({ storeId }) {
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
-    const { uid } = useParams();
+    // const { uid } = useParams();
 
     const getKeywords = async (storeId) => {
         try {
@@ -139,7 +139,7 @@ function AddKeyword({ storeId }) {
                 <form className="form-new-product form-style-1" >
 
                     <fieldset className="name">
-                        <div className="body-title">Set Product & Service Category:</div>
+                        <div className="body-title">Set Course & Service Category:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
                                 <input

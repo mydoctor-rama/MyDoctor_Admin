@@ -1,4 +1,4 @@
-import React, { useState, useContext, useRef,useEffect } from 'react';
+import React, { useState, useContext,useEffect } from 'react';
 import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
@@ -51,8 +51,8 @@ function UpdateProductVendor() {
                                     <div className="main-content-inner" >
                                         <Tabs>
                                             <TabList>
-                                                <Tab>Update Product</Tab>
-                                                <Tab>Update Product & Service Category </Tab>
+                                                <Tab>Update Course</Tab>
+                                                <Tab>Update Course & Service Category </Tab>
 
                                             </TabList>
                                             <TabPanel>

@@ -54,7 +54,7 @@ function VendorData() {
                                             <h3 onClick={() => handleTabClick('followers')} style={activeTab === 'followers' ? activeTabStyle : inactiveTabStyle}>Followers</h3>
                                             <h3 onClick={() => handleTabClick('comments')} style={activeTab === 'comments' ? activeTabStyle : inactiveTabStyle}>Comments</h3>
                                             <h3 onClick={() => handleTabClick('queries')} style={activeTab === 'queries' ? activeTabStyle : inactiveTabStyle}>Queries</h3>
-                                            <h3 onClick={() => handleTabClick('orders')} style={activeTab === 'orders' ? activeTabStyle : inactiveTabStyle}>Orders</h3>
+                                            <h3 onClick={() => handleTabClick('orders')} style={activeTab === 'orders' ? activeTabStyle : inactiveTabStyle}>Bookings</h3>
                                         </div>
                                         {activeTab === 'call_chats' && <ChatCalls />}
                                         {activeTab === 'followers' && <Followers />}

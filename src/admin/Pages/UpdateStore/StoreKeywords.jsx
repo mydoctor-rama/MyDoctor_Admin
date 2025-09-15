@@ -142,12 +142,12 @@ function StoreKeywords() {
                 <form className="form-new-product form-style-1" >
 
                     <fieldset className="name">
-                        <div className="body-title">Set Store Key words:</div>
+                        <div className="body-title">Set Institute Key words:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
                                 <input
                                     type="text"
-                                    placeholder="Enter Store Key words"
+                                    placeholder="Enter Institute Key words"
                                     value={keywordInput}
                                     onChange={(e) => setKeywordInput(e.target.value)}
                                 />

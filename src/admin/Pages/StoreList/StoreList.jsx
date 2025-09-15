@@ -304,7 +304,7 @@ function StoreList() {
             },
             {
                 accessorKey: "name",
-                header: "College Name",
+                header: "Institute Name",
                 index: 4,
             },
             {
@@ -464,7 +464,7 @@ function StoreList() {
             },
             {
                 accessorKey: "uid",
-                header: "College Courses",
+                header: "Institute Courses",
                 Cell: ({ cell }) => {
                     return (
                         <>
@@ -472,7 +472,7 @@ function StoreList() {
                                 className="actionBtn btn btn-lg btn-success"
                                 to={`/admin/store/products/${cell.row.original.uid}`}
                             >
-                                Products {cell.row.original.product_count}
+                                Courses {cell.row.original.product_count}
                             </Link>
                         </>
                     );
@@ -480,7 +480,7 @@ function StoreList() {
             },
             {
                 accessorKey: "uid",
-                header: "College Images",
+                header: "Institute Images",
                 Cell: ({ cell }) => {
                     return (
                         <>
@@ -666,7 +666,7 @@ function StoreList() {
                                                             marginRight: 40,
                                                         }}
                                                     >
-                                                        {categoryName} Colleges
+                                                        {categoryName} Institutes
                                                         Count :{" "}
                                                         <b>{storesCount}</b>
                                                     </span>
@@ -690,7 +690,7 @@ function StoreList() {
                                                                     "14px",
                                                             }}
                                                         >
-                                                            Add Colleges
+                                                            Add Institutes
                                                         </button>
                                                     </Link>
                                                     <CustomSelect

@@ -86,7 +86,7 @@ const Queries = () => {
 	const columns = useMemo(() => [
 		{ accessorKey: 'name', header: 'User' },
 		{ accessorKey: 'formatted_created_at', header: 'Created On' },
-		{ accessorKey: 'store_name', header: 'Store' },
+		{ accessorKey: 'store_name', header: 'Institute' },
 		{ accessorKey: 'phone', header: 'Phone' },
 		{ accessorKey: 'message', header: 'Message' }
 	], []);

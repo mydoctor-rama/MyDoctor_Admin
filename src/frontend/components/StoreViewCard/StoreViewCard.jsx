@@ -160,7 +160,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                             </span>
                         ) : null}
                         {store.product_count > 0 && (
-                            <span className="offer-products">🛒 {store.product_count} Products Available</span>
+                            <span className="offer-products">🛒 {store.product_count} Courses Available</span>
                         )}
                     </div>
                     <button onClick={handleButtonClick} className="view-details-btn">
@@ -172,7 +172,7 @@ const StoreViewCard = ({ store, saved, categoryId }) => {
                 <p className='bottom_dets' style={{ display: permissions?.total_views == '0' ? 'none' : '' }}><FaEye />{store.total_views} views</p>
                 {permissions?.contact_social_details == '1' ? <p className='bottom_dets' style={{ display: permissions?.call_count == '0' ? 'none' : '' }}>{store.total_calls} calls</p> : null}
                 {permissions?.contact_social_details == '1' ? <p className='bottom_dets' style={{ display: permissions?.chat_count == '0' ? 'none' : '' }}>{store.total_chats} chats</p> : null}
-                <p className='bottom_dets' style={{ display: permissions?.orders == '0' ? 'none' : '' }}>{store.total_orders} orders</p>
+                <p className='bottom_dets' style={{ display: permissions?.orders == '0' ? 'none' : '' }}>{store.total_orders} bookings</p>
                 <p className='bottom_dets' style={{ display: permissions?.enquiry == '0' ? 'none' : '' }}>{store.total_enquiries} enquiry</p>
             </div>
         </div>

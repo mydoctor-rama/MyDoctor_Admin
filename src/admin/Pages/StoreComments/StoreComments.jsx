@@ -180,7 +180,7 @@ function StoreComments() {
             },
             {
                 accessorKey: 'store_name',
-                header: 'Store',
+                header: 'Institute',
             },
             {
                 accessorKey: 'rating',

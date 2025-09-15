@@ -27,7 +27,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: red;
+  background-color: #B87C4C;
   animation: fill 1.2s ease infinite;
   z-index: 0;
 }

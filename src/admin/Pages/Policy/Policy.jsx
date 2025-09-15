@@ -152,7 +152,7 @@ function Policy() {
                                         <div className="main-box">
                                             <div className='input-area shadow p-4 m-4'>
                                                 <form onSubmit={submitVendorPolicy}>
-                                                    <h5>Vendor Policy</h5>
+                                                    <h5>Institute Owner Policy</h5>
                                                     <div className='single-input'>
                                                         <CKEditor
                                                             editor={ClassicEditor}
@@ -162,7 +162,7 @@ function Policy() {
                                                             }}
                                                         />
                                                     </div>
-                                                    <h5>Vendor T&C</h5>
+                                                    <h5>Institute Owner T&C</h5>
                                                     <div className='single-input'>
                                                         <CKEditor
                                                             editor={ClassicEditor}
@@ -173,7 +173,7 @@ function Policy() {
                                                         />
                                                     </div>
                                                     <div className='noti_btn_wrapper'>
-                                                        <button type="submit">Submit Vendor Policy & T&C</button>
+                                                        <button type="submit">Submit Institute Owner Policy & T&C</button>
                                                     </div>
                                                 </form>
                                             </div>

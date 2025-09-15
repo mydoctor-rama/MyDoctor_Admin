@@ -46,12 +46,12 @@ function AddProductImage() {
 
     const addBanner = async (e) => {
         e.preventDefault();
-    
+
 
         if (images.length === 0) {
             toast.error('Please select banner images', { position: 'top-center' });
         } else {
-            
+
             try {
                 // for (let i = 0; i < imageDetails.length; i++) {
                 //     if (!isValidURL(imageDetails[i].linkText)) {
@@ -63,7 +63,7 @@ function AddProductImage() {
                     const base64String = img.file ? await readFileAsBase64(img.file) : ''
                     return base64String
                 }));
-    
+
                 const bannerData = {
                     images: imgArr.map((img, index) => ({
                         base64: img,
@@ -71,7 +71,7 @@ function AddProductImage() {
                         linkText: imageDetails[index].linkText
                     }))
                 };
-    
+
                 const response = await fetch(`${config.backEndBaseUrl}api/product/image/add/${uid}`, {
                     method: 'POST',
                     headers: {
@@ -119,7 +119,7 @@ function AddProductImage() {
                                         <div className="wg-box wg-box-container">
                                             <form className="form-new-product form-style-1" onSubmit={addBanner}>
                                                 <fieldset>
-                                                    <div className="body-title">Product Image<span className="tf-color-1">*</span></div>
+                                                    <div className="body-title">Course Image<span className="tf-color-1">*</span></div>
                                                     <div className="upload-image flex-grow">
                                                         <div className="App">
                                                             <ImageUploading

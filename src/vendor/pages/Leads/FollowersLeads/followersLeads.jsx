@@ -7,7 +7,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-toastify/dist/ReactToastify.css";
 import ReactTable from "../../../components/ReactTable/ReactTable.jsx";
-import "./FollowersLeads.css";
+import "./followersLeads.css";
 import { Link } from "react-router-dom";
 import { BsWhatsapp, BsTelephone } from "react-icons/bs";
 import { formatPhoneNumber } from "../../../../utils/helper.jsx";

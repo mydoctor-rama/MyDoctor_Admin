@@ -99,15 +99,15 @@ const VendorOnboard = () => {
                         <div className="login-center">
                             <h4 >welcome to {vendorDetails?.name} login</h4>
                             <div className="div-con">
-                                <h5>Add Your business Store</h5>
-                                <p>If You are a new user, then first add your store details</p>
+                                <h5>Add Your business Institute</h5>
+                                <p>If You are a new user, then first add your institute details</p>
                                 <button type="button" className="btns" onClick={handleSignUpRedirect}>
                                     {"Add Business"} <AiOutlineRight />
                                 </button>
                             </div>
                             <div className="div-con" style={{ marginTop: '50px' }}>
                                 <h5>already Have an Account</h5>
-                                <p>If your store details is Added. then please login with your registered Phone Number</p>
+                                <p>If your institute details is Added. then please login with your registered Phone Number</p>
                                 <button type="button" className="btns" onClick={handleLoginRedirect}>
                                     {"Login"} <AiOutlineRight />
                                 </button>

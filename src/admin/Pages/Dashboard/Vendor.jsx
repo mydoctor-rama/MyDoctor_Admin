@@ -88,7 +88,7 @@ function Vendor() {
 			},
 			{
 				accessorKey: 'Store_name',
-				header: 'Store Name',
+				header: 'Institute Name',
 			},
 			{
 				accessorKey: 'Owner_name',
@@ -105,7 +105,7 @@ function Vendor() {
 			Category: 'Category 1',
 			Sub_Category: 'Sub-Category 1',
 			status: 'Open',
-			Store_name: 'Store Name',
+			Store_name: 'Institute Name',
 			Owner_name: 'Owner Name',
 		},
 	], []);
@@ -118,7 +118,7 @@ function Vendor() {
 					{/* new vendor */}
 					<div className="wg-box">
 						<div className="flex items-center justify-between">
-							<h5>New Vendor</h5>
+							<h5>New Institute Owner</h5>
 							{/* date filter */}
 							<div className="flex items-center flex-wrap gap20 mb-27 date-pick">
 								<div className='DatePicker-wrap' style={{
@@ -168,7 +168,7 @@ function Vendor() {
 					{/* top-States */}
 					<div className="wg-box">
 						<div>
-							<h5>Number of Vendor</h5>
+							<h5>Number of Institute Owner</h5>
 							{/* date filter */}
 							<div className="flex items-center flex-wrap gap20 mt-5 date-pick">
 								<div className='DatePicker-wrap' style={{

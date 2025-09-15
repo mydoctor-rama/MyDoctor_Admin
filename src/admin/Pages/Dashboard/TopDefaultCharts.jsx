@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import DatePicker from "react-datepicker";
+// import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { config } from "../../../config";
 import { Link } from "react-router-dom";
 
-function TopDefaultCharts() {
+function TopDefaultCharts({categoryCount, subCategoryCount } ) {
     const [stats, setStats] = useState({});
 
     const getStats = async () => {
@@ -144,6 +144,55 @@ function TopDefaultCharts() {
                                 </div>
                             </Link>
                         </div>
+         {/* Categories */}
+ <div className="wg-chart-default chart-default">
+  <Link
+    to="/admin/category/list"
+    style={{ cursor: "pointer" }}
+  >
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap14">
+        <div className="image">
+          <i className="fas fa-list"></i>
+        </div>
+        <div>
+          <div className="body-text mb-2">Categories</div>
+          <h4>{categoryCount}</h4>
+        </div>
+      </div>
+    </div>
+    <div className="wrap-chart">
+      <div id="line-chart-4"></div>
+    </div>
+  </Link>
+</div>
+
+{/* Sub Categories */}
+ <div className="wg-chart-default chart-default">
+  <Link
+    to="/admin/sub-category/list"
+    style={{ cursor: "pointer" }}
+  >
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap14">
+        <div className="image">
+          {/* Unique icon for subcategories */}
+           <i className="fas fa-sitemap"></i>
+
+        </div>
+        <div>
+          <div className="body-text mb-2">Sub Categories</div>
+          <h4>{subCategoryCount}</h4>
+        </div>
+      </div>
+    </div>
+    <div className="wrap-chart">
+      <div id="line-chart-5"></div>
+    </div>
+  </Link>
+</div>
+
+
 
                         {/* Orders */}
                         <div className="wg-chart-default chart-default">
@@ -159,7 +208,7 @@ function TopDefaultCharts() {
                                         </div>
                                         <div>
                                             <div className="body-text mb-2">
-                                                Total Orders
+                                                Total Bookings
                                             </div>
                                             <h4>{stats?.orders?.allTime}</h4>
                                         </div>
@@ -184,7 +233,7 @@ function TopDefaultCharts() {
                                         </div>
                                         <div>
                                             <div className="body-text mb-2">
-                                                24 hours Orders
+                                                24 hours Bookings
                                             </div>
                                             <h4>{stats?.orders?.today}</h4>
                                         </div>

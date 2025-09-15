@@ -690,13 +690,13 @@ function Dashboard() {
                                                 userVendor.vendor_status == 'pending' ?
                                                     <div className="custom-alert">
                                                         <div className="custom-alert-content">
-                                                            <p>After adding store details, Please contact admin</p>
+                                                            <p>After adding institue details, Please contact admin</p>
                                                             <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
                                                     </div> :
                                                     userVendor.vendor_status == 'inactive' ? <div className="custom-alert" style={{ marginBottom: '20px' }}>
                                                         <div className="custom-alert-content">
-                                                            <p>Your store is set to offline by admin, please contact admin</p>
+                                                            <p>Your institute is set to offline by admin, please contact admin</p>
                                                             <img onClick={handleModal} src={call_icon} alt="WhatsApp" className="contact-icon" />
                                                         </div>
                                                     </div> :
@@ -755,7 +755,7 @@ function Dashboard() {
                                                                 {/* <div className="disable-icons"></div> */}
                                                                 <img src={search_file} alt="search_file" />
                                                             </div>
-                                                            <span>Store Details</span>
+                                                            <span>Institute Details</span>
                                                         </Link>
                                                         <Link className="button-icon" to={userVendor.vendor_status == 'active' && storeName && ownerName ? `/vendor/store/update/${storeId}?p=cd` : ''}>
                                                             <div className={`icons ${storeDetails.length > 1 ? 'check' : ''} `}>
@@ -783,7 +783,7 @@ function Dashboard() {
                                                                         {store?.images?.logo && userVendor.vendor_status == 'active' ? '' : <div className="disable-icons"></div>}
                                                                         <img src={order} alt="search_file" />
                                                                     </div>
-                                                                    <span>Product / Services</span>
+                                                                    <span>Course / Services</span>
                                                                 </Link> :
                                                                 null
                                                         }
@@ -893,12 +893,12 @@ function Dashboard() {
 
                                                             </Link>
                                                             <Link className='data-additional' to={storeStatus == 1 || userVendor.vendor_status != 'pending' ? `/vendor/leads/products-services` : '/vendor'}>
-                                                                <div className="data-additional-icon"><FaBoxesPacking className='icons'/></div>Product/Services : <span className='count'>{products}</span>
+                                                                <div className="data-additional-icon"><FaBoxesPacking className='icons'/></div>Course/Services : <span className='count'>{products}</span>
                                                                 <div className='arrows'><BsChevronRight /></div>
 
                                                             </Link>
                                                             <div className='data-additional'>
-                                                                <div className="data-additional-icon"><IoShareSocialSharp /></div>Store Share : {share}
+                                                                <div className="data-additional-icon"><IoShareSocialSharp /></div>Institute Share : {share}
                                                                 <div className='arrows'><BsChevronRight className='icons'/></div>
 
                                                             </div>

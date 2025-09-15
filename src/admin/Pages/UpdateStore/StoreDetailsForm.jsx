@@ -25,7 +25,7 @@ function StoreDetailsForm() {
     const [isOpenSubCategoriesList, setIsOpenSubCategoriesList] = useState(false);
     const [searchSubCategories, setSearchSubCategories] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
-    const [selectedCategories, setSelectedCategories] = useState([]);
+    // const [selectedCategories, setSelectedCategories] = useState([]);
     const [selectedCategoryName, setSelectedCategoryName] = useState('Select Category');
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [selectedSubCategories, setSelectedSubCategories] = useState([]);
@@ -444,7 +444,7 @@ function StoreDetailsForm() {
                 <form className="form-new-product form-style-1" onSubmit={updateStore}>
 
                     <fieldset className="name">
-                        <div className="body-title">Store/Business name: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Institute/Business name: <span className="tf-color-1">*</span></div>
                         <input className="flex-grow" type="text" placeholder="Store name" name="text" tabIndex="0" value={storeName} onChange={(event) => setStoreName(event.target.value)} />
                     </fieldset>
 
@@ -587,7 +587,7 @@ function StoreDetailsForm() {
                         </div>
                     </fieldset>
                     <fieldset className="name">
-                        <div className="body-title">Store Address: </div>
+                        <div className="body-title">Institute Address: </div>
                         <div>
                             <input className="flex-grow mb-3 addr_inp" type="text" placeholder="State" name="text" tabIndex="0" value={storeState} onChange={(e) => setStoreState(e.target.value)} />
                             <input className="flex-grow addr_inp" type="text" placeholder="City" name="text" tabIndex="0" value={storeCity} onChange={(e) => setStoreCity(e.target.value)} />
@@ -620,7 +620,7 @@ function StoreDetailsForm() {
 
                     <fieldset>
                         <button className='Toggle_Btn' type="button" onClick={() => setIsModalOpen(true)}>
-                            Edit Store Timing
+                            Edit Institute Timing
                         </button>
 
                         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} setIsOpen={setIsModalOpen}>

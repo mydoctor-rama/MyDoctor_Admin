@@ -12,7 +12,7 @@ function AddKeyword({ storeId }) {
     const [keywordInput, setKeywordInput] = useState('');
     const [keywords, setKeywords] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
-    const { uid } = useParams();
+    // const { uid } = useParams();
     console.log(storeId)
 
     const getKeywords = async (storeId) => {
@@ -139,7 +139,7 @@ function AddKeyword({ storeId }) {
                 <form className="form-new-product form-style-1" >
 
                     <fieldset className="name">
-                        <div className="body-title">Set Product & Service Category:</div>
+                        <div className="body-title">Set course & Service Category:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
                                 <input

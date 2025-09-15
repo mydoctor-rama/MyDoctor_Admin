@@ -38,7 +38,7 @@ function AllBanners() {
 											<TabList>
 												<Tab>Home Banners</Tab>
 												<Tab>Category Banners</Tab>
-												<Tab>Vendor Banners</Tab>
+												<Tab>Institute Owner Banners</Tab>
 											</TabList>
 											<TabPanel>
 												<PageBanners/>

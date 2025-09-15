@@ -97,16 +97,16 @@ const CallsChats = () => {
             },
             {
                 accessorKey: 'store_name',
-                header: 'Store',
+                header: 'Institute',
             },
             {
                 accessorKey: 'latest_created_at',
                 header: 'Latest Chat',
                 cell: ({ cell }) => {
                     const rawValue = cell.getValue();
-            
+
                     if (!rawValue) return 'N/A'; // Handle missing values gracefully
-            
+
                     const datePart = rawValue.split('T')[0]; // Extract 'YYYY-MM-DD' part
                     return datePart || 'Invalid Date'; // Fallback if split fails
                 }
@@ -126,7 +126,7 @@ const CallsChats = () => {
                                 <div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
                                     <div className="main-content-inner">
                                         <div className="items-center flex-wrap gap20 mb-27">
-                                            
+
                                             <div style={{
                                                 display: 'flex',
                                                 fontSize: '13px',

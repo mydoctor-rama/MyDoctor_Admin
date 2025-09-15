@@ -137,7 +137,7 @@ function UpdateProductForm() {
     //         setDelTitle(store.delivery_title)
     //         setTaxAmount((price * (taxPercent / 100)))
     //     }
-    // }    
+    // }
 
 
     const updateProduct = async (event) => {
@@ -326,7 +326,7 @@ function UpdateProductForm() {
                 <form className="form-new-product form-style-1" onSubmit={updateProduct}>
 
                     <fieldset>
-                        <div className="body-title">Product/Service Name: <span class="tf-color-1">*</span> </div>
+                        <div className="body-title">Course/Service Name: <span class="tf-color-1">*</span> </div>
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e) => setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
                     <fieldset className="name">
@@ -367,7 +367,7 @@ function UpdateProductForm() {
                     </fieldset>
 
                     <fieldset className="name">
-                        <div className="body-title">Product/Service Type: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Course/Service Type: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={CategoryMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenTypeList(!isOpenTypeList)}>
                                 <span>{selectedType}</span>
@@ -486,7 +486,7 @@ function UpdateProductForm() {
 
 
                     <fieldset>
-                        <div className="body-title">Product Disable/Enable:</div>
+                        <div className="body-title">Course Disable/Enable:</div>
                         <label className="switch">
                             <input type="checkbox" checked={isActive} onChange={handleIsActiveCheckboxChange} />
                             <span className="slider round"></span>

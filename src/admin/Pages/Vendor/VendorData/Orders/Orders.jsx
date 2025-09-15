@@ -72,7 +72,7 @@ const Orders = () => {
         () => [
             {
                 accessorKey: 'uid',
-                header: 'Order ID',
+                header: 'Booking ID',
             },
             {
                 accessorKey: 'created_at',
@@ -91,7 +91,7 @@ const Orders = () => {
             },
             {
                 accessorKey: 'product.name',
-                header: 'Product Name',
+                header: 'Course Name',
             },
             {
                 accessorKey: 'user.user_name',
@@ -174,7 +174,7 @@ const Orders = () => {
         <div className="wg-box wg-box-container">
             <div className="section-content-right">
                 <div className="flex items-center flex-wrap justify-between gap20 mb-27">
-                    <h3>Orders</h3>
+                    <h3>Bookings</h3>
                     {/* Filter Dropdown */}
                     <select
                         value={filterStatus}

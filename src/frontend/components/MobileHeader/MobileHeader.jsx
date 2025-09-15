@@ -45,7 +45,7 @@ const MobileHeader = ({ title, shareCount, views, searchCount, ordersCount }) =>
             }
         } catch (error) {
             console.error('Error fetching data:', error);
-        } 
+        }
     };
 
     const handleShareClick = () => {
@@ -86,7 +86,7 @@ const MobileHeader = ({ title, shareCount, views, searchCount, ordersCount }) =>
                     <h3 className='header-left-title' style={{ marginBottom: (onlyPages && (views > 0)) ? '-8px' : '0px' }}>{title ? title : "Category"}</h3>
                     {(onlyPages && (views > 0)) ? <span className='views' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '8px' }}> <FaEye /> {views} views </span> : ""}
                     {(searchCount && (searchCount > 0)) ? <span className='views' style={{ fontSize: '12px', color: '#fff', marginBottom: '4px', marginLeft: '8px' }}> <FaEye /> {searchCount} views </span> : ""}
-                    {(ordersCount && (ordersCount > 0)) ? <span className='views' style={{ fontSize: '14px', color: '#fff', marginBottom: '4px', marginLeft: '10px' }}>  {ordersCount} orders </span> : ""}
+                    {(ordersCount && (ordersCount > 0)) ? <span className='views' style={{ fontSize: '14px', color: '#fff', marginBottom: '4px', marginLeft: '10px' }}>  {ordersCount} bookings </span> : ""}
                 </span>
             </div>
             <div className="header-right">

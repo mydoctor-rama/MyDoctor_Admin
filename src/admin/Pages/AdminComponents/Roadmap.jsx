@@ -10,12 +10,12 @@ function Roadmap() {
                     <div className="road-map">
                         <div className="road-map-item active">
                             <div className="icon"><i className="icon-check"></i></div>
-                            <h6>Receiving orders</h6>
+                            <h6>Receiving bookings</h6>
                             <div className="body-text">05:43 AM</div>
                         </div>
                         <div className="road-map-item active">
                             <div className="icon"><i className="icon-check"></i></div>
-                            <h6>Order processing</h6>
+                            <h6>Booking processing</h6>
                             <div className="body-text">01:21 PM</div>
                         </div>
                         <div className="road-map-item active">

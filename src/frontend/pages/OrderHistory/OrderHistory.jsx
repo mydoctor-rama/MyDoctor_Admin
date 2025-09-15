@@ -155,7 +155,7 @@ const OrderHistory = () => {
 
     return (
         <>
-            <MobileHeader title={"My Orders"} ordersCount={orders.length} />
+            <MobileHeader title={"My Bookings"} ordersCount={orders.length} />
             <ToastContainer />
             <div className='order-con'>
                 <div className="order-cards-container">
@@ -191,15 +191,15 @@ const OrderHistory = () => {
                                         <div className="order-details">
                                             <img src={order.product?.images?.[0]?.path ? config.backEndBaseUrl + order.product.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="Product_Image" />
                                             <div className="product-info">
-                                                <p>Order Id : <b>#{order.uid}</b></p>
-                                                <p>Product: <b>{order.product?.name || "Unknown Product"}</b></p>
-                                                <p>Store: <b>{order.store?.name || "Unknown Store"}</b></p>
-                                                <p>Shop: <b>{order.user?.user_name || "Unknown User"}</b></p>
+                                                <p>Booking Id : <b>#{order.uid}</b></p>
+                                                <p>Course: <b>{order.product?.name || "Unknown Product"}</b></p>
+                                                <p>Institute: <b>{order.store?.name || "Unknown Store"}</b></p>
+                                                <p>College: <b>{order.user?.user_name || "Unknown User"}</b></p>
                                                 <p>Date: <b>{new Date(order.created_at).toLocaleDateString()}</b></p>
-                                                <p className='oStatus'>Order Status :&nbsp;<b>{order.status.toUpperCase()}</b></p>
+                                                <p className='oStatus'>Booking Status :&nbsp;<b>{order.status.toUpperCase()}</b></p>
                                                 <p className='store-details'>
                                                     <div>
-                                                        Store Contact :
+                                                        Institute Contact :
                                                     </div>
                                                     <div>
                                                         <img onClick={() => handleWhatsapp(order)} className='contact-options-icon' src={whatsapp_pnp} alt="whatsapp" />
@@ -237,12 +237,12 @@ const OrderHistory = () => {
                                         {/* Share Button */}
                                         <div className="view-products-link">
                                             <Link onClick={() => handleShare(order)} className="share-btn">
-                                                Share this Product <FaAngleRight />
+                                                Share this Course <FaAngleRight />
                                             </Link>
                                         </div>
                                         {/* Link to view more products */}
                                         <div className="view-products-link">
-                                            <Link to={`/product/service/${order.product?.store_id}`} className='view-link'>View more products of this store
+                                            <Link to={`/product/service/${order.product?.store_id}`} className='view-link'>View more courses of this Institute
                                                 <FaAngleRight /></Link>
                                         </div>
                                     </div>

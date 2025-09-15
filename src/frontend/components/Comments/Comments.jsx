@@ -137,9 +137,9 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                 ></textarea>
-                <button 
-                    className={`submit-button ${isSubmitDisabled ? 'disabled' : ''}`} 
-                    onClick={handleSubmit} 
+                <button
+                    className={`submit-button ${isSubmitDisabled ? 'disabled' : ''}`}
+                    onClick={handleSubmit}
                     disabled={isSubmitDisabled}
                 >
                     {isLoading ? 'Submitting...' : 'Submit'}
@@ -178,7 +178,7 @@ const Comments = ({ rating = '5', comments = [], isShown = false, onClose, avera
                         <div className="comment-text">{cmt.comment}</div>
                         {cmt.reply && cmt.reply !== '' && (
                             <div className="comment-reply">
-                                <span className="reply-label">Store: </span>
+                                <span className="reply-label">Institute: </span>
                                 <span className="reply-text">{cmt.reply}</span>
                             </div>
                         )}
