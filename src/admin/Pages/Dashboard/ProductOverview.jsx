@@ -45,11 +45,11 @@ function ProductOverview() {
             },
             {
                 accessorKey: 'Product_Name',
-                header: 'Product Name',
+                header: 'Course Name',
             },
             {
                 accessorKey: 'Product_Id',
-                header: 'Product Id',
+                header: 'Course Id',
             },
             {
                 accessorKey: 'Price',
@@ -69,7 +69,7 @@ function ProductOverview() {
             },
             {
                 accessorKey: 'Vendor_name',
-                header: 'Vendor Name',
+                header: 'Institute Owner Name',
             },
             {
                 accessorKey: 'Customer_name',
@@ -107,7 +107,7 @@ function ProductOverview() {
                 <div className="tf-section">
                     <div className="wg-box">
                         <div className="flex items-center justify-between">
-                            <h5>Orders overview</h5>
+                            <h5>Bookings overview</h5>
                             {/* date filter */}
                             <div className="flex items-center flex-wrap gap20 mb-27 date-pick">
                                 <div className='DatePicker-wrap' style={{

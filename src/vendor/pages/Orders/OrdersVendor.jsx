@@ -80,11 +80,11 @@ const OrdersVendor = () => {
 		() => [
 			{
 				accessorKey: 'uid',
-				header: 'Order ID',
+				header: 'Booking ID',
 			},
 			{
 				accessorKey: 'product.name',
-				header: 'Product Name',
+				header: 'Course Name',
 			},
 			{
 				accessorKey: 'user.user_name',
@@ -184,7 +184,7 @@ const OrdersVendor = () => {
 								<div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
 									<div className="main-content-inner">
 										<div className="flex items-center flex-wrap justify-between gap20 mb-27">
-											<h3>Orders</h3>
+											<h3>Bookings</h3>
 											<div className='fil-con'>
 												<select
 													value={selectedStatus}

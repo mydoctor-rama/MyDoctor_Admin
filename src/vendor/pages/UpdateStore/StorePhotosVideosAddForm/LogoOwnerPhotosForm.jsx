@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 
 
 function LogoOwnerPhotosForm() {
-    
+
     const StoreMenuRef = useRef(null);
     const [isOpenStoreList, setIsOpenStoreList] = useState(false);
     const [searchStore, setSearchStore] = useState('');
@@ -151,7 +151,7 @@ function LogoOwnerPhotosForm() {
                 <ToastContainer />
                 <form className="form-new-product form-style-1" onSubmit={addLogo}>
                     <fieldset className="name">
-                        <div className="body-title">Choose Store: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Choose Institute: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={StoreMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenStoreList(!isOpenStoreList)}>
                                 <span>{storeName == '' ? 'select Store' : storeName}</span>

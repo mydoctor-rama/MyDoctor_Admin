@@ -284,7 +284,7 @@ function StoreProducts() {
             },
             {
                 accessorKey: 'storename',
-                header: 'Store Name',
+                header: 'Institute Name',
                 Cell: ({ row, cell }) => {
                     return (
                         <Link style={{ color: 'blue', cursor: 'pointer' }} to={`/vendor/store/list`}>
@@ -371,7 +371,7 @@ function StoreProducts() {
                                         <div className="main-content-wrap">
                                             <div className="flex items-center flex-wrap gap20 mb-27">
                                                 <h3>
-                                                    <span style={{ marginRight: 40 }}>{storeName} Products Count : <b>{productCount}</b></span>
+                                                    <span style={{ marginRight: 40 }}>{storeName} Courses Count : <b>{productCount}</b></span>
                                                 </h3>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '30px', flexWrap: 'wrap' }}>
                                                     <Link to={'/vendor'}
@@ -381,7 +381,7 @@ function StoreProducts() {
                                                     </Link>
                                                     <Link to={`/vendor/store/product/add/${uid}`}>
                                                         <button className='btn btn-lg btn-success' style={{ width: 'fit-content', padding: '10px 15px', fontSize: '14px' }}>
-                                                            Add Product
+                                                            Add Course
                                                         </button>
                                                     </Link>
                                                     <CustomSelect

@@ -452,7 +452,7 @@ function StoreDetailsForm() {
                 >
                     <fieldset className="name">
                         <div className="body-title">
-                            College/Business name:{" "}
+                            Institute/Business name:{" "}
                             <span className="tf-color-1">*</span>
                         </div>
                         <input
@@ -683,7 +683,7 @@ function StoreDetailsForm() {
 
                     <fieldset className="name">
                         <div className="body-title">
-                            Store Address: <span className="tf-color-1">*</span>
+                            Institute Address: <span className="tf-color-1">*</span>
                         </div>
                         <div>
                             {/* <input
@@ -757,7 +757,7 @@ function StoreDetailsForm() {
                             type="button"
                             onClick={() => setIsModalOpen(true)}
                         >
-                            Add Store Timing
+                            Add Institute Timing
                         </button>
 
                         <Modal

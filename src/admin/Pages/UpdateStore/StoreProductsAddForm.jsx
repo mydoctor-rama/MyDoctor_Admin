@@ -19,14 +19,14 @@ function StoreProductsAddForm() {
     const [discount, setDiscount] = useState();
     const [sellingPrice, setSellingPrice] = useState();
 
-  
+
 
     const [searchKeyword, setSearchKeyword] = useState('');
     const [keywordList, setKeywordList] = useState([]);
     const [selectedKeyword, setSelectedKeyword] = useState([]);
 
 
-   
+
     // Keywords fields
     const filteredKeywordList = keywordList.length > 0 ? keywordList.filter(item =>
         item.name.toLowerCase().includes(searchKeyword.toLowerCase())
@@ -47,7 +47,7 @@ function StoreProductsAddForm() {
     };
     // ________
 
-    
+
     useOutsideClickListener(KeywordsMenuRef, () => {
         setIsOpenKeywordList(false);
     });
@@ -63,7 +63,7 @@ function StoreProductsAddForm() {
                 <form className="form-new-product form-style-1 " >
 
                     <fieldset>
-                        <div className="body-title">Product/Service Name: <span class="tf-color-1">*</span> </div>
+                        <div className="body-title">Course/Service Name: <span class="tf-color-1">*</span> </div>
                         <input className="flex-grow" type="text" placeholder="Product/Service Name" name="text" tabindex="0" value={productName} onChange={(e)=>setProductName(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
@@ -101,7 +101,7 @@ function StoreProductsAddForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Create New Product/Service Category: </div>
+                        <div className="body-title">Create New Course/Service Category: </div>
                         <input className="flex-grow" type="text" placeholder="Create New Product/Service Category" name="text" tabindex="0" value={newProductCategory} onChange={(e)=>setNewProductCategory(e.target.value)} aria-required="true" required="" />
                     </fieldset>
 
@@ -121,7 +121,7 @@ function StoreProductsAddForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Upload Product/Service Images: </div>
+                        <div className="body-title">Upload Course/Service Images: </div>
                         <div className="upload-image flex-grow">
                             <div className="item up-load">
                                 <label className="uploadfile" for="myFile">
@@ -136,7 +136,7 @@ function StoreProductsAddForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Product Enable/Disable:</div>
+                        <div className="body-title">Course Enable/Disable:</div>
                         <p>OFF</p>
                         <label className="switch">
                             <input type="checkbox" checked />

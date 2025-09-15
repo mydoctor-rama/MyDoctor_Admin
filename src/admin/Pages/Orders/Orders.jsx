@@ -103,15 +103,15 @@ const Orders = () => {
 		() => [
 			{
 				accessorKey: 'uid',
-				header: 'Order ID',
+				header: 'Booking ID',
 			},
 			{
 				accessorKey: 'product.name',
-				header: 'Product Name',
+				header: 'Course Name',
 			},
 			{
 				accessorKey: 'store.name',
-				header: 'Store Name',
+				header: 'Institute Name',
 			},
 			{
 				accessorKey: 'user.user_name',
@@ -228,8 +228,8 @@ const Orders = () => {
 								<div className="main-content" style={{ paddingLeft: isSidebar ? '280px' : '0px' }}>
 									<div className="main-content-inner">
 										<div className="flex items-center flex-wrap justify-between gap20 mb-27">
-											<h3>Orders</h3>
-											<h3>Total Orders : {orders.length}</h3>
+											<h3>Bookings</h3>
+											<h3>Total Bookings : {orders.length}</h3>
 										</div>
 										{
 											isLoading ? (

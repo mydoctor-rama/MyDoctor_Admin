@@ -171,13 +171,13 @@ function SectionMenuLeft() {
                         <li className="menu-item">
                             <Link to={isUserVendorActive == 'active' ? `/vendor/store/product/add/${storeId}` : ''} className="">
                                 <div className="icon"><i className="icon-layers"></i></div>
-                                <div className="text" onClick={handleSidebarClose}>Add Product</div>
+                                <div className="text" onClick={handleSidebarClose}>Add Course</div>
                             </Link>
                         </li>
                         <li className="menu-item">
                             <Link to={isUserVendorActive == 'active' ? `/vendor/store/products/${storeId}` : ''} className="">
                                 <div className="icon"><i className="icon-list"></i></div>
-                                <div className="text" onClick={handleSidebarClose}>Product List</div>
+                                <div className="text" onClick={handleSidebarClose}>Course List</div>
                             </Link>
                         </li>
                         <li className="menu-item">
@@ -217,7 +217,7 @@ function SectionMenuLeft() {
                 <div className="wrap">
                     <div className="mb-20">
                         <h6>{userVendor?.phone}</h6>
-                        <div className="text">store registered with this number</div>
+                        <div className="text">Institute registered with this number</div>
                     </div>
                 </div>
             </div>

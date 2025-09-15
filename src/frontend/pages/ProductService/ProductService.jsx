@@ -287,7 +287,7 @@ const ProductService = () => {
                 <div className="product-header">
                     <FaArrowLeft onClick={goBack} className='icons' />
                     <div className="title">
-                        <h3>Product/Service ({products ? products.length : 0})</h3>
+                        <h3>Course/Service ({products ? products.length : 0})</h3>
                         <p> <FaEye /> {leads} views </p>
                     </div>
                     <div className="action">
@@ -336,7 +336,7 @@ const ProductService = () => {
                             <ProductCard product={item} store={store} key={index} permissions={permissions} />
                         ))
                     ) : (
-                        <p>No product found!</p>
+                        <p>No course found!</p>
                     )}
                 </div>
             </div>

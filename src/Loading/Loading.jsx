@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './Loading.css';
 import './mediaQuery.css'
 import { config } from '../config';
+import logo from "../logo.jpg";
 
 const Loading = ({ type }) => {
 	const [userSeoDetails, setUserSeoDetails] = useState(null)
@@ -43,7 +44,12 @@ const Loading = ({ type }) => {
 	return (
 		<div className="loading-container">
 			<div className="loading-circle">
-				<div className="loading-text">{type == 'vendor' ? vendorDetails?.name : userSeoDetails?.name}</div>
+				<img
+        src={logo}
+        alt="Loading"
+        className="loading-logo"
+      />
+				{/* <div className="loading-text">{type == 'vendor' ? vendorDetails?.name : userSeoDetails?.name}</div> */}
 			</div>
 		</div>
 	);

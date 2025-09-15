@@ -68,7 +68,7 @@ function UpdateStore() {
                                             <h3 onClick={() => handleTabClick('store_details')} style={activeTab === 'store_details' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-layers"></i>
-                                                </span> Store Details
+                                                </span> Institute Details
                                             </h3>
                                             <h3 onClick={() => handleTabClick('contact_details')} style={activeTab === 'contact_details' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">

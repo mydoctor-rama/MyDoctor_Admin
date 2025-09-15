@@ -1,12 +1,13 @@
 import React from 'react';
 import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
 import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import UpdateProductImageForm from './UpdateProductImageForm';
 
 
 function UpdateProductImage() {
     const { isSidebar } = useContext(AdminSidebarContext);
+     const [bannerId, setBannerId] = useState('');
 
     return (
         <>

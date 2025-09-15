@@ -118,7 +118,7 @@ function Navbar() {
 						</li>
 						<li className="nav__item">
 							<NavLink to="/stores/view/:id" className="nav__link">
-								<span className='desktop_only'>Store</span>
+								<span className='desktop_only'>Institute</span>
 							</NavLink>
 						</li>
 						<li className="nav__item">
@@ -167,7 +167,7 @@ function Navbar() {
 						<li className="nav__item">
 							<NavLink to="/order/history" className="nav__link">
 								<img src={order} className="nav_logo" alt='nav_logo' />
-								<span className="mob_only">My Orders</span>
+								<span className="mob_only">My Bookings</span>
 							</NavLink>
 						</li>
 						<li className="nav__item">

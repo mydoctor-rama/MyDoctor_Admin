@@ -13,7 +13,7 @@ function UpdateProductImageForm() {
     const [bannerImageLink, setBannerImageLink] = useState('');
     const [images, setImages] = useState([]);
     const [prefetchedImage, setPrefetchedImage] = useState(null);
-    const [bannerId, setBannerId] = useState('');
+     const [bannerId, setBannerId] = useState('');
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false)
 

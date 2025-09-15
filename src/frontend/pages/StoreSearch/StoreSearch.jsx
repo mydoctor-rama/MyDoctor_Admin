@@ -156,7 +156,7 @@ const StoreSearch = () => {
                         </div>
                     </div>
                 ) : storeList.length === 0 ? (
-                    <p className="text-center mt-3">No stores found.</p>
+                    <p className="text-center mt-3">No institutes found.</p>
                 ) : (
                     <div className="sub-category">
                         {storeList.map((store, i) => (

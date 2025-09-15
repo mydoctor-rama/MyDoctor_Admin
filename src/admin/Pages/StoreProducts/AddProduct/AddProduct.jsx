@@ -1,4 +1,4 @@
-import React, { useState, useContext, useRef } from 'react';
+import React, {  useContext } from 'react';
 import SectionMenuLeft from '../../../components/SectionMenuLeft/SectionMenuLeft';
 // import BreadCrumbs from '../../components/BreadCrumbs/BreadCrumbs';
 import { AdminSidebarContext } from '../../../../context/adminSidebarContext';
@@ -25,8 +25,8 @@ function AddProduct() {
                                     <div className="main-content-inner" >
                                         <Tabs>
                                             <TabList>
-                                                <Tab>Add Product</Tab>
-                                                <Tab>Add Product & Service Category</Tab>
+                                                <Tab>Add Course</Tab>
+                                                <Tab>Add Course & Service Category</Tab>
 
                                             </TabList>
                                             <TabPanel>

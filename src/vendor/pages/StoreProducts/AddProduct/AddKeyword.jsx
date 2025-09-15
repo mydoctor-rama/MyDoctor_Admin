@@ -139,7 +139,7 @@ function AddKeyword() {
                 <form className="form-new-product form-style-1" >
 
                     <fieldset className="name">
-                        <div className="body-title">Set Product & Service Category:</div>
+                        <div className="body-title">Set Course & Service Category:</div>
                         <div className="custom-select-container">
                             <div className="keyword-input-container">
                                 <input

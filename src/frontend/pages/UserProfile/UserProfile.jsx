@@ -450,7 +450,7 @@ const UserProfile = () => {
 					<div className='my-order-history list-profile'>
 						<IoCartOutline className='icon' />
 						<p>
-							My Order History {'>>'}
+							My Booking History {'>>'}
 						</p>
 					</div>
 				</Link>

@@ -229,13 +229,13 @@ const Vendors = () => {
             },
             {
                 accessorKey: "store_id",
-                header: "Store",
+                header: "Institute",
                 Cell: ({ cell }) => (
                     <Link
                         className="btn btn-lg btn-success"
                         to={`/admin/store/list?store_id=${cell.row.original.store_id}`}
                     >
-                        View Store
+                        View Institute
                     </Link>
                 ),
             },

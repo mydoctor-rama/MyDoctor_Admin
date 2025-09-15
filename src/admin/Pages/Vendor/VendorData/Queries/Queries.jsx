@@ -41,7 +41,7 @@ const Queries = () => {
             },
             {
                 accessorKey: 'store_name',
-                header: 'store',
+                header: 'Institute',
             },
             {
                 accessorKey: 'phone',

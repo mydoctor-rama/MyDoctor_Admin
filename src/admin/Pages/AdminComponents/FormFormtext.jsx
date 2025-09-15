@@ -116,7 +116,7 @@ function FormFormtext() {
                         <div className="col-12 mb-20">
                             <form className="form-style-1" >
                                 <fieldset className="name mb-24">
-                                    <div className="body-title">Product name <span className="tf-color-1">*</span></div>
+                                    <div className="body-title">Course name <span className="tf-color-1">*</span></div>
                                     <input className="flex-grow" type="text" placeholder="Category name" name="text" tabindex="0" value="" aria-required="true" required="" />
                                 </fieldset>
                                 <fieldset className="email mb-24">

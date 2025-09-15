@@ -3,6 +3,27 @@ import { Link } from "react-router-dom";
 import { config } from "../../../config";
 import { AdminSidebarContext } from "../../../context/adminSidebarContext";
 import { useContext } from "react";
+import logo from "../../../logo.jpg";
+import {
+  Plus,
+  Users,
+  Shield,
+  UserMinus,
+  Save,
+  Edit2,
+  LayoutDashboard,
+  FolderKanban,
+  Layers,
+  School,
+  Users2,
+  MessageSquare,
+  Bell,
+  Info,
+  Sidebar,
+
+  ChevronUp, ChevronDown
+} from "lucide-react";
+
 
 function SectionMenuLeft() {
     const { frontEndBaseUrl } = config;
@@ -61,11 +82,12 @@ function SectionMenuLeft() {
                             className=""
                             id="logo_header"
                             alt="logo"
-                            src={`${frontEndBaseUrl}adminAssets/images/logo.png`}
+                            src={logo}
                         />
                     </Link>
                     <div className="button-show-hide" onClick={toggle}>
-                        <i className="icon-menu-left"></i>
+                        {/* <i className="icon-menu-left"></i> */}
+                        <Sidebar size={16} />
                     </div>
                 </div>
                 <div className="center">
@@ -75,7 +97,8 @@ function SectionMenuLeft() {
                             <li className="menu-item">
                                 <Link to="/admin" className="menu-item-button">
                                     <div className="icon">
-                                        <i className="icon-menu"></i>
+                                        {/* <i className="icon-menu"></i> */}
+                                        <LayoutDashboard size={16} />
                                     </div>
                                     <div
                                         className="text"
@@ -98,15 +121,18 @@ function SectionMenuLeft() {
                                     toggleSubMenu(isActiveCat, setIsActiveCat)
                                 }
                             >
-                                <Link
+                            <Link
                                     to="javascript:void(0);"
                                     className="menu-item-button"
                                 >
                                     <div className="icon">
-                                        <i className="icon-layers"></i>
+                                        {/* <i className="icon-layers"></i> */}
+                                         <FolderKanban size={16} />
                                     </div>
                                     <div className="text">Category</div>
                                 </Link>
+
+
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
                                         <Link
@@ -152,9 +178,11 @@ function SectionMenuLeft() {
                                     className="menu-item-button"
                                 >
                                     <div className="icon">
-                                        <i className="icon-file"></i>
+                                        {/* <i className="icon-file"></i> */}
+                                        <Layers size={16} />
                                     </div>
                                     <div className="text">Sub Category</div>
+
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
@@ -201,9 +229,11 @@ function SectionMenuLeft() {
                                     className="menu-item-button"
                                 >
                                     <div className="icon">
-                                        <i className="icon-shopping-cart"></i>
+                                        {/* <i className="icon-shopping-cart"></i> */}
+                                        <School size={16} />
                                     </div>
-                                    <div className="text">Colleges</div>
+                                    <div className="text">Institutes</div>
+             
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
@@ -215,7 +245,7 @@ function SectionMenuLeft() {
                                                 className="text"
                                                 onClick={handleSidebarClose}
                                             >
-                                                Colleges List
+                                                Institutes List
                                             </div>
                                         </Link>
                                     </li>
@@ -228,7 +258,7 @@ function SectionMenuLeft() {
                                                 className="text"
                                                 onClick={handleSidebarClose}
                                             >
-                                                Add College
+                                                Add Institute
                                             </div>
                                         </Link>
                                     </li>
@@ -241,7 +271,7 @@ function SectionMenuLeft() {
                                                 className="text"
                                                 onClick={handleSidebarClose}
                                             >
-                                                Orders
+                                                Bookings
                                             </div>
                                         </Link>
                                     </li>
@@ -320,7 +350,8 @@ function SectionMenuLeft() {
                             <li className="menu-item">
                                 <Link to="/admin/customers" className="">
                                     <div className="icon">
-                                        <i className="icon-users"></i>
+                                        {/* <i className="icon-users"></i> */}
+                                        <Users2 size={16} />
                                     </div>
                                     <div
                                         className="text"
@@ -333,20 +364,22 @@ function SectionMenuLeft() {
                             <li className="menu-item">
                                 <Link to="/admin/vendors" className="">
                                     <div className="icon">
-                                        <i className="icon-users"></i>
+                                        {/* <i className="icon-users"></i> */}
+                                        <School size={16} />
                                     </div>
                                     <div
                                         className="text"
                                         onClick={handleSidebarClose}
                                     >
-                                        Institute
+                                        Institute Owner
                                     </div>
                                 </Link>
                             </li>
                             <li className="menu-item">
                                 <Link to="/admin/queries" className="">
                                     <div className="icon">
-                                        <i className="icon-circle"></i>
+                                        {/* <i className="icon-circle"></i> */}
+                                         <MessageSquare size={16} />
                                     </div>
                                     <div
                                         className="text"
@@ -362,7 +395,8 @@ function SectionMenuLeft() {
                                     className="menu-item-button"
                                 >
                                     <div className="icon">
-                                        <i className="icon-alert-octagon"></i>
+                                        {/* <i className="icon-alert-octagon"></i> */}
+                                        <Bell size={16} />
                                     </div>
                                     <div
                                         className="text"
@@ -378,7 +412,8 @@ function SectionMenuLeft() {
                                     className="menu-item-button"
                                 >
                                     <div className="icon">
-                                        <i className="icon-alert-octagon"></i>
+                                        {/* <i className="icon-alert-octagon"></i> */}
+                                        <Info size={16} />
                                     </div>
                                     <div
                                         className="text"

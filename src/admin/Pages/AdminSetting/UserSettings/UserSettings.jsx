@@ -182,7 +182,7 @@ function UserSettings() {
             <div className="wg-box wg-box-container">
                 <form className="form-new-product form-style-1" onSubmit={handleSubmit}>
                     <fieldset>
-                        <div className="body-title">Store Details :</div>
+                        <div className="body-title">Institute Details :</div>
                         <label className="switch">
                             <input type="checkbox" name="storeDetails" checked={formData.storeDetails} onChange={handleChange} />
                             <span className="slider round"></span>
@@ -251,7 +251,7 @@ function UserSettings() {
                         </label>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Product & Service :</div>
+                        <div className="body-title">Course & Service :</div>
                         <label className="switch">
                             <input type="checkbox" name="products" checked={formData.products} onChange={handleChange} />
                             <span className="slider round"></span>
@@ -265,7 +265,7 @@ function UserSettings() {
                         </label>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Orders </div>
+                        <div className="body-title">Bookings </div>
                         <label className="switch">
                             <input type="checkbox" name="orders" checked={formData.orders} onChange={handleChange} />
                             <span className="slider round"></span>
@@ -342,7 +342,7 @@ function UserSettings() {
                         </label>
                     </fieldset>
                     <fieldset>
-                        <div className="body-title">Similar Stores :</div>
+                        <div className="body-title">Similar Institutes :</div>
                         <label className="switch">
                             <input type="checkbox" name="similar_stores" checked={formData.similar_stores} onChange={handleChange} />
                             <span className="slider round"></span>

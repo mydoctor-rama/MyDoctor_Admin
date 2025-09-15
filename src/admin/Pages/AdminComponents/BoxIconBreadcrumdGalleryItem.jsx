@@ -75,7 +75,7 @@ function BoxIconBreadcrumdGalleryItem() {
                             <i className="icon-chevron-right"></i>
                         </li>
                         <li>
-                            <div className="text-tiny">Add product</div>
+                            <div className="text-tiny">Add course</div>
                         </li>
                     </ul>
                     <ul className="breadcrumbs flex items-center flex-wrap justify-start gap10">

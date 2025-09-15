@@ -119,17 +119,17 @@ function OrderPlace() {
                 <div className={`order-card ${isExpanded ? 'expanded' : 'collapsed'}`}>
                     <div className="order-header">
                         <div className="order-id">
-                            <span>ORDER ID &nbsp; #{id}</span>
+                            <span>BOOKING ID &nbsp; #{id}</span>
                         </div>
                     </div>
                     <div className="order-content">
                         <div className="order-details">
                             <img src={orderData.product?.images?.[0]?.path ? config.backEndBaseUrl + orderData.product.images[0].path : config.backEndBaseUrl + config.placeHolderImage} alt="Product_Image" />
                             <div className="product-info">
-                                <h3>Product: {orderData.product.name}</h3>
-                                <p>Shop: {orderData.store.name}</p>
+                                <h3>Course: {orderData.product.name}</h3>
+                                <p>College: {orderData.store.name}</p>
                                 <p>Date: {new Date(orderData.created_at).toLocaleDateString()}</p>
-                                <p>Order Status: {orderData.status}</p>
+                                <p>Booking Status: {orderData.status}</p>
                             </div>
                         </div>
                         <div className="order-summary">
@@ -176,7 +176,7 @@ function OrderPlace() {
                                 <div className="modal-step">
                                     <p>Your Booking/Order Enquiry has been successfully sent to the business/store owners.</p>
                                     <p><TiTickOutline size={40} color='green' /></p>
-                                    <p>Contact store for confirmation.</p>
+                                    <p>Contact college for confirmation.</p>
                                     <div className="contact-options">
                                         <span className='contact-options-icon'><img src={whatsapp_pnp} alt="what-app" /></span>
                                         <span className='contact-options-icon'><img src={call} alt="call" /></span>

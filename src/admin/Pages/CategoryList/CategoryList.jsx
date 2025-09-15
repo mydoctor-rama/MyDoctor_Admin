@@ -265,7 +265,7 @@ function CategoryList() {
             },
             {
                 accessorKey: "store",
-                header: `Stores (${categoryList.reduce(
+                header: `Institutes (${categoryList.reduce(
                     (sum, category) => sum + category.store_count,
                     0
                 )})`,

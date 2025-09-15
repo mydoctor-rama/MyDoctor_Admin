@@ -120,7 +120,7 @@ function GalleryPhotosForm() {
                 <ToastContainer />
                 <form className="form-new-product form-style-1" onSubmit={addGallery}>
                     <fieldset className="name">
-                        <div className="body-title">Choose Store: <span className="tf-color-1">*</span></div>
+                        <div className="body-title">Choose Institute: <span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={StoreMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenStoreList(!isOpenStoreList)}>
                                 <span>{storeName == '' ? 'select Store' : storeName}</span>

@@ -51,7 +51,7 @@ const VendorSignUp = () => {
 
     const fetchAdmin = async () => {
             try {
-    
+
                 // Send the request
                 const response = await fetch(`${config.backEndBaseUrl}api/user/${'8bf0589fef541a20'}?q=v`, {
                     method: 'GET',
@@ -59,23 +59,23 @@ const VendorSignUp = () => {
                         'Content-Type': 'application/json',
                     },
                 });
-    
+
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-    
+
                 const result = await response.json();
                 if (result.status) {
                     setVendorDetails(result.data.seoVendorDetails)
                 } else {
                     console.log('internal server error')
                 }
-    
+
             } catch (error) {
                 console.error('Error update data:', error);
             }
         }
-    
+
 
     useEffect(() => {
         fetchSiteDetails();
@@ -172,11 +172,11 @@ const VendorSignUp = () => {
                             <img src={`${config.backEndBaseUrl}${vendorDetails?.logo}`} alt="logo" />
                         </div>
                         <div className="login-center">
-                            <p>Get Started By Adding Your Business / Store</p>
+                            <p>Get Started By Adding Your Business / Institute</p>
                             <form>
                                 <input
                                     type="text"
-                                    placeholder="Enter Business / Store Name"
+                                    placeholder="Enter Business / institute Name"
                                     value={storeName}
                                     onChange={(e) => setStoreName(e.target.value)}
                                     required

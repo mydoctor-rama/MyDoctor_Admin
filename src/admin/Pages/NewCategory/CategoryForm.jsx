@@ -291,7 +291,7 @@ function CategoryForm() {
                     </fieldset>
 
                     <fieldset>
-                        <div className="body-title">Store Only:</div>
+                        <div className="body-title">Institute Only:</div>
                         <label className="switch">
                             <input
                                 type="checkbox"

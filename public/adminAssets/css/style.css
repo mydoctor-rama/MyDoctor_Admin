@@ -4160,12 +4160,12 @@ select.h40 {
 
 .layout-wrap .section-menu-left>.center .center-item .menu-list .menu-item.has-children::after {
   position: absolute;
-  content: "\e934";
+ content: "\e934";
   top: 15px;
   right: 14px;
   color: #111111;
   font-size: 16px;
-  font-family: "icomoon";
+ font-family: "icomoon";
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
   -ms-transition: all 0.3s ease;

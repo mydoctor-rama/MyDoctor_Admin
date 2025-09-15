@@ -30,7 +30,7 @@ function VendorsAdd() {
 										{/*  main-content-wrap  */}
 										<div class="main-content-wrap">
 											<div class="flex items-center flex-wrap justify-between gap20 mb-27">
-												<h3>Vendor's information</h3>
+												<h3>Institute Owner's information</h3>
 												{/* <BreadCrumbs /> */}
 											</div>
 											{/*  new-category  */}
