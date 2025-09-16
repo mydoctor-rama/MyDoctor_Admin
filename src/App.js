@@ -755,10 +755,10 @@ function App() {
                         path: "/admin/notifications",
                         element: <Notifications />,
                     },
-                    {
-                        path: "/admin/setting",
-                        element: <AdminSetting />,
-                    },
+                    // {
+                    //     path: "/admin/setting",
+                    //     element: <AdminSetting />,
+                    // },
                     {
                         path: "/admin/category/banner/add",
                         element: <AddCategoryBanner />,

@@ -4,8 +4,11 @@ import "react-datepicker/dist/react-datepicker.css";
 import { config } from "../../../config";
 import { Link } from "react-router-dom";
 
-function TopDefaultCharts({categoryCount, subCategoryCount } ) {
+function TopDefaultCharts() {
     const [stats, setStats] = useState({});
+    const [categoryCount, setCategoryCount] = useState(0);
+  const [subCategoryCount, setSubCategoryCount] = useState(0);
+
 
     const getStats = async () => {
         try {
@@ -33,8 +36,38 @@ function TopDefaultCharts({categoryCount, subCategoryCount } ) {
         }
     };
 
+    const getCategoryCounts = async () => {
+    try {
+      const response = await fetch(`${config.backEndBaseUrl}api/category/parents`, {
+        headers: { "Content-Type": "application/json" },
+      });
+      const result = await response.json();
+      if (result.status) {
+        setCategoryCount(result.data.length); // total category
+      }
+    } catch (err) {
+      console.error("Error fetching category counts:", err);
+    }
+  };
+
+  const getSubCategoryCount = async () => {
+  try {
+    const response = await fetch(`${config.backEndBaseUrl}api/category/childrens`, {
+      headers: { "Content-Type": "application/json" },
+    });
+    const result = await response.json();
+    if (result.status) {
+      setSubCategoryCount(result.data.length); // total subcategories
+    }
+  } catch (err) {
+    console.error("Error fetching subcategory count:", err);
+  }
+};
+
     useEffect(() => {
         getStats();
+         getCategoryCounts();
+          getSubCategoryCount();
     }, []);
 
     return (
