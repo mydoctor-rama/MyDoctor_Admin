@@ -145,7 +145,7 @@ function Header() {
                                     }}
                                     id="drop_menu"
                                 >
-                                    <li>
+                                    {/* <li>
                                         <Link
                                             to="setting"
                                             className="user-item"
@@ -158,7 +158,7 @@ function Header() {
                                                 Setting
                                             </div>
                                         </Link>
-                                    </li>
+                                    </li> */}
                                     <li>
                                         <Link
                                             to=""
