@@ -70,11 +70,11 @@ function UpdateStore() {
                                                     <i className="icon-layers"></i>
                                                 </span> Institute Details
                                             </h3>
-                                            <h3 onClick={() => handleTabClick('contact_details')} style={activeTab === 'contact_details' ? activeTabStyle : inactiveTabStyle}>
+                                            {/* <h3 onClick={() => handleTabClick('contact_details')} style={activeTab === 'contact_details' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-phone"></i>
                                                 </span> Contact & Social Media Details
-                                            </h3>
+                                            </h3> */}
                                             {/* <h3 onClick={() => handleTabClick('Store_photos_add_Form')} style={activeTab === 'Store_photos_add_Form' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-camera"></i>
@@ -85,7 +85,7 @@ function UpdateStore() {
                                                     <i className="icon-box"></i>
                                                 </span> Add Products / Services
                                             </h3> */}
-                                            <h3 onClick={() => handleTabClick('Store_offers_add_Form')} style={activeTab === 'Store_offers_add_Form' ? activeTabStyle : inactiveTabStyle}>
+                                            {/* <h3 onClick={() => handleTabClick('Store_offers_add_Form')} style={activeTab === 'Store_offers_add_Form' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-tag"></i>
                                                 </span> Offers
@@ -109,7 +109,7 @@ function UpdateStore() {
                                                 <span className="icon">
                                                     <i className="icon-search"></i>
                                                 </span> key words
-                                            </h3>
+                                            </h3> */}
                                             {/* <h3 onClick={() => handleTabClick('Store_filters')} style={activeTab === 'Store_filters' ? activeTabStyle : inactiveTabStyle}>
                                                 <span className="icon">
                                                     <i className="icon-filter"></i>
