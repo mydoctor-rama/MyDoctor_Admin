@@ -34,6 +34,9 @@ function StoreDetailsForm() {
 
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
+    const [whatsappNumber, setWhatsappNumber] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
+
     const [storeState, setStoreState] = useState('');
     const [storeCity, setStoreCity] = useState('');
     const [storeArea, setStoreArea] = useState('');
@@ -166,6 +169,8 @@ function StoreDetailsForm() {
                 let store = result.data
                 setStoreName(store.name)
                 setOwnerName(store.owner_name)
+                setWhatsappNumber(store.whatsapp_number)
+                setPhoneNumber(store.phone_number)
                 setStoreShortDesc(store.short_desc)
                 setStoreLongDesc(store.long_desc)
                 SetIsVerified(store.is_verified)
@@ -316,6 +321,32 @@ function StoreDetailsForm() {
         const timeValidate = validateStoreTiming();
         // console.log(validityDate)
         // return
+        // Phone & WhatsApp validation
+const validatePhoneNumber = (number) => {
+     const cleanedNumber = number.replace(/[\s\-()]/g, '');
+     const phoneRegex = /^\+?\d{10,15}$/;
+     return phoneRegex.test(cleanedNumber);
+};
+
+if (phoneNumber.trim() === '') {
+    toast.error('Phone Number is Required', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+} else if (!validatePhoneNumber(phoneNumber)) {
+    toast.error('Invalid Phone Number', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+}
+
+if (whatsappNumber.trim() === '') {
+    toast.error('WhatsApp Number is Required', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+} else if (!validatePhoneNumber(whatsappNumber)) {
+    toast.error('Invalid WhatsApp Number', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+}
 
         if (storeName == '') {
             toast.error('Store Name is Required', {
@@ -364,6 +395,8 @@ function StoreDetailsForm() {
             const storeData = {
                 storeName: storeName,
                 ownerName: ownerName,
+                phone_number: phoneNumber,
+                whatsapp_number: whatsappNumber,
                 storeState: storeState,
                 storeCity: storeCity,
                 storeArea: storeArea,
@@ -485,6 +518,38 @@ function StoreDetailsForm() {
                             </div>
                         </div>
                     </fieldset> */}
+
+
+<fieldset className="name">
+  <div className="body-title">
+    Phone Number: <span className="tf-color-1">*</span>
+  </div>
+  <input
+    className="flex-grow"
+    type="tel"
+    placeholder="Phone number"
+    name="phoneNumber"
+    tabIndex="0"
+    value={phoneNumber}
+    onChange={(event) => setPhoneNumber(event.target.value)}
+  />
+</fieldset>
+
+<fieldset className="name">
+  <div className="body-title">
+    WhatsApp Number: <span className="tf-color-1">*</span>
+  </div>
+  <input
+    className="flex-grow"
+    type="tel"
+    placeholder="WhatsApp number"
+    name="whatsappNumber"
+    tabIndex="0"
+    value={whatsappNumber}
+    onChange={(event) => setWhatsappNumber(event.target.value)}
+  />
+</fieldset>
+
 
                     <fieldset className="name">
                         <div className="body-title">Select Category <span className="tf-color-1">*</span></div>
