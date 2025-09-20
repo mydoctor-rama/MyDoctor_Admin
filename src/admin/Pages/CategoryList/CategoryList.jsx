@@ -333,20 +333,20 @@ function CategoryList() {
                     </>
                 ),
             },
-            {
-                accessorKey: "uid",
-                header: "analytics",
-                Cell: ({ cell }) => (
-                    <>
-                        <Link
-                            className="actionBtn btn btn-lg btn-success"
-                            to={`/admin/leads/${cell.row.original.uid}`}
-                        >
-                            <FaEye /> {cell.row.original.total_leads}
-                        </Link>
-                    </>
-                ),
-            },
+            // {
+            //     accessorKey: "uid",
+            //     header: "analytics",
+            //     Cell: ({ cell }) => (
+            //         <>
+            //             <Link
+            //                 className="actionBtn btn btn-lg btn-success"
+            //                 to={`/admin/leads/${cell.row.original.uid}`}
+            //             >
+            //                 <FaEye /> {cell.row.original.total_leads}
+            //             </Link>
+            //         </>
+            //     ),
+            // },
         ],
         [selectedOption.value, categoryList]
     );
