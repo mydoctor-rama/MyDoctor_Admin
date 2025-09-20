@@ -233,7 +233,7 @@ function SectionMenuLeft() {
                                         <School size={16} />
                                     </div>
                                     <div className="text">Institutes</div>
-             
+
                                 </Link>
                                 <ul className="sub-menu">
                                     <li className="sub-menu-item">
@@ -375,11 +375,11 @@ function SectionMenuLeft() {
                                     </div>
                                 </Link>
                             </li>
-                            <li className="menu-item">
+                            {/* <li className="menu-item">
                                 <Link to="/admin/queries" className="">
                                     <div className="icon">
                                         {/* <i className="icon-circle"></i> */}
-                                         <MessageSquare size={16} />
+                                         {/* <MessageSquare size={16} />
                                     </div>
                                     <div
                                         className="text"
@@ -388,7 +388,7 @@ function SectionMenuLeft() {
                                         Queries
                                     </div>
                                 </Link>
-                            </li>
+                            </li> */} 
                             <li className="menu-item">
                                 <Link
                                     to="/admin/notifications"

@@ -336,6 +336,7 @@ function CategoryForm() {
                             placeholder="Category New Tag Text"
                             value={newTagText}
                             onChange={handleIsNewTagTextChange}
+                            maxLength={10}
                         />
                     </fieldset>
 

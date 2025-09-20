@@ -75,7 +75,7 @@ const Orders = () => {
 
 	const updateOrderStatus = async (orderId, newStatus) => {
 		try {
-			const response = await fetch(`${config.backEndBaseUrl}api/user/order/update/status/${orderId}`, {
+			const response = await fetch(`${config.backEndBaseUrl}api/orders/update/status/${orderId}`, {
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -144,28 +144,45 @@ const Orders = () => {
 				}
 
 			},
+			// {
+			// 	accessorKey: 'status',
+			// 	header: 'Status',
+			// 	Cell: ({ row }) => (
+			// 		<select
+
+			// 			value={row.original.status}
+			// 			onChange={(e) => updateOrderStatus(row.original.uid, e.target.value)}
+			// 			className='border-success'
+			// 		>
+			// 			{/* <option value="placed">Placed</option> */}
+			// 			<option value="accepted">Accepted</option>
+			// 			{/* <option value="on the way">On The Way</option> */}
+			// 			{/* <option value="delivered">Delivered</option> */}
+			// 			<option value="rejected">Rejected</option>
+			// 			<option value="canceled">canceled</option>
+			// 		</select>
+			// 	),
+			// },
+
 			{
-				accessorKey: 'status',
-				header: 'Status',
-				Cell: ({ row }) => (
-					<select
-						value={row.original.status}
-						onChange={(e) => updateOrderStatus(row.original.uid, e.target.value)}
-						className='border-success'
-					>
-						{/* <option value="placed">Placed</option> */}
-						<option value="accepted">Accepted</option>
-						{/* <option value="on the way">On The Way</option> */}
-						{/* <option value="delivered">Delivered</option> */}
-						<option value="rejected">Rejected</option>
-						<option value="canceled">canceled</option>
-					</select>
-				),
-			},
-			{
-				accessorKey: 'qty',
-				header: 'Quantity',
-			},
+    accessorKey: 'status',
+    header: 'Status',
+    Cell: ({ row }) => (
+        <select
+            value={row.original.status}
+            onChange={(e) => updateOrderStatus(row.original.uid, e.target.value)}
+            className='border-success'
+        >
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+            <option value="canceled">Cancelled</option>
+        </select>
+    ),
+},
+			// {
+			// 	accessorKey: 'qty',
+			// 	header: 'Quantity',
+			// },
 			{
 				accessorKey: 'product.selling_price',
 				header: 'Selling Price',

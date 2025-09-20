@@ -219,17 +219,21 @@ function CategoryList() {
 
     const columns = useMemo(
         () => [
+            // {
+            //     accessorKey: "position",
+            //     header: "Position",
+            //     Cell: ({ row, cell }) => (
+            //         <EditableCell
+            //             id={row.original.uid}
+            //             initialValue={cell.getValue()}
+            //             onSave={handleSave}
+            //         />
+            //     ),
+            // },
             {
-                accessorKey: "position",
-                header: "Position",
-                Cell: ({ row, cell }) => (
-                    <EditableCell
-                        id={row.original.uid}
-                        initialValue={cell.getValue()}
-                        onSave={handleSave}
-                    />
-                ),
-            },
+    header: "S.No",
+    Cell: ({ row }) => row.index + 1,
+},
             {
                 accessorKey: "icon",
                 header: "Icon / Image",

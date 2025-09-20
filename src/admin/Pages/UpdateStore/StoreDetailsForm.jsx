@@ -25,7 +25,7 @@ function StoreDetailsForm() {
     const [isOpenSubCategoriesList, setIsOpenSubCategoriesList] = useState(false);
     const [searchSubCategories, setSearchSubCategories] = useState('');
     const [categoriesList, setCategoriesList] = useState([]);
-    // const [selectedCategories, setSelectedCategories] = useState([]);
+     const [selectedCategories, setSelectedCategories] = useState([]);
     const [selectedCategoryName, setSelectedCategoryName] = useState('Select Category');
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [selectedSubCategories, setSelectedSubCategories] = useState([]);
@@ -165,12 +165,16 @@ function StoreDetailsForm() {
 
             const result = await response.json();
 
+
+
             if (result.status) {
                 let store = result.data
+                 const whatsappDetail = store.details?.find(d => d.type === "whatsapp");
+            const phoneDetail = store.details?.find(d => d.type === "phone");
                 setStoreName(store.name)
                 setOwnerName(store.owner_name)
-                setWhatsappNumber(store.whatsapp_number)
-                setPhoneNumber(store.phone_number)
+                setWhatsappNumber(whatsappDetail ? whatsappDetail.value : "");
+                setPhoneNumber(phoneDetail ? phoneDetail.value : "");
                 setStoreShortDesc(store.short_desc)
                 setStoreLongDesc(store.long_desc)
                 SetIsVerified(store.is_verified)
@@ -199,9 +203,24 @@ function StoreDetailsForm() {
                 if (store.time) {
                     setStoreTiming(updateDefaultArray(storeTiming, store.time))
                 }
-                if (store.categories) {
-                    setSelectedSubCategories(store.categories)
-                }
+                // if (store.categories) {
+                //     setSelectedSubCategories(store.categories)
+                // }
+               if (store.categories) {
+    setSelectedSubCategories(
+        store.categories.map(cat => ({
+            uid: cat.uid,
+            type: cat.parent_id ? 'subcategory' : 'category',
+            name: cat.name
+        }))
+    );
+
+    const mainCategory = store.categories.find(cat => !cat.parent_id);
+    if (mainCategory){
+        setSelectedCategoryName(mainCategory.name);
+        await  fetchSubCategories(1, mainCategory.uid);
+    }
+}
             }
 
         } catch (error) {
@@ -240,8 +259,9 @@ function StoreDetailsForm() {
     };
 
     // Handle Category Selection
-    const handleGetSubCategoriesList = (itemName, itemUid) => {
-        fetchSubCategories(1, itemUid);
+    const handleGetSubCategoriesList = async (itemName, itemUid) => {
+        setSelectedCategoryName(itemName);
+        await fetchSubCategories(1, itemUid);
         setIsOpenCategoriesList(false);
         // setSelectedCategoryName(itemName); // Set selected category name
     };
@@ -395,8 +415,8 @@ if (whatsappNumber.trim() === '') {
             const storeData = {
                 storeName: storeName,
                 ownerName: ownerName,
-                phone_number: phoneNumber,
-                whatsapp_number: whatsappNumber,
+                storePhone: phoneNumber.replace(/\D/g, '').slice(-10),
+                storeWhatsapp: whatsappNumber.replace(/\D/g, '').slice(-10),
                 storeState: storeState,
                 storeCity: storeCity,
                 storeArea: storeArea,
@@ -451,8 +471,13 @@ if (whatsappNumber.trim() === '') {
 
 
     useEffect(() => {
-        fetchCategories(1)
-        fetchStore(uid)
+        // fetchCategories(1)
+        // fetchStore(uid)
+        const init = async () => {
+        await fetchCategories(1); // fetch all parent categories first
+        await fetchStore(uid);    // then fetch store and prefill
+    }
+    init();
     }, []);
 
     // custom hooks

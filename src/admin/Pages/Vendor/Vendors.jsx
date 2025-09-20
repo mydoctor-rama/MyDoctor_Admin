@@ -208,16 +208,35 @@ const Vendors = () => {
                 accessorKey: "user_name",
                 header: "Owner Name",
             },
+            // {
+            //     accessorKey: "phone",
+            //     header: "Phone",
+            // },
+            // {
+            //     accessorKey: "created_at",
+            //     header: "Created on",
+            // },
+            // {
+            //     accessorKey: "vendor_status",
+            //     header: "status",
+            //     Cell: ({ cell }) => (
+            //         <ToggleButton
+            //             uid={cell.row.original.uid}
+            //             initialStatus={cell.getValue() === "active"}
+            //             onUpdate={() => fetchVendors()}
+            //         />
+            //     ),
+            // },
             {
-                accessorKey: "phone",
-                header: "Phone",
+                accessorKey: "email",
+                header: "Email",
             },
             {
                 accessorKey: "created_at",
                 header: "Created on",
             },
             {
-                accessorKey: "vendor_status",
+                accessorKey: "status",
                 header: "status",
                 Cell: ({ cell }) => (
                     <ToggleButton
@@ -227,6 +246,7 @@ const Vendors = () => {
                     />
                 ),
             },
+
             {
                 accessorKey: "store_id",
                 header: "Institute",
@@ -239,72 +259,72 @@ const Vendors = () => {
                     </Link>
                 ),
             },
-            {
-                accessorKey: "uid",
-                header: "Data",
-                Cell: ({ cell }) => (
-                    <Link
-                        className="btn btn-lg btn-success"
-                        to={`/admin/vendor/data/${cell.row.original.store_id}`}
-                    >
-                        View Data
-                    </Link>
-                ),
-            },
-            {
-                accessorKey: "send_notification",
-                header: "Send Notification",
-                Cell: ({ cell }) => (
-                    <ToggleButtonVendor
-                        uid={cell.row.original.uid}
-                        initialStatus={cell.getValue() === "1"}
-                        onUpdate={() => fetchVendors()}
-                        type="send_notification"
-                    />
-                ),
-            },
-            {
-                accessorKey: "reports",
-                header: "Analytical reports",
-                Cell: ({ cell }) => (
-                    <ToggleButtonVendor
-                        uid={cell.row.original.uid}
-                        initialStatus={cell.getValue() === "1"}
-                        onUpdate={() => fetchVendors()}
-                        type="reports"
-                    />
-                ),
-            },
-            {
-                accessorKey: "uid",
-                header: "Action",
-                Cell: ({ row, cell }) => {
-                    return (
-                        <div className={`actionBtn-wrapper `}>
-                            <div
-                                className="actionBtn btn btn-lg btn-danger m-2"
-                                onClick={() =>
-                                    handleDelete(cell.row.original.uid)
-                                }
-                            >
-                                <FaRegTrashAlt />
-                            </div>
-                        </div>
-                    );
-                },
-            },
-            {
-                accessorKey: "view_calls",
-                header: "Show Numbers",
-                Cell: ({ cell }) => (
-                    <ToggleButtonVendor
-                        uid={cell.row.original.uid}
-                        initialStatus={cell.getValue() === "1"}
-                        onUpdate={() => fetchVendors()}
-                        type="view_calls"
-                    />
-                ),
-            },
+            // {
+            //     accessorKey: "uid",
+            //     header: "Data",
+            //     Cell: ({ cell }) => (
+            //         <Link
+            //             className="btn btn-lg btn-success"
+            //             to={`/admin/vendor/data/${cell.row.original.store_id}`}
+            //         >
+            //             View Data
+            //         </Link>
+            //     ),
+            // },
+            // {
+            //     accessorKey: "send_notification",
+            //     header: "Send Notification",
+            //     Cell: ({ cell }) => (
+            //         <ToggleButtonVendor
+            //             uid={cell.row.original.uid}
+            //             initialStatus={cell.getValue() === "1"}
+            //             onUpdate={() => fetchVendors()}
+            //             type="send_notification"
+            //         />
+            //     ),
+            // },
+            // {
+            //     accessorKey: "reports",
+            //     header: "Analytical reports",
+            //     Cell: ({ cell }) => (
+            //         <ToggleButtonVendor
+            //             uid={cell.row.original.uid}
+            //             initialStatus={cell.getValue() === "1"}
+            //             onUpdate={() => fetchVendors()}
+            //             type="reports"
+            //         />
+            //     ),
+            // },
+            // {
+            //     accessorKey: "uid",
+            //     header: "Action",
+            //     Cell: ({ row, cell }) => {
+            //         return (
+            //             <div className={`actionBtn-wrapper `}>
+            //                 <div
+            //                     className="actionBtn btn btn-lg btn-danger m-2"
+            //                     onClick={() =>
+            //                         handleDelete(cell.row.original.uid)
+            //                     }
+            //                 >
+            //                     <FaRegTrashAlt />
+            //                 </div>
+            //             </div>
+            //         );
+            //     },
+            // },
+            // {
+            //     accessorKey: "view_calls",
+            //     header: "Show Numbers",
+            //     Cell: ({ cell }) => (
+            //         <ToggleButtonVendor
+            //             uid={cell.row.original.uid}
+            //             initialStatus={cell.getValue() === "1"}
+            //             onUpdate={() => fetchVendors()}
+            //             type="view_calls"
+            //         />
+            //     ),
+            // },
         ],
         []
     );

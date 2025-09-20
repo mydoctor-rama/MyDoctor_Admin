@@ -34,6 +34,8 @@ function StoreDetailsForm() {
 
     const [storeName, setStoreName] = useState('');
     const [ownerName, setOwnerName] = useState('');
+    const [whatsappNumber, setWhatsappNumber] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
     const [storeState, setStoreState] = useState('');
     const [storeCity, setStoreCity] = useState('');
     const [storeArea, setStoreArea] = useState('');
@@ -45,6 +47,7 @@ function StoreDetailsForm() {
     const { uid } = useParams()
     const [isVerified, SetIsVerified] = useState(0)
     const [validityDate, setValidityDate] = useState('')
+    const [storeData, setStoreData] = useState(null);
 
 
     const [storeTiming, setStoreTiming] = useState([
@@ -164,8 +167,12 @@ function StoreDetailsForm() {
 
             if (result.status) {
                 let store = result.data
+                 const whatsappDetail = store.details?.find(d => d.type === "whatsapp");
+            const phoneDetail = store.details?.find(d => d.type === "phone");
                 setStoreName(store.name)
                 setOwnerName(store.owner_name)
+                setWhatsappNumber(whatsappDetail ? whatsappDetail.value : "");
+                setPhoneNumber(phoneDetail ? phoneDetail.value : "");
                 setStoreShortDesc(store.short_desc)
                 setStoreLongDesc(store.long_desc)
                 SetIsVerified(store.is_verified)
@@ -316,6 +323,31 @@ function StoreDetailsForm() {
         const timeValidate = validateStoreTiming();
         // console.log(validityDate)
         // return
+        const validatePhoneNumber = (number) => {
+     const cleanedNumber = number.replace(/[\s\-()]/g, '');
+     const phoneRegex = /^\+?\d{10,15}$/;
+     return phoneRegex.test(cleanedNumber);
+};
+if (phoneNumber.trim() === '') {
+    toast.error('Phone Number is Required', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+} else if (!validatePhoneNumber(phoneNumber)) {
+    toast.error('Invalid Phone Number', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+}
+
+if (whatsappNumber.trim() === '') {
+    toast.error('WhatsApp Number is Required', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+} else if (!validatePhoneNumber(whatsappNumber)) {
+    toast.error('Invalid WhatsApp Number', { position: 'top-center' });
+    setIsLoading(false);
+    return;
+}
+
 
         if (storeName == '') {
             toast.error('Store Name is Required', {
@@ -361,22 +393,47 @@ function StoreDetailsForm() {
             return;
         } else {
             const filteredTime = storeTiming.filter(item => item.fromTime && item.toTime);
+            // const storeData = {
+            //     storeName: storeName,
+            //     ownerName: ownerName,
+            //     storePhone: phoneNumber.replace(/\D/g, '').slice(-10),
+            //     storeWhatsapp: whatsappNumber.replace(/\D/g, '').slice(-10),
+            //     storeState: storeState,
+            //     storeCity: storeCity,
+            //     storeArea: storeArea,
+            //     storeNearBy: storeNearBy,
+            //     storePin: storePin,
+            //     storeTiming: filteredTime && filteredTime.length > 0 ? filteredTime : undefined,
+            //     storeShortDesc: storeShortDesc,
+            //     storeLongDesc: storeLongDesc,
+            //     selectedSubCategories: selectedSubCategories,
+            //     isVerified: isVerified,
+            //     validityDate: validityDate + ' 00:00:00',
+            //     amountPaid: amountPaid
+            // };
+
             const storeData = {
-                storeName: storeName,
-                ownerName: ownerName,
-                storeState: storeState,
-                storeCity: storeCity,
-                storeArea: storeArea,
-                storeNearBy: storeNearBy,
-                storePin: storePin,
-                storeTiming: filteredTime && filteredTime.length > 0 ? filteredTime : undefined,
-                storeShortDesc: storeShortDesc,
-                storeLongDesc: storeLongDesc,
-                selectedSubCategories: selectedSubCategories,
-                isVerified: isVerified,
-                validityDate: validityDate + ' 00:00:00',
-                amountPaid: amountPaid
-            };
+    name: storeName,
+    owner_name: ownerName,
+    details: [
+        { type: "phone", value: phoneNumber.replace(/\D/g, '').slice(-10) },
+        { type: "whatsapp", value: whatsappNumber.replace(/\D/g, '').slice(-10) },
+    ],
+    address: {
+        state: storeState,
+        city: storeCity,
+        area: storeArea,
+        near_by: storeNearBy,
+        pincode: storePin,
+    },
+    time: filteredTime && filteredTime.length > 0 ? filteredTime : undefined,
+    short_desc: storeShortDesc,
+    long_desc: storeLongDesc,
+    categories: selectedSubCategories, 
+    is_verified: isVerified,
+    valid_till: validityDate + ' 00:00:00',
+    amount_paid: amountPaid,
+};
             // console.log(storeData)
             try {
 
@@ -421,6 +478,7 @@ function StoreDetailsForm() {
         fetchCategories(1)
         fetchStore(uid)
     }, []);
+
 
     // custom hooks
     useOutsideClickListener(CategoryMenuRef, () => {
