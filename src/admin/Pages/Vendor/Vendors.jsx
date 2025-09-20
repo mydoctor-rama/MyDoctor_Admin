@@ -205,7 +205,7 @@ const Vendors = () => {
     const columns = useMemo(
         () => [
             {
-                accessorKey: "user_name",
+                accessorKey: "owner_name",
                 header: "Owner Name",
             },
             // {
