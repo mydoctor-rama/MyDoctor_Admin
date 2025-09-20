@@ -307,24 +307,24 @@ function StoreList() {
                 header: "Institute Name",
                 index: 4,
             },
-            {
-                accessorKey: "uid",
-                header: "Analitycs",
-                Cell: ({ row, cell }) => {
-                    return (
-                        <>
-                            <Link
-                                className="actionBtn btn btn-lg  btn-info text-light"
-                                key={row.original.uid}
-                                to={`/admin/store/analitycs/${row.original.uid}`}
-                                style={{ color: "blue", cursor: "pointer" }}
-                            >
-                                View
-                            </Link>
-                        </>
-                    );
-                },
-            },
+            // {
+            //     accessorKey: "uid",
+            //     header: "Analitycs",
+            //     Cell: ({ row, cell }) => {
+            //         return (
+            //             <>
+            //                 <Link
+            //                     className="actionBtn btn btn-lg  btn-info text-light"
+            //                     key={row.original.uid}
+            //                     to={`/admin/store/analitycs/${row.original.uid}`}
+            //                     style={{ color: "blue", cursor: "pointer" }}
+            //                 >
+            //                     View
+            //                 </Link>
+            //             </>
+            //         );
+            //     },
+            // },
             {
                 accessorKey: "owner_name",
                 header: "Owner name",
@@ -398,13 +398,16 @@ function StoreList() {
                 accessorKey: "categories",
                 header: "Categories",
                 Cell: ({ row, cell }) => {
-                    const categories =
-                        row.original.categories &&
-                        row.original.categories.length > 0
-                            ? row.original.categories.filter(
-                                  (category) => category.type === "category"
-                              )
-                            : [];
+                    // const categories =
+                    //     row.original.categories &&
+                    //     row.original.categories.length > 0
+                    //         ? row.original.categories.filter(
+                    //               (category) => category.type === "category"
+                    //           )
+                    //         : [];
+
+                    const categories = row.original.categories || [];
+
                     return (
                         <>
                             {categories && categories.length > 0
@@ -432,13 +435,16 @@ function StoreList() {
                 accessorKey: "uid",
                 header: "Sub Categories",
                 Cell: ({ row, cell }) => {
-                    const subcategories =
-                        row.original.categories &&
-                        row.original.categories.length > 0
-                            ? row.original.categories.filter(
-                                  (category) => category.type === "subcategory"
-                              )
-                            : [];
+                    // const subcategories =
+                    //     row.original.categories &&
+                    //     row.original.categories.length > 0
+                    //         ? row.original.categories.filter(
+                    //               (category) => category.type === "subcategory"
+                    //           )
+                    //         : [];
+                    const subcategories = row.original.subcategories || [];
+
+
                     return (
                         <>
                             {subcategories && subcategories.length > 0
@@ -496,15 +502,16 @@ function StoreList() {
             },
             {
                 accessorKey: "uid",
-                header: "Comments",
+                header: "Bookings",
                 Cell: ({ cell }) => {
                     return (
                         <>
                             <Link
                                 className="actionBtn btn btn-lg btn-success"
-                                to={`/admin/store/comments/${cell.row.original.uid}`}
+                                // to={`/admin/store/comments/${cell.row.original.uid}`}
+                                to={`/admin/store/orders`}
                             >
-                                Comments
+                                Bookings
                             </Link>
                         </>
                     );

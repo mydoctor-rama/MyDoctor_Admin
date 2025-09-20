@@ -228,23 +228,27 @@ function SubCategoryList() {
 
 	const columns = useMemo(
 		() => [
-			{
-				accessorKey: 'position',
-				header: 'Position',
-				Cell: ({ row, cell }) => (
-					uid
-						?
-						<EditableCell
-							id={row.original.uid}
-							initialValue={cell.getValue()}
-							onSave={handleSave}
-							parent_id={row.original.parent_id}
-						/>
-						:
-						row.index + 1
+			// {
+			// 	accessorKey: 'position',
+			// 	header: 'Position',
+			// 	Cell: ({ row, cell }) => (
+			// 		uid
+			// 			?
+			// 			<EditableCell
+			// 				id={row.original.uid}
+			// 				initialValue={cell.getValue()}
+			// 				onSave={handleSave}
+			// 				parent_id={row.original.parent_id}
+			// 			/>
+			// 			:
+			// 			row.index + 1
 
-				),
-			},
+			// 	),
+			// },
+			{
+    header: "S.No",
+    Cell: ({ row }) => row.index + 1,
+},
 			{
 				accessorKey: 'icon', // Assuming 'icon' is a property in your data
 				header: 'Icon / Image',

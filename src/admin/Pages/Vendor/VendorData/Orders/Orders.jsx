@@ -138,12 +138,12 @@ const Orders = () => {
                         onChange={(e) => updateOrderStatus(row.original.uid, e.target.value)}
                         className='border-success'
                     >
-                        <option value="placed">Placed</option>
+                        {/* <option value="placed">Placed</option> */}
                         <option value="accepted">Accepted</option>
-                        <option value="on the way">On The Way</option>
-                        <option value="delivered">Delivered</option>
+                        {/* <option value="on the way">On The Way</option> */}
+                        {/* <option value="delivered">Delivered</option> */}
                         <option value="rejected">Rejected</option>
-                        <option value="canceled">Canceled</option>
+                        <option value="canceled">Cancelled</option>
                     </select>
                 ),
             },
@@ -181,12 +181,12 @@ const Orders = () => {
                         onChange={(e) => setFilterStatus(e.target.value)}
                         className="filter-dropdown">
                         <option value="">All</option>
-                        <option value="placed">Placed</option>
+                        {/* <option value="placed">Placed</option> */}
                         <option value="accepted">Accepted</option>
-                        <option value="on the way">On The Way</option>
-                        <option value="delivered">Delivered</option>
+                        {/* <option value="on the way">On The Way</option>
+                        <option value="delivered">Delivered</option> */}
                         <option value="rejected">Rejected</option>
-                        <option value="canceled">Canceled</option>
+                        <option value="canceled">Cancelled</option>
                     </select>
                 </div>
                 {isLoading ? (

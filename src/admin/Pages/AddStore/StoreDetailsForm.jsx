@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import Modal from "../../components/Modal/Modal";
-import { State } from "country-state-city";
+import { State, City } from "country-state-city";
 
 function StoreDetailsForm() {
     const CategoryMenuRef = useRef(null);
@@ -36,6 +36,7 @@ function StoreDetailsForm() {
     const [whatsApp, setWhatsApp] = useState("");
     const [storeState, setStoreState] = useState("");
     const [storeCity, setStoreCity] = useState("");
+    const [availableCities, setAvailableCities] = useState([]);
     const [storeArea, setStoreArea] = useState("");
     const [storeNearBy, setStoreNearBy] = useState("");
     const [storePin, setStorePin] = useState("");
@@ -47,6 +48,20 @@ function StoreDetailsForm() {
     const [amountPaid, setAmountPaid] = useState(0);
 
     const indiaStates = State.getStatesOfCountry("IN");
+    const handleStateChange = (e) => {
+  const stateName = e.target.value;
+  setStoreState(stateName);
+
+  const selectedState = indiaStates.find((s) => s.name === stateName);
+    if (selectedState) {
+      const cities = City.getCitiesOfState("IN", selectedState.isoCode);
+      setAvailableCities(cities);
+      setStoreCity(""); // reset city when state changes
+    } else {
+      setAvailableCities([]);
+    }
+
+};
 
     const [storeTiming, setStoreTiming] = useState([
         { day: "Sunday", fromTime: "", toTime: "", isEnabled: true },
@@ -410,7 +425,8 @@ function StoreDetailsForm() {
         setStoreCity("");
         setStoreArea("");
         setStoreNearBy("");
-        storePin("");
+        // storePin("");
+        setStorePin("");
         setStoreShortDesc("");
         setStoreLongDesc("");
         setStoreTiming([
@@ -698,7 +714,8 @@ function StoreDetailsForm() {
                             <select
                                 className="flex-grow mb-3 addr_inp"
                                 value={storeState}
-                                onChange={(e) => setStoreState(e.target.value)}
+                                // onChange={(e) => setStoreState(e.target.value)}
+                                onChange={handleStateChange}
                             >
                                 <option value="">Select State</option>
                                 {indiaStates.map((state) => (
@@ -711,7 +728,7 @@ function StoreDetailsForm() {
                                 ))}
                             </select>
 
-                            <input
+                            {/* <input
                                 className="flex-grow addr_inp"
                                 type="text"
                                 placeholder="City"
@@ -719,7 +736,21 @@ function StoreDetailsForm() {
                                 tabIndex="0"
                                 value={storeCity}
                                 onChange={(e) => setStoreCity(e.target.value)}
-                            />
+                            /> */}
+
+                            <select
+                                className="flex-grow mb-3 addr_inp"
+                                value={storeCity}
+                                onChange={(e) => setStoreCity(e.target.value)}
+                                 disabled={!availableCities.length}
+                            >
+                                <option value="">Select City</option>
+                                {availableCities.map((city) => (
+                                    <option key={city.name} value={city.name}>
+                                        {city.name}
+                                    </option>
+                                ))}
+                            </select>
                             <input
                                 className="flex-grow mb-3 addr_inp"
                                 type="text"
