@@ -80,7 +80,7 @@ function Users() {
     const columns = useMemo(
         () => [
             { accessorKey: 'user_name', header: 'Name' },
-            { accessorKey: 'phone', header: 'Number' },
+            { accessorKey: 'email', header: 'Email' },
             { accessorKey: 'gender', header: 'Gender' },
             {
                 accessorKey: 'uid',

@@ -78,7 +78,6 @@ function StoreImages() {
                                                 <Tab>Banner Images</Tab>
                                                 <Tab>Gallery Images</Tab>
                                                 <Tab>Logo</Tab>
-                                                <Tab>Videos</Tab>
                                             </TabList>
                                             <TabPanel>
                                                 <CoverImages category={category}/>

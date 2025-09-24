@@ -406,13 +406,12 @@ function SectionMenuLeft() {
                                     </div>
                                 </Link>
                             </li>
-                            <li className="menu-item">
+                            {/* <li className="menu-item">
                                 <Link
                                     to="/admin/about"
                                     className="menu-item-button"
                                 >
                                     <div className="icon">
-                                        {/* <i className="icon-alert-octagon"></i> */}
                                         <Info size={16} />
                                     </div>
                                     <div
@@ -422,7 +421,7 @@ function SectionMenuLeft() {
                                         About Us & T&C Policy
                                     </div>
                                 </Link>
-                            </li>
+                            </li> */}
                         </ul>
                     </div>
                 </div>

@@ -305,14 +305,7 @@ function CategoryList() {
                 accessorKey: "new_tag_text",
                 header: "New Tag Text",
             },
-            {
-                accessorKey: "created_by",
-                header: "Created By",
-            },
-            {
-                accessorKey: "created_at",
-                header: "Created On",
-            },
+          
             {
                 accessorKey: "uid",
                 header: "Action",

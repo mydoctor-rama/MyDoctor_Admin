@@ -121,14 +121,14 @@ const Orders = () => {
 				accessorKey: 'user.phone',
 				header: 'Contact',
 			},
-			{
-				accessorKey: 'user.address',
-				header: 'Address',
-				Cell: ({ cell }) => {
-					let address = cell.getValue()
-					return `${address?.landmark}, ${address?.area}, ${address?.city}`
-				},
-			},
+			// {
+			// 	accessorKey: 'user.address',
+			// 	header: 'Address',
+			// 	Cell: ({ cell }) => {
+			// 		let address = cell.getValue()
+			// 		return `${address?.landmark}, ${address?.area}, ${address?.city}`
+			// 	},
+			// },
 			{
 				accessorKey: 'created_at',
 				header: 'Created On',
@@ -255,7 +255,7 @@ const Orders = () => {
 												</div>
 											) : (
 												<>
-													<div className="date-filter">
+													{/* <div className="date-filter">
 														<div style={{
 															display: 'flex',
 															fontSize: '13px',
@@ -294,7 +294,7 @@ const Orders = () => {
 																</button>
 															}
 														</div>
-													</div>
+													</div> */}
 													<ReactTable columns={columns} data={orders} />
 												</>
 											)}
