@@ -37,8 +37,8 @@ function AllBanners() {
 										<Tabs defaultIndex={defaultTab}>
 											<TabList>
 												<Tab>Home Banners</Tab>
-												<Tab>Category Banners</Tab>
-												<Tab>Institute Owner Banners</Tab>
+												{/* <Tab>Category Banners</Tab>
+												<Tab>Institute Owner Banners</Tab> */}
 											</TabList>
 											<TabPanel>
 												<PageBanners/>

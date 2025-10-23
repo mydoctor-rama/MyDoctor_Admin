@@ -341,6 +341,15 @@ function SectionMenuLeft() {
                                     </li>
                                 </ul>
                             </li> */}
+                            <li className="menu-item ">
+                                <Link to="/admin/banner/list" className="menu-item-button">
+                                   <div className="icon">
+                                        {/* <i className="icon-users"></i> */}
+                                        <Users2 size={16} />
+                                    </div>
+                                    <div className="text">All Banners</div>
+                                </Link>
+                            </li>
                             {/* <li className="menu-item ">
                                 <Link to="javascript:void(0);" className="menu-item-button">
                                     <div className="icon"><i className="icon-file"></i></div>

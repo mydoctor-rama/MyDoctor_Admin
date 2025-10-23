@@ -159,6 +159,7 @@ function BannerForm() {
 
     useEffect(() => {
         setSelectedBannerPos('home')
+        setSelectedType("main banner")
     }, [])
 
     const handleSelectChange = (typeName) => {
@@ -294,7 +295,8 @@ function BannerForm() {
                     <fieldset className="custom-category">
                         <div className="body-title">Banner Type<span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={TypeMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}>
+                            {/* <div className="custom-selected-item" onClick={() => setIsOpen(!isOpen)}> */}
+                            <div className="custom-selected-item">
                                 <span>{selectedType}</span>
                             </div>
                             {isOpen && (
@@ -313,7 +315,8 @@ function BannerForm() {
                     <fieldset className="custom-category">
                         <div className="body-title">Banner Position<span className="tf-color-1">*</span></div>
                         <div className="custom-select-container" ref={positionMenuRef}>
-                            <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpenForBannerPos)}>
+                            {/* <div className="custom-selected-item" onClick={() => setIsOpenForBannerPos(!isOpenForBannerPos)}> */}
+                            <div className="custom-selected-item" >
                                 <span>{selectedBannerPos}</span>
                             </div>
                             {isOpenForBannerPos && (
@@ -329,7 +332,7 @@ function BannerForm() {
                             )}
                         </div>
                     </fieldset>
-                    <fieldset className="custom-category">
+                    {/* <fieldset className="custom-category">
                         <div className="body-title">Banner Text Position</div>
                         <div className="custom-select-container" ref={textPositionMenuRef}>
                             <div className="custom-selected-item" onClick={() => setIsOpenForBannerTextPos(!isOpenForBannerTextPos)}>
@@ -347,7 +350,7 @@ function BannerForm() {
                                 </div>
                             )}
                         </div>
-                    </fieldset>
+                    </fieldset> */}
                     <fieldset>
                         <div className="body-title">Banner Disable/Enable</div>
                         <label className="switch">

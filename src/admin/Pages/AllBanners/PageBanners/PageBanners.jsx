@@ -270,14 +270,14 @@ function PageBanners() {
                 accessorKey: 'page',
                 header: 'Page',
             },
-            {
-                accessorKey: 'created_by',
-                header: 'Created By',
-            },
-            {
-                accessorKey: 'created_at',
-                header: 'Created On',
-            },
+            // {
+            //     accessorKey: 'created_by',
+            //     header: 'Created By',
+            // },
+            // {
+            //     accessorKey: 'created_at',
+            //     header: 'Created On',
+            // },
             {
                 accessorKey: 'banners',
                 header: 'Banners',
@@ -347,7 +347,7 @@ function PageBanners() {
                                 Add Banners
                             </button>
                         </Link>
-                        <CustomSelect
+                        {/* <CustomSelect
                             options={options}
                             onChange={handleChange}
                             value={options.find(option => option.value === selectedOption.value)}
@@ -389,7 +389,7 @@ function PageBanners() {
                                     Clear
                                 </button>
                             }
-                        </div>
+                        </div> */}
                     </div>
                 </div>
                 <ReactTable columns={columns} data={bannersList} />
