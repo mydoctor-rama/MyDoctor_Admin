@@ -81,6 +81,8 @@ function Users() {
         () => [
             { accessorKey: 'user_name', header: 'Name' },
             { accessorKey: 'email', header: 'Email' },
+            { accessorKey: 'phone', header: 'Phone' },
+            { accessorKey: 'address', header: 'Address' },
             { accessorKey: 'gender', header: 'Gender' },
             {
                 accessorKey: 'uid',
