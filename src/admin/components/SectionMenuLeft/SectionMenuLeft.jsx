@@ -1,43 +1,22 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { config } from "../../../config";
+import React, { useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { AdminSidebarContext } from "../../../context/adminSidebarContext";
 import { useContext } from "react";
-import logo from "../../../logo.jpg";
+import logo from "../../../logo.png";
 import {
-  Plus,
-  Users,
-  Shield,
-  UserMinus,
-  Save,
-  Edit2,
-  LayoutDashboard,
-  FolderKanban,
-  Layers,
-  School,
-  Users2,
-  MessageSquare,
-  Bell,
-  Info,
-  Sidebar,
-
-  ChevronUp, ChevronDown
+    LayoutDashboard,
+    Users,
+    Calendar,
+    Grid,
+    Star,
+    Sidebar,
+    UserPlus
 } from "lucide-react";
 
-
 function SectionMenuLeft() {
-    const { frontEndBaseUrl } = config;
     const { toggle, isSidebar } = useContext(AdminSidebarContext);
     const sidebarRef = useRef(null);
-
-    let [isActiveCat, setIsActiveCat] = useState(false);
-    let [isActiveSubCat, setIsActiveSubCat] = useState(false);
-    let [isActiveStore, setIsActiveStore] = useState(false);
-    let [isActiveBanner, setIsActiveBanner] = useState(false);
-
-    const toggleSubMenu = (state, func) => {
-        func(!state);
-    };
+    const location = useLocation();
 
     // side bar close on outside clicking
     const handleClickOutside = (event) => {
@@ -51,6 +30,7 @@ function SectionMenuLeft() {
             }
         }
     };
+
     useEffect(() => {
         document.addEventListener("mousedown", handleClickOutside);
         return () => {
@@ -58,405 +38,67 @@ function SectionMenuLeft() {
         };
     }, [isSidebar]);
 
-    // Side bar close on side nav link clicking
     const handleSidebarClose = () => {
         if (window.innerWidth <= 768) {
             toggle();
         }
     };
 
+    const navItems = [
+        { path: "/admin", name: "Dashboard", icon: <LayoutDashboard size={18} /> },
+        { path: "/admin/doctors", name: "Doctors", icon: <UserPlus size={18} /> },
+        { path: "/admin/patients", name: "Patients", icon: <Users size={18} /> },
+        { path: "/admin/appointments", name: "Appointments", icon: <Calendar size={18} /> },
+        { path: "/admin/categories", name: "Categories", icon: <Grid size={18} /> },
+        { path: "/admin/reviews", name: "Reviews", icon: <Star size={18} /> }
+    ];
+
     return (
-        <>
-            {/* section-menu-left */}
+        <div
+            ref={sidebarRef}
+            className="section-menu-left"
+            style={{ left: isSidebar ? "0px" : "-100%" }}
+        >
             <div
-                ref={sidebarRef}
-                className="section-menu-left"
+                className="box-logo"
                 style={{ left: isSidebar ? "0px" : "-100%" }}
             >
-                <div
-                    className="box-logo"
-                    style={{ left: isSidebar ? "0px" : "-100%" }}
-                >
-                    <Link to="/admin" id="site-logo-inner">
-                        <img
-                            className=""
-                            id="logo_header"
-                            alt="logo"
-                            src={logo}
-                        />
-                    </Link>
-                    <div className="button-show-hide" onClick={toggle}>
-                        {/* <i className="icon-menu-left"></i> */}
-                        <Sidebar size={16} />
-                    </div>
-                </div>
-                <div className="center">
-                    <div className="center-item">
-                        <div className="center-heading">Main Home</div>
-                        <ul className="menu-list">
-                            <li className="menu-item">
-                                <Link to="/admin" className="menu-item-button">
-                                    <div className="icon">
-                                        {/* <i className="icon-menu"></i> */}
-                                        <LayoutDashboard size={16} />
-                                    </div>
-                                    <div
-                                        className="text"
-                                        onClick={handleSidebarClose}
-                                    >
-                                        Dashboard
-                                    </div>
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="center-item">
-                        <div className="center-heading">All page</div>
-                        <ul className="menu-list">
-                            <li
-                                className={`menu-item has-children ${
-                                    isActiveCat ? "active" : ""
-                                }`}
-                                onClick={() =>
-                                    toggleSubMenu(isActiveCat, setIsActiveCat)
-                                }
-                            >
-                            <Link
-                                    to="javascript:void(0);"
-                                    className="menu-item-button"
-                                >
-                                    <div className="icon">
-                                        {/* <i className="icon-layers"></i> */}
-                                         <FolderKanban size={16} />
-                                    </div>
-                                    <div className="text">Category</div>
-                                </Link>
-
-
-                                <ul className="sub-menu">
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/category/list"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Category list
-                                            </div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/category/add"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Add category
-                                            </div>
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li
-                                className={`menu-item has-children ${
-                                    isActiveSubCat ? "active" : ""
-                                }`}
-                                onClick={() =>
-                                    toggleSubMenu(
-                                        isActiveSubCat,
-                                        setIsActiveSubCat
-                                    )
-                                }
-                            >
-                                <Link
-                                    to="javascript:void(0);"
-                                    className="menu-item-button"
-                                >
-                                    <div className="icon">
-                                        {/* <i className="icon-file"></i> */}
-                                        <Layers size={16} />
-                                    </div>
-                                    <div className="text">Sub Category</div>
-
-                                </Link>
-                                <ul className="sub-menu">
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/sub-category/list"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Sub Category List
-                                            </div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/sub-category/add"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Add Sub Category
-                                            </div>
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li
-                                className={`menu-item has-children ${
-                                    isActiveStore ? "active" : ""
-                                }`}
-                                onClick={() =>
-                                    toggleSubMenu(
-                                        isActiveStore,
-                                        setIsActiveStore
-                                    )
-                                }
-                            >
-                                <Link
-                                    to="javascript:void(0);"
-                                    className="menu-item-button"
-                                >
-                                    <div className="icon">
-                                        {/* <i className="icon-shopping-cart"></i> */}
-                                        <School size={16} />
-                                    </div>
-                                    <div className="text">Institutes</div>
-
-                                </Link>
-                                <ul className="sub-menu">
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/store/list"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Institutes List
-                                            </div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/store/add"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Add Institute
-                                            </div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/store/orders"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Bookings
-                                            </div>
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </li>
-                            {/* <li
-                                className={`menu-item has-children ${
-                                    isActiveBanner ? "active" : ""
-                                }`}
-                                onClick={() =>
-                                    toggleSubMenu(
-                                        isActiveBanner,
-                                        setIsActiveBanner
-                                    )
-                                }
-                            >
-                                <Link
-                                    to="javascript:void(0);"
-                                    className="menu-item-button"
-                                >
-                                    <div className="icon">
-                                        <i className="icon-flag"></i>
-                                    </div>
-                                    <div className="text">
-                                        Promotion Banners
-                                    </div>
-                                </Link>
-                                <ul className="sub-menu">
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/category/banner/add"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Add Category Banners
-                                            </div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/banner/add"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                Add Home Banner
-                                            </div>
-                                        </Link>
-                                    </li>
-                                    <li className="sub-menu-item">
-                                        <Link
-                                            to="/admin/banner/list"
-                                            className=""
-                                        >
-                                            <div
-                                                className="text"
-                                                onClick={handleSidebarClose}
-                                            >
-                                                All Banners
-                                            </div>
-                                        </Link>
-                                    </li>
-                                </ul>
-                            </li> */}
-                            <li className="menu-item ">
-                                <Link to="/admin/banner/list" className="menu-item-button">
-                                   <div className="icon">
-                                        {/* <i className="icon-users"></i> */}
-                                        <Users2 size={16} />
-                                    </div>
-                                    <div className="text">All Banners</div>
-                                </Link>
-                            </li>
-                            {/* <li className="menu-item ">
-                                <Link to="javascript:void(0);" className="menu-item-button">
-                                    <div className="icon"><i className="icon-file"></i></div>
-                                    <div className="text">Promotion</div>
-                                </Link>
-                            </li> */}
-                            <li className="menu-item">
-                                <Link to="/admin/customers" className="">
-                                    <div className="icon">
-                                        {/* <i className="icon-users"></i> */}
-                                        <Users2 size={16} />
-                                    </div>
-                                    <div
-                                        className="text"
-                                        onClick={handleSidebarClose}
-                                    >
-                                        Students
-                                    </div>
-                                </Link>
-                            </li>
-                            <li className="menu-item">
-                                <Link to="/admin/vendors" className="">
-                                    <div className="icon">
-                                        {/* <i className="icon-users"></i> */}
-                                        <School size={16} />
-                                    </div>
-                                    <div
-                                        className="text"
-                                        onClick={handleSidebarClose}
-                                    >
-                                        Institute Owner
-                                    </div>
-                                </Link>
-                            </li>
-                            {/* <li className="menu-item">
-                                <Link to="/admin/queries" className="">
-                                    <div className="icon">
-                                        {/* <i className="icon-circle"></i> */}
-                                         {/* <MessageSquare size={16} />
-                                    </div>
-                                    <div
-                                        className="text"
-                                        onClick={handleSidebarClose}
-                                    >
-                                        Queries
-                                    </div>
-                                </Link>
-                            </li> */} 
-                            <li className="menu-item">
-                                <Link
-                                    to="/admin/notifications"
-                                    className="menu-item-button"
-                                >
-                                    <div className="icon">
-                                        {/* <i className="icon-alert-octagon"></i> */}
-                                        <Bell size={16} />
-                                    </div>
-                                    <div
-                                        className="text"
-                                        onClick={handleSidebarClose}
-                                    >
-                                        Push Notifications
-                                    </div>
-                                </Link>
-                            </li>
-                            {/* <li className="menu-item">
-                                <Link
-                                    to="/admin/about"
-                                    className="menu-item-button"
-                                >
-                                    <div className="icon">
-                                        <Info size={16} />
-                                    </div>
-                                    <div
-                                        className="text"
-                                        onClick={handleSidebarClose}
-                                    >
-                                        About Us & T&C Policy
-                                    </div>
-                                </Link>
-                            </li> */}
-                        </ul>
-                    </div>
-                </div>
-                <div className="bot text-center">
-                    <div className="wrap">
-                        <div className="mb-20">
-                            <img
-                                src={`${frontEndBaseUrl}adminAssets/images/menu-left/img-bot.png`}
-                                alt="img-bot"
-                            />
-                        </div>
-                        <div className="mb-20">
-                            <h6>Hi, how can we help?</h6>
-                            <div className="text">
-                                Contact us if you have any assistance, we will
-                                contact you as soon as possible
-                            </div>
-                        </div>
-                        <Link to="#" className="tf-button w-full">
-                            Contact
-                        </Link>
-                    </div>
+                <Link to="/admin" id="site-logo-inner">
+                    <img
+                        className=""
+                        id="logo_header"
+                        alt="logo"
+                        src={logo}
+                        style={{ height: "40px" }}
+                    />
+                </Link>
+                <div className="button-show-hide" onClick={toggle}>
+                    <Sidebar size={16} />
                 </div>
             </div>
-            {/* /section-menu-left */}
-        </>
+            <div className="center">
+                <div className="center-item">
+                    <div className="center-heading">Main Menu</div>
+                    <ul className="menu-list">
+                        {navItems.map((item) => {
+                            const isActive = location.pathname === item.path;
+                            return (
+                                <li className="menu-item" key={item.path}>
+                                    <Link
+                                        to={item.path}
+                                        className={`menu-item-button ${isActive ? "active" : ""}`}
+                                        onClick={handleSidebarClose}
+                                    >
+                                        <div className="icon">{item.icon}</div>
+                                        <div className="text">{item.name}</div>
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+            </div>
+        </div>
     );
 }
 

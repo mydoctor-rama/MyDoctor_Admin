@@ -1,179 +1,86 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer, toast } from "react-toastify";
-import { FaEye } from "react-icons/fa6";
-import { FaEyeSlash } from "react-icons/fa6";
-import "./AdminLogin.css";
-import { config } from "../../../config";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { config } from '../../../config';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import logo from '../../../logo.png';
 
-const Login = () => {
-    const [userSeoDetails, setUserSeoDetails] = useState(null);
-
-    const [showPassword, setShowPassword] = useState(false);
-    const [userData, setUserData] = useState({
-        email: "",
-        password: "",
-    });
-    const onChange = (event) => {
-        setUserData({ ...userData, [event.target.name]: event.target.value });
-    };
+const AdminLogin = () => {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
-
+        setLoading(true);
         try {
-            const response = await fetch(
-                `${config.backEndBaseUrl}api/user/log-in`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        email: userData.email,
-                        password: userData.password,
-                        type: "admin",
-                    }),
-                }
-            );
-            const json = await response.json();
+            const response = await fetch(`${config.backEndBaseUrl}auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, password }),
+            });
 
-            // let json = { success: false }
-            // if (userData.email == 'admin@gmail.com' && userData.password == '123456') {
-            // 	json = { success: true, userId: '1', authToken: 'qwerty' }
-            // }
-            if (json.status) {
-                localStorage.setItem("adminAuthToken", json.data.token);
-                localStorage.setItem("adminUserId", json.data.user.uid);
-                //console.log('Login successful:', config); // Debug log
-                // navigate("/admin");
-                window.location.href = "/admin/admin";
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem('adminToken', data.access_token);
+                navigate('/admin');
             } else {
-                console.log("Login failed:", json.message); // Debug log
-                toast.error("Wrong Email or Password", {
-                    position: "top-center",
-                });
-            }
-        } catch (err) {
-            console.log(err);
-        }
-    };
-
-    const fetchAdmin = async () => {
-        try {
-            // Send the request
-            const response = await fetch(
-                `${config.backEndBaseUrl}api/user/${"8bf0589fef541a20"}?q=v`,
-                {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const result = await response.json();
-            if (result.status) {
-                setUserSeoDetails(result.data.seoDetails);
-            } else {
-                console.log("internal server error");
+                toast.error(data.detail || 'Login failed. Please check credentials.');
             }
         } catch (error) {
-            console.error("Error update data:", error);
+            toast.error('Network error. Please try again.');
+        } finally {
+            setLoading(false);
         }
     };
 
-    useEffect(() => {
-        fetchAdmin();
-    }, []);
-
     return (
-        <>
-            <ToastContainer />
-            <div className="login-main">
-                <div className="login-right">
-                    <div className="login-right-container">
-                        <div className="login-logo">
-                            <img
-                                src={`${config.backEndBaseUrl}${userSeoDetails?.logo}`}
-                                alt="logo"
-                            />
-                        </div>
-                        <div className="login-center">
-                            <h2>Welcome back Admin!</h2>
-                            <p>Please enter your details</p>
-                            <form onSubmit={handleSubmit}>
-                                <input
-                                    type="text"
-                                    placeholder="Email"
-                                    required
-                                    name="email"
-                                    value={userData.email}
-                                    onChange={onChange}
-                                />
-                                <div className="pass-input-div">
-                                    <input
-                                        type={
-                                            showPassword ? "text" : "password"
-                                        }
-                                        placeholder="Password"
-                                        required
-                                        name="password"
-                                        value={userData.password}
-                                        onChange={onChange}
-                                    />
-                                    {showPassword ? (
-                                        <FaEyeSlash
-                                            onClick={() => {
-                                                setShowPassword(!showPassword);
-                                            }}
-                                        />
-                                    ) : (
-                                        <FaEye
-                                            onClick={() => {
-                                                setShowPassword(!showPassword);
-                                            }}
-                                        />
-                                    )}
-                                </div>
-
-                                <div className="login-center-options">
-                                    <div className="remember-div">
-                                        <input
-                                            type="checkbox"
-                                            id="remember-checkbox"
-                                        />
-                                        <label htmlFor="remember-checkbox">
-                                            Remember Me
-                                        </label>
-                                    </div>
-                                    <Link href="/" className="forgot-pass-link">
-                                        Forgot password?
-                                    </Link>
-                                </div>
-                                <div className="login-center-buttons">
-                                    <button type="submit">Log In</button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <p className="login-bottom-p">
-                            Don't have an account?{" "}
-                            <Link className="login-bottom-btn" to="/signup">
-                                Signup
-                            </Link>
-                        </p>
-                    </div>
+        <div className="login-container">
+            <ToastContainer theme="dark" />
+            <div className="login-box">
+                <div style={{ textAlign: 'center', marginBottom: '35px' }}>
+                    <img src={logo} alt="Logo" style={{ height: '60px', borderRadius: '12px', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }} />
+                    <h2 style={{ marginTop: '24px', color: 'var(--text-main)', fontSize: '24px', fontWeight: '700' }}>Admin Secure Login</h2>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '8px' }}>Enter your credentials to access the portal</p>
                 </div>
+                <form onSubmit={handleLogin}>
+                    <div style={{ marginBottom: '24px' }}>
+                        <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '14px', fontWeight: '500' }}>Email Address</label>
+                        <input
+                            type="email"
+                            required
+                            className="input-field"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="admin@example.com"
+                        />
+                    </div>
+                    <div style={{ marginBottom: '32px' }}>
+                        <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '14px', fontWeight: '500' }}>Password</label>
+                        <input
+                            type="password"
+                            required
+                            className="input-field"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="btn-primary"
+                    >
+                        {loading ? 'Authenticating...' : 'Sign In'}
+                    </button>
+                </form>
             </div>
-        </>
+        </div>
     );
 };
 
-export default Login;
+export default AdminLogin;
