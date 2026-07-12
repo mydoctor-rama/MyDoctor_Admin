@@ -21,6 +21,19 @@ const CategoriesList = lazy(() => import("./admin/Pages/Categories/CategoriesLis
 const ReviewsList = lazy(() => import("./admin/Pages/Reviews/ReviewsList"));
 const SectionMenuLeft = lazy(() => import("./admin/components/SectionMenuLeft/SectionMenuLeft"));
 
+// Global fetch interceptor to handle 401 Unauthorized globally
+const originalFetch = window.fetch;
+window.fetch = async function () {
+    const response = await originalFetch.apply(this, arguments);
+    if (response.status === 401) {
+        localStorage.removeItem('adminToken');
+        if (window.location.pathname !== '/admin/login') {
+            window.location.href = '/admin/login';
+        }
+    }
+    return response;
+};
+
 const ProtectedRoute = ({ children }) => {
     const token = localStorage.getItem('adminToken');
     if (!token) {

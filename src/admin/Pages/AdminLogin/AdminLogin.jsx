@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import logo from '../../../logo.png';
 
 const AdminLogin = () => {
     const [email, setEmail] = useState('');
@@ -43,7 +42,7 @@ const AdminLogin = () => {
             <ToastContainer theme="dark" />
             <div className="login-box">
                 <div style={{ textAlign: 'center', marginBottom: '35px' }}>
-                    <img src={logo} alt="Logo" style={{ height: '60px', borderRadius: '12px', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }} />
+                    <img src={process.env.PUBLIC_URL + "/doctorlogo.png"} alt="Logo" style={{ height: '60px', borderRadius: '12px', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }} />
                     <h2 style={{ marginTop: '24px', color: 'var(--text-main)', fontSize: '24px', fontWeight: '700' }}>Admin Secure Login</h2>
                     <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginTop: '8px' }}>Enter your credentials to access the portal</p>
                 </div>

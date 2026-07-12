@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AdminSidebarContext } from "../../../context/adminSidebarContext";
 import { useContext } from "react";
-import logo from "../../../logo.png";
 import {
     LayoutDashboard,
     Users,
@@ -10,7 +9,8 @@ import {
     Grid,
     Star,
     Sidebar,
-    UserPlus
+    UserPlus,
+    Stethoscope
 } from "lucide-react";
 
 function SectionMenuLeft() {
@@ -59,23 +59,7 @@ function SectionMenuLeft() {
             className="section-menu-left"
             style={{ left: isSidebar ? "0px" : "-100%" }}
         >
-            <div
-                className="box-logo"
-                style={{ left: isSidebar ? "0px" : "-100%" }}
-            >
-                <Link to="/admin" id="site-logo-inner">
-                    <img
-                        className=""
-                        id="logo_header"
-                        alt="logo"
-                        src={logo}
-                        style={{ height: "40px" }}
-                    />
-                </Link>
-                <div className="button-show-hide" onClick={toggle}>
-                    <Sidebar size={16} />
-                </div>
-            </div>
+
             <div className="center">
                 <div className="center-item">
                     <div className="center-heading">Main Menu</div>

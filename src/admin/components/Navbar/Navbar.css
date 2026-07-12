@@ -1,24 +1,108 @@
-#logo_header_mobile{
-    height: 50px !important;
-}
-.dropdown-menu li{
-    cursor: pointer;
-}
-.userImage{
-    height: 100%;
-    object-fit: cover;
-}
-#drop_menu{
-    padding: 15px;
-    gap: 10px;
-    font-size: 20px;
-    font-weight: 700;
-    flex-direction: column;
-    margin-top: 15px;    
-    border-radius: 10px;
-    
+.admin-header {
+    height: 70px;
+    background-color: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: var(--shadow-sm);
+    z-index: 5;
 }
 
-#drop_menu .user-item{
-    gap: 5px;
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.mobile-toggle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-toggle-btn:hover {
+    background: #F1F5F9;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.header-icon-btn:hover {
+    background-color: #F1F5F9;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #F8FAFC;
+    padding: 6px 12px 6px 6px;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+}
+
+.admin-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.logout-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+    margin-left: 8px;
+}
+
+.logout-btn:hover {
+    color: var(--accent-danger);
+    background-color: #FEE2E2;
+}
+
+@media (max-width: 768px) {
+    .admin-header {
+        padding: 0 15px;
+    }
 }

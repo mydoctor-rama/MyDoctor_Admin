@@ -45,7 +45,7 @@ function Footer() {
             {/* bottom-page */}
             <div className="bottom-page">
                 {/* <CiHeart className="heart-icon"/> */}
-                <div className="body-text">Copyright © 2024 <Link to="">{copywrite}</Link></div>
+                <div className="body-text">Copyright © 2026 <Link to="">{copywrite}</Link></div>
             </div>
 
         </>
