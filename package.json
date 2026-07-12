@@ -2,7 +2,6 @@
     "name": "my-react-app",
     "version": "0.1.0",
     "private": true,
-    "homepage": "/admin",
     "dependencies": {
         "@ckeditor/ckeditor5-build-classic": "^42.0.1",
         "@ckeditor/ckeditor5-react": "^8.0.0",
