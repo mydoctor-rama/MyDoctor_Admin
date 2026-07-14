@@ -166,15 +166,15 @@ const PatientsList = () => {
         <>
             <div className="fade-in">
                 <ToastContainer />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '30px' }}>
                 <div>
                     <h2 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>Patients Directory</h2>
                     <p style={{ color: 'var(--text-muted)', marginTop: '5px' }}>Manage all registered patients.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '15px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '8px 12px' }}>
+                <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '8px 12px', flex: '1 1 200px' }}>
                         <Search size={18} color="var(--text-muted)" />
-                        <input type="text" placeholder="Search..." style={{ border: 'none', outline: 'none', marginLeft: '10px', fontSize: '14px', width: '150px' }} />
+                        <input type="text" placeholder="Search patients..." style={{ border: 'none', outline: 'none', marginLeft: '10px', fontSize: '14px', width: '100%', background: 'transparent' }} />
                     </div>
                     <button onClick={() => handleOpenModal()} className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}>
                         <Plus size={18} /> Add Patient
@@ -182,9 +182,9 @@ const PatientsList = () => {
                 </div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
                 {loading ? <Loading message="Loading patients data..." /> : (
-                    <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <table className="directory-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
                             <tr style={{ background: '#F8FAFC', borderBottom: '1px solid var(--border-color)' }}>
                                 <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Patient</th>

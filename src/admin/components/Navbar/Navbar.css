@@ -105,4 +105,12 @@
     .admin-header {
         padding: 0 15px;
     }
+    
+    .admin-name {
+        display: none;
+    }
+    
+    .admin-profile {
+        padding: 6px;
+    }
 }

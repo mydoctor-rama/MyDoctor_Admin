@@ -2,27 +2,32 @@
 
 :root {
   /* Medical Light Theme Inspired by Mobile UI */
-  --primary: #007BB5; /* Deep blue from Book Appointment */
+  --primary: #007BB5;
+  /* Deep blue from Book Appointment */
   --primary-hover: #006A9C;
-  --secondary: #00B4D8; /* Lighter bright blue from Nearby pill */
-  --bg-color: #F6F8FB; /* Very light bluish-grey background */
+  --secondary: #00B4D8;
+  /* Lighter bright blue from Nearby pill */
+  --bg-color: #F6F8FB;
+  /* Very light bluish-grey background */
   --bg-sidebar: #FFFFFF;
   --bg-card: #FFFFFF;
-  
-  --text-main: #1E293B; /* Dark slate for primary text */
-  --text-muted: #64748B; /* Medium slate for secondary text */
+
+  --text-main: #1E293B;
+  /* Dark slate for primary text */
+  --text-muted: #64748B;
+  /* Medium slate for secondary text */
   --text-light: #94A3B8;
-  
+
   --border-color: #E2E8F0;
-  
+
   --accent-success: #10B981;
   --accent-warning: #F59E0B;
   --accent-danger: #EF4444;
   --accent-info: #00B4D8;
-  
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
-  --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
 }
 
 * {
@@ -163,6 +168,7 @@ body {
 .main-container.active .menu-item-button {
   justify-content: center;
 }
+
 .main-container.active .menu-item-button .icon {
   margin-right: 0;
 }
@@ -179,7 +185,8 @@ body {
 .stat-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px; /* More rounded like mobile UI */
+  border-radius: 20px;
+  /* More rounded like mobile UI */
   padding: 24px;
   display: flex;
   align-items: center;
@@ -216,8 +223,15 @@ body {
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fade-in {
@@ -268,7 +282,8 @@ body {
   background: var(--primary);
   color: white;
   border: none;
-  border-radius: 12px; /* Rounded like the mobile UI button */
+  border-radius: 12px;
+  /* Rounded like the mobile UI button */
   font-weight: 600;
   font-size: 16px;
   cursor: pointer;
@@ -278,4 +293,135 @@ body {
 .btn-primary:hover {
   background: var(--primary-hover);
   box-shadow: 0 8px 16px rgba(0, 123, 181, 0.2);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    height: calc(100vh - 70px);
+    transform: translateX(-100%);
+    width: 260px !important;
+    z-index: 999;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .main-container.active .sidebar-wrapper {
+    transform: translateX(0);
+    width: 260px !important;
+  }
+
+  /* Reset menu items to show text in active state on mobile */
+  .main-container.active .menu-item-button .text,
+  .main-container.active .center-heading {
+    display: block;
+  }
+
+  .main-container.active .menu-item-button {
+    justify-content: flex-start;
+  }
+
+  .main-container.active .menu-item-button .icon {
+    margin-right: 16px;
+  }
+
+  .content-wrapper {
+    padding: 16px 20px;
+  }
+
+  .login-box {
+    padding: 32px 24px;
+    margin: 16px;
+  }
+}
+
+/* Fix table cells from squishing on small screens */
+.content-wrapper table th,
+.content-wrapper table td {
+  white-space: nowrap;
+}
+
+/* Fix icon cropping inside table action buttons */
+.content-wrapper table button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive Table (Card Layout on Mobile) */
+@media (max-width: 768px) {
+  .content-wrapper table, 
+  .content-wrapper thead, 
+  .content-wrapper tbody { 
+    display: block; 
+    width: 100%;
+  }
+  
+  .content-wrapper thead tr { 
+    display: none; /* Hide headers on mobile */
+  }
+  
+  .content-wrapper tr { 
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px; /* Spacing between middle columns */
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .content-wrapper td { 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border: none !important;
+    text-align: left !important; 
+    white-space: normal !important;
+    padding: 4px !important;
+    flex: 1 1 0%; /* All middle columns share space equally */
+  }
+
+  /* Make the first column (Name/Info) take full width and add a divider */
+  .content-wrapper td:first-child {
+    flex: 1 1 100%;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed #e2e8f0 !important;
+    padding-bottom: 12px !important;
+  }
+  
+  /* The second to last column is usually the Status. Push it to the right! */
+  .content-wrapper td:nth-last-child(2) {
+    align-items: flex-end !important;
+  }
+
+  /* Force the action buttons to the bottom row, full width */
+  .content-wrapper td:last-child {
+    flex: 1 1 100%;
+    flex-direction: row; /* Keep actions inline */
+    align-items: center;
+    justify-content: flex-start;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: 8px;
+    padding-top: 12px !important;
+  }
+
+  .content-wrapper td:last-child > div {
+    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px !important;
+  }
+
+  .content-wrapper > div > div[style*="overflow-x: auto"] {
+    overflow-x: hidden !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
 }

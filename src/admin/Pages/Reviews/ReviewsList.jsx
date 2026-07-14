@@ -92,14 +92,14 @@ const ReviewsList = () => {
     return (
         <>
             <ToastContainer position="top-right" autoClose={3000} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '25px' }}>
                 <div>
                     <h2 style={{ margin: 0, color: 'var(--text-main)', fontSize: '24px' }}>Reviews</h2>
                     <p style={{ margin: '5px 0 0 0', color: 'var(--text-muted)', fontSize: '14px' }}>Manage patient reviews and feedback</p>
                 </div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
                 {loading ? <Loading message="Loading reviews data..." /> : (
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>

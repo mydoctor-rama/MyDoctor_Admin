@@ -162,7 +162,7 @@ const CategoriesList = () => {
                 <ToastContainer />
             
             {/* Header Section */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '30px' }}>
                 <div>
                     <h2 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>Categories</h2>
                     <p style={{ color: 'var(--text-muted)', marginTop: '5px' }}>Manage all doctor specialties and categories.</p>
@@ -177,7 +177,7 @@ const CategoriesList = () => {
             </div>
 
             {/* Table Section */}
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
                 {loading ? (
                     <Loading message="Loading categories data..." />
                 ) : (
