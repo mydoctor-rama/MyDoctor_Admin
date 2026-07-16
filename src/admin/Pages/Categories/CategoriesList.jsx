@@ -162,22 +162,24 @@ const CategoriesList = () => {
                 <ToastContainer />
             
             {/* Header Section */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '30px' }}>
+            <div className="admin-header-row">
                 <div>
                     <h2 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>Categories</h2>
                     <p style={{ color: 'var(--text-muted)', marginTop: '5px' }}>Manage all doctor specialties and categories.</p>
                 </div>
-                <button 
-                    onClick={() => handleOpenModal()} 
-                    className="btn-primary" 
-                    style={{ width: 'auto', padding: '10px 20px', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                    <Plus size={18} /> Add Category
-                </button>
+                <div className="admin-header-actions">
+                    <button 
+                        onClick={() => handleOpenModal()} 
+                        className="btn-primary" 
+                        style={{ width: 'auto', padding: '10px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    >
+                        <Plus size={18} /> Add Category
+                    </button>
+                </div>
             </div>
 
             {/* Table Section */}
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
+            <div className="table-responsive-container">
                 {loading ? (
                     <Loading message="Loading categories data..." />
                 ) : (
@@ -204,7 +206,7 @@ const CategoriesList = () => {
                                             {cat.icon ? <ImageWithFallback src={cat.icon} style={{ height: '30px', width: '30px', objectFit: 'cover', borderRadius: '4px' }} /> : '-'}
                                         </td>
                                         <td style={{ padding: '16px 20px', textAlign: 'right' }}>
-                                            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'nowrap' }}>
+                                            <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                                                 <button 
                                                     onClick={() => handleOpenModal(cat)}
                                                     style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary)', padding: '6px', transition: 'color 0.2s' }}
@@ -232,17 +234,9 @@ const CategoriesList = () => {
 
             {/* Modal */}
             {isModalOpen && (
-                <div style={{
-                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                    backgroundColor: 'rgba(15, 23, 42, 0.4)', backdropFilter: 'blur(4px)',
-                    display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000
-                }}>
+                <div className="admin-modal-overlay">
                     {/* Modal Box */}
-                    <div className="fade-in" style={{
-                        background: 'var(--bg-card)', width: '100%', maxWidth: '400px',
-                        borderRadius: '20px', padding: '30px', boxShadow: 'var(--shadow-lg)',
-                        position: 'relative', border: '1px solid var(--border-color)'
-                    }}>
+                    <div className="fade-in admin-modal-content">
                         <button 
                             onClick={handleCloseModal}
                             style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}

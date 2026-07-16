@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
-import { Search, Edit2, Trash2, Plus, X, Calendar, Clock } from 'lucide-react';
+import { Search, Edit2, Trash2, Plus, X, Calendar, Clock, Eye, CheckCircle, Ban, RefreshCcw } from 'lucide-react';
 import Loading from '../../../Loading/Loading';
 
 const AppointmentsList = () => {
@@ -9,10 +10,15 @@ const AppointmentsList = () => {
     const [loading, setLoading] = useState(true);
     const [doctors, setDoctors] = useState([]);
     const [patients, setPatients] = useState([]);
+    
+    const location = useLocation();
+    const [filterConfig, setFilterConfig] = useState(location.state || null);
 
     // Modal State
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isEditMode, setIsEditMode] = useState(false);
+    const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+    const [selectedAppt, setSelectedAppt] = useState(null);
     const [currentApptId, setCurrentApptId] = useState(null);
     const [formData, setFormData] = useState({ patient_id: '', doctor_id: '', date: '', start_time: '', end_time: '', fee_paid: '', status: 'booked' });
     const [submitting, setSubmitting] = useState(false);
@@ -76,6 +82,17 @@ const AppointmentsList = () => {
     };
 
     const handleCloseModal = () => setIsModalOpen(false);
+    
+    const handleOpenDetails = (appt) => {
+        setSelectedAppt(appt);
+        setIsDetailsModalOpen(true);
+    };
+    
+    const handleCloseDetails = () => {
+        setIsDetailsModalOpen(false);
+        setSelectedAppt(null);
+    };
+
     const handleInputChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
     const handleSubmit = async (e) => {
@@ -138,6 +155,28 @@ const AppointmentsList = () => {
         }
     };
 
+    const updateStatusOnly = async (id, newStatus) => {
+        try {
+            const token = localStorage.getItem('adminToken');
+            const response = await fetch(`${config.backEndBaseUrl}admin/appointments/${id}`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            if (response.ok) {
+                toast.success(`Status updated to ${newStatus}`);
+                fetchAppointments();
+                if (isDetailsModalOpen && selectedAppt) {
+                    setSelectedAppt({ ...selectedAppt, status: newStatus });
+                }
+            } else {
+                toast.error("Failed to update status");
+            }
+        } catch (error) {
+            toast.error("Network error");
+        }
+    };
+
     const getStatusColor = (status) => {
         switch (status) {
             case 'completed': return { bg: '#D1FAE5', text: '#065F46' };
@@ -147,27 +186,42 @@ const AppointmentsList = () => {
         }
     };
 
+    const displayedAppointments = filterConfig 
+        ? appointments.filter(a => {
+            if (filterConfig.doctor_id && a.doctor_id !== filterConfig.doctor_id) return false;
+            if (filterConfig.patient_id && a.patient_id !== filterConfig.patient_id) return false;
+            return true;
+        }) 
+        : appointments;
+
     return (
         <>
             <div className="fade-in">
                 <ToastContainer />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '30px' }}>
+            <div className="admin-header-row">
                 <div>
                     <h2 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>Appointments</h2>
                     <p style={{ color: 'var(--text-muted)', marginTop: '5px' }}>Manage all doctor appointments and schedules.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
+                <div className="admin-header-actions">
                     <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '8px 12px', flex: '1 1 200px' }}>
                         <Search size={18} color="var(--text-muted)" />
                         <input type="text" placeholder="Search appointments..." style={{ border: 'none', outline: 'none', marginLeft: '10px', fontSize: '14px', width: '100%', background: 'transparent' }} />
                     </div>
-                    <button onClick={() => handleOpenModal()} className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}>
+                    <button onClick={() => handleOpenModal()} className="btn-primary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px 20px' }}>
                         <Plus size={18} /> New Appointment
                     </button>
                 </div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
+            {filterConfig && (
+                <div style={{ background: '#E0F2FE', color: '#0369A1', padding: '12px 20px', borderRadius: '10px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: '500' }}>
+                    <span>Showing appointments for {filterConfig.doctor_name || filterConfig.patient_name || 'selected user'}</span>
+                    <button onClick={() => setFilterConfig(null)} style={{ background: 'none', border: 'none', color: '#0369A1', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: '600' }}><X size={16} /> Clear Filter</button>
+                </div>
+            )}
+
+            <div className="table-responsive-container">
                 {loading ? <Loading message="Loading appointments data..." /> : (
                     <table className="appointments-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
@@ -179,7 +233,7 @@ const AppointmentsList = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {appointments.length === 0 ? <tr><td colSpan="4" style={{ padding: '40px', textAlign: 'center' }}>No appointments found.</td></tr> : appointments.map((appt) => (
+                            {displayedAppointments.length === 0 ? <tr><td colSpan="4" style={{ padding: '40px', textAlign: 'center' }}>No appointments found.</td></tr> : displayedAppointments.map((appt) => (
                                 <tr key={appt.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                                     <td style={{ padding: '16px 20px' }}>
                                         <div style={{ fontWeight: '600', color: 'var(--text-main)', marginBottom: '4px' }}>P: {appt.patient_name || 'Unknown'}</div>
@@ -195,9 +249,10 @@ const AppointmentsList = () => {
                                         </span>
                                     </td>
                                     <td style={{ padding: '16px 20px', textAlign: 'right' }}>
-                                        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'nowrap' }}>
-                                            <button onClick={() => handleOpenModal(appt)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary)', padding: '6px' }}><Edit2 size={18} /></button>
-                                            <button onClick={() => handleDelete(appt.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-danger)', padding: '6px' }}><Trash2 size={18} /></button>
+                                        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                            <button onClick={() => handleOpenDetails(appt)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-main)', padding: '6px' }} title="View Details"><Eye size={18} /></button>
+                                            <button onClick={() => handleOpenModal(appt)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary)', padding: '6px' }} title="Edit"><Edit2 size={18} /></button>
+                                            <button onClick={() => handleDelete(appt.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-danger)', padding: '6px' }} title="Delete"><Trash2 size={18} /></button>
                                         </div>
                                     </td>
                                 </tr>
@@ -210,20 +265,20 @@ const AppointmentsList = () => {
 
             {/* Modal */}
             {isModalOpen && (
-                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-                    <div className="fade-in" style={{ background: 'var(--bg-card)', width: '100%', maxWidth: '500px', borderRadius: '20px', padding: '30px', position: 'relative' }}>
+                <div className="admin-modal-overlay">
+                    <div className="fade-in admin-modal-content large">
                         <button onClick={handleCloseModal} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20} /></button>
                         <h3 style={{ marginTop: 0, marginBottom: '25px', fontSize: '20px', color: 'var(--text-main)' }}>{isEditMode ? 'Edit Appointment' : 'New Appointment'}</h3>
                         <form onSubmit={handleSubmit}>
-                            <div style={{ display: 'flex', gap: '15px', marginBottom: '15px' }}>
-                                <div style={{ flex: 1 }}>
+                            <div className="details-grid">
+                                <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Patient</label>
                                     <select name="patient_id" value={formData.patient_id} onChange={handleInputChange} className="input-field" required disabled={isEditMode}>
                                         <option value="">Select Patient</option>
                                         {patients.map(p => <option key={p.id} value={p.id}>{p.name || p.email}</option>)}
                                     </select>
                                 </div>
-                                <div style={{ flex: 1 }}>
+                                <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Doctor</label>
                                     <select name="doctor_id" value={formData.doctor_id} onChange={handleInputChange} className="input-field" required disabled={isEditMode}>
                                         <option value="">Select Doctor</option>
@@ -232,12 +287,12 @@ const AppointmentsList = () => {
                                 </div>
                             </div>
                             
-                            <div style={{ display: 'flex', gap: '15px', marginBottom: '15px' }}>
-                                <div style={{ flex: 1 }}>
+                            <div className="details-grid">
+                                <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Date</label>
                                     <input type="date" name="date" value={formData.date} onChange={handleInputChange} className="input-field" required />
                                 </div>
-                                <div style={{ flex: 1 }}>
+                                <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Status</label>
                                     <select name="status" value={formData.status} onChange={handleInputChange} className="input-field" required>
                                         <option value="booked">Booked</option>
@@ -248,19 +303,19 @@ const AppointmentsList = () => {
                                 </div>
                             </div>
 
-                            <div style={{ display: 'flex', gap: '15px', marginBottom: '25px' }}>
-                                <div style={{ flex: 1 }}>
+                            <div className="details-grid">
+                                <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Start Time</label>
                                     <input type="time" name="start_time" value={formData.start_time} onChange={handleInputChange} className="input-field" required />
                                 </div>
-                                <div style={{ flex: 1 }}>
+                                <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>End Time</label>
                                     <input type="time" name="end_time" value={formData.end_time} onChange={handleInputChange} className="input-field" required />
                                 </div>
-                                    <div style={{ flex: 1 }}>
-                                        <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Fee Paid</label>
-                                        <input type="number" step="0.01" name="fee_paid" value={formData.fee_paid} onChange={handleInputChange} className="input-field" required disabled={isEditMode} />
-                                    </div>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '8px', fontSize: '13px', fontWeight: '500', color: 'var(--text-muted)' }}>Fee Paid</label>
+                                    <input type="number" step="0.01" name="fee_paid" value={formData.fee_paid} onChange={handleInputChange} className="input-field" required disabled={isEditMode} />
+                                </div>
                             </div>
 
                             <div style={{ display: 'flex', gap: '15px' }}>
@@ -268,6 +323,69 @@ const AppointmentsList = () => {
                                 <button type="submit" disabled={submitting} className="btn-primary" style={{ flex: 1, padding: '12px', borderRadius: '10px' }}>{submitting ? 'Saving...' : 'Save'}</button>
                             </div>
                         </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Details Modal */}
+            {isDetailsModalOpen && selectedAppt && (
+                <div className="admin-modal-overlay">
+                    <div className="fade-in admin-modal-content large">
+                        <button onClick={handleCloseDetails} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20} /></button>
+                        <h3 style={{ marginTop: 0, marginBottom: '25px', fontSize: '20px', color: 'var(--text-main)', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px' }}>Appointment Details</h3>
+                        
+                        <div className="details-grid" style={{ marginBottom: '20px' }}>
+                            <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Patient</div>
+                                <div style={{ fontSize: '15px', fontWeight: '600', color: 'var(--text-main)' }}>{selectedAppt.patient_name || 'Unknown'}</div>
+                            </div>
+                            <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Doctor</div>
+                                <div style={{ fontSize: '15px', fontWeight: '600', color: 'var(--text-main)' }}>{selectedAppt.doctor_name || 'Unknown'}</div>
+                            </div>
+                            <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Date & Time</div>
+                                <div style={{ fontSize: '14px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '4px' }}><Calendar size={14} /> {selectedAppt.date}</div>
+                                <div style={{ fontSize: '14px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '5px' }}><Clock size={14} /> {selectedAppt.start_time} - {selectedAppt.end_time}</div>
+                            </div>
+                            <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Status</div>
+                                <span style={{ backgroundColor: getStatusColor(selectedAppt.status).bg, color: getStatusColor(selectedAppt.status).text, padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
+                                    {(selectedAppt.status || 'booked').replace('_', ' ').toUpperCase()}
+                                </span>
+                            </div>
+                            <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Fee Paid</div>
+                                <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-main)' }}>${selectedAppt.fee_paid || 0}</div>
+                            </div>
+                        </div>
+
+                        <div style={{ display: 'flex', gap: '10px', marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
+                            <button onClick={() => { handleCloseDetails(); handleOpenModal(selectedAppt); }} style={{ flex: 1, padding: '10px', background: '#F1F5F9', color: 'var(--primary)', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                <Edit2 size={16} /> Edit
+                            </button>
+                            <button onClick={() => { handleDelete(selectedAppt.id); handleCloseDetails(); }} style={{ flex: 1, padding: '10px', background: '#FEE2E2', color: 'var(--accent-danger)', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                <Trash2 size={16} /> Delete
+                            </button>
+                            
+                            {selectedAppt.status === 'booked' && (
+                                <button onClick={() => updateStatusOnly(selectedAppt.id, 'in_progress')} style={{ flex: 1, padding: '10px', background: '#DBEAFE', color: '#1E40AF', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                    <RefreshCcw size={16} /> Start
+                                </button>
+                            )}
+
+                            {(selectedAppt.status === 'booked' || selectedAppt.status === 'in_progress') && (
+                                <button onClick={() => updateStatusOnly(selectedAppt.id, 'completed')} style={{ flex: 1, padding: '10px', background: '#D1FAE5', color: '#065F46', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                    <CheckCircle size={16} /> Complete
+                                </button>
+                            )}
+                            
+                            {(selectedAppt.status === 'booked' || selectedAppt.status === 'in_progress') && (
+                                <button onClick={() => updateStatusOnly(selectedAppt.id, 'cancelled')} style={{ flex: 1, padding: '10px', background: '#FEE2E2', color: '#991B1B', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                    <Ban size={16} /> Cancel
+                                </button>
+                            )}
+                        </div>
                     </div>
                 </div>
             )}

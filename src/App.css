@@ -425,3 +425,103 @@ body {
     box-shadow: none !important;
   }
 }
+/* Admin Responsive Utility Classes */
+
+.admin-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .admin-header-row {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .admin-header-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .admin-header-actions > div,
+  .admin-header-actions > button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Modals */
+.admin-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px; /* Provides breathing room on small screens */
+}
+
+.admin-modal-content {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.admin-modal-content.large {
+  max-width: 500px;
+}
+
+@media (max-width: 480px) {
+  .admin-modal-overlay {
+    padding: 15px;
+  }
+  .admin-modal-content {
+    padding: 20px;
+    border-radius: 16px;
+  }
+}
+
+/* Details Grid for Modals */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Table container styling */
+.table-responsive-container {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+

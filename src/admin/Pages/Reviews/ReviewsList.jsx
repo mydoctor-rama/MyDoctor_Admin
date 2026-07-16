@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
-import { Trash2, Star } from 'lucide-react';
+import { Trash2, Star, X } from 'lucide-react';
 import Loading from '../../../Loading/Loading';
 
 const ReviewsList = () => {
@@ -9,6 +10,9 @@ const ReviewsList = () => {
     const [doctors, setDoctors] = useState([]);
     const [patients, setPatients] = useState([]);
     const [loading, setLoading] = useState(true);
+
+    const location = useLocation();
+    const [filterConfig, setFilterConfig] = useState(location.state || null);
 
     useEffect(() => {
         fetchData();
@@ -89,17 +93,32 @@ const ReviewsList = () => {
         return <div style={{ display: 'flex', gap: '2px' }}>{stars}</div>;
     };
 
+    const displayedReviews = filterConfig
+        ? reviews.filter(r => {
+            if (filterConfig.doctor_id && r.doctor_id !== filterConfig.doctor_id) return false;
+            if (filterConfig.patient_id && r.patient_id !== filterConfig.patient_id) return false;
+            return true;
+        })
+        : reviews;
+
     return (
         <>
             <ToastContainer position="top-right" autoClose={3000} />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '25px' }}>
+            <div className="admin-header-row">
                 <div>
                     <h2 style={{ margin: 0, color: 'var(--text-main)', fontSize: '24px' }}>Reviews</h2>
                     <p style={{ margin: '5px 0 0 0', color: 'var(--text-muted)', fontSize: '14px' }}>Manage patient reviews and feedback</p>
                 </div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
+            {filterConfig && (
+                <div style={{ background: '#E0F2FE', color: '#0369A1', padding: '12px 20px', borderRadius: '10px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: '500' }}>
+                    <span>Showing reviews for {filterConfig.doctor_name || filterConfig.patient_name || 'selected user'}</span>
+                    <button onClick={() => setFilterConfig(null)} style={{ background: 'none', border: 'none', color: '#0369A1', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: '600' }}><X size={16} /> Clear Filter</button>
+                </div>
+            )}
+
+            <div className="table-responsive-container">
                 {loading ? <Loading message="Loading reviews data..." /> : (
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
@@ -112,7 +131,7 @@ const ReviewsList = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {reviews.length === 0 ? <tr><td colSpan="5" style={{ padding: '40px', textAlign: 'center' }}>No reviews found.</td></tr> : reviews.map((review) => (
+                            {displayedReviews.length === 0 ? <tr><td colSpan="5" style={{ padding: '40px', textAlign: 'center' }}>No reviews found.</td></tr> : displayedReviews.map((review) => (
                                 <tr key={review.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                                     <td style={{ padding: '16px 20px', color: 'var(--text-main)', fontWeight: '500' }}>
                                         {getDoctorName(review.doctor_id)}

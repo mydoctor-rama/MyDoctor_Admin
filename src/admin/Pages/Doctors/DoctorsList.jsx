@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import ImageWithFallback from '../../components/ImageWithFallback/ImageWithFallback';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
@@ -15,10 +16,14 @@ const DoctorsList = () => {
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [selectedDoctor, setSelectedDoctor] = useState(null);
     const [currentDoctorId, setCurrentDoctorId] = useState(null);
-    const [formData, setFormData] = useState({ name: '', email: '', password: '', mobile: '', profile_image: '', category_id: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', password: '', mobile: '', profile_image: '', category_id: '', bio: '', document_image: '' });
     const [submitting, setSubmitting] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
+    const [isDocUploading, setIsDocUploading] = useState(false);
+    const [zoomedImage, setZoomedImage] = useState(null);
     const [categories, setCategories] = useState([]);
+    
+    const navigate = useNavigate();
 
     useEffect(() => {
         fetchDoctors();
@@ -64,11 +69,11 @@ const DoctorsList = () => {
         if (doctor) {
             setIsEditMode(true);
             setCurrentDoctorId(doctor.id);
-            setFormData({ name: doctor.name || '', email: doctor.email || '', password: '', mobile: doctor.mobile || '', profile_image: doctor.profile_image || '', category_id: doctor.category_id || '' });
+            setFormData({ name: doctor.name || '', email: doctor.email || '', password: '', mobile: doctor.mobile || '', profile_image: doctor.profile_image || '', category_id: doctor.category_id || '', bio: doctor.bio || '', document_image: doctor.document_image || '' });
         } else {
             setIsEditMode(false);
             setCurrentDoctorId(null);
-            setFormData({ name: '', email: '', password: '', mobile: '', profile_image: '', category_id: '' });
+            setFormData({ name: '', email: '', password: '', mobile: '', profile_image: '', category_id: '', bio: '', document_image: '' });
         }
         setIsModalOpen(true);
     };
@@ -107,6 +112,30 @@ const DoctorsList = () => {
             toast.error("Network error");
         } finally {
             setIsUploading(false);
+        }
+    };
+
+    const handleDocumentUpload = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        setIsDocUploading(true);
+        const uploadData = new FormData();
+        uploadData.append('file', file);
+
+        try {
+            const response = await fetch(`${config.backEndBaseUrl}upload/`, { method: 'POST', body: uploadData });
+            if (response.ok) {
+                const data = await response.json();
+                setFormData(prev => ({ ...prev, document_image: data.url }));
+                toast.success("Document uploaded!");
+            } else {
+                toast.error("Document upload failed");
+            }
+        } catch (error) {
+            toast.error("Network error");
+        } finally {
+            setIsDocUploading(false);
         }
     };
 
@@ -214,23 +243,23 @@ const DoctorsList = () => {
         <>
             <div className="fade-in">
                 <ToastContainer />
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '15px', marginBottom: '30px' }}>
+            <div className="admin-header-row">
                 <div>
                     <h2 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>Doctors Directory</h2>
                     <p style={{ color: 'var(--text-muted)', marginTop: '5px' }}>Manage all registered doctors and their statuses.</p>
                 </div>
-                <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end' }}>
+                <div className="admin-header-actions">
                     <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '8px 12px', flex: '1 1 200px' }}>
                         <Search size={18} color="var(--text-muted)" />
                         <input type="text" placeholder="Search doctors..." style={{ border: 'none', outline: 'none', marginLeft: '10px', fontSize: '14px', width: '100%', background: 'transparent' }} />
                     </div>
-                    <button onClick={() => handleOpenModal()} className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px' }}>
+                    <button onClick={() => handleOpenModal()} className="btn-primary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px 20px' }}>
                         <Plus size={18} /> Add Doctor
                     </button>
                 </div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid var(--border-color)', overflowX: 'auto', boxShadow: 'var(--shadow-sm)' }}>
+            <div className="table-responsive-container">
                 {loading ? <Loading message="Loading doctors data..." /> : (
                     <table className="directory-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
@@ -269,7 +298,7 @@ const DoctorsList = () => {
                                                 </span>
                                             </td>
                                             <td style={{ padding: '16px 20px', textAlign: 'right' }}>
-                                                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'nowrap' }}>
+                                                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                                                     <button onClick={() => handleOpenDetails(doc)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-main)', padding: '6px' }} title="View Details"><Eye size={18} /></button>
                                                     
                                                     {doc.status === 'pending' && (
@@ -309,36 +338,55 @@ const DoctorsList = () => {
 
             {/* Modal */}
             {isModalOpen && (
-                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-                    <div className="fade-in" style={{ background: 'var(--bg-card)', width: '100%', maxWidth: '400px', borderRadius: '20px', padding: '30px', position: 'relative' }}>
+                <div className="admin-modal-overlay">
+                    <div className="fade-in admin-modal-content">
                         <button onClick={handleCloseModal} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20} /></button>
                         <h3 style={{ marginTop: 0, marginBottom: '25px', fontSize: '20px', color: 'var(--text-main)' }}>{isEditMode ? 'Edit Doctor' : 'Add New Doctor'}</h3>
                         <form onSubmit={handleSubmit}>
                             <div style={{ marginBottom: '15px' }}><input type="text" name="name" value={formData.name} onChange={handleInputChange} className="input-field" placeholder="Full Name" required /></div>
                             <div style={{ marginBottom: '15px' }}><input type="email" name="email" value={formData.email} onChange={handleInputChange} className="input-field" placeholder="Email Address" required disabled={isEditMode} /></div>
                             {!isEditMode && <div style={{ marginBottom: '15px' }}><input type="password" name="password" value={formData.password} onChange={handleInputChange} className="input-field" placeholder="Password" required /></div>}
-                            <div style={{ marginBottom: '15px' }}><input type="text" name="mobile" value={formData.mobile} onChange={handleInputChange} className="input-field" placeholder="Mobile Number" /></div>
-                            <div style={{ marginBottom: '15px' }}>
-                                <select name="category_id" value={formData.category_id} onChange={handleInputChange} className="input-field" required>
-                                    <option value="">Select Specialty</option>
-                                    {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                                </select>
-                            </div>
-                            <div style={{ marginBottom: '25px' }}>
-                                <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Profile Image</label>
-                                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                                    <input type="file" accept="image/*" onChange={handleImageUpload} disabled={isUploading} className="input-field" style={{ flex: 1 }} />
-                                    {isUploading && <span style={{ fontSize: '12px', color: 'var(--primary)' }}>Uploading...</span>}
+                            <div className="details-grid">
+                                <div><input type="text" name="mobile" value={formData.mobile} onChange={handleInputChange} className="input-field" placeholder="Mobile Number" /></div>
+                                <div>
+                                    <select name="category_id" value={formData.category_id} onChange={handleInputChange} className="input-field" required>
+                                        <option value="">Select Specialty</option>
+                                        {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                                    </select>
                                 </div>
-                                {formData.profile_image && (
-                                    <div style={{ marginTop: '10px' }}>
-                                        <ImageWithFallback src={formData.profile_image} style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover' }} />
-                                    </div>
-                                )}
                             </div>
-                            <div style={{ display: 'flex', gap: '15px' }}>
+                            <div style={{ marginBottom: '15px' }}>
+                                <textarea name="bio" value={formData.bio} onChange={handleInputChange} className="input-field" placeholder="Doctor's Bio" rows="3" style={{ resize: 'vertical' }}></textarea>
+                            </div>
+                            <div className="details-grid">
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Profile Image</label>
+                                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                                        <input type="file" accept="image/*" onChange={handleImageUpload} disabled={isUploading} className="input-field" style={{ flex: 1 }} />
+                                        {isUploading && <span style={{ fontSize: '12px', color: 'var(--primary)' }}>Uploading...</span>}
+                                    </div>
+                                    {formData.profile_image && (
+                                        <div style={{ marginTop: '10px' }}>
+                                            <ImageWithFallback src={formData.profile_image} style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover' }} />
+                                        </div>
+                                    )}
+                                </div>
+                                <div>
+                                    <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px', fontWeight: '500', color: 'var(--text-muted)' }}>Document / Certificate</label>
+                                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                                        <input type="file" accept="image/*,.pdf" onChange={handleDocumentUpload} disabled={isDocUploading} className="input-field" style={{ flex: 1 }} />
+                                        {isDocUploading && <span style={{ fontSize: '12px', color: 'var(--primary)' }}>Uploading...</span>}
+                                    </div>
+                                    {formData.document_image && (
+                                        <div style={{ marginTop: '10px', fontSize: '12px', color: 'var(--primary)' }}>
+                                            <a href={formData.document_image} target="_blank" rel="noopener noreferrer">View Current Document</a>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                            <div style={{ display: 'flex', gap: '15px', marginTop: '25px' }}>
                                 <button type="button" onClick={handleCloseModal} style={{ flex: 1, padding: '12px', background: '#F1F5F9', border: 'none', borderRadius: '10px', cursor: 'pointer' }}>Cancel</button>
-                                <button type="submit" disabled={submitting || isUploading} className="btn-primary" style={{ flex: 1, padding: '12px', borderRadius: '10px' }}>{submitting ? 'Saving...' : 'Save'}</button>
+                                <button type="submit" disabled={submitting || isUploading || isDocUploading} className="btn-primary" style={{ flex: 1, padding: '12px', borderRadius: '10px' }}>{submitting ? 'Saving...' : 'Save'}</button>
                             </div>
                         </form>
                     </div>
@@ -347,21 +395,29 @@ const DoctorsList = () => {
 
             {/* Details Modal */}
             {isDetailsModalOpen && selectedDoctor && (
-                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-                    <div className="fade-in" style={{ background: 'var(--bg-card)', width: '100%', maxWidth: '500px', borderRadius: '20px', padding: '30px', position: 'relative' }}>
+                <div className="admin-modal-overlay">
+                    <div className="fade-in admin-modal-content large">
                         <button onClick={handleCloseDetails} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20} /></button>
                         <h3 style={{ marginTop: 0, marginBottom: '25px', fontSize: '20px', color: 'var(--text-main)', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px' }}>Doctor Details</h3>
                         
-                        <div style={{ display: 'flex', gap: '20px', marginBottom: '20px' }}>
+                        <div style={{ display: 'flex', gap: '20px', marginBottom: '20px', alignItems: 'flex-start' }}>
                             <ImageWithFallback src={selectedDoctor.profile_image} style={{ width: '80px', height: '80px', borderRadius: '12px', objectFit: 'cover', border: '1px solid var(--border-color)' }} />
-                            <div>
+                            <div style={{ flex: 1 }}>
                                 <h4 style={{ margin: '0 0 5px 0', fontSize: '18px', color: 'var(--text-main)' }}>{selectedDoctor.name || 'Unknown'}</h4>
                                 <div style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '5px' }}>{selectedDoctor.email}</div>
                                 <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>{selectedDoctor.mobile || '-'}</div>
                             </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                <button onClick={() => navigate('/admin/appointments', { state: { doctor_id: selectedDoctor.id, doctor_name: selectedDoctor.name } })} style={{ padding: '8px 12px', background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}>
+                                    View Appointments
+                                </button>
+                                <button onClick={() => navigate('/admin/reviews', { state: { doctor_id: selectedDoctor.id, doctor_name: selectedDoctor.name } })} style={{ padding: '8px 12px', background: '#F1F5F9', color: 'var(--text-main)', border: '1px solid var(--border-color)', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: '600' }}>
+                                    View Reviews
+                                </button>
+                            </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '20px' }}>
+                        <div className="details-grid">
                             <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
                                 <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Status</div>
                                 <span style={{ backgroundColor: selectedDoctor.status === 'active' ? '#D1FAE5' : selectedDoctor.status === 'pending' ? '#FEF3C7' : '#FEE2E2', color: selectedDoctor.status === 'active' ? '#065F46' : selectedDoctor.status === 'pending' ? '#92400E' : '#991B1B', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' }}>
@@ -386,12 +442,65 @@ const DoctorsList = () => {
                             </div>
                             <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}><FileText size={14} /> Documents</div>
-                                <div style={{ fontSize: '14px', fontWeight: '500', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => selectedDoctor.document_image ? window.open(selectedDoctor.document_image, '_blank') : toast.info("No documents uploaded")}>
-                                    {selectedDoctor.document_image ? "View Document" : "Not Provided"}
-                                </div>
+                                {selectedDoctor.document_image ? (
+                                    <div 
+                                        style={{ marginTop: '10px', cursor: 'zoom-in', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-color)', height: '60px', width: '100px' }}
+                                        onClick={() => setZoomedImage(selectedDoctor.document_image)}
+                                    >
+                                        <ImageWithFallback src={selectedDoctor.document_image} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                    </div>
+                                ) : (
+                                    <div style={{ fontSize: '14px', color: 'var(--text-muted)' }}>Not Provided</div>
+                                )}
+                            </div>
+                            <div style={{ padding: '12px', background: '#F8FAFC', borderRadius: '10px', gridColumn: '1 / -1' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '5px', textTransform: 'uppercase', fontWeight: '600' }}>Bio</div>
+                                <div style={{ fontSize: '14px', color: 'var(--text-main)', lineHeight: '1.5' }}>{selectedDoctor.bio || 'No bio provided.'}</div>
                             </div>
                         </div>
+
+                        <div style={{ display: 'flex', gap: '10px', marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
+                            <button onClick={() => { handleCloseDetails(); handleOpenModal(selectedDoctor); }} style={{ flex: 1, padding: '10px', background: '#F1F5F9', color: 'var(--primary)', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                <Edit2 size={16} /> Edit
+                            </button>
+                            <button onClick={() => { handleDelete(selectedDoctor.id, selectedDoctor.name); handleCloseDetails(); }} style={{ flex: 1, padding: '10px', background: '#FEE2E2', color: 'var(--accent-danger)', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                <Trash2 size={16} /> Delete
+                            </button>
+
+                            {selectedDoctor.status === 'pending' && (
+                                <>
+                                    <button onClick={() => { updateStatus(selectedDoctor.id, 'approve'); handleCloseDetails(); }} style={{ flex: 1, padding: '10px', background: '#D1FAE5', color: '#065F46', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                        <CheckCircle size={16} /> Approve
+                                    </button>
+                                    <button onClick={() => { updateStatus(selectedDoctor.id, 'reject'); handleCloseDetails(); }} style={{ flex: 1, padding: '10px', background: '#FEE2E2', color: '#991B1B', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                        <XCircle size={16} /> Reject
+                                    </button>
+                                </>
+                            )}
+                            
+                            {selectedDoctor.status === 'active' && (
+                                <button onClick={() => { updateStatus(selectedDoctor.id, 'deactivate'); handleCloseDetails(); }} style={{ flex: 1, padding: '10px', background: '#FEF3C7', color: '#92400E', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                    <Ban size={16} /> Deactivate
+                                </button>
+                            )}
+
+                            {(selectedDoctor.status === 'inactive' || selectedDoctor.status === 'suspended') && (
+                                <button onClick={() => { updateStatus(selectedDoctor.id, 'reactivate'); handleCloseDetails(); }} style={{ flex: 1, padding: '10px', background: '#D1FAE5', color: '#065F46', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                                    <CheckCircle size={16} /> Reactivate
+                                </button>
+                            )}
+                        </div>
                     </div>
+                </div>
+            )}
+
+            {/* Zoomed Image Overlay */}
+            {zoomedImage && (
+                <div 
+                    style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.8)', zIndex: 2000, display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'zoom-out' }}
+                    onClick={() => setZoomedImage(null)}
+                >
+                    <img src={zoomedImage} alt="Zoomed Document" style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', borderRadius: '8px' }} />
                 </div>
             )}
         </>
