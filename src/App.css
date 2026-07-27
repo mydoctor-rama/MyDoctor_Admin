@@ -525,3 +525,54 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+.directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.directory-table thead tr {
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.directory-table th {
+  padding: 16px 20px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.directory-table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.directory-table tbody tr:hover {
+  background-color: #F1F5F9;
+}
+
+.directory-table td {
+  padding: 16px 20px;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: #E2E8F0;
+}
+

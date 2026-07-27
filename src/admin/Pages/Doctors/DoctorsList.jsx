@@ -3,12 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import ImageWithFallback from '../../components/ImageWithFallback/ImageWithFallback';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
-import { CheckCircle, XCircle, Search, Edit2, Trash2, Plus, X, Eye, DollarSign, Star, FileText, Ban } from 'lucide-react';
+import { CheckCircle, XCircle, Search, Edit2, Trash2, Plus, X, Eye, DollarSign, Star, FileText, Ban, ArrowUp, ArrowDown, ArrowUpDown, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import Loading from '../../../Loading/Loading';
 
 const DoctorsList = () => {
     const [doctors, setDoctors] = useState([]);
     const [loading, setLoading] = useState(true);
+    
+    // Pagination & Sorting State
+    const [currentPage, setCurrentPage] = useState(1);
+    const [itemsPerPage] = useState(10);
+    const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
     
     // Modal State
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -239,6 +244,57 @@ const DoctorsList = () => {
         }
     };
 
+    // Sorting logic
+    const handleSort = (key) => {
+        let direction = 'asc';
+        if (sortConfig.key === key && sortConfig.direction === 'asc') {
+            direction = 'desc';
+        }
+        setSortConfig({ key, direction });
+    };
+
+    const sortedDoctors = [...doctors].sort((a, b) => {
+        if (!sortConfig.key) return 0;
+        
+        let aValue = a[sortConfig.key];
+        let bValue = b[sortConfig.key];
+
+        if (sortConfig.key === 'category') {
+            aValue = a.category?.name || '';
+            bValue = b.category?.name || '';
+        }
+
+        // Handle string comparison nicely
+        if (typeof aValue === 'string') aValue = aValue.toLowerCase();
+        if (typeof bValue === 'string') bValue = bValue.toLowerCase();
+
+        if (aValue < bValue) return sortConfig.direction === 'asc' ? -1 : 1;
+        if (aValue > bValue) return sortConfig.direction === 'asc' ? 1 : -1;
+        return 0;
+    });
+
+    // Pagination logic
+    const indexOfLastItem = currentPage * itemsPerPage;
+    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    const currentDoctors = sortedDoctors.slice(indexOfFirstItem, indexOfLastItem);
+    const totalPages = Math.ceil(sortedDoctors.length / itemsPerPage);
+
+    const handlePageChange = (pageNumber) => setCurrentPage(pageNumber);
+
+    const SortIcon = ({ columnKey }) => {
+        if (sortConfig.key !== columnKey) return <ArrowUpDown size={14} style={{ marginLeft: '4px', opacity: 0.3 }} />;
+        if (sortConfig.direction === 'asc') return <ArrowUp size={14} style={{ marginLeft: '4px' }} />;
+        return <ArrowDown size={14} style={{ marginLeft: '4px' }} />;
+    };
+
+    const formatDoctorName = (doc) => {
+        const name = doc.name || 'Unnamed Doctor';
+        if (doc.status === 'active' || doc.status === 'verified') {
+            return name.startsWith('Dr.') ? name : `Dr. ${name}`;
+        }
+        return name;
+    };
+
     return (
         <>
             <div className="fade-in">
@@ -261,69 +317,77 @@ const DoctorsList = () => {
 
             <div className="table-responsive-container">
                 {loading ? <Loading message="Loading doctors data..." /> : (
-                    <table className="directory-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <table className="directory-table">
                         <thead>
-                            <tr style={{ background: '#F8FAFC', borderBottom: '1px solid var(--border-color)' }}>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Doctor</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Specialty</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Experience</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Status</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'right', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Actions</th>
+                            <tr>
+                                <th onClick={() => handleSort('name')} style={{ cursor: 'pointer', userSelect: 'none' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center' }}>Doctor <SortIcon columnKey="name" /></div>
+                                </th>
+                                <th onClick={() => handleSort('category')} style={{ cursor: 'pointer', userSelect: 'none' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center' }}>Specialty <SortIcon columnKey="category" /></div>
+                                </th>
+                                <th onClick={() => handleSort('experience_years')} style={{ cursor: 'pointer', userSelect: 'none' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center' }}>Experience <SortIcon columnKey="experience_years" /></div>
+                                </th>
+                                <th onClick={() => handleSort('status')} style={{ cursor: 'pointer', userSelect: 'none' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center' }}>Status <SortIcon columnKey="status" /></div>
+                                </th>
+                                <th style={{ textAlign: 'right' }}>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {doctors.length === 0 ? (
+                            {currentDoctors.length === 0 ? (
                                 <tr>
                                     <td colSpan="5" style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>No doctors found.</td>
                                 </tr>
                             ) : (
-                                doctors.map((doc) => {
+                                currentDoctors.map((doc) => {
                                     const st = getStatusStyle(doc.status);
                                     return (
-                                        <tr key={doc.id} style={{ borderBottom: '1px solid var(--border-color)', transition: 'background-color 0.2s' }}>
-                                            <td style={{ padding: '16px 20px' }}>
+                                        <tr key={doc.id}>
+                                            <td>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                                                     <ImageWithFallback src={doc.profile_image} alt="" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
                                                     <div>
-                                                        <div style={{ fontWeight: '600', color: 'var(--text-main)' }}>{doc.name || 'Unnamed Doctor'}</div>
+                                                        <div style={{ fontWeight: '600', color: 'var(--text-main)' }}>{formatDoctorName(doc)}</div>
                                                         <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{doc.email}</div>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td style={{ padding: '16px 20px', color: 'var(--text-main)' }}>{doc.category?.name || '-'}</td>
-                                            <td style={{ padding: '16px 20px', color: 'var(--text-main)' }}>{doc.experience_years ? `${doc.experience_years} years` : '-'}</td>
-                                            <td style={{ padding: '16px 20px' }}>
+                                            <td>{doc.category?.name ? doc.category.name : <span style={{ color: 'var(--text-light)', fontStyle: 'italic', fontSize: '13px' }}>Not specified</span>}</td>
+                                            <td>{doc.experience_years ? `${doc.experience_years} years` : <span style={{ color: 'var(--text-light)', fontStyle: 'italic', fontSize: '13px' }}>Not specified</span>}</td>
+                                            <td>
                                                 <span style={{ backgroundColor: st.bg, color: st.color, padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', textTransform: 'capitalize' }}>
                                                     {doc.status || 'Pending'}
                                                 </span>
                                             </td>
-                                            <td style={{ padding: '16px 20px', textAlign: 'right' }}>
+                                            <td style={{ textAlign: 'right' }}>
                                                 <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                                    <button onClick={() => handleOpenDetails(doc)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-main)', padding: '6px' }} title="View Details"><Eye size={18} /></button>
+                                                    <button onClick={() => handleOpenDetails(doc)} className="action-btn" style={{ color: 'var(--text-main)' }} title="View Details" aria-label="View Details"><Eye size={18} /></button>
                                                     
                                                     {doc.status === 'pending' && (
                                                         <>
-                                                            <button onClick={() => updateStatus(doc.id, 'approve')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-success)', padding: '6px' }} title="Approve">
+                                                            <button onClick={() => updateStatus(doc.id, 'approve')} className="action-btn" style={{ color: 'var(--accent-success)' }} title="Approve" aria-label="Approve">
                                                                 <CheckCircle size={20} />
                                                             </button>
-                                                            <button onClick={() => updateStatus(doc.id, 'reject')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-danger)', padding: '6px' }} title="Reject">
+                                                            <button onClick={() => updateStatus(doc.id, 'reject')} className="action-btn" style={{ color: 'var(--accent-danger)' }} title="Reject" aria-label="Reject">
                                                                 <XCircle size={20} />
                                                             </button>
                                                         </>
                                                     )}
                                                     {doc.status === 'active' && (
-                                                        <button onClick={() => updateStatus(doc.id, 'deactivate')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#F59E0B', padding: '6px' }} title="Deactivate">
+                                                        <button onClick={() => updateStatus(doc.id, 'deactivate')} className="action-btn" style={{ color: '#F59E0B' }} title="Suspend" aria-label="Suspend">
                                                             <Ban size={18} />
                                                         </button>
                                                     )}
-                                                    {(doc.status === 'inactive' || doc.status === 'suspended') && (
-                                                        <button onClick={() => updateStatus(doc.id, 'reactivate')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-success)', padding: '6px' }} title="Reactivate">
-                                                            <CheckCircle size={18} />
+                                                    {(doc.status === 'inactive' || doc.status === 'suspended' || doc.status === 'rejected') && (
+                                                        <button onClick={() => updateStatus(doc.id, 'reactivate')} className="action-btn" style={{ color: 'var(--accent-success)' }} title="Reactivate" aria-label="Reactivate">
+                                                            <Play size={18} />
                                                         </button>
                                                     )}
 
-                                                    <button onClick={() => handleOpenModal(doc)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary)', padding: '6px' }} title="Edit"><Edit2 size={18} /></button>
-                                                    <button onClick={() => handleDelete(doc.id, doc.name)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-danger)', padding: '6px' }} title="Delete"><Trash2 size={18} /></button>
+                                                    <button onClick={() => handleOpenModal(doc)} className="action-btn" style={{ color: 'var(--primary)' }} title="Edit" aria-label="Edit"><Edit2 size={18} /></button>
+                                                    <button onClick={() => handleDelete(doc.id, doc.name)} className="action-btn" style={{ color: 'var(--accent-danger)' }} title="Delete" aria-label="Delete"><Trash2 size={18} /></button>
                                                 </div>
                                             </td>
                                         </tr>
@@ -334,6 +398,43 @@ const DoctorsList = () => {
                     </table>
                 )}
             </div>
+            
+            {/* Pagination Controls */}
+            {!loading && sortedDoctors.length > 0 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '20px', flexWrap: 'wrap', gap: '15px' }}>
+                    <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+                        Showing <span style={{ fontWeight: '600', color: 'var(--text-main)' }}>{indexOfFirstItem + 1}</span> to <span style={{ fontWeight: '600', color: 'var(--text-main)' }}>{Math.min(indexOfLastItem, sortedDoctors.length)}</span> of <span style={{ fontWeight: '600', color: 'var(--text-main)' }}>{sortedDoctors.length}</span> doctors
+                    </div>
+                    
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                        <button 
+                            onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                            disabled={currentPage === 1}
+                            style={{ padding: '8px', borderRadius: '8px', border: '1px solid var(--border-color)', background: currentPage === 1 ? '#F1F5F9' : '#fff', color: currentPage === 1 ? 'var(--text-light)' : 'var(--text-main)', cursor: currentPage === 1 ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        >
+                            <ChevronLeft size={16} />
+                        </button>
+                        
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                            <button
+                                key={page}
+                                onClick={() => handlePageChange(page)}
+                                style={{ padding: '6px 12px', borderRadius: '8px', border: page === currentPage ? '1px solid var(--primary)' : '1px solid var(--border-color)', background: page === currentPage ? 'var(--primary)' : '#fff', color: page === currentPage ? '#fff' : 'var(--text-main)', cursor: 'pointer', fontSize: '13px', fontWeight: '600' }}
+                            >
+                                {page}
+                            </button>
+                        ))}
+
+                        <button 
+                            onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                            disabled={currentPage === totalPages}
+                            style={{ padding: '8px', borderRadius: '8px', border: '1px solid var(--border-color)', background: currentPage === totalPages ? '#F1F5F9' : '#fff', color: currentPage === totalPages ? 'var(--text-light)' : 'var(--text-main)', cursor: currentPage === totalPages ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        >
+                            <ChevronRight size={16} />
+                        </button>
+                    </div>
+                </div>
+            )}
             </div>
 
             {/* Modal */}
