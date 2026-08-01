@@ -19,6 +19,7 @@ const PatientsList = lazy(() => import("./admin/Pages/Patients/PatientsList"));
 const AppointmentsList = lazy(() => import("./admin/Pages/Appointments/AppointmentsList"));
 const CategoriesList = lazy(() => import("./admin/Pages/Categories/CategoriesList"));
 const ReviewsList = lazy(() => import("./admin/Pages/Reviews/ReviewsList"));
+const PaymentsList = lazy(() => import("./admin/Pages/Payments/PaymentsList"));
 const SectionMenuLeft = lazy(() => import("./admin/components/SectionMenuLeft/SectionMenuLeft"));
 
 // Global fetch interceptor to handle 401 Unauthorized globally
@@ -100,6 +101,10 @@ const router = createBrowserRouter([
             {
                 path: "appointments",
                 element: <AppointmentsList />,
+            },
+            {
+                path: "payments",
+                element: <PaymentsList />,
             },
             {
                 path: "categories",

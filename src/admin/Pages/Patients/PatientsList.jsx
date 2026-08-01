@@ -3,6 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { config } from '../../../config';
 import { ToastContainer, toast } from 'react-toastify';
 import { CheckCircle, Search, Edit2, Trash2, Plus, X, Ban, Eye } from 'lucide-react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import InputAdornment from '@mui/material/InputAdornment';
 import ImageWithFallback from '../../components/ImageWithFallback/ImageWithFallback';
 import Loading from '../../../Loading/Loading';
 
@@ -181,31 +186,41 @@ const PatientsList = () => {
         <>
             <div className="fade-in">
                 <ToastContainer />
-            <div className="admin-header-row">
-                <div>
-                    <h2 style={{ margin: 0, fontSize: '24px', fontWeight: '700' }}>Patients Directory</h2>
-                    <p style={{ color: 'var(--text-muted)', marginTop: '5px' }}>Manage all registered patients.</p>
-                </div>
-                <div className="admin-header-actions">
-                    <div style={{ display: 'flex', alignItems: 'center', background: '#fff', border: '1px solid var(--border-color)', borderRadius: '12px', padding: '8px 12px', flex: '1 1 200px' }}>
-                        <Search size={18} color="var(--text-muted)" />
-                        <input type="text" placeholder="Search patients..." style={{ border: 'none', outline: 'none', marginLeft: '10px', fontSize: '14px', width: '100%', background: 'transparent' }} />
-                    </div>
-                    <button onClick={() => handleOpenModal()} className="btn-primary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px 20px' }}>
-                        <Plus size={18} /> Add Patient
-                    </button>
-                </div>
-            </div>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 2, mb: 3 }}>
+                <Box>
+                    <Typography variant="h5" sx={{ fontWeight: 700, color: 'var(--text-main)', m: 0 }}>Patients Directory</Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>Manage all registered patients.</Typography>
+                </Box>
+                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+                    <TextField 
+                        placeholder="Search patients..." 
+                        size="small"
+                        InputProps={{
+                            startAdornment: <InputAdornment position="start"><Search size={18} /></InputAdornment>,
+                            sx: { borderRadius: '12px', background: '#fff' }
+                        }}
+                        sx={{ flex: '1 1 200px', maxWidth: '300px' }}
+                    />
+                    <Button 
+                        variant="contained" 
+                        onClick={() => handleOpenModal()}
+                        startIcon={<Plus size={18} />}
+                        sx={{ borderRadius: '10px', textTransform: 'none', px: 3, py: 1, background: 'var(--primary)', boxShadow: 'none', '&:hover': { background: 'var(--primary)', filter: 'brightness(0.9)', boxShadow: 'none' } }}
+                    >
+                        Add Patient
+                    </Button>
+                </Box>
+            </Box>
 
             <div className="table-responsive-container">
                 {loading ? <Loading message="Loading patients data..." /> : (
-                    <table className="directory-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <table className="directory-table">
                         <thead>
-                            <tr style={{ background: '#F8FAFC', borderBottom: '1px solid var(--border-color)' }}>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Patient</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Mobile</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'left', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Status</th>
-                                <th style={{ padding: '16px 20px', textAlign: 'right', color: 'var(--text-muted)', fontWeight: '600', fontSize: '13px', textTransform: 'uppercase' }}>Actions</th>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Mobile</th>
+                                <th>Status</th>
+                                <th style={{ textAlign: 'right' }}>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
