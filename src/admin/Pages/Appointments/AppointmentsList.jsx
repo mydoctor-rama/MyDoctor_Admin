@@ -22,6 +22,9 @@ const AppointmentsList = () => {
     const [currentApptId, setCurrentApptId] = useState(null);
     const [formData, setFormData] = useState({ patient_id: '', doctor_id: '', date: '', start_time: '', end_time: '', fee_paid: '', status: 'booked' });
     const [submitting, setSubmitting] = useState(false);
+    
+    const [meetingLogs, setMeetingLogs] = useState([]);
+    const [logsLoading, setLogsLoading] = useState(false);
 
     useEffect(() => {
         fetchAppointments();
@@ -83,9 +86,27 @@ const AppointmentsList = () => {
 
     const handleCloseModal = () => setIsModalOpen(false);
     
-    const handleOpenDetails = (appt) => {
+    const handleOpenDetails = async (appt) => {
         setSelectedAppt(appt);
         setIsDetailsModalOpen(true);
+        setMeetingLogs([]);
+        if (appt.status === 'in_progress' || appt.status === 'completed') {
+            setLogsLoading(true);
+            try {
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`${config.backEndBaseUrl}appointments/${appt.id}/logs`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    if (Array.isArray(data)) setMeetingLogs(data);
+                }
+            } catch (error) {
+                console.error("Error fetching logs", error);
+            } finally {
+                setLogsLoading(false);
+            }
+        }
     };
     
     const handleCloseDetails = () => {
@@ -193,6 +214,46 @@ const AppointmentsList = () => {
             return true;
         }) 
         : appointments;
+
+    const calculateDurations = (logs) => {
+        if (!logs || logs.length === 0) return [];
+        const usersData = {};
+        logs.forEach(log => {
+            if (!usersData[log.user_id]) {
+                usersData[log.user_id] = { user: log.user, events: [], totalMs: 0 };
+            }
+            usersData[log.user_id].events.push(log);
+        });
+
+        Object.values(usersData).forEach(userData => {
+            let joinedTime = null;
+            userData.events.forEach(event => {
+                if (event.action === 'joined') {
+                    if (!joinedTime) joinedTime = new Date(event.timestamp);
+                } else if (event.action === 'left') {
+                    if (joinedTime) {
+                        userData.totalMs += (new Date(event.timestamp) - joinedTime);
+                        joinedTime = null;
+                    }
+                }
+            });
+            if (joinedTime && selectedAppt?.status === 'in_progress') {
+                userData.totalMs += (new Date() - joinedTime);
+            }
+        });
+
+        return Object.values(usersData).map(u => {
+            const totalSecs = Math.floor(u.totalMs / 1000);
+            const mins = Math.floor(totalSecs / 60);
+            const secs = totalSecs % 60;
+            return {
+                id: u.user ? u.user.id : u.user_id,
+                name: u.user ? u.user.name : `User ${u.user_id}`,
+                role: u.user ? u.user.role : '',
+                duration: `${mins}m ${secs}s`
+            };
+        });
+    };
 
     return (
         <>
@@ -359,6 +420,35 @@ const AppointmentsList = () => {
                                 <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-main)' }}>${selectedAppt.fee_paid || 0}</div>
                             </div>
                         </div>
+
+                        {(selectedAppt.status === 'completed' || selectedAppt.status === 'in_progress') && (
+                            <div style={{ marginBottom: '20px', border: '1px solid var(--border-color)', borderRadius: '10px', overflow: 'hidden' }}>
+                                <div style={{ background: '#F8FAFC', padding: '12px 15px', fontWeight: '600', color: 'var(--text-main)', borderBottom: '1px solid var(--border-color)' }}>
+                                    Meeting Attendance & Durations
+                                </div>
+                                <div style={{ padding: '15px' }}>
+                                    {logsLoading ? (
+                                        <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Loading meeting logs...</div>
+                                    ) : meetingLogs.length > 0 ? (
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                                            {calculateDurations(meetingLogs).map(user => (
+                                                <div key={user.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#F1F5F9', padding: '10px 15px', borderRadius: '8px' }}>
+                                                    <div>
+                                                        <div style={{ fontWeight: '600', color: 'var(--text-main)', fontSize: '14px' }}>{user.name}</div>
+                                                        <div style={{ fontSize: '12px', color: 'var(--text-muted)', textTransform: 'capitalize' }}>{user.role}</div>
+                                                    </div>
+                                                    <div style={{ fontWeight: '700', color: 'var(--primary)' }}>
+                                                        {user.duration}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>No logs found for this meeting.</div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
 
                         <div style={{ display: 'flex', gap: '10px', marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
                             <button onClick={() => { handleCloseDetails(); handleOpenModal(selectedAppt); }} style={{ flex: 1, padding: '10px', background: '#F1F5F9', color: 'var(--primary)', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
